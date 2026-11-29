@@ -2,14 +2,14 @@ import { listeningBandFromRaw, readingBandFromRaw, type GapDef, type OfficialGro
 
 export type Answers = Record<number, string>;
 
-/** Case, accents, outer spaces and stray punctuation do not count against spelling. */
+/** Case, accents, outer spaces and stray punctuation do not count against spelling; decimal dots stay intact. */
 export const normaliseAnswer = (s: string) =>
   s
     .trim()
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[.,;:!?'"“”‘’]/g, "")
+    .replace(/(?<!\d)\.|(?!\d)\.(?=\s|$)|[,;:!?'"“”‘’]/g, "")
     .replace(/\s+/g, " ");
 
 export interface MarkedRow {
@@ -120,7 +120,7 @@ export function markSections(
             section,
             given,
             correct: given === q.answer,
-            expected: choice ? `${q.answer}  ${choice.label}` : q.answer,
+            expected: choice?.label ? `${q.answer}  ${choice.label}` : q.answer,
             why: q.why,
           });
         }

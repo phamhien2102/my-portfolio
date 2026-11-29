@@ -352,3 +352,66 @@
   gap: 0.35rem;
   margin-bottom: 0.5rem;
 }
+
+/* Diagrams, maps & flow-charts */
+.mx-app .of-diagram {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.mx-app .of-match-inner {
+  display: flex;
+  flex: 1;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.mx-app .of-flowchart {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 36rem;
+}
+
+.mx-app .of-flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mx-app .of-flow-arrow {
+  padding: 0.15rem 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink);
+}
+
+.mx-app .of-flow-card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+}
+
+/* Bold-colour highlight & note support inside exam questions and options */
+.mx-app .mx-opt {
+  user-select: text;
+}
+
+.mx-app .user-hl {
+  cursor: pointer;
+}
+
+.mx-app .sel-tip {
+  z-index: 80;
+}

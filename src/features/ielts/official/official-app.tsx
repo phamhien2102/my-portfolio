@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 
+import { FlashcardsPanel } from "../components/flashcards-panel";
+import { useFlashcards } from "../lib/study-store";
 import { EMPTY_RUN } from "../mock/run";
 import { usePersisted, wordCount } from "../mock/store";
 import { OFFICIAL_PAPERS, UPCOMING_PAPERS } from "./data";
@@ -30,6 +33,21 @@ const EMPTY_WRITING = {
   t1: "",
   t2: "",
 };
+
+function TopbarActions({ onOpenCards }: { onOpenCards: () => void }) {
+  const flashcards = useFlashcards();
+  const cardCount = flashcards.items.length;
+  return (
+    <div className="topbar-right">
+      <button type="button" className="cards-btn" onClick={onOpenCards}>
+        Flashcards{cardCount > 0 && <span>{cardCount}</span>}
+      </button>
+      <Link className="cards-btn" href="/ielts">
+        Course reader
+      </Link>
+    </div>
+  );
+}
 
 function PaperStatusCard({ paper }: { paper: OfficialPaper }) {
   const [lRun] = usePersisted(`ielts.official.listening.${paper.slug}`, EMPTY_RUN);
@@ -111,6 +129,8 @@ function PaperStatusCard({ paper }: { paper: OfficialPaper }) {
 
 /** Unlisted index of authentic Cambridge IELTS papers (/ielts/official). */
 export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
+  const [cardsOpen, setCardsOpen] = useState(false);
+
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
       <header className="topbar">
@@ -121,11 +141,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
             </span>
           </Link>
         </div>
-        <div className="topbar-right">
-          <Link className="cards-btn" href="/ielts">
-            Course reader
-          </Link>
-        </div>
+        <TopbarActions onOpenCards={() => setCardsOpen(true)} />
       </header>
 
       <main className="mx-main">
@@ -133,8 +149,8 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
         <h1>Official Practice Tests</h1>
         <p className="mx-note">
           Full computer-delivered papers with integrated Listening audio and transcripts,
-          split-screen Reading with text highlighting, Writing samples with examiner commentary, and
-          Speaking voice recording. Progress stays in this browser.
+          split-screen Reading, colour bold-highlighting, Flashcards &amp; Notes across all 4
+          skills, Writing samples with examiner commentary, and Speaking voice recording.
         </p>
 
         <div className="of-hub-grid">
@@ -156,6 +172,8 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
           ))}
         </div>
       </main>
+
+      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
     </div>
   );
 }
@@ -170,6 +188,7 @@ export function OfficialExamApp({
 }) {
   const [{ skill }, setPick] = usePersisted("ielts.official.skill", START);
   const setSkill = (s: OfficialSkill) => setPick(() => ({ skill: s }));
+  const [cardsOpen, setCardsOpen] = useState(false);
 
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
@@ -181,11 +200,7 @@ export function OfficialExamApp({
             </span>
           </Link>
         </div>
-        <div className="topbar-right">
-          <Link className="cards-btn" href="/ielts">
-            Course reader
-          </Link>
-        </div>
+        <TopbarActions onOpenCards={() => setCardsOpen(true)} />
       </header>
 
       <main className="mx-main">
@@ -251,6 +266,8 @@ export function OfficialExamApp({
           <OfficialSpeakingTest key={paper.slug} slug={paper.slug} test={paper.speaking} />
         )}
       </main>
+
+      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
     </div>
   );
 }

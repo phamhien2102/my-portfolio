@@ -80,6 +80,8 @@ export type OfficialGroup =
       instructions: string;
       boxTitle?: string;
       choices: Choice[];
+      hideChoicesBox?: boolean;
+      flowChart?: boolean;
       questionsHeading?: string;
       imageSrc?: string;
       imageAlt?: string;
@@ -151,18 +153,23 @@ export interface OfficialWritingSample {
   exampleOverview?: string;
 }
 
+export type OfficialTask1Visual =
+  Task1Visual | { kind: "image"; src: string; alt: string; caption?: string };
+
 export interface OfficialWriting {
   task1: {
     prompt: string;
-    visual: Task1Visual;
+    visual: OfficialTask1Visual;
     modelAnswer: string;
     candidateSample?: OfficialWritingSample;
+    checklist?: string[];
   };
   task2: {
     prompt: string;
     ideas: string[];
     modelAnswer: string;
     candidateSample?: OfficialWritingSample;
+    checklist?: string[];
   };
 }
 

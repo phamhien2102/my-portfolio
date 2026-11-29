@@ -1,13 +1,21 @@
+import type { HighlightColor } from "../lib/study-store";
 import type { Answers } from "./marking";
 
-/** A highlight (and optional note) on a stretch of one paragraph of a passage. */
+/** A highlight (and optional note) on a stretch of text inside an exam passage, question or script. */
 export interface Highlight {
   id: string;
   passage: number;
   para: number;
+  /** Scope key for any markable text block; legacy items without `scope` resolve to `p:${passage}:${para}`. */
+  scope?: string;
   start: number;
   end: number;
   note: string;
+  /** Bold-highlight colour (`red` | `yellow` | `green`), or `"none"` when the span only holds a note. */
+  color?: HighlightColor | "none";
+  quote?: string;
+  createdAt?: number;
+  updatedAt?: number;
 }
 
 /** Where a test is: not started, being taken, or finished. Saved so a reload does not lose it. */

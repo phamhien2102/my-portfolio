@@ -120,7 +120,10 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     group: "Learning",
     access: "Direct URL only",
     noindex: true,
-    alsoOpen: [{ label: "Cam 21 · Test 1", href: "/ielts/official/cam21-test1" }],
+    alsoOpen: [
+      { label: "Cam 21 · Test 1", href: "/ielts/official/cam21-test1" },
+      { label: "Cam 21 · Test 2", href: "/ielts/official/cam21-test2" },
+    ],
   },
   {
     path: "/ai-workflow",
