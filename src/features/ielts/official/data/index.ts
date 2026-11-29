@@ -14,9 +14,9 @@ import { test4Speaking, test4Writing } from "./test4-writing-speaking";
 
 export const practiceTest1: OfficialPaper = {
   slug: "test-1",
-  book: "Academic Practice",
+  book: "Academic Practice 1",
   testNumber: 1,
-  title: "Academic Practice · Test 1",
+  title: "Academic Practice 1 · Test 1",
   subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
   listening: test1Listening,
   reading: test1Reading,
@@ -26,9 +26,9 @@ export const practiceTest1: OfficialPaper = {
 
 export const practiceTest2: OfficialPaper = {
   slug: "test-2",
-  book: "Academic Practice",
+  book: "Academic Practice 1",
   testNumber: 2,
-  title: "Academic Practice · Test 2",
+  title: "Academic Practice 1 · Test 2",
   subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
   listening: test2Listening,
   reading: test2Reading,
@@ -38,9 +38,9 @@ export const practiceTest2: OfficialPaper = {
 
 export const practiceTest3: OfficialPaper = {
   slug: "test-3",
-  book: "Academic Practice",
+  book: "Academic Practice 1",
   testNumber: 3,
-  title: "Academic Practice · Test 3",
+  title: "Academic Practice 1 · Test 3",
   subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
   listening: test3Listening,
   reading: test3Reading,
@@ -50,9 +50,9 @@ export const practiceTest3: OfficialPaper = {
 
 export const practiceTest4: OfficialPaper = {
   slug: "test-4",
-  book: "Academic Practice",
+  book: "Academic Practice 1",
   testNumber: 4,
-  title: "Academic Practice · Test 4",
+  title: "Academic Practice 1 · Test 4",
   subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
   listening: test4Listening,
   reading: test4Reading,

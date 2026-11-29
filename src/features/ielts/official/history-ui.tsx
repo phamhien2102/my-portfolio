@@ -190,12 +190,12 @@ export function ScopeIntro({
         ))}
       </ul>
 
-      <div className="of-full-row">
+      <div className={cn("of-full-row", Boolean(fullLast) && "is-done")}>
         <div className="of-full-info">
           <div className="of-part-head">
             <b>Full Test</b>
             <span className="of-exam-tag">Exam simulation</span>
-            {fullLast && <span className="of-scope-last">{formatAttemptScore(fullLast)}</span>}
+            {fullLast && <span className="of-scope-last">✓ {formatAttemptScore(fullLast)}</span>}
           </div>
           <p className="of-part-meta">
             {fullOption.meta} · {timed ? `${fullOption.minutes} min` : "Untimed"}
@@ -221,11 +221,14 @@ export function ScopeIntro({
             {partOptions.map((opt) => {
               const last = latestByScope.get(opt.scope);
               return (
-                <div key={String(opt.scope)} className="of-part-card">
+                <div
+                  key={String(opt.scope)}
+                  className={cn("of-part-card", Boolean(last) && "is-done")}
+                >
                   <div className="of-part-body">
                     <div className="of-part-head">
                       <b>{opt.label}</b>
-                      {last && <span className="of-scope-last">{formatAttemptScore(last)}</span>}
+                      {last && <span className="of-scope-last">✓ {formatAttemptScore(last)}</span>}
                     </div>
                     <p className="of-part-meta">
                       {opt.meta} · {timed ? `${opt.minutes} min` : "Untimed"}

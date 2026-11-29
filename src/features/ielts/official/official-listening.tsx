@@ -253,16 +253,23 @@ export function OfficialListeningTest({
     const entry = buildHistoryEntry(run, finishedAt);
     recordAttempt(entry);
     setReviewing(false);
-    setRun((r) => ({ ...r, phase: "done", finishedAt }));
+    setRun(() => EMPTY_OFFICIAL_RUN);
+    setReviewTarget(() => ({ attemptId: entry.id }));
   };
 
   const timeUp = run.phase === "running" && run.timed && now > 0 && now >= run.endsAt;
   useEffect(() => {
     if (!timeUp) return;
     const finishedAt = Date.now();
-    recordAttempt(buildHistoryEntry(run, finishedAt));
-    setRun((r) => ({ ...r, phase: "done", finishedAt }));
-  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun]);
+    const entry = buildHistoryEntry(run, finishedAt);
+    recordAttempt(entry);
+    setRun(() => EMPTY_OFFICIAL_RUN);
+    setReviewTarget(() => ({ attemptId: entry.id }));
+  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun, setReviewTarget]);
+
+  useEffect(() => {
+    if (run.phase === "done") setRun(() => EMPTY_OFFICIAL_RUN);
+  }, [run.phase, setRun]);
 
   const onAnswer = (n: number, value: string) =>
     setRun((r) => ({ ...r, answers: { ...r.answers, [n]: value } }));
@@ -424,7 +431,7 @@ export function OfficialListeningTest({
     });
   }
 
-  if (run.phase === "intro") {
+  if (run.phase !== "running") {
     return (
       <div className="of-intro-stack">
         <ScopeIntro
@@ -450,19 +457,6 @@ export function OfficialListeningTest({
         />
       </div>
     );
-  }
-
-  if (run.phase === "done") {
-    const scope = run.scope ?? "full";
-    const currentId = makeAttemptId(slug, "listening", scope, run.startedAt);
-    const existsInHistory = skillHistory.some((x) => x.id === currentId);
-    return renderResultView({
-      scope,
-      answers: run.answers,
-      startedAt: run.startedAt,
-      finishedAt: run.finishedAt,
-      historyId: existsInHistory ? currentId : undefined,
-    });
   }
 
   const runScope: PracticeScope =

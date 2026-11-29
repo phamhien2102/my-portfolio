@@ -56,8 +56,9 @@ export function resolvePaperSlug(slug: string): string {
 }
 
 export function displayPaperTitle(item: OfficialHistoryItem): string {
+  if (/^Academic Practice \d+/.test(item.paperTitle)) return item.paperTitle;
   const m = /(\d+)\s*$/.exec(item.paperTitle);
-  return m ? `Academic Practice · Test ${m[1]}` : item.paperTitle;
+  return m ? `Academic Practice 1 · Test ${m[1]}` : item.paperTitle;
 }
 
 export function displayScopeLabel(item: OfficialHistoryItem): string {

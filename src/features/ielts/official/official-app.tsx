@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+import { cn } from "@/lib/cn";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { useFlashcards } from "../lib/study-store";
-import { EMPTY_RUN } from "../mock/run";
-import { usePersisted, wordCount } from "../mock/store";
+import { usePersisted } from "../mock/store";
 import { OFFICIAL_PAPERS, UPCOMING_PAPERS } from "./data";
 import {
   displayPaperTitle,
@@ -21,10 +22,9 @@ import {
   type OfficialHistoryItem,
 } from "./history";
 import { HistorySearchBox, OfficialHistoryModal } from "./history-ui";
-import { markSections } from "./marking";
 import { OfficialListeningTest } from "./official-listening";
 import { OfficialReadingTest } from "./official-reading";
-import { OfficialSpeakingTest } from "./official-speaking";
+import { EMPTY_SPEAKING_STATE, OfficialSpeakingTest, speakingStateKey } from "./official-speaking";
 import { OfficialWritingTest } from "./official-writing";
 import type { OfficialPaper, OfficialSkill } from "./types";
 
@@ -37,15 +37,25 @@ const SKILLS: { id: OfficialSkill; label: string; time: string }[] = [
   { id: "speaking", label: "Speaking", time: "11–14 min · Part 1–3" },
 ];
 
-const EMPTY_WRITING = {
-  phase: "intro" as "intro" | "running" | "done",
-  timed: true,
-  startedAt: 0,
-  endsAt: 0,
-  finishedAt: 0,
-  t1: "",
-  t2: "",
-};
+function DoneCheckIcon() {
+  return (
+    <span className="of-done-check" aria-label="Completed">
+      <svg
+        viewBox="0 0 16 16"
+        width="12"
+        height="12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 8.5 6.4 12 13 4.5" />
+      </svg>
+    </span>
+  );
+}
 
 function TopbarActions({
   onOpenCards,
@@ -85,46 +95,46 @@ function PaperStatusCard({
   paper: OfficialPaper;
   paperHistory: OfficialHistoryItem[];
 }) {
-  const [lRun] = usePersisted(`ielts.official.listening.${paper.slug}`, EMPTY_RUN);
-  const [rRun] = usePersisted(`ielts.official.reading.${paper.slug}`, EMPTY_RUN);
-  const [wRun] = usePersisted(`ielts.official.writing.${paper.slug}`, EMPTY_WRITING);
+  const [speakingState] = usePersisted(speakingStateKey(paper.slug), EMPTY_SPEAKING_STATE);
   const [, setSkill] = usePersisted("ielts.official.skill", START);
   const [, setReviewTarget] = useHistoryReviewTarget();
 
-  const lastL = paperHistory.find((x) => x.skill === "listening");
-  const lastR = paperHistory.find((x) => x.skill === "reading");
-  const lastW = paperHistory.find((x) => x.skill === "writing");
+  const bestFor = (s: "listening" | "reading" | "writing") =>
+    paperHistory.find((x) => x.skill === s && x.scope === "full") ??
+    paperHistory.find((x) => x.skill === s);
 
-  const lScore =
-    lRun.phase === "running"
-      ? "In progress"
-      : lastL
-        ? formatAttemptScore(lastL)
-        : lRun.phase === "done"
-          ? `Band ${markSections(paper.listening.parts, lRun.answers, "listening").band.toFixed(1)}`
-          : null;
+  const lastL = bestFor("listening");
+  const lastR = bestFor("reading");
+  const lastW = bestFor("writing");
 
-  const rScore =
-    rRun.phase === "running"
-      ? "In progress"
-      : lastR
-        ? formatAttemptScore(lastR)
-        : rRun.phase === "done"
-          ? `Band ${markSections(paper.reading.passages, rRun.answers, "reading").band.toFixed(1)}`
-          : null;
+  const statuses: { id: OfficialSkill; label: string; done: boolean; hint?: string }[] = [
+    {
+      id: "listening",
+      label: "Listening",
+      done: Boolean(lastL),
+      hint: lastL ? formatAttemptScore(lastL) : undefined,
+    },
+    {
+      id: "reading",
+      label: "Reading",
+      done: Boolean(lastR),
+      hint: lastR ? formatAttemptScore(lastR) : undefined,
+    },
+    {
+      id: "writing",
+      label: "Writing",
+      done: Boolean(lastW),
+      hint: lastW ? formatAttemptScore(lastW) : undefined,
+    },
+    {
+      id: "speaking",
+      label: "Speaking",
+      done: speakingState.done,
+      hint: speakingState.done ? "Completed" : undefined,
+    },
+  ];
 
-  const wScore =
-    wRun.phase === "running"
-      ? "In progress"
-      : lastW
-        ? formatAttemptScore(lastW)
-        : wRun.phase === "done"
-          ? `${wordCount(wRun.t1) + wordCount(wRun.t2)}w done`
-          : null;
-
-  const lDone = lRun.phase !== "running" && (Boolean(lastL) || lRun.phase === "done");
-  const rDone = rRun.phase !== "running" && (Boolean(lastR) || rRun.phase === "done");
-  const wDone = wRun.phase !== "running" && (Boolean(lastW) || wRun.phase === "done");
+  const doneCount = statuses.filter((s) => s.done).length;
 
   const openSkill = (s: OfficialSkill) => {
     setSkill(() => ({ skill: s }));
@@ -136,41 +146,28 @@ function PaperStatusCard({
       <div>
         <div className="of-paper-top">
           <span className="mx-eyebrow">{paper.book}</span>
-          <span className="of-badge">Ready</span>
+          <span className={cn("of-badge", doneCount === 4 && "is-complete")}>
+            {doneCount === 4 ? "✓ Completed" : doneCount > 0 ? `${doneCount} / 4 done` : "Ready"}
+          </span>
         </div>
         <h2>{paper.title}</h2>
         <p className="of-paper-sub">{paper.subtitle}</p>
       </div>
 
       <div className="of-skill-pills">
-        <Link
-          href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${lDone ? "is-done" : ""}`}
-          onClick={() => openSkill("listening")}
-        >
-          Listening{lScore ? ` · ${lScore}` : ""}
-        </Link>
-        <Link
-          href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${rDone ? "is-done" : ""}`}
-          onClick={() => openSkill("reading")}
-        >
-          Reading{rScore ? ` · ${rScore}` : ""}
-        </Link>
-        <Link
-          href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${wDone ? "is-done" : ""}`}
-          onClick={() => openSkill("writing")}
-        >
-          Writing{wScore ? ` · ${wScore}` : ""}
-        </Link>
-        <Link
-          href={`/ielts/official/${paper.slug}`}
-          className="of-skill-pill"
-          onClick={() => openSkill("speaking")}
-        >
-          Speaking
-        </Link>
+        {statuses.map((st) => (
+          <Link
+            key={st.id}
+            href={`/ielts/official/${paper.slug}`}
+            className={cn("of-skill-pill", st.done && "is-done")}
+            data-testid={`of-pill-${paper.slug}-${st.id}`}
+            title={st.hint ? `${st.label}: ${st.hint}` : st.label}
+            onClick={() => openSkill(st.id)}
+          >
+            <span>{st.label}</span>
+            {st.done && <DoneCheckIcon />}
+          </Link>
+        ))}
       </div>
 
       <div>
@@ -239,6 +236,10 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const [, setSkill] = usePersisted("ielts.official.skill", START);
   const [, setReviewTarget] = useHistoryReviewTarget();
 
+  useEffect(() => {
+    setReviewTarget(() => ({ attemptId: null }));
+  }, [setReviewTarget]);
+
   const filteredHistory = useMemo(
     () => items.filter((x) => matchesHistorySearch(x, historyQuery)),
     [items, historyQuery],
@@ -295,7 +296,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
               <article key={u.testNumber} className="of-paper-card is-upcoming">
                 <div>
                   <div className="of-paper-top">
-                    <span className="mx-eyebrow">Academic Practice</span>
+                    <span className="mx-eyebrow">Academic Practice 1</span>
                     <span className="of-badge muted">Queued</span>
                   </div>
                   <h2>{u.title}</h2>
@@ -400,6 +401,8 @@ export function OfficialExamApp({
   fontClassName: string;
 }) {
   const [{ skill }, setPick] = usePersisted("ielts.official.skill", START);
+  const { items } = useOfficialHistory();
+  const [speakingState] = usePersisted(speakingStateKey(paper.slug), EMPTY_SPEAKING_STATE);
   const [, setReviewTarget] = useHistoryReviewTarget();
   const setSkill = (s: OfficialSkill) => {
     setPick(() => ({ skill: s }));
@@ -408,13 +411,27 @@ export function OfficialExamApp({
   const [cardsOpen, setCardsOpen] = useState(false);
   const [historyHost, setHistoryHost] = useState<Element | null>(null);
 
+  const doneSkills = useMemo(() => {
+    const paperItems = items.filter((x) => resolvePaperSlug(x.paperSlug) === paper.slug);
+    return {
+      listening: paperItems.some((x) => x.skill === "listening"),
+      reading: paperItems.some((x) => x.skill === "reading"),
+      writing: paperItems.some((x) => x.skill === "writing"),
+      speaking: speakingState.done,
+    };
+  }, [items, paper.slug, speakingState.done]);
+
   return (
     <>
       <LaptopOnlyNotice fontClassName={fontClassName} />
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
         <header className="topbar">
           <div className="topbar-left">
-            <Link className="brand" href="/ielts/official">
+            <Link
+              className="brand"
+              href="/ielts/official"
+              onClick={() => setReviewTarget(() => ({ attemptId: null }))}
+            >
               <span className="brand-name">
                 <span>← Official Tests</span>
               </span>
@@ -431,19 +448,24 @@ export function OfficialExamApp({
           <h1>{paper.title}</h1>
 
           <div className="mx-skills" role="tablist" aria-label="Skill">
-            {SKILLS.map((s) => (
-              <button
-                key={s.id}
-                role="tab"
-                type="button"
-                aria-selected={skill === s.id}
-                onClick={() => setSkill(s.id)}
-                data-testid={`of-skill-${s.id}`}
-              >
-                {s.label}
-                <small>{s.time}</small>
-              </button>
-            ))}
+            {SKILLS.map((s) => {
+              const isDone = doneSkills[s.id];
+              return (
+                <button
+                  key={s.id}
+                  role="tab"
+                  type="button"
+                  className={cn(isDone && "is-done")}
+                  aria-selected={skill === s.id}
+                  onClick={() => setSkill(s.id)}
+                  data-testid={`of-skill-${s.id}`}
+                >
+                  {s.label}
+                  <small>{s.time}</small>
+                  {isDone && <DoneCheckIcon />}
+                </button>
+              );
+            })}
           </div>
 
           {skill === "listening" && (
