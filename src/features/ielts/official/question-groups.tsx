@@ -1,5 +1,8 @@
 "use client";
 
+import type { MouseEvent as ReactMouseEvent } from "react";
+
+import { MarkableText } from "../mock/highlights";
 import type { Choice } from "../mock/types";
 import type { Answers } from "./marking";
 import type { OfficialGroup } from "./types";
@@ -12,6 +15,14 @@ interface GroupProps {
   onAnswers?: (updates: Record<number, string>) => void;
   onFlag: (n: number) => void;
   onCurrent: (n: number) => void;
+  scopePrefix?: string;
+}
+
+function shouldIgnoreOptionClick(e: ReactMouseEvent<HTMLElement>): boolean {
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return true;
+  const target = e.target as HTMLElement;
+  return Boolean(target.closest(".user-hl, .user-note"));
 }
 
 function FlagButton({
@@ -43,6 +54,7 @@ function FlagButton({
 /** Renders text containing `{{n}}` placeholders as inline inputs or `<select>` dropdowns. */
 function InlineGaps({
   text,
+  scopePrefix,
   choices,
   answers,
   flags,
@@ -51,6 +63,7 @@ function InlineGaps({
   onCurrent,
 }: {
   text: string;
+  scopePrefix: string;
   choices?: Choice[];
   answers: Answers;
   flags: number[];
@@ -64,12 +77,10 @@ function InlineGaps({
       {tokens.map((tok, idx) => {
         const m = /^\{\{(\d+)\}\}$/.exec(tok);
         if (!m) {
-          return tok.split("\n").map((line, li, arr) => (
-            <span key={`${idx}-${li}`}>
-              {line}
-              {li < arr.length - 1 && <br />}
-            </span>
-          ));
+          if (!tok) return null;
+          return (
+            <MarkableText key={`${idx}-t`} scope={`${scopePrefix}:t${idx}`} text={tok} preLine />
+          );
         }
         const n = Number(m[1]);
         const given = answers[n] ?? "";
@@ -124,12 +135,23 @@ export function OfficialQuestionGroup({
   onAnswers,
   onFlag,
   onCurrent,
+  scopePrefix = group.title,
 }: GroupProps) {
+  const pfx = `grp:${scopePrefix}`;
+
   return (
     <section className="mx-group of-group">
-      <h3>{group.title}</h3>
-      <p className="mx-instructions">{group.instructions}</p>
-      {"limit" in group && group.limit ? <p className="mx-limit">{group.limit}</p> : null}
+      <h3>
+        <MarkableText scope={`${pfx}:title`} text={group.title} />
+      </h3>
+      <p className="mx-instructions">
+        <MarkableText scope={`${pfx}:inst`} text={group.instructions} />
+      </p>
+      {"limit" in group && group.limit ? (
+        <p className="mx-limit">
+          <MarkableText scope={`${pfx}:limit`} text={group.limit} />
+        </p>
+      ) : null}
 
       {group.kind === "tf" && (
         <ol className="mx-questions-list">
@@ -150,7 +172,9 @@ export function OfficialQuestionGroup({
                   <FlagButton n={q.n} flagged={flags.includes(q.n)} onFlag={onFlag} />
                 </span>
                 <div className="mx-q-body">
-                  <p>{q.text}</p>
+                  <p>
+                    <MarkableText scope={`${pfx}:q:${q.n}`} text={q.text} />
+                  </p>
                   <div className="mx-options" role="radiogroup" aria-label={`Question ${q.n}`}>
                     {opts.map((o) => (
                       <button
@@ -174,7 +198,11 @@ export function OfficialQuestionGroup({
 
       {group.kind === "mcq" && (
         <>
-          {group.heading && <h4 className="of-subheading">{group.heading}</h4>}
+          {group.heading && (
+            <h4 className="of-subheading">
+              <MarkableText scope={`${pfx}:head`} text={group.heading} />
+            </h4>
+          )}
           <ol className="mx-questions-list">
             {group.questions.map((q) => {
               const given = answers[q.n] ?? "";
@@ -191,7 +219,9 @@ export function OfficialQuestionGroup({
                     <FlagButton n={q.n} flagged={flags.includes(q.n)} onFlag={onFlag} />
                   </span>
                   <div className="mx-q-body">
-                    <p>{q.text}</p>
+                    <p>
+                      <MarkableText scope={`${pfx}:q:${q.n}`} text={q.text} />
+                    </p>
                     <div
                       className="mx-options stack"
                       role="radiogroup"
@@ -204,9 +234,13 @@ export function OfficialQuestionGroup({
                           role="radio"
                           aria-checked={given === o.key}
                           className="mx-opt wide"
-                          onClick={() => onAnswer(q.n, given === o.key ? "" : o.key)}
+                          onClick={(e) => {
+                            if (shouldIgnoreOptionClick(e)) return;
+                            onAnswer(q.n, given === o.key ? "" : o.key);
+                          }}
                         >
-                          <b>{o.key}</b> {o.label}
+                          <b>{o.key}</b>{" "}
+                          <MarkableText scope={`${pfx}:q:${q.n}:opt:${o.key}`} text={o.label} />
                         </button>
                       ))}
                     </div>
@@ -256,7 +290,9 @@ export function OfficialQuestionGroup({
                 </span>
               </span>
               <div className="mx-q-body">
-                <p>{group.prompt}</p>
+                <p>
+                  <MarkableText scope={`${pfx}:q:${n1}:prompt`} text={group.prompt} />
+                </p>
                 <p className="of-pick-hint">Selected: {selected.length} / 2</p>
                 <div
                   className="mx-options stack"
@@ -272,9 +308,13 @@ export function OfficialQuestionGroup({
                         role="checkbox"
                         aria-checked={checked}
                         className="mx-opt wide"
-                        onClick={() => toggle(o.key)}
+                        onClick={(e) => {
+                          if (shouldIgnoreOptionClick(e)) return;
+                          toggle(o.key);
+                        }}
                       >
-                        <b>{o.key}</b> {o.label}
+                        <b>{o.key}</b>{" "}
+                        <MarkableText scope={`${pfx}:q:${n1}:opt:${o.key}`} text={o.label} />
                       </button>
                     );
                   })}
@@ -296,47 +336,66 @@ export function OfficialQuestionGroup({
               />
             </figure>
           )}
-          <div className="of-box">
-            {group.boxTitle && <h4 className="of-box-title">{group.boxTitle}</h4>}
-            <ol className="mx-choices">
-              {group.choices.map((c) => (
-                <li key={c.key}>
-                  <b>{c.key}</b> {c.label}
-                </li>
-              ))}
-            </ol>
-          </div>
-          {group.questionsHeading && <h4 className="of-subheading">{group.questionsHeading}</h4>}
-          <ol className="mx-questions-list">
-            {group.questions.map((q) => {
+          {!group.hideChoicesBox && (
+            <div className="of-box">
+              {group.boxTitle && (
+                <h4 className="of-box-title">
+                  <MarkableText scope={`${pfx}:box`} text={group.boxTitle} />
+                </h4>
+              )}
+              <ol className="mx-choices">
+                {group.choices.map((c) => (
+                  <li key={c.key}>
+                    <b>{c.key}</b> <MarkableText scope={`${pfx}:choice:${c.key}`} text={c.label} />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {group.questionsHeading && (
+            <h4 className="of-subheading">
+              <MarkableText scope={`${pfx}:qhead`} text={group.questionsHeading} />
+            </h4>
+          )}
+          <ol className={`mx-questions-list${group.flowChart ? "of-flowchart" : ""}`}>
+            {group.questions.map((q, qi) => {
               const given = answers[q.n] ?? "";
               return (
                 <li
                   key={q.n}
                   id={`q-${q.n}`}
-                  className="mx-q"
+                  className={group.flowChart ? "of-flow-step" : "mx-q"}
                   onFocusCapture={() => onCurrent(q.n)}
                   onClick={() => onCurrent(q.n)}
                 >
-                  <span className="mx-n-col">
-                    <span className="mx-n">{q.n}</span>
-                    <FlagButton n={q.n} flagged={flags.includes(q.n)} onFlag={onFlag} />
-                  </span>
-                  <div className="mx-q-body of-match-row">
-                    <p>{q.text}</p>
-                    <select
-                      className="mx-select"
-                      value={given}
-                      aria-label={`Answer ${q.n}`}
-                      onChange={(e) => onAnswer(q.n, e.target.value)}
-                    >
-                      <option value="">Choose…</option>
-                      {group.choices.map((c) => (
-                        <option key={c.key} value={c.key}>
-                          {c.key} — {c.label}
-                        </option>
-                      ))}
-                    </select>
+                  {group.flowChart && qi > 0 && (
+                    <div className="of-flow-arrow" aria-hidden="true">
+                      ↓
+                    </div>
+                  )}
+                  <div className={group.flowChart ? "of-flow-card" : "of-match-inner"}>
+                    <span className="mx-n-col">
+                      <span className="mx-n">{q.n}</span>
+                      <FlagButton n={q.n} flagged={flags.includes(q.n)} onFlag={onFlag} />
+                    </span>
+                    <div className="mx-q-body of-match-row">
+                      <p>
+                        <MarkableText scope={`${pfx}:q:${q.n}`} text={q.text} />
+                      </p>
+                      <select
+                        className="mx-select"
+                        value={given}
+                        aria-label={`Answer ${q.n}`}
+                        onChange={(e) => onAnswer(q.n, e.target.value)}
+                      >
+                        <option value="">Choose…</option>
+                        {group.choices.map((c) => (
+                          <option key={c.key} value={c.key}>
+                            {c.label ? `${c.key} — ${c.label}` : c.key}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </li>
               );
@@ -347,15 +406,31 @@ export function OfficialQuestionGroup({
 
       {group.kind === "notes" && (
         <div className="of-notes-sheet">
-          {group.heading && <h4 className="of-sheet-heading">{group.heading}</h4>}
+          {group.heading && (
+            <h4 className="of-sheet-heading">
+              <MarkableText scope={`${pfx}:head`} text={group.heading} />
+            </h4>
+          )}
           {group.sections.map((sec, si) => (
             <div key={sec.heading ?? si} className="of-note-sec">
-              {sec.heading && <h5 className="of-note-sub">{sec.heading}</h5>}
-              {sec.lead && <p className="of-note-lead">{sec.lead}</p>}
+              {sec.heading && (
+                <h5 className="of-note-sub">
+                  <MarkableText scope={`${pfx}:s:${si}:head`} text={sec.heading} />
+                </h5>
+              )}
+              {sec.lead && (
+                <p className="of-note-lead">
+                  <MarkableText scope={`${pfx}:s:${si}:lead`} text={sec.lead} />
+                </p>
+              )}
               <ul className="of-note-bullets">
                 {sec.items.map((item, ii) => {
                   if (item.kind === "text") {
-                    return <li key={`t-${ii}`}>{item.text}</li>;
+                    return (
+                      <li key={`t-${ii}`}>
+                        <MarkableText scope={`${pfx}:s:${si}:t:${ii}`} text={item.text} />
+                      </li>
+                    );
                   }
                   const given = answers[item.n] ?? "";
                   const [before, ...rest] = item.text.split("____");
@@ -367,8 +442,8 @@ export function OfficialQuestionGroup({
                       onFocusCapture={() => onCurrent(item.n)}
                       onClick={() => onCurrent(item.n)}
                     >
-                      <label className="of-note-gap-line">
-                        <span>{before}</span>
+                      <span className="of-note-gap-line">
+                        {before && <MarkableText scope={`${pfx}:q:${item.n}:b`} text={before} />}
                         <span className="of-inline-slot">
                           <span className="of-inline-num">{item.n}</span>
                           <input
@@ -383,8 +458,8 @@ export function OfficialQuestionGroup({
                           />
                           <FlagButton n={item.n} flagged={flags.includes(item.n)} onFlag={onFlag} />
                         </span>
-                        <span>{after}</span>
-                      </label>
+                        {after && <MarkableText scope={`${pfx}:q:${item.n}:a`} text={after} />}
+                      </span>
                     </li>
                   );
                 })}
@@ -396,13 +471,17 @@ export function OfficialQuestionGroup({
 
       {group.kind === "table" && (
         <figure className="mx-figure of-table-fig">
-          <figcaption>{group.caption}</figcaption>
+          <figcaption>
+            <MarkableText scope={`${pfx}:cap`} text={group.caption} />
+          </figcaption>
           <div className="mx-table-wrap">
             <table className="mx-data of-exam-table">
               <thead>
                 <tr>
-                  {group.columns.map((c) => (
-                    <th key={c}>{c}</th>
+                  {group.columns.map((c, ci) => (
+                    <th key={c}>
+                      <MarkableText scope={`${pfx}:col:${ci}`} text={c} />
+                    </th>
                   ))}
                 </tr>
               </thead>
@@ -413,6 +492,7 @@ export function OfficialQuestionGroup({
                       <td key={ci}>
                         <InlineGaps
                           text={cell}
+                          scopePrefix={`${pfx}:r${ri}c${ci}`}
                           answers={answers}
                           flags={flags}
                           onAnswer={onAnswer}
@@ -431,11 +511,14 @@ export function OfficialQuestionGroup({
 
       {group.kind === "summary" && (
         <div className="of-summary-sheet">
-          <h4 className="of-sheet-heading">{group.heading}</h4>
+          <h4 className="of-sheet-heading">
+            <MarkableText scope={`${pfx}:head`} text={group.heading} />
+          </h4>
           {group.paragraphs.map((para, pi) => (
             <p key={pi} className="of-summary-p">
               <InlineGaps
                 text={para}
+                scopePrefix={`${pfx}:p${pi}`}
                 choices={group.choices}
                 answers={answers}
                 flags={flags}
@@ -451,7 +534,7 @@ export function OfficialQuestionGroup({
               <ol className="mx-choices of-word-grid">
                 {group.choices.map((c) => (
                   <li key={c.key}>
-                    <b>{c.key}</b> {c.label}
+                    <b>{c.key}</b> <MarkableText scope={`${pfx}:wb:${c.key}`} text={c.label} />
                   </li>
                 ))}
               </ol>

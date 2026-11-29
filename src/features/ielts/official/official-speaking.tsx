@@ -2,8 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { clock, useNow } from "../mock/store";
+import { MarkableScope, MarkableText } from "../mock/highlights";
+import type { Highlight } from "../mock/run";
+import { clock, useNow, usePersisted } from "../mock/store";
 import type { OfficialSpeaking as SpeakingData } from "./types";
+
+const EMPTY_HL: Highlight[] = [];
 
 function PartTimer({ seconds, label }: { seconds: number; label: string }) {
   const now = useNow();
@@ -86,95 +90,128 @@ function Recorder({ name }: { name: string }) {
 }
 
 export function OfficialSpeakingTest({ slug, test }: { slug: string; test: SpeakingData }) {
+  const [highlights, setHighlights] = usePersisted<Highlight[]>(
+    `ielts.official.speaking.${slug}.hl`,
+    EMPTY_HL,
+  );
+
   return (
-    <div className="mx-speaking">
-      <section className="mx-card">
-        <h2>How to take this Speaking test</h2>
-        <ul>
-          <li>Speak out loud as if an examiner were across the table (11–14 minutes total).</li>
-          <li>
-            Part 1: 2–3 natural sentences per question. Part 2: 1 minute to make notes, then speak
-            for 1–2 minutes uninterrupted. Part 3: develop abstract arguments with reasons and
-            examples.
-          </li>
-          <li>Record each part right in your browser, play it back, and self-check at the end.</li>
-        </ul>
-      </section>
-
-      <section className="mx-card">
-        <h2>Part 1 · Introduction and interview (4–5 minutes)</h2>
-        {test.part1.map((t) => (
-          <div key={t.topic} className="mx-topic">
-            <h3>{t.topic}</h3>
-            <ol>
-              {t.questions.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ol>
-          </div>
-        ))}
-        <Recorder name={`${slug}-speaking-part-1`} />
-      </section>
-
-      <section className="mx-card">
-        <h2>Part 2 · Individual long turn (3–4 minutes)</h2>
-        <div className="mx-cue">
-          <p>
-            <b>{test.part2.cue}</b>
-          </p>
-          <p>You should say:</p>
+    <MarkableScope
+      chapterId={`Speaking · ${slug}`}
+      highlights={highlights}
+      onChange={(next) => setHighlights(() => next)}
+    >
+      <div className="mx-speaking">
+        <section className="mx-card">
+          <h2>How to take this Speaking test</h2>
           <ul>
-            {test.part2.bullets.map((b) => (
-              <li key={b}>{b}</li>
+            <li>Speak out loud as if an examiner were across the table (11–14 minutes total).</li>
+            <li>
+              Part 1: 2–3 natural sentences per question. Part 2: 1 minute to make notes, then speak
+              for 1–2 minutes uninterrupted. Part 3: develop abstract arguments with reasons and
+              examples.
+            </li>
+            <li>
+              Record each part right in your browser, play it back, and self-check at the end.
+            </li>
+            <li>
+              Select any words in questions or the cue card to bold-highlight in colour, save to
+              Flashcards, or add a Note.
+            </li>
+          </ul>
+        </section>
+
+        <section className="mx-card">
+          <h2>Part 1 · Introduction and interview (4–5 minutes)</h2>
+          {test.part1.map((t, ti) => (
+            <div key={t.topic} className="mx-topic">
+              <h3>
+                <MarkableText scope={`sp:p1:${ti}:topic`} text={t.topic} />
+              </h3>
+              <ol>
+                {t.questions.map((q, qi) => (
+                  <li key={q}>
+                    <MarkableText scope={`sp:p1:${ti}:q:${qi}`} text={q} />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+          <Recorder name={`${slug}-speaking-part-1`} />
+        </section>
+
+        <section className="mx-card">
+          <h2>Part 2 · Individual long turn (3–4 minutes)</h2>
+          <div className="mx-cue">
+            <p>
+              <b>
+                <MarkableText scope="sp:p2:cue" text={test.part2.cue} />
+              </b>
+            </p>
+            <p>You should say:</p>
+            <ul>
+              {test.part2.bullets.map((b, bi) => (
+                <li key={b}>
+                  <MarkableText scope={`sp:p2:b:${bi}`} text={b} />
+                </li>
+              ))}
+            </ul>
+            {test.part2.followUp && (
+              <p>
+                <MarkableText scope="sp:p2:follow" text={test.part2.followUp} />
+              </p>
+            )}
+          </div>
+          <div className="mx-two">
+            <div>
+              <h4>Prepare (1 minute)</h4>
+              <PartTimer seconds={60} label="1-min prep" />
+            </div>
+            <div>
+              <h4>Speak (1 to 2 minutes)</h4>
+              <PartTimer seconds={120} label="2-min turn" />
+            </div>
+          </div>
+          <Recorder name={`${slug}-speaking-part-2`} />
+        </section>
+
+        <section className="mx-card">
+          <h2>Part 3 · Two-way discussion (4–5 minutes)</h2>
+          {test.part3.map((t, ti) => (
+            <div key={t.topic} className="mx-topic">
+              <h3>
+                <MarkableText scope={`sp:p3:${ti}:topic`} text={t.topic} />
+              </h3>
+              <ol>
+                {t.questions.map((q, qi) => (
+                  <li key={q}>
+                    <MarkableText scope={`sp:p3:${ti}:q:${qi}`} text={q} />
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+          <Recorder name={`${slug}-speaking-part-3`} />
+        </section>
+
+        <section className="mx-card">
+          <h2>Self-assessment criteria</h2>
+          <ul className="mx-check">
+            {[
+              "Fluency & Coherence: I spoke at length without long hesitation and linked ideas naturally.",
+              "Lexical Resource: I paraphrased effectively and used natural collocations instead of repeating basic words.",
+              "Grammatical Range & Accuracy: I mixed simple and complex structures with clear tense control.",
+              "Pronunciation: My word stress, sentence rhythm and intonation stayed clear throughout.",
+            ].map((t) => (
+              <li key={t}>
+                <label>
+                  <input type="checkbox" /> {t}
+                </label>
+              </li>
             ))}
           </ul>
-          {test.part2.followUp && <p>{test.part2.followUp}</p>}
-        </div>
-        <div className="mx-two">
-          <div>
-            <h4>Prepare (1 minute)</h4>
-            <PartTimer seconds={60} label="1-min prep" />
-          </div>
-          <div>
-            <h4>Speak (1 to 2 minutes)</h4>
-            <PartTimer seconds={120} label="2-min turn" />
-          </div>
-        </div>
-        <Recorder name={`${slug}-speaking-part-2`} />
-      </section>
-
-      <section className="mx-card">
-        <h2>Part 3 · Two-way discussion (4–5 minutes)</h2>
-        {test.part3.map((t) => (
-          <div key={t.topic} className="mx-topic">
-            <h3>{t.topic}</h3>
-            <ol>
-              {t.questions.map((q) => (
-                <li key={q}>{q}</li>
-              ))}
-            </ol>
-          </div>
-        ))}
-        <Recorder name={`${slug}-speaking-part-3`} />
-      </section>
-
-      <section className="mx-card">
-        <h2>Self-assessment criteria</h2>
-        <ul className="mx-check">
-          {[
-            "Fluency & Coherence: I spoke at length without long hesitation and linked ideas naturally.",
-            "Lexical Resource: I paraphrased effectively and used natural collocations instead of repeating basic words.",
-            "Grammatical Range & Accuracy: I mixed simple and complex structures with clear tense control.",
-            "Pronunciation: My word stress, sentence rhythm and intonation stayed clear throughout.",
-          ].map((t) => (
-            <li key={t}>
-              <label>
-                <input type="checkbox" /> {t}
-              </label>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+        </section>
+      </div>
+    </MarkableScope>
   );
 }

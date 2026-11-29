@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Countdown, ExamTools, Intro, ReviewDialog, SIZES, Stat, useUi } from "../mock/exam-parts";
-import { EMPTY_RUN, startRun } from "../mock/run";
+import { MarkableScope, MarkableText } from "../mock/highlights";
+import { EMPTY_RUN, startRun, type Highlight } from "../mock/run";
 import { clock, useNow, usePersisted } from "../mock/store";
 import { markSections } from "./marking";
 import { OfficialQuestionGroup } from "./question-groups";
@@ -15,7 +16,7 @@ const RULES = [
   "4 parts, 40 questions: roughly 30 minutes of audio plus check time (40 minutes total).",
   "In real exam conditions, play the recording from start to finish once without pausing.",
   "Spelling counts; capital letters do not. Respect the word limit in every section.",
-  "Your answers and flags are saved automatically in this browser.",
+  "Select any words in questions or transcripts to bold-highlight in colour, save to Flashcards, or add a Note.",
 ];
 
 function fmtSec(seconds: number): string {
@@ -174,6 +175,8 @@ export function OfficialListeningTest({
 
   const total = partOf.size;
   const flags = run.flags ?? [];
+  const highlights = run.highlights ?? [];
+  const setHighlights = (next: Highlight[]) => setRun((r) => ({ ...r, highlights: next }));
 
   const finish = () => {
     setReviewing(false);
@@ -214,77 +217,85 @@ export function OfficialListeningTest({
   if (run.phase === "done" && marked) {
     const used = run.finishedAt && run.startedAt ? run.finishedAt - run.startedAt : 0;
     return (
-      <section className="mx-card" data-testid="mx-result">
-        <h2>Listening result</h2>
-        <div className="mx-stats">
-          <Stat label="Raw score" value={`${marked.raw} / ${marked.total}`} />
-          <Stat label="Band" value={marked.band.toFixed(1)} />
-          {used > 0 && <Stat label="Time used" value={clock(used)} />}
-          {test.parts.map((p, i) => {
-            const rows = marked.rows.filter((r) => r.section === i);
-            return (
-              <Stat
-                key={p.part}
-                label={`Part ${p.part}`}
-                value={`${rows.filter((r) => r.correct).length} / ${rows.length}`}
-              />
-            );
-          })}
-        </div>
+      <MarkableScope
+        chapterId={`${title} · Listening`}
+        highlights={highlights}
+        onChange={setHighlights}
+      >
+        <section className="mx-card" data-testid="mx-result">
+          <h2>Listening result</h2>
+          <div className="mx-stats">
+            <Stat label="Raw score" value={`${marked.raw} / ${marked.total}`} />
+            <Stat label="Band" value={marked.band.toFixed(1)} />
+            {used > 0 && <Stat label="Time used" value={clock(used)} />}
+            {test.parts.map((p, i) => {
+              const rows = marked.rows.filter((r) => r.section === i);
+              return (
+                <Stat
+                  key={p.part}
+                  label={`Part ${p.part}`}
+                  value={`${rows.filter((r) => r.correct).length} / ${rows.length}`}
+                />
+              );
+            })}
+          </div>
 
-        <AudioPlayerBar src={test.audioSrc} parts={test.parts} />
+          <AudioPlayerBar src={test.audioSrc} parts={test.parts} />
 
-        <div className="mx-table-wrap">
-          <table className="mx-review">
-            <thead>
-              <tr>
-                <th>Q</th>
-                <th>Your answer</th>
-                <th>Official key</th>
-                <th>Evidence in recording</th>
-              </tr>
-            </thead>
-            <tbody>
-              {marked.rows.map((r) => (
-                <tr key={r.n} className={r.correct ? "is-right" : "is-wrong"}>
-                  <td>
-                    <b>{r.n}</b>{" "}
-                    <span aria-label={r.correct ? "correct" : "wrong"}>
-                      {r.correct ? "✓" : "✗"}
-                    </span>
-                  </td>
-                  <td>{r.given || <i>no answer</i>}</td>
-                  <td>{r.expected}</td>
-                  <td>{r.why}</td>
+          <div className="mx-table-wrap">
+            <table className="mx-review">
+              <thead>
+                <tr>
+                  <th>Q</th>
+                  <th>Your answer</th>
+                  <th>Official key</th>
+                  <th>Evidence in recording</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="of-transcript">
-          <h3>Audioscripts</h3>
-          {test.parts.map((p) => (
-            <details key={p.part}>
-              <summary>
-                Part {p.part} · {p.title}
-              </summary>
-              <div className="of-transcript-lines">
-                {p.transcript.map((line, li) => (
-                  <p key={li}>
-                    {line.speaker && <span className="of-speaker">{line.speaker}:</span>}
-                    {line.text}
-                  </p>
+              </thead>
+              <tbody>
+                {marked.rows.map((r) => (
+                  <tr key={r.n} className={r.correct ? "is-right" : "is-wrong"}>
+                    <td>
+                      <b>{r.n}</b>{" "}
+                      <span aria-label={r.correct ? "correct" : "wrong"}>
+                        {r.correct ? "✓" : "✗"}
+                      </span>
+                    </td>
+                    <td>{r.given || <i>no answer</i>}</td>
+                    <td>{r.expected}</td>
+                    <td>
+                      <MarkableText scope={`l-why:${r.n}`} text={r.why} />
+                    </td>
+                  </tr>
                 ))}
-              </div>
-            </details>
-          ))}
-        </div>
+              </tbody>
+            </table>
+          </div>
 
-        <button type="button" className="mx-btn" onClick={() => setRun(() => EMPTY_RUN)}>
-          Take it again
-        </button>
-      </section>
+          <div className="of-transcript">
+            <h3>Audioscripts</h3>
+            {test.parts.map((p) => (
+              <details key={p.part}>
+                <summary>
+                  Part {p.part} · {p.title}
+                </summary>
+                <div className="of-transcript-lines">
+                  {p.transcript.map((line, li) => (
+                    <p key={li}>
+                      {line.speaker && <span className="of-speaker">{line.speaker}:</span>}
+                      <MarkableText scope={`l-tr:${p.part}:${li}`} text={line.text} />
+                    </p>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <button type="button" className="mx-btn" onClick={() => setRun(() => EMPTY_RUN)}>
+            Take it again
+          </button>
+        </section>
+      </MarkableScope>
     );
   }
 
@@ -303,123 +314,137 @@ export function OfficialListeningTest({
   };
 
   return (
-    <div className="mx-run mx-listening" style={{ ["--mx-zoom" as string]: SIZES[ui.size] }}>
-      <div className="mx-bar">
-        <b className="mx-title">Listening</b>
-        <div className="mx-tabs" role="tablist" aria-label="Listening parts">
-          {test.parts.map((p, i) => (
-            <button
-              key={p.part}
-              role="tab"
-              type="button"
-              aria-selected={i === tab}
-              onClick={() => setTab(i)}
-            >
-              Part {p.part}
-            </button>
+    <MarkableScope
+      chapterId={`${title} · Listening`}
+      highlights={highlights}
+      onChange={setHighlights}
+    >
+      <div className="mx-run mx-listening" style={{ ["--mx-zoom" as string]: SIZES[ui.size] }}>
+        <div className="mx-bar">
+          <b className="mx-title">Listening</b>
+          <div className="mx-tabs" role="tablist" aria-label="Listening parts">
+            {test.parts.map((p, i) => (
+              <button
+                key={p.part}
+                role="tab"
+                type="button"
+                aria-selected={i === tab}
+                onClick={() => setTab(i)}
+              >
+                Part {p.part}
+              </button>
+            ))}
+          </div>
+          <Countdown timed={run.timed} remaining={remaining} />
+          <ExamTools leaveHref="/ielts/official" />
+          <span className="mx-count">
+            {answered} / {total}
+          </span>
+          <button
+            type="button"
+            className="mx-btn primary"
+            data-testid="mx-review"
+            onClick={() => setReviewing(true)}
+          >
+            Review
+          </button>
+        </div>
+
+        <AudioPlayerBar src={test.audioSrc} parts={test.parts} onSelectPart={setTab} />
+
+        <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
+          <h2>
+            <MarkableText
+              scope={`l-part:${part.part}:title`}
+              text={`Part ${part.part} · ${part.title}`}
+            />
+          </h2>
+          <p className="mx-hint">
+            Select words in any question to bold-highlight in colour, add a flashcard, or attach a
+            note.
+          </p>
+          {part.groups.map((g, gi) => (
+            <OfficialQuestionGroup
+              key={g.title}
+              group={g}
+              scopePrefix={`l:${part.part}:${gi}`}
+              answers={run.answers}
+              flags={flags}
+              onAnswer={onAnswer}
+              onAnswers={onAnswers}
+              onFlag={onFlag}
+              onCurrent={setCurrent}
+            />
           ))}
         </div>
-        <Countdown timed={run.timed} remaining={remaining} />
-        <ExamTools leaveHref="/ielts/official" />
-        <span className="mx-count">
-          {answered} / {total}
-        </span>
-        <button
-          type="button"
-          className="mx-btn primary"
-          data-testid="mx-review"
-          onClick={() => setReviewing(true)}
-        >
-          Review
-        </button>
-      </div>
 
-      <AudioPlayerBar src={test.audioSrc} parts={test.parts} onSelectPart={setTab} />
+        <nav className="mx-palette" aria-label="Question numbers">
+          {test.parts.map((p, i) => {
+            const nums = [...partOf.entries()]
+              .filter(([, pi]) => pi === i)
+              .map(([n]) => n)
+              .sort((a, b) => a - b);
+            const done = nums.filter((n) => (run.answers[n] ?? "").trim()).length;
+            return (
+              <div key={p.part} className="mx-part">
+                <span className="mx-part-name">
+                  Part {p.part}{" "}
+                  <small>
+                    {done} of {nums.length}
+                  </small>
+                </span>
+                <span className="mx-part-nums">
+                  {nums.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={[
+                        (run.answers[n] ?? "").trim() ? "is-done" : "",
+                        flags.includes(n) ? "is-flagged" : "",
+                        n === current ? "is-current" : "",
+                      ].join(" ")}
+                      aria-label={`Question ${n}${flags.includes(n) ? ", flagged" : ""}`}
+                      aria-current={n === current}
+                      onClick={() => go(n)}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </span>
+              </div>
+            );
+          })}
+          <span className="mx-arrows">
+            <button
+              type="button"
+              className="mx-tool"
+              aria-label="Previous question"
+              onClick={() => go(current - 1)}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="mx-tool"
+              aria-label="Next question"
+              onClick={() => go(current + 1)}
+            >
+              →
+            </button>
+          </span>
+        </nav>
 
-      <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
-        <h2>
-          Part {part.part} · {part.title}
-        </h2>
-        {part.groups.map((g) => (
-          <OfficialQuestionGroup
-            key={g.title}
-            group={g}
+        {reviewing && (
+          <ReviewDialog
+            total={total}
             answers={run.answers}
             flags={flags}
-            onAnswer={onAnswer}
-            onAnswers={onAnswers}
-            onFlag={onFlag}
-            onCurrent={setCurrent}
+            onGo={go}
+            onSubmit={finish}
+            onClose={() => setReviewing(false)}
           />
-        ))}
+        )}
       </div>
-
-      <nav className="mx-palette" aria-label="Question numbers">
-        {test.parts.map((p, i) => {
-          const nums = [...partOf.entries()]
-            .filter(([, pi]) => pi === i)
-            .map(([n]) => n)
-            .sort((a, b) => a - b);
-          const done = nums.filter((n) => (run.answers[n] ?? "").trim()).length;
-          return (
-            <div key={p.part} className="mx-part">
-              <span className="mx-part-name">
-                Part {p.part}{" "}
-                <small>
-                  {done} of {nums.length}
-                </small>
-              </span>
-              <span className="mx-part-nums">
-                {nums.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className={[
-                      (run.answers[n] ?? "").trim() ? "is-done" : "",
-                      flags.includes(n) ? "is-flagged" : "",
-                      n === current ? "is-current" : "",
-                    ].join(" ")}
-                    aria-label={`Question ${n}${flags.includes(n) ? ", flagged" : ""}`}
-                    aria-current={n === current}
-                    onClick={() => go(n)}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </span>
-            </div>
-          );
-        })}
-        <span className="mx-arrows">
-          <button
-            type="button"
-            className="mx-tool"
-            aria-label="Previous question"
-            onClick={() => go(current - 1)}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            className="mx-tool"
-            aria-label="Next question"
-            onClick={() => go(current + 1)}
-          >
-            →
-          </button>
-        </span>
-      </nav>
-
-      {reviewing && (
-        <ReviewDialog
-          total={total}
-          answers={run.answers}
-          flags={flags}
-          onGo={go}
-          onSubmit={finish}
-          onClose={() => setReviewing(false)}
-        />
-      )}
-    </div>
+    </MarkableScope>
   );
 }

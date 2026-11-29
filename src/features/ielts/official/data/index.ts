@@ -2,6 +2,9 @@ import type { OfficialPaper } from "../types";
 import { cam21Test1Listening } from "./cam21-test1-listening";
 import { cam21Test1Reading } from "./cam21-test1-reading";
 import { cam21Test1Speaking, cam21Test1Writing } from "./cam21-test1-writing-speaking";
+import { cam21Test2Listening } from "./cam21-test2-listening";
+import { cam21Test2Reading } from "./cam21-test2-reading";
+import { cam21Test2Speaking, cam21Test2Writing } from "./cam21-test2-writing-speaking";
 
 export const cam21Test1: OfficialPaper = {
   slug: "cam21-test1",
@@ -16,18 +19,26 @@ export const cam21Test1: OfficialPaper = {
   speaking: cam21Test1Speaking,
 };
 
-export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [cam21Test1];
+export const cam21Test2: OfficialPaper = {
+  slug: "cam21-test2",
+  book: "Cambridge IELTS 21 · Academic",
+  testNumber: 2,
+  title: "Cambridge 21 · Test 2",
+  subtitle:
+    "Steynford College, Melby Coal Mine & cruise ships · Animal dreams, Mapungubwe & AI solutionism · College café plans & cinemas · Cities & honesty",
+  listening: cam21Test2Listening,
+  reading: cam21Test2Reading,
+  writing: cam21Test2Writing,
+  speaking: cam21Test2Speaking,
+};
+
+export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [cam21Test1, cam21Test2];
 
 export const UPCOMING_PAPERS: readonly {
   testNumber: number;
   title: string;
   subtitle: string;
 }[] = [
-  {
-    testNumber: 2,
-    title: "Cambridge 21 · Test 2",
-    subtitle: "Steynford College & Melby Coal Mine · Animal dreams, Mapungubwe & AI solutionism",
-  },
   {
     testNumber: 3,
     title: "Cambridge 21 · Test 3",
