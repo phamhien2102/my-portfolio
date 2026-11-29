@@ -1,18 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Task1Chart } from "../mock/chart";
-import { Countdown, ExamTools, Intro } from "../mock/exam-parts";
+import { Countdown, ExamTools } from "../mock/exam-parts";
 import { MarkableScope, MarkableText } from "../mock/highlights";
 import type { Highlight } from "../mock/run";
 import { clock, useNow, usePersisted, wordCount } from "../mock/store";
+import {
+  formatAttemptDate,
+  makeAttemptId,
+  resolvePaperSlug,
+  useHistoryReviewTarget,
+  useOfficialHistory,
+  type PracticeScope,
+  type WritingHistoryItem,
+} from "./history";
+import { ScopeIntro, SkillHistoryCard, type ScopeOption } from "./history-ui";
 import type { OfficialWriting as WritingData } from "./types";
 
 const MINUTES = 60;
 
 interface WritingRun {
   phase: "intro" | "running" | "done";
+  scope?: PracticeScope;
   timed: boolean;
   startedAt: number;
   endsAt: number;
@@ -24,6 +35,7 @@ interface WritingRun {
 
 const EMPTY: WritingRun = {
   phase: "intro",
+  scope: "full",
   timed: true,
   startedAt: 0,
   endsAt: 0,
@@ -32,6 +44,27 @@ const EMPTY: WritingRun = {
   t2: "",
   highlights: [],
 };
+
+const OPTIONS: ScopeOption[] = [
+  {
+    scope: "full",
+    label: "Full test",
+    meta: "Tasks 1 & 2 · 400+ words",
+    minutes: MINUTES,
+  },
+  {
+    scope: 0,
+    label: "Task 1",
+    meta: "150+ words",
+    minutes: 20,
+  },
+  {
+    scope: 1,
+    label: "Task 2",
+    meta: "250+ words",
+    minutes: 40,
+  },
+];
 
 const CHECK_1 = [
   "An introduction that paraphrases the task prompt in your own words.",
@@ -112,7 +145,7 @@ function SampleComparison({
             aria-selected={view === "candidate"}
             onClick={() => setView("candidate")}
           >
-            Cambridge sample (Band {candidateSample.band})
+            Candidate sample (Band {candidateSample.band})
           </button>
         </div>
       ) : (
@@ -157,48 +190,94 @@ export function OfficialWritingTest({
   title: string;
   test: WritingData;
 }) {
-  const [run, setRun] = usePersisted(`ielts.official.writing.${slug}`, EMPTY);
+  const [run, setRun] = usePersisted<WritingRun>(`ielts.official.writing.${slug}`, EMPTY);
+  const { items: allHistory, recordAttempt, deleteAttempt } = useOfficialHistory();
+  const [reviewTarget, setReviewTarget] = useHistoryReviewTarget();
   const now = useNow();
   const [tab, setTab] = useState<1 | 2>(1);
   const [ideas, setIdeas] = useState(false);
+  const [confirming, setConfirming] = useState(false);
 
   const highlights = run.highlights ?? [];
   const setHighlights = (next: Highlight[]) => setRun((r) => ({ ...r, highlights: next }));
 
+  const skillHistory = useMemo(
+    () =>
+      allHistory.filter(
+        (x): x is WritingHistoryItem =>
+          resolvePaperSlug(x.paperSlug) === slug && x.skill === "writing",
+      ),
+    [allHistory, slug],
+  );
+
+  const viewingItem = useMemo(
+    () =>
+      reviewTarget.attemptId
+        ? (skillHistory.find((x) => x.id === reviewTarget.attemptId) ?? null)
+        : null,
+    [reviewTarget.attemptId, skillHistory],
+  );
+
+  const buildHistoryEntry = useCallback(
+    (r: WritingRun, finishedAt: number): WritingHistoryItem => {
+      const scope: PracticeScope = r.scope === 0 || r.scope === 1 ? r.scope : "full";
+      const c1 = wordCount(r.t1);
+      const c2 = wordCount(r.t2);
+      const words = scope === 0 ? c1 : scope === 1 ? c2 : c1 + c2;
+      const scopeLabel = scope === 0 ? "Task 1" : scope === 1 ? "Task 2" : "Full test";
+      return {
+        id: makeAttemptId(slug, "writing", scope, r.startedAt),
+        paperSlug: slug,
+        paperTitle: title,
+        skill: "writing",
+        scope,
+        scopeLabel,
+        timed: r.timed,
+        startedAt: r.startedAt,
+        finishedAt,
+        t1: r.t1,
+        t2: r.t2,
+        words,
+      };
+    },
+    [slug, title],
+  );
+
+  const finish = () => {
+    const finishedAt = Date.now();
+    recordAttempt(buildHistoryEntry(run, finishedAt));
+    setConfirming(false);
+    setRun((r) => ({ ...r, phase: "done", finishedAt }));
+  };
+
   const timeUp = run.phase === "running" && run.timed && now > 0 && now >= run.endsAt;
   useEffect(() => {
-    if (timeUp) setRun((r) => ({ ...r, phase: "done", finishedAt: Date.now() }));
-  }, [timeUp, setRun]);
+    if (!timeUp) return;
+    const finishedAt = Date.now();
+    recordAttempt(buildHistoryEntry(run, finishedAt));
+    setRun((r) => ({ ...r, phase: "done", finishedAt }));
+  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun]);
 
-  if (run.phase === "intro") {
-    return (
-      <Intro
-        title={`${title} · Academic Writing`}
-        minutes={MINUTES}
-        rules={[
-          "2 tasks, 60 minutes: spend about 20 minutes on Task 1 (150+ words) and 40 minutes on Task 2 (250+ words).",
-          "Task 2 carries twice the weight of Task 1 in your Writing band score.",
-          "When you submit, compare your writing against both a Band 8.5 reference essay and Cambridge's graded candidate response with examiner commentary.",
-          "Select words in prompts or model essays to bold-highlight in colour, save to Flashcards, or add a Note.",
-        ]}
-        onStart={(timed) =>
-          setRun(() => ({
-            ...EMPTY,
-            phase: "running",
-            timed,
-            startedAt: Date.now(),
-            endsAt: Date.now() + MINUTES * 60_000,
-          }))
-        }
-      />
-    );
-  }
+  const renderResultView = (params: {
+    scope: PracticeScope;
+    t1: string;
+    t2: string;
+    startedAt: number;
+    finishedAt: number;
+    historyId?: string;
+  }) => {
+    const validScope: PracticeScope =
+      params.scope === 0 || params.scope === 1 ? params.scope : "full";
+    const taskNums: (1 | 2)[] = validScope === 0 ? [1] : validScope === 1 ? [2] : [1, 2];
+    const c1 = wordCount(params.t1);
+    const c2 = wordCount(params.t2);
+    const used = params.finishedAt && params.startedAt ? params.finishedAt - params.startedAt : 0;
 
-  const w1 = wordCount(run.t1);
-  const w2 = wordCount(run.t2);
+    const closeReview = () => {
+      setReviewTarget(() => ({ attemptId: null }));
+      if (run.phase === "done") setRun(() => EMPTY);
+    };
 
-  if (run.phase === "done") {
-    const used = run.finishedAt && run.startedAt ? run.finishedAt - run.startedAt : 0;
     return (
       <MarkableScope
         chapterId={`${title} · Writing`}
@@ -206,14 +285,30 @@ export function OfficialWritingTest({
         onChange={setHighlights}
       >
         <section className="mx-card" data-testid="mx-result">
-          <h2>Writing: compare and review</h2>
+          <div className="of-result-head">
+            <div>
+              {params.finishedAt > 0 && (
+                <span className="mx-eyebrow">Completed {formatAttemptDate(params.finishedAt)}</span>
+              )}
+              <h2>
+                Writing review ·{" "}
+                {validScope === 0 ? "Task 1" : validScope === 1 ? "Task 2" : "Full test"}
+              </h2>
+            </div>
+            <button type="button" className="mx-btn" onClick={closeReview}>
+              ← Practice &amp; history
+            </button>
+          </div>
+
           <p className="mx-note">
-            {used > 0 ? `Time used ${clock(used)}. ` : ""}Task 1: {w1} words (150+ required). Task
-            2: {w2} words (250+ required).
+            {used > 0 ? `Time used ${clock(used)}. ` : ""}
+            {taskNums.includes(1) && `Task 1: ${c1} words (150+ required). `}
+            {taskNums.includes(2) && `Task 2: ${c2} words (250+ required).`}
           </p>
-          {([1, 2] as const).map((n) => {
+
+          {taskNums.map((n) => {
             const task = n === 1 ? test.task1 : test.task2;
-            const text = n === 1 ? run.t1 : run.t2;
+            const text = n === 1 ? params.t1 : params.t2;
             return (
               <div key={n} className="mx-task-review">
                 <h3>Task {n}</h3>
@@ -223,7 +318,7 @@ export function OfficialWritingTest({
                 {n === 1 && <Task1VisualBlock visual={test.task1.visual} />}
                 <div className="mx-two">
                   <div>
-                    <h4>Your answer ({n === 1 ? w1 : w2} words)</h4>
+                    <h4>Your answer ({n === 1 ? c1 : c2} words)</h4>
                     <p className="mx-essay">{text || <i>You wrote nothing for this task.</i>}</p>
                   </div>
                   <SampleComparison
@@ -239,19 +334,103 @@ export function OfficialWritingTest({
               </div>
             );
           })}
-          <button type="button" className="mx-btn" onClick={() => setRun(() => EMPTY)}>
-            Write it again
-          </button>
+
+          <div className="of-result-actions">
+            <button type="button" className="mx-btn primary" onClick={closeReview}>
+              ← Back to practice &amp; history
+            </button>
+            {params.historyId && (
+              <button
+                type="button"
+                className="mx-tool of-del-btn"
+                data-testid="of-result-delete"
+                onClick={() => {
+                  deleteAttempt(params.historyId!);
+                  closeReview();
+                }}
+              >
+                Delete from history
+              </button>
+            )}
+          </div>
         </section>
       </MarkableScope>
     );
+  };
+
+  if (run.phase !== "running" && viewingItem) {
+    return renderResultView({
+      scope: viewingItem.scope,
+      t1: viewingItem.t1,
+      t2: viewingItem.t2,
+      startedAt: viewingItem.startedAt,
+      finishedAt: viewingItem.finishedAt,
+      historyId: viewingItem.id,
+    });
   }
 
+  if (run.phase === "intro") {
+    return (
+      <div className="of-intro-stack">
+        <ScopeIntro
+          title={`${title} · Academic Writing`}
+          rules={[
+            "Full test: 2 tasks, 60 minutes — or practice Task 1 (20 min, 150+ words) or Task 2 (40 min, 250+ words) individually.",
+            "Task 2 carries twice the weight of Task 1 in your Writing band score.",
+            "When you submit, your draft is saved to History and compared against both a Band 8.5 model and a graded candidate sample with examiner commentary.",
+            "Select words in prompts or model essays to bold-highlight in colour, save to Flashcards, or add a Note.",
+          ]}
+          options={OPTIONS}
+          historyItems={skillHistory}
+          onStart={(scope, timed, minutes) => {
+            setTab(scope === 1 ? 2 : 1);
+            setReviewTarget(() => ({ attemptId: null }));
+            setRun(() => ({
+              ...EMPTY,
+              phase: "running",
+              scope,
+              timed,
+              startedAt: Date.now(),
+              endsAt: Date.now() + minutes * 60_000,
+            }));
+          }}
+        />
+        <SkillHistoryCard
+          skillLabel="Writing"
+          options={OPTIONS}
+          items={skillHistory}
+          onReview={(item) => setReviewTarget(() => ({ attemptId: item.id }))}
+          onDelete={(id) => deleteAttempt(id)}
+        />
+      </div>
+    );
+  }
+
+  const w1 = wordCount(run.t1);
+  const w2 = wordCount(run.t2);
+
+  if (run.phase === "done") {
+    const scope = run.scope ?? "full";
+    const currentId = makeAttemptId(slug, "writing", scope, run.startedAt);
+    const existsInHistory = skillHistory.some((x) => x.id === currentId);
+    return renderResultView({
+      scope,
+      t1: run.t1,
+      t2: run.t2,
+      startedAt: run.startedAt,
+      finishedAt: run.finishedAt,
+      historyId: existsInHistory ? currentId : undefined,
+    });
+  }
+
+  const runScope: PracticeScope = run.scope === 0 || run.scope === 1 ? run.scope : "full";
+  const activeTaskNums: (1 | 2)[] = runScope === 0 ? [1] : runScope === 1 ? [2] : [1, 2];
+  const activeTab: 1 | 2 = activeTaskNums.includes(tab) ? tab : activeTaskNums[0];
   const remaining = run.endsAt - now;
-  const task = tab === 1 ? test.task1 : test.task2;
-  const text = tab === 1 ? run.t1 : run.t2;
-  const min = tab === 1 ? 150 : 250;
-  const words = tab === 1 ? w1 : w2;
+  const task = activeTab === 1 ? test.task1 : test.task2;
+  const text = activeTab === 1 ? run.t1 : run.t2;
+  const min = activeTab === 1 ? 150 : 250;
+  const words = activeTab === 1 ? w1 : w2;
 
   return (
     <MarkableScope
@@ -262,12 +441,12 @@ export function OfficialWritingTest({
       <div className="mx-run mx-writing">
         <div className="mx-bar">
           <div className="mx-tabs" role="tablist" aria-label="Tasks">
-            {([1, 2] as const).map((n) => (
+            {activeTaskNums.map((n) => (
               <button
                 key={n}
                 role="tab"
                 type="button"
-                aria-selected={tab === n}
+                aria-selected={activeTab === n}
                 onClick={() => setTab(n)}
               >
                 Task {n}
@@ -280,25 +459,22 @@ export function OfficialWritingTest({
             type="button"
             className="mx-btn primary"
             data-testid="mx-submit"
-            onClick={() => {
-              if (window.confirm("Finish the Writing test?"))
-                setRun((r) => ({ ...r, phase: "done", finishedAt: Date.now() }));
-            }}
+            onClick={() => setConfirming(true)}
           >
             Finish
           </button>
         </div>
         <div className="mx-split">
           <article className="mx-passage">
-            <h2>Writing Task {tab}</h2>
+            <h2>Writing Task {activeTab}</h2>
             <p className="mx-hint">
               Select words in the prompt to bold-highlight in colour, add a flashcard, or attach a
               note.
             </p>
             <p className="mx-prompt">
-              <MarkableText scope={`w:t${tab}:prompt`} text={task.prompt} preLine />
+              <MarkableText scope={`w:t${activeTab}:prompt`} text={task.prompt} preLine />
             </p>
-            {tab === 1 ? (
+            {activeTab === 1 ? (
               <Task1VisualBlock visual={test.task1.visual} />
             ) : (
               <>
@@ -320,13 +496,13 @@ export function OfficialWritingTest({
           <section className="mx-questions">
             <textarea
               className="mx-textarea"
-              aria-label={`Task ${tab} answer`}
+              aria-label={`Task ${activeTab} answer`}
               value={text}
               spellCheck={false}
-              placeholder={`Write your Task ${tab} answer here (at least ${min} words).`}
+              placeholder={`Write your Task ${activeTab} answer here (at least ${min} words).`}
               onChange={(e) =>
                 setRun((r) =>
-                  tab === 1 ? { ...r, t1: e.target.value } : { ...r, t2: e.target.value },
+                  activeTab === 1 ? { ...r, t1: e.target.value } : { ...r, t2: e.target.value },
                 )
               }
             />
@@ -335,6 +511,39 @@ export function OfficialWritingTest({
             </p>
           </section>
         </div>
+
+        {confirming && (
+          <div className="mx-overlay" onClick={() => setConfirming(false)}>
+            <div
+              className="mx-dialog mx-leave-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Submit Writing"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2>Submit your writing?</h2>
+              <p className="mx-note">
+                Your response ({activeTaskNums.includes(1) ? `Task 1: ${w1}w` : ""}
+                {activeTaskNums.length === 2 ? " · " : ""}
+                {activeTaskNums.includes(2) ? `Task 2: ${w2}w` : ""}) will be saved to History and
+                opened side-by-side with the model and examiner commentary.
+              </p>
+              <div className="mx-dialog-actions">
+                <button type="button" className="mx-btn" onClick={() => setConfirming(false)}>
+                  Keep writing
+                </button>
+                <button
+                  type="button"
+                  className="mx-btn primary"
+                  data-testid="of-writing-confirm"
+                  onClick={finish}
+                >
+                  Submit &amp; compare
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </MarkableScope>
   );

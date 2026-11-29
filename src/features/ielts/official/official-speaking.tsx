@@ -94,6 +94,7 @@ export function OfficialSpeakingTest({ slug, test }: { slug: string; test: Speak
     `ielts.official.speaking.${slug}.hl`,
     EMPTY_HL,
   );
+  const [partFilter, setPartFilter] = useState<"all" | 1 | 2 | 3>("all");
 
   return (
     <MarkableScope
@@ -119,80 +120,107 @@ export function OfficialSpeakingTest({ slug, test }: { slug: string; test: Speak
               Flashcards, or add a Note.
             </li>
           </ul>
+          <div className="of-speaking-filter" role="tablist" aria-label="Speaking practice part">
+            {(
+              [
+                ["all", "All parts (1–3)"],
+                [1, "Part 1 · Interview"],
+                [2, "Part 2 · Cue card"],
+                [3, "Part 3 · Discussion"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={String(id)}
+                type="button"
+                role="tab"
+                className="mx-tool"
+                aria-selected={partFilter === id}
+                onClick={() => setPartFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </section>
 
-        <section className="mx-card">
-          <h2>Part 1 · Introduction and interview (4–5 minutes)</h2>
-          {test.part1.map((t, ti) => (
-            <div key={t.topic} className="mx-topic">
-              <h3>
-                <MarkableText scope={`sp:p1:${ti}:topic`} text={t.topic} />
-              </h3>
-              <ol>
-                {t.questions.map((q, qi) => (
-                  <li key={q}>
-                    <MarkableText scope={`sp:p1:${ti}:q:${qi}`} text={q} />
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-          <Recorder name={`${slug}-speaking-part-1`} />
-        </section>
+        {(partFilter === "all" || partFilter === 1) && (
+          <section className="mx-card">
+            <h2>Part 1 · Introduction and interview (4–5 minutes)</h2>
+            {test.part1.map((t, ti) => (
+              <div key={t.topic} className="mx-topic">
+                <h3>
+                  <MarkableText scope={`sp:p1:${ti}:topic`} text={t.topic} />
+                </h3>
+                <ol>
+                  {t.questions.map((q, qi) => (
+                    <li key={q}>
+                      <MarkableText scope={`sp:p1:${ti}:q:${qi}`} text={q} />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+            <Recorder name={`${slug}-speaking-part-1`} />
+          </section>
+        )}
 
-        <section className="mx-card">
-          <h2>Part 2 · Individual long turn (3–4 minutes)</h2>
-          <div className="mx-cue">
-            <p>
-              <b>
-                <MarkableText scope="sp:p2:cue" text={test.part2.cue} />
-              </b>
-            </p>
-            <p>You should say:</p>
-            <ul>
-              {test.part2.bullets.map((b, bi) => (
-                <li key={b}>
-                  <MarkableText scope={`sp:p2:b:${bi}`} text={b} />
-                </li>
-              ))}
-            </ul>
-            {test.part2.followUp && (
+        {(partFilter === "all" || partFilter === 2) && (
+          <section className="mx-card">
+            <h2>Part 2 · Individual long turn (3–4 minutes)</h2>
+            <div className="mx-cue">
               <p>
-                <MarkableText scope="sp:p2:follow" text={test.part2.followUp} />
+                <b>
+                  <MarkableText scope="sp:p2:cue" text={test.part2.cue} />
+                </b>
               </p>
-            )}
-          </div>
-          <div className="mx-two">
-            <div>
-              <h4>Prepare (1 minute)</h4>
-              <PartTimer seconds={60} label="1-min prep" />
-            </div>
-            <div>
-              <h4>Speak (1 to 2 minutes)</h4>
-              <PartTimer seconds={120} label="2-min turn" />
-            </div>
-          </div>
-          <Recorder name={`${slug}-speaking-part-2`} />
-        </section>
-
-        <section className="mx-card">
-          <h2>Part 3 · Two-way discussion (4–5 minutes)</h2>
-          {test.part3.map((t, ti) => (
-            <div key={t.topic} className="mx-topic">
-              <h3>
-                <MarkableText scope={`sp:p3:${ti}:topic`} text={t.topic} />
-              </h3>
-              <ol>
-                {t.questions.map((q, qi) => (
-                  <li key={q}>
-                    <MarkableText scope={`sp:p3:${ti}:q:${qi}`} text={q} />
+              <p>You should say:</p>
+              <ul>
+                {test.part2.bullets.map((b, bi) => (
+                  <li key={b}>
+                    <MarkableText scope={`sp:p2:b:${bi}`} text={b} />
                   </li>
                 ))}
-              </ol>
+              </ul>
+              {test.part2.followUp && (
+                <p>
+                  <MarkableText scope="sp:p2:follow" text={test.part2.followUp} />
+                </p>
+              )}
             </div>
-          ))}
-          <Recorder name={`${slug}-speaking-part-3`} />
-        </section>
+            <div className="mx-two">
+              <div>
+                <h4>Prepare (1 minute)</h4>
+                <PartTimer seconds={60} label="1-min prep" />
+              </div>
+              <div>
+                <h4>Speak (1 to 2 minutes)</h4>
+                <PartTimer seconds={120} label="2-min turn" />
+              </div>
+            </div>
+            <Recorder name={`${slug}-speaking-part-2`} />
+          </section>
+        )}
+
+        {(partFilter === "all" || partFilter === 3) && (
+          <section className="mx-card">
+            <h2>Part 3 · Two-way discussion (4–5 minutes)</h2>
+            {test.part3.map((t, ti) => (
+              <div key={t.topic} className="mx-topic">
+                <h3>
+                  <MarkableText scope={`sp:p3:${ti}:topic`} text={t.topic} />
+                </h3>
+                <ol>
+                  {t.questions.map((q, qi) => (
+                    <li key={q}>
+                      <MarkableText scope={`sp:p3:${ti}:q:${qi}`} text={q} />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+            <Recorder name={`${slug}-speaking-part-3`} />
+          </section>
+        )}
 
         <section className="mx-card">
           <h2>Self-assessment criteria</h2>

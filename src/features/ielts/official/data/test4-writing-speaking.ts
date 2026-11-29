@@ -1,12 +1,12 @@
 import type { OfficialSpeaking, OfficialWriting } from "../types";
 
-export const cam21Test4Writing: OfficialWriting = {
+export const test4Writing: OfficialWriting = {
   task1: {
     prompt:
       "The chart and table below show the results of a survey of library users at a university.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     visual: {
       kind: "image",
-      src: "/ielts/cam21/test-4-writing-task1.png",
+      src: "/ielts/official/test-4-writing-task1.png",
       alt: "Pie chart of categories of university library users and table of library user satisfaction percentages",
       caption: "Categories of library users & Library user satisfaction (%)",
     },
@@ -43,7 +43,7 @@ export const cam21Test4Writing: OfficialWriting = {
   },
 };
 
-export const cam21Test4Speaking: OfficialSpeaking = {
+export const test4Speaking: OfficialSpeaking = {
   part1: [
     {
       topic: "Bread",

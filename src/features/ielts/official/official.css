@@ -1,4 +1,4 @@
-/* Official Cambridge IELTS papers (/ielts/official). Builds on ../ielts.css and ../mock/mock.css. */
+/* Full IELTS Academic practice papers (/ielts/official). Builds on ../ielts.css and ../mock/mock.css. */
 
 /* Hub cards (/ielts/official) */
 .mx-app .of-hub-grid {
@@ -414,4 +414,356 @@
 
 .mx-app .sel-tip {
   z-index: 80;
+}
+
+/* Per-part practice launcher & Intro + History layout */
+.mx-app .of-intro-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.mx-app .of-intro-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.mx-app .of-intro-top h2 {
+  margin: 0;
+}
+
+.mx-app .of-timing-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mx-app .of-timing-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mx-app .of-timing-toggle {
+  margin: 0;
+  gap: 0.35rem;
+}
+
+.mx-app .of-timing-toggle button {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.75rem;
+}
+
+.mx-app .of-full-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  padding: 0.95rem 1.1rem;
+  margin-top: 0.3rem;
+  background: #f3faf5;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+}
+
+.mx-app .of-full-row .mx-btn,
+.mx-app .of-part-start {
+  white-space: nowrap;
+}
+
+.mx-app .of-full-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 14rem;
+  flex: 1;
+}
+
+.mx-app .of-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.mx-app .of-exam-tag,
+.mx-app .of-part-chip {
+  padding: 0.1rem 0.48rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--tile);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.mx-app .of-exam-tag {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.mx-app .of-part-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.mx-app .of-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.mx-app .of-or-divider::before,
+.mx-app .of-or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.mx-app .of-parts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.mx-app .of-parts-grid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 68rem) {
+  .mx-app .of-parts-grid[data-count="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 56rem) {
+  .mx-app .of-parts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mx-app .of-part-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--tile);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.mx-app .of-part-card:hover {
+  background: #fbfdff;
+  border-color: var(--ink);
+}
+
+.mx-app .of-part-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.mx-app .of-part-start {
+  padding: 0.38rem 0.8rem;
+  font-size: 0.76rem;
+}
+
+.mx-app .of-scope-last {
+  padding: 0.08rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: #dff3e6;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+
+.mx-app .of-speaking-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+/* Result History list & Modal */
+.mx-app .of-history-card {
+  margin-top: 0.2rem;
+}
+
+.mx-app .of-history-head,
+.mx-app .of-result-head,
+.mx-app .of-history-modal-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.mx-app .of-history-head h2,
+.mx-app .of-result-head h2,
+.mx-app .of-history-modal-top h2 {
+  margin: 0.15rem 0 0;
+}
+
+.mx-app .of-count-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 0.38rem;
+  margin-left: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: middle;
+  background: var(--tile);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+.mx-app .of-speaking-filter .mx-tool[aria-selected="true"] {
+  background: var(--green);
+  box-shadow: var(--pop);
+}
+
+.mx-app .of-history-search {
+  width: min(19rem, 100%);
+  padding: 0.42rem 0.72rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: #fbfdff;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+}
+
+.mx-app .of-history-search.is-wide {
+  width: 100%;
+  margin-bottom: 0.85rem;
+}
+
+.mx-app .of-history-search:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.mx-app .of-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.mx-app .of-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.7rem 0.9rem;
+  background: #fbfdff;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+.mx-app .of-history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 14rem;
+  flex: 1;
+}
+
+.mx-app .of-history-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.mx-app .of-scope-tag {
+  padding: 0.1rem 0.48rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--tile);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.mx-app .of-scope-tag.muted {
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.mx-app .of-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.mx-app .of-score-pill {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: #dff3e6;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+
+.mx-app .of-history-actions,
+.mx-app .of-result-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mx-app .of-result-actions {
+  margin-top: 0.9rem;
+}
+
+.mx-app .of-del-btn {
+  color: #a61b1b;
+  border-color: #d98282;
+  background: #fff5f5;
+}
+
+.mx-app .of-del-btn:hover {
+  background: #ffe3e3;
+  border-color: #a61b1b;
+}
+
+.mx-app .of-history-dialog {
+  width: min(50rem, 94vw);
+  max-height: 84vh;
+  overflow-y: auto;
 }

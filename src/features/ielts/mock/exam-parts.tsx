@@ -236,6 +236,7 @@ export function Stat({ label, value }: { label: string; value: ReactNode }) {
 /** Before you submit, like the real test's review screen: what is empty, what you flagged. */
 export function ReviewDialog({
   total,
+  questionNumbers,
   answers,
   flags,
   onGo,
@@ -243,6 +244,7 @@ export function ReviewDialog({
   onClose,
 }: {
   total: number;
+  questionNumbers?: number[];
   answers: Answers;
   flags: number[];
   onGo: (n: number) => void;
@@ -255,7 +257,8 @@ export function ReviewDialog({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const all = Array.from({ length: total }, (_, i) => i + 1);
+  const all = questionNumbers ?? Array.from({ length: total }, (_, i) => i + 1);
+  const scopedFlags = flags.filter((n) => all.includes(n)).sort((a, b) => a - b);
   const empty = all.filter((n) => !(answers[n] ?? "").trim());
   const chips = (list: number[]) =>
     list.length ? (
@@ -281,13 +284,13 @@ export function ReviewDialog({
       >
         <h2>Review your answers</h2>
         <div className="mx-stats">
-          <Stat label="Answered" value={`${total - empty.length} / ${total}`} />
-          <Stat label="Flagged" value={flags.length} />
+          <Stat label="Answered" value={`${all.length - empty.length} / ${all.length}`} />
+          <Stat label="Flagged" value={scopedFlags.length} />
         </div>
         <h3>Not answered yet</h3>
         {chips(empty)}
         <h3>Flagged for review</h3>
-        {chips([...flags].sort((a, b) => a - b))}
+        {chips(scopedFlags)}
         <div className="mx-dialog-actions">
           <button type="button" className="mx-btn" onClick={onClose}>
             Keep working

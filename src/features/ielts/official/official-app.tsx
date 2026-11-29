@@ -1,13 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { useFlashcards } from "../lib/study-store";
 import { EMPTY_RUN } from "../mock/run";
 import { usePersisted, wordCount } from "../mock/store";
 import { OFFICIAL_PAPERS, UPCOMING_PAPERS } from "./data";
+import {
+  displayPaperTitle,
+  displayScopeLabel,
+  formatAttemptDate,
+  formatAttemptDuration,
+  formatAttemptScore,
+  matchesHistorySearch,
+  resolvePaperSlug,
+  useHistoryReviewTarget,
+  useOfficialHistory,
+  type OfficialHistoryItem,
+} from "./history";
+import { OfficialHistoryModal } from "./history-ui";
 import { markSections } from "./marking";
 import { OfficialListeningTest } from "./official-listening";
 import { OfficialReadingTest } from "./official-reading";
@@ -18,10 +31,10 @@ import type { OfficialPaper, OfficialSkill } from "./types";
 const START: { skill: OfficialSkill } = { skill: "listening" };
 
 const SKILLS: { id: OfficialSkill; label: string; time: string }[] = [
-  { id: "listening", label: "Listening", time: "40 min · audio" },
-  { id: "reading", label: "Reading", time: "60 min · 3 passages" },
-  { id: "writing", label: "Writing", time: "60 min · 2 tasks" },
-  { id: "speaking", label: "Speaking", time: "11–14 min · 3 parts" },
+  { id: "listening", label: "Listening", time: "40 min · Full / Part 1–4" },
+  { id: "reading", label: "Reading", time: "60 min · Full / Passage 1–3" },
+  { id: "writing", label: "Writing", time: "60 min · Full / Task 1–2" },
+  { id: "speaking", label: "Speaking", time: "11–14 min · Part 1–3" },
 ];
 
 const EMPTY_WRITING = {
@@ -34,11 +47,27 @@ const EMPTY_WRITING = {
   t2: "",
 };
 
-function TopbarActions({ onOpenCards }: { onOpenCards: () => void }) {
+function TopbarActions({
+  onOpenCards,
+  onOpenHistory,
+}: {
+  onOpenCards: () => void;
+  onOpenHistory: (host: Element) => void;
+}) {
   const flashcards = useFlashcards();
+  const { items } = useOfficialHistory();
   const cardCount = flashcards.items.length;
+  const historyCount = items.length;
   return (
     <div className="topbar-right">
+      <button
+        type="button"
+        className="cards-btn"
+        data-testid="of-topbar-history"
+        onClick={(e) => onOpenHistory(e.currentTarget.closest(".mx-app") ?? document.body)}
+      >
+        History{historyCount > 0 && <span>{historyCount}</span>}
+      </button>
       <button type="button" className="cards-btn" onClick={onOpenCards}>
         Flashcards{cardCount > 0 && <span>{cardCount}</span>}
       </button>
@@ -49,32 +78,58 @@ function TopbarActions({ onOpenCards }: { onOpenCards: () => void }) {
   );
 }
 
-function PaperStatusCard({ paper }: { paper: OfficialPaper }) {
+function PaperStatusCard({
+  paper,
+  paperHistory,
+}: {
+  paper: OfficialPaper;
+  paperHistory: OfficialHistoryItem[];
+}) {
   const [lRun] = usePersisted(`ielts.official.listening.${paper.slug}`, EMPTY_RUN);
   const [rRun] = usePersisted(`ielts.official.reading.${paper.slug}`, EMPTY_RUN);
   const [wRun] = usePersisted(`ielts.official.writing.${paper.slug}`, EMPTY_WRITING);
   const [, setSkill] = usePersisted("ielts.official.skill", START);
+  const [, setReviewTarget] = useHistoryReviewTarget();
+
+  const lastL = paperHistory.find((x) => x.skill === "listening");
+  const lastR = paperHistory.find((x) => x.skill === "reading");
+  const lastW = paperHistory.find((x) => x.skill === "writing");
 
   const lScore =
-    lRun.phase === "done"
-      ? `Band ${markSections(paper.listening.parts, lRun.answers, "listening").band.toFixed(1)}`
-      : lRun.phase === "running"
-        ? "In progress"
-        : null;
+    lRun.phase === "running"
+      ? "In progress"
+      : lastL
+        ? formatAttemptScore(lastL)
+        : lRun.phase === "done"
+          ? `Band ${markSections(paper.listening.parts, lRun.answers, "listening").band.toFixed(1)}`
+          : null;
 
   const rScore =
-    rRun.phase === "done"
-      ? `Band ${markSections(paper.reading.passages, rRun.answers, "reading").band.toFixed(1)}`
-      : rRun.phase === "running"
-        ? "In progress"
-        : null;
+    rRun.phase === "running"
+      ? "In progress"
+      : lastR
+        ? formatAttemptScore(lastR)
+        : rRun.phase === "done"
+          ? `Band ${markSections(paper.reading.passages, rRun.answers, "reading").band.toFixed(1)}`
+          : null;
 
   const wScore =
-    wRun.phase === "done"
-      ? `${wordCount(wRun.t1) + wordCount(wRun.t2)}w done`
-      : wRun.phase === "running"
-        ? "In progress"
-        : null;
+    wRun.phase === "running"
+      ? "In progress"
+      : lastW
+        ? formatAttemptScore(lastW)
+        : wRun.phase === "done"
+          ? `${wordCount(wRun.t1) + wordCount(wRun.t2)}w done`
+          : null;
+
+  const lDone = lRun.phase !== "running" && (Boolean(lastL) || lRun.phase === "done");
+  const rDone = rRun.phase !== "running" && (Boolean(lastR) || rRun.phase === "done");
+  const wDone = wRun.phase !== "running" && (Boolean(lastW) || wRun.phase === "done");
+
+  const openSkill = (s: OfficialSkill) => {
+    setSkill(() => ({ skill: s }));
+    setReviewTarget(() => ({ attemptId: null }));
+  };
 
   return (
     <article className="of-paper-card">
@@ -90,36 +145,40 @@ function PaperStatusCard({ paper }: { paper: OfficialPaper }) {
       <div className="of-skill-pills">
         <Link
           href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${lRun.phase === "done" ? "is-done" : ""}`}
-          onClick={() => setSkill(() => ({ skill: "listening" }))}
+          className={`of-skill-pill${lDone ? "is-done" : ""}`}
+          onClick={() => openSkill("listening")}
         >
           Listening{lScore ? ` · ${lScore}` : ""}
         </Link>
         <Link
           href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${rRun.phase === "done" ? "is-done" : ""}`}
-          onClick={() => setSkill(() => ({ skill: "reading" }))}
+          className={`of-skill-pill${rDone ? "is-done" : ""}`}
+          onClick={() => openSkill("reading")}
         >
           Reading{rScore ? ` · ${rScore}` : ""}
         </Link>
         <Link
           href={`/ielts/official/${paper.slug}`}
-          className={`of-skill-pill${wRun.phase === "done" ? "is-done" : ""}`}
-          onClick={() => setSkill(() => ({ skill: "writing" }))}
+          className={`of-skill-pill${wDone ? "is-done" : ""}`}
+          onClick={() => openSkill("writing")}
         >
           Writing{wScore ? ` · ${wScore}` : ""}
         </Link>
         <Link
           href={`/ielts/official/${paper.slug}`}
           className="of-skill-pill"
-          onClick={() => setSkill(() => ({ skill: "speaking" }))}
+          onClick={() => openSkill("speaking")}
         >
           Speaking
         </Link>
       </div>
 
       <div>
-        <Link href={`/ielts/official/${paper.slug}`} className="mx-btn primary">
+        <Link
+          href={`/ielts/official/${paper.slug}`}
+          className="mx-btn primary"
+          onClick={() => setReviewTarget(() => ({ attemptId: null }))}
+        >
           Open {paper.title} →
         </Link>
       </div>
@@ -127,9 +186,30 @@ function PaperStatusCard({ paper }: { paper: OfficialPaper }) {
   );
 }
 
-/** Unlisted index of authentic Cambridge IELTS papers (/ielts/official). */
+/** Unlisted index of full IELTS Academic practice papers (/ielts/official). */
 export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const [cardsOpen, setCardsOpen] = useState(false);
+  const [historyHost, setHistoryHost] = useState<Element | null>(null);
+  const [historyQuery, setHistoryQuery] = useState("");
+  const { items, deleteAttempt } = useOfficialHistory();
+  const [, setSkill] = usePersisted("ielts.official.skill", START);
+  const [, setReviewTarget] = useHistoryReviewTarget();
+
+  const filteredHistory = useMemo(
+    () => items.filter((x) => matchesHistorySearch(x, historyQuery)),
+    [items, historyQuery],
+  );
+
+  const historyByPaper = useMemo(() => {
+    const map = new Map<string, OfficialHistoryItem[]>();
+    for (const item of items) {
+      const key = resolvePaperSlug(item.paperSlug);
+      const list = map.get(key) ?? [];
+      list.push(item);
+      map.set(key, list);
+    }
+    return map;
+  }, [items]);
 
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
@@ -141,39 +221,127 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
             </span>
           </Link>
         </div>
-        <TopbarActions onOpenCards={() => setCardsOpen(true)} />
+        <TopbarActions
+          onOpenCards={() => setCardsOpen(true)}
+          onOpenHistory={(host) => setHistoryHost(host)}
+        />
       </header>
 
       <main className="mx-main">
-        <p className="mx-eyebrow">Private practice room · Cambridge IELTS 21 Academic</p>
-        <h1>Official Practice Tests</h1>
+        <p className="mx-eyebrow">Private practice room · IELTS Academic</p>
+        <h1>Academic Practice Tests</h1>
         <p className="mx-note">
-          Full computer-delivered papers with integrated Listening audio and transcripts,
-          split-screen Reading, colour bold-highlighting, Flashcards &amp; Notes across all 4
-          skills, Writing samples with examiner commentary, and Speaking voice recording.
+          Take full computer-delivered papers or practice individual parts, with integrated
+          Listening audio and transcripts, split-screen Reading, colour bold-highlighting,
+          Flashcards &amp; Notes, Writing examiner commentary, Speaking recording, and saved result
+          history.
         </p>
 
         <div className="of-hub-grid">
           {OFFICIAL_PAPERS.map((paper) => (
-            <PaperStatusCard key={paper.slug} paper={paper} />
+            <PaperStatusCard
+              key={paper.slug}
+              paper={paper}
+              paperHistory={historyByPaper.get(paper.slug) ?? []}
+            />
           ))}
           {UPCOMING_PAPERS.map((u) => (
             <article key={u.testNumber} className="of-paper-card is-upcoming">
               <div>
                 <div className="of-paper-top">
-                  <span className="mx-eyebrow">Cambridge IELTS 21 · Academic</span>
+                  <span className="mx-eyebrow">Academic Practice</span>
                   <span className="of-badge muted">Queued</span>
                 </div>
                 <h2>{u.title}</h2>
                 <p className="of-paper-sub">{u.subtitle}</p>
               </div>
-              <p className="mx-note">Ready to add next from the Cam 21 source PDF &amp; audio.</p>
+              <p className="mx-note">Ready to add next practice paper.</p>
             </article>
           ))}
         </div>
+
+        <section className="mx-card of-history-card" data-testid="of-hub-history">
+          <div className="of-history-head">
+            <div>
+              <span className="mx-eyebrow">Saved in this browser</span>
+              <h2>
+                Practice &amp; exam history{" "}
+                {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
+              </h2>
+            </div>
+
+            <input
+              type="search"
+              className="of-history-search"
+              value={historyQuery}
+              placeholder="Search test, skill, part, score…"
+              aria-label="Search practice and exam history"
+              onChange={(e) => setHistoryQuery(e.target.value)}
+            />
+          </div>
+
+          {items.length === 0 ? (
+            <p className="mx-note">
+              No completed parts or full tests yet. Finish any part inside Test 1–4 and your results
+              will appear here so you can review or delete them anytime.
+            </p>
+          ) : filteredHistory.length === 0 ? (
+            <p className="mx-note">No saved results match &ldquo;{historyQuery.trim()}&rdquo;.</p>
+          ) : (
+            <ul className="of-history-list">
+              {filteredHistory.map((item) => {
+                const paperLabel = displayPaperTitle(item);
+                const targetSlug = resolvePaperSlug(item.paperSlug);
+                return (
+                  <li key={item.id} className="of-history-row" data-testid="of-hub-history-row">
+                    <div className="of-history-info">
+                      <div className="of-history-title">
+                        <span className="of-scope-tag">{paperLabel}</span>
+                        <span className="of-scope-tag muted">
+                          {item.skill[0].toUpperCase() + item.skill.slice(1)}
+                        </span>
+                        <b>{displayScopeLabel(item)}</b>
+                      </div>
+                      <div className="of-history-meta">
+                        <span className="of-score-pill">{formatAttemptScore(item)}</span>
+                        <span>{formatAttemptDuration(item)}</span>
+                        {item.finishedAt > 0 && <span>{formatAttemptDate(item.finishedAt)}</span>}
+                      </div>
+                    </div>
+                    <div className="of-history-actions">
+                      <Link
+                        href={`/ielts/official/${targetSlug}`}
+                        className="mx-btn"
+                        data-testid="of-hub-history-view"
+                        onClick={() => {
+                          setSkill(() => ({ skill: item.skill }));
+                          setReviewTarget(() => ({ attemptId: item.id }));
+                        }}
+                      >
+                        View result
+                      </Link>
+                      <button
+                        type="button"
+                        className="mx-tool of-del-btn"
+                        aria-label={`Delete ${paperLabel} ${displayScopeLabel(item)} result`}
+                        data-testid="of-hub-history-delete"
+                        onClick={() => deleteAttempt(item.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </main>
 
       {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+      {historyHost && (
+        <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
+      )}
     </div>
   );
 }
@@ -187,8 +355,13 @@ export function OfficialExamApp({
   fontClassName: string;
 }) {
   const [{ skill }, setPick] = usePersisted("ielts.official.skill", START);
-  const setSkill = (s: OfficialSkill) => setPick(() => ({ skill: s }));
+  const [, setReviewTarget] = useHistoryReviewTarget();
+  const setSkill = (s: OfficialSkill) => {
+    setPick(() => ({ skill: s }));
+    setReviewTarget(() => ({ attemptId: null }));
+  };
   const [cardsOpen, setCardsOpen] = useState(false);
+  const [historyHost, setHistoryHost] = useState<Element | null>(null);
 
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
@@ -200,7 +373,10 @@ export function OfficialExamApp({
             </span>
           </Link>
         </div>
-        <TopbarActions onOpenCards={() => setCardsOpen(true)} />
+        <TopbarActions
+          onOpenCards={() => setCardsOpen(true)}
+          onOpenHistory={(host) => setHistoryHost(host)}
+        />
       </header>
 
       <main className="mx-main">
@@ -215,6 +391,7 @@ export function OfficialExamApp({
                 href={`/ielts/official/${p.slug}`}
                 role="tab"
                 aria-selected={p.slug === paper.slug}
+                onClick={() => setReviewTarget(() => ({ attemptId: null }))}
               >
                 Test {p.testNumber}
               </Link>
@@ -268,6 +445,9 @@ export function OfficialExamApp({
       </main>
 
       {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+      {historyHost && (
+        <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
+      )}
     </div>
   );
 }

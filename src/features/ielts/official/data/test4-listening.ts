@@ -1,7 +1,7 @@
 import type { OfficialListening } from "../types";
 
-export const cam21Test4Listening: OfficialListening = {
-  audioSrc: "/ielts/cam21/test-4.mp3",
+export const test4Listening: OfficialListening = {
+  audioSrc: "/ielts/official/test-4.mp3",
   durationMinutes: 40,
   parts: [
     {

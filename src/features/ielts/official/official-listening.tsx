@@ -1,21 +1,37 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Countdown, ExamTools, Intro, ReviewDialog, SIZES, Stat, useUi } from "../mock/exam-parts";
+import { Countdown, ExamTools, ReviewDialog, SIZES, Stat, useUi } from "../mock/exam-parts";
 import { MarkableScope, MarkableText } from "../mock/highlights";
-import { EMPTY_RUN, startRun, type Highlight } from "../mock/run";
+import { EMPTY_RUN, startRun, type Highlight, type RunState } from "../mock/run";
 import { clock, useNow, usePersisted } from "../mock/store";
-import { markSections } from "./marking";
+import {
+  formatAttemptDate,
+  makeAttemptId,
+  resolvePaperSlug,
+  useHistoryReviewTarget,
+  useOfficialHistory,
+  type PracticeScope,
+  type ScoredHistoryItem,
+} from "./history";
+import { ScopeIntro, SkillHistoryCard, type ScopeOption } from "./history-ui";
+import { markSections, type Answers } from "./marking";
 import { OfficialQuestionGroup } from "./question-groups";
 import { numbersOfGroup, type OfficialListening as ListeningData } from "./types";
+
+interface OfficialListeningRun extends RunState {
+  scope?: PracticeScope;
+}
+
+const EMPTY_OFFICIAL_RUN: OfficialListeningRun = { ...EMPTY_RUN, scope: "full" };
 
 const RATES = [0.75, 0.9, 1, 1.1, 1.25, 1.5];
 
 const RULES = [
-  "4 parts, 40 questions: roughly 30 minutes of audio plus check time (40 minutes total).",
-  "In real exam conditions, play the recording from start to finish once without pausing.",
-  "Spelling counts; capital letters do not. Respect the word limit in every section.",
+  "Full test: 4 parts, 40 questions (40 minutes) — or choose any individual Part (10 questions, 10 minutes) for focused practice.",
+  "In single-part practice, the audio player automatically cues right to the start of that part.",
+  "Spelling counts; capital letters do not. Every finished attempt is saved to History below so you can review or delete it anytime.",
   "Select any words in questions or transcripts to bold-highlight in colour, save to Flashcards, or add a Note.",
 ];
 
@@ -28,15 +44,18 @@ function fmtSec(seconds: number): string {
 function AudioPlayerBar({
   src,
   parts,
+  initialStartSec = 0,
   onSelectPart,
 }: {
   src: string;
   parts: ListeningData["parts"];
-  onSelectPart?: (idx: number) => void;
+  initialStartSec?: number;
+  onSelectPart?: (partNum: number) => void;
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const cuedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
+  const [time, setTime] = useState(initialStartSec);
   const [duration, setDuration] = useState(0);
   const [rate, setRate] = useState(1);
 
@@ -48,8 +67,8 @@ function AudioPlayerBar({
     setTime(clamped);
   };
 
-  const jumpToPart = (idx: number, sec: number) => {
-    onSelectPart?.(idx);
+  const jumpToPart = (partNum: number, sec: number) => {
+    onSelectPart?.(partNum);
     const el = audioRef.current;
     if (!el) return;
     el.currentTime = sec;
@@ -67,7 +86,15 @@ function AudioPlayerBar({
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onLoadedMetadata={(e) => {
+          const el = e.currentTarget;
+          setDuration(el.duration);
+          if (!cuedRef.current && initialStartSec > 0) {
+            cuedRef.current = true;
+            el.currentTime = Math.min(initialStartSec, el.duration || initialStartSec);
+            setTime(el.currentTime);
+          }
+        }}
         onDurationChange={(e) => setDuration(e.currentTarget.duration)}
       />
       <div className="of-audio-controls">
@@ -131,13 +158,13 @@ function AudioPlayerBar({
 
       <div className="of-audio-jumps">
         <span>Jump:</span>
-        {parts.map((p, i) => (
+        {parts.map((p) => (
           <button
             key={p.part}
             type="button"
             className="mx-tool"
             title={`Seek to Part ${p.part} (${fmtSec(p.audioStartSec)})`}
-            onClick={() => jumpToPart(i, p.audioStartSec)}
+            onClick={() => jumpToPart(p.part, p.audioStartSec)}
           >
             P{p.part}
           </button>
@@ -156,7 +183,12 @@ export function OfficialListeningTest({
   title: string;
   test: ListeningData;
 }) {
-  const [run, setRun] = usePersisted(`ielts.official.listening.${slug}`, EMPTY_RUN);
+  const [run, setRun] = usePersisted<OfficialListeningRun>(
+    `ielts.official.listening.${slug}`,
+    EMPTY_OFFICIAL_RUN,
+  );
+  const { items: allHistory, recordAttempt, deleteAttempt } = useOfficialHistory();
+  const [reviewTarget, setReviewTarget] = useHistoryReviewTarget();
   const [ui] = useUi();
   const now = useNow();
   const [tab, setTab] = useState(0);
@@ -173,25 +205,98 @@ export function OfficialListeningTest({
     return map;
   }, [test]);
 
-  const total = partOf.size;
+  const numsByPart = useMemo(
+    () =>
+      test.parts.map((_, pi) =>
+        [...partOf.entries()]
+          .filter(([, idx]) => idx === pi)
+          .map(([n]) => n)
+          .sort((a, b) => a - b),
+      ),
+    [test, partOf],
+  );
+
+  const totalAll = partOf.size;
   const flags = run.flags ?? [];
   const highlights = run.highlights ?? [];
   const setHighlights = (next: Highlight[]) => setRun((r) => ({ ...r, highlights: next }));
 
+  const options = useMemo<ScopeOption[]>(
+    () => [
+      {
+        scope: "full",
+        label: "Full test",
+        meta: `Parts 1–4 · ${totalAll} questions`,
+        minutes: test.durationMinutes,
+      },
+      ...test.parts.map((p, i) => ({
+        scope: i,
+        label: `Part ${p.part}`,
+        meta: `Questions ${numsByPart[i][0]}–${numsByPart[i][numsByPart[i].length - 1]}`,
+        minutes: 10,
+      })),
+    ],
+    [test, totalAll, numsByPart],
+  );
+
+  const skillHistory = useMemo(
+    () =>
+      allHistory.filter(
+        (x): x is ScoredHistoryItem =>
+          resolvePaperSlug(x.paperSlug) === slug && x.skill === "listening",
+      ),
+    [allHistory, slug],
+  );
+
+  const viewingItem = useMemo(
+    () =>
+      reviewTarget.attemptId
+        ? (skillHistory.find((x) => x.id === reviewTarget.attemptId) ?? null)
+        : null,
+    [reviewTarget.attemptId, skillHistory],
+  );
+
+  const buildHistoryEntry = useCallback(
+    (r: OfficialListeningRun, finishedAt: number): ScoredHistoryItem => {
+      const scope: PracticeScope =
+        typeof r.scope === "number" && test.parts[r.scope] ? r.scope : "full";
+      const sections = scope === "full" ? test.parts : [test.parts[scope]];
+      const m = markSections(sections, r.answers, "listening");
+      const scopeLabel = scope === "full" ? "Full test" : `Part ${test.parts[scope].part}`;
+      return {
+        id: makeAttemptId(slug, "listening", scope, r.startedAt),
+        paperSlug: slug,
+        paperTitle: title,
+        skill: "listening",
+        scope,
+        scopeLabel,
+        timed: r.timed,
+        startedAt: r.startedAt,
+        finishedAt,
+        answers: r.answers,
+        raw: m.raw,
+        total: m.total,
+        band: scope === "full" ? m.band : null,
+      };
+    },
+    [slug, title, test],
+  );
+
   const finish = () => {
+    const finishedAt = Date.now();
+    const entry = buildHistoryEntry(run, finishedAt);
+    recordAttempt(entry);
     setReviewing(false);
-    setRun((r) => ({ ...r, phase: "done", finishedAt: Date.now() }));
+    setRun((r) => ({ ...r, phase: "done", finishedAt }));
   };
 
   const timeUp = run.phase === "running" && run.timed && now > 0 && now >= run.endsAt;
   useEffect(() => {
-    if (timeUp) setRun((r) => ({ ...r, phase: "done", finishedAt: Date.now() }));
-  }, [timeUp, setRun]);
-
-  const marked = useMemo(
-    () => (run.phase === "done" ? markSections(test.parts, run.answers, "listening") : null),
-    [run.phase, run.answers, test],
-  );
+    if (!timeUp) return;
+    const finishedAt = Date.now();
+    recordAttempt(buildHistoryEntry(run, finishedAt));
+    setRun((r) => ({ ...r, phase: "done", finishedAt }));
+  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun]);
 
   const onAnswer = (n: number, value: string) =>
     setRun((r) => ({ ...r, answers: { ...r.answers, [n]: value } }));
@@ -203,19 +308,30 @@ export function OfficialListeningTest({
       return { ...r, flags: f.includes(n) ? f.filter((x) => x !== n) : [...f, n] };
     });
 
-  if (run.phase === "intro") {
-    return (
-      <Intro
-        title={`${title} · Listening`}
-        minutes={test.durationMinutes}
-        rules={RULES}
-        onStart={(timed) => setRun(() => startRun(timed, test.durationMinutes))}
-      />
-    );
-  }
+  const renderResultView = (params: {
+    scope: PracticeScope;
+    answers: Answers;
+    startedAt: number;
+    finishedAt: number;
+    historyId?: string;
+  }) => {
+    const validScope: PracticeScope =
+      typeof params.scope === "number" && test.parts[params.scope] ? params.scope : "full";
+    const sections = validScope === "full" ? test.parts : [test.parts[validScope]];
+    const marked = markSections(sections, params.answers, "listening");
+    const used = params.finishedAt && params.startedAt ? params.finishedAt - params.startedAt : 0;
+    const heading =
+      validScope === "full"
+        ? "Listening result · Full test"
+        : `Listening result · Part ${test.parts[validScope].part}`;
+    const initialSec = validScope === "full" ? 0 : test.parts[validScope].audioStartSec;
+    const pct = marked.total > 0 ? Math.round((marked.raw / marked.total) * 100) : 0;
 
-  if (run.phase === "done" && marked) {
-    const used = run.finishedAt && run.startedAt ? run.finishedAt - run.startedAt : 0;
+    const closeReview = () => {
+      setReviewTarget(() => ({ attemptId: null }));
+      if (run.phase === "done") setRun(() => EMPTY_OFFICIAL_RUN);
+    };
+
     return (
       <MarkableScope
         chapterId={`${title} · Listening`}
@@ -223,24 +339,45 @@ export function OfficialListeningTest({
         onChange={setHighlights}
       >
         <section className="mx-card" data-testid="mx-result">
-          <h2>Listening result</h2>
-          <div className="mx-stats">
-            <Stat label="Raw score" value={`${marked.raw} / ${marked.total}`} />
-            <Stat label="Band" value={marked.band.toFixed(1)} />
-            {used > 0 && <Stat label="Time used" value={clock(used)} />}
-            {test.parts.map((p, i) => {
-              const rows = marked.rows.filter((r) => r.section === i);
-              return (
-                <Stat
-                  key={p.part}
-                  label={`Part ${p.part}`}
-                  value={`${rows.filter((r) => r.correct).length} / ${rows.length}`}
-                />
-              );
-            })}
+          <div className="of-result-head">
+            <div>
+              {params.finishedAt > 0 && (
+                <span className="mx-eyebrow">Completed {formatAttemptDate(params.finishedAt)}</span>
+              )}
+              <h2>{heading}</h2>
+            </div>
+            <button type="button" className="mx-btn" onClick={closeReview}>
+              ← Practice &amp; history
+            </button>
           </div>
 
-          <AudioPlayerBar src={test.audioSrc} parts={test.parts} />
+          <div className="mx-stats">
+            <Stat label="Score" value={`${marked.raw} / ${marked.total}`} />
+            {validScope === "full" ? (
+              <Stat label="Band" value={marked.band.toFixed(1)} />
+            ) : (
+              <Stat label="Accuracy" value={`${pct}%`} />
+            )}
+            {used > 0 && <Stat label="Time used" value={clock(used)} />}
+            {validScope === "full" &&
+              test.parts.map((p, i) => {
+                const rows = marked.rows.filter((r) => r.section === i);
+                return (
+                  <Stat
+                    key={p.part}
+                    label={`Part ${p.part}`}
+                    value={`${rows.filter((r) => r.correct).length} / ${rows.length}`}
+                  />
+                );
+              })}
+          </div>
+
+          <AudioPlayerBar
+            key={`res-${validScope}-${params.startedAt}`}
+            src={test.audioSrc}
+            parts={sections}
+            initialStartSec={initialSec}
+          />
 
           <div className="mx-table-wrap">
             <table className="mx-review">
@@ -273,12 +410,10 @@ export function OfficialListeningTest({
           </div>
 
           <div className="of-transcript">
-            <h3>Audioscripts</h3>
-            {test.parts.map((p) => (
-              <details key={p.part}>
-                <summary>
-                  Part {p.part} · {p.title}
-                </summary>
+            <h3>Audioscript{sections.length > 1 ? "s" : ""}</h3>
+            {sections.map((p) => (
+              <details key={p.part} open={sections.length === 1}>
+                <summary>Part {p.part}</summary>
                 <div className="of-transcript-lines">
                   {p.transcript.map((line, li) => (
                     <p key={li}>
@@ -291,26 +426,108 @@ export function OfficialListeningTest({
             ))}
           </div>
 
-          <button type="button" className="mx-btn" onClick={() => setRun(() => EMPTY_RUN)}>
-            Take it again
-          </button>
+          <div className="of-result-actions">
+            <button type="button" className="mx-btn primary" onClick={closeReview}>
+              ← Back to practice &amp; history
+            </button>
+            {params.historyId && (
+              <button
+                type="button"
+                className="mx-tool of-del-btn"
+                data-testid="of-result-delete"
+                onClick={() => {
+                  deleteAttempt(params.historyId!);
+                  closeReview();
+                }}
+              >
+                Delete from history
+              </button>
+            )}
+          </div>
         </section>
       </MarkableScope>
     );
+  };
+
+  if (run.phase !== "running" && viewingItem) {
+    return renderResultView({
+      scope: viewingItem.scope,
+      answers: viewingItem.answers,
+      startedAt: viewingItem.startedAt,
+      finishedAt: viewingItem.finishedAt,
+      historyId: viewingItem.id,
+    });
   }
 
-  const part = test.parts[tab];
-  const answered = Object.values(run.answers).filter((v) => v.trim()).length;
+  if (run.phase === "intro") {
+    return (
+      <div className="of-intro-stack">
+        <ScopeIntro
+          title={`${title} · Listening`}
+          rules={RULES}
+          options={options}
+          historyItems={skillHistory}
+          onStart={(scope, timed, minutes) => {
+            const firstIdx = typeof scope === "number" ? scope : 0;
+            const firstQ = numsByPart[firstIdx]?.[0] ?? 1;
+            setTab(firstIdx);
+            setCurrent(firstQ);
+            setReviewTarget(() => ({ attemptId: null }));
+            setRun(() => ({ ...startRun(timed, minutes), scope }));
+          }}
+        />
+        <SkillHistoryCard
+          skillLabel="Listening"
+          options={options}
+          items={skillHistory}
+          onReview={(item) => setReviewTarget(() => ({ attemptId: item.id }))}
+          onDelete={(id) => deleteAttempt(id)}
+        />
+      </div>
+    );
+  }
+
+  if (run.phase === "done") {
+    const scope = run.scope ?? "full";
+    const currentId = makeAttemptId(slug, "listening", scope, run.startedAt);
+    const existsInHistory = skillHistory.some((x) => x.id === currentId);
+    return renderResultView({
+      scope,
+      answers: run.answers,
+      startedAt: run.startedAt,
+      finishedAt: run.finishedAt,
+      historyId: existsInHistory ? currentId : undefined,
+    });
+  }
+
+  const runScope: PracticeScope =
+    typeof run.scope === "number" && test.parts[run.scope] ? run.scope : "full";
+  const activeIndices = runScope === "full" ? test.parts.map((_, i) => i) : [runScope];
+  const activeTab = runScope === "full" ? (activeIndices.includes(tab) ? tab : 0) : runScope;
+  const activeParts = activeIndices.map((i) => test.parts[i]);
+  const activeNums = activeIndices.flatMap((i) => numsByPart[i]);
+  const activeCurrent = activeNums.includes(current) ? current : (activeNums[0] ?? 1);
+
+  const part = test.parts[activeTab];
+  const answered = activeNums.filter((n) => (run.answers[n] ?? "").trim()).length;
   const remaining = run.endsAt - now;
 
   const go = (n: number) => {
-    const next = Math.min(total, Math.max(1, n));
+    if (activeNums.length === 0) return;
+    const clamped = Math.min(activeNums[activeNums.length - 1], Math.max(activeNums[0], n));
+    const target = activeNums.includes(clamped) ? clamped : activeNums[0];
     setReviewing(false);
-    setCurrent(next);
-    setTab(partOf.get(next) ?? 0);
+    setCurrent(target);
+    if (runScope === "full") setTab(partOf.get(target) ?? 0);
     requestAnimationFrame(() =>
-      document.getElementById(`q-${next}`)?.scrollIntoView({ block: "center" }),
+      document.getElementById(`q-${target}`)?.scrollIntoView({ block: "center" }),
     );
+  };
+
+  const stepQuestion = (delta: -1 | 1) => {
+    const idx = activeNums.indexOf(activeCurrent);
+    const nextIdx = Math.min(activeNums.length - 1, Math.max(0, (idx === -1 ? 0 : idx) + delta));
+    go(activeNums[nextIdx]);
   };
 
   return (
@@ -323,22 +540,28 @@ export function OfficialListeningTest({
         <div className="mx-bar">
           <b className="mx-title">Listening</b>
           <div className="mx-tabs" role="tablist" aria-label="Listening parts">
-            {test.parts.map((p, i) => (
-              <button
-                key={p.part}
-                role="tab"
-                type="button"
-                aria-selected={i === tab}
-                onClick={() => setTab(i)}
-              >
-                Part {p.part}
-              </button>
-            ))}
+            {activeIndices.map((pi) => {
+              const p = test.parts[pi];
+              return (
+                <button
+                  key={p.part}
+                  role="tab"
+                  type="button"
+                  aria-selected={pi === activeTab}
+                  onClick={() => {
+                    setTab(pi);
+                    setCurrent(numsByPart[pi]?.[0] ?? activeCurrent);
+                  }}
+                >
+                  Part {p.part}
+                </button>
+              );
+            })}
           </div>
           <Countdown timed={run.timed} remaining={remaining} />
-          <ExamTools leaveHref="/ielts/official" onLeave={() => setRun(() => EMPTY_RUN)} />
+          <ExamTools leaveHref="/ielts/official" onLeave={() => setRun(() => EMPTY_OFFICIAL_RUN)} />
           <span className="mx-count">
-            {answered} / {total}
+            {answered} / {activeNums.length}
           </span>
           <button
             type="button"
@@ -350,15 +573,19 @@ export function OfficialListeningTest({
           </button>
         </div>
 
-        <AudioPlayerBar src={test.audioSrc} parts={test.parts} onSelectPart={setTab} />
+        <AudioPlayerBar
+          key={`run-${runScope}-${run.startedAt}`}
+          src={test.audioSrc}
+          parts={activeParts}
+          initialStartSec={runScope === "full" ? 0 : test.parts[runScope].audioStartSec}
+          onSelectPart={(partNum) => {
+            const idx = test.parts.findIndex((p) => p.part === partNum);
+            if (idx >= 0 && activeIndices.includes(idx)) setTab(idx);
+          }}
+        />
 
         <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
-          <h2>
-            <MarkableText
-              scope={`l-part:${part.part}:title`}
-              text={`Part ${part.part} · ${part.title}`}
-            />
-          </h2>
+          <h2>Part {part.part}</h2>
           <p className="mx-hint">
             Select words in any question to bold-highlight in colour, add a flashcard, or attach a
             note.
@@ -379,11 +606,9 @@ export function OfficialListeningTest({
         </div>
 
         <nav className="mx-palette" aria-label="Question numbers">
-          {test.parts.map((p, i) => {
-            const nums = [...partOf.entries()]
-              .filter(([, pi]) => pi === i)
-              .map(([n]) => n)
-              .sort((a, b) => a - b);
+          {activeIndices.map((pi) => {
+            const p = test.parts[pi];
+            const nums = numsByPart[pi];
             const done = nums.filter((n) => (run.answers[n] ?? "").trim()).length;
             return (
               <div key={p.part} className="mx-part">
@@ -401,10 +626,10 @@ export function OfficialListeningTest({
                       className={[
                         (run.answers[n] ?? "").trim() ? "is-done" : "",
                         flags.includes(n) ? "is-flagged" : "",
-                        n === current ? "is-current" : "",
+                        n === activeCurrent ? "is-current" : "",
                       ].join(" ")}
                       aria-label={`Question ${n}${flags.includes(n) ? ", flagged" : ""}`}
-                      aria-current={n === current}
+                      aria-current={n === activeCurrent ? "true" : undefined}
                       onClick={() => go(n)}
                     >
                       {n}
@@ -419,7 +644,7 @@ export function OfficialListeningTest({
               type="button"
               className="mx-tool"
               aria-label="Previous question"
-              onClick={() => go(current - 1)}
+              onClick={() => stepQuestion(-1)}
             >
               ←
             </button>
@@ -427,7 +652,7 @@ export function OfficialListeningTest({
               type="button"
               className="mx-tool"
               aria-label="Next question"
-              onClick={() => go(current + 1)}
+              onClick={() => stepQuestion(1)}
             >
               →
             </button>
@@ -436,7 +661,8 @@ export function OfficialListeningTest({
 
         {reviewing && (
           <ReviewDialog
-            total={total}
+            total={activeNums.length}
+            questionNumbers={activeNums}
             answers={run.answers}
             flags={flags}
             onGo={go}

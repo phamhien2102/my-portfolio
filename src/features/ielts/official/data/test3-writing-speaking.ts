@@ -1,12 +1,12 @@
 import type { OfficialSpeaking, OfficialWriting } from "../types";
 
-export const cam21Test3Writing: OfficialWriting = {
+export const test3Writing: OfficialWriting = {
   task1: {
     prompt:
       "The diagram below shows how one type of desert, known as a rain-shadow desert, is formed.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     visual: {
       kind: "image",
-      src: "/ielts/cam21/test-3-writing-task1.png",
+      src: "/ielts/official/test-3-writing-task1.png",
       alt: "Diagram showing the 7-stage formation of rain-shadow deserts across sea, mountains and inland areas",
       caption: "The formation of rain-shadow deserts",
     },
@@ -43,7 +43,7 @@ export const cam21Test3Writing: OfficialWriting = {
   },
 };
 
-export const cam21Test3Speaking: OfficialSpeaking = {
+export const test3Speaking: OfficialSpeaking = {
   part1: [
     {
       topic: "Spending and saving money",

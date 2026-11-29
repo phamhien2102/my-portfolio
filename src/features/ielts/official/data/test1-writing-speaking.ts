@@ -1,6 +1,6 @@
 import type { OfficialSpeaking, OfficialWriting } from "../types";
 
-export const cam21Test1Writing: OfficialWriting = {
+export const test1Writing: OfficialWriting = {
   task1: {
     prompt:
       "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
@@ -49,7 +49,7 @@ export const cam21Test1Writing: OfficialWriting = {
   },
 };
 
-export const cam21Test1Speaking: OfficialSpeaking = {
+export const test1Speaking: OfficialSpeaking = {
   part1: [
     {
       topic: "Hairstyles",

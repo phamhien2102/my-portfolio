@@ -114,17 +114,17 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
   },
   {
     path: "/ielts/official",
-    title: "Cambridge IELTS 21 · Official Tests",
+    title: "Academic Practice · Full IELTS Tests",
     blurb:
-      "Private practice room for full Cambridge IELTS 21 Academic tests: Listening audio and transcripts, split-screen Reading, Writing examiner samples and Speaking recording.",
+      "Private practice room for full IELTS Academic tests: Listening audio and transcripts, split-screen Reading, Writing examiner samples and Speaking recording.",
     group: "Learning",
     access: "Direct URL only",
     noindex: true,
     alsoOpen: [
-      { label: "Cam 21 · Test 1", href: "/ielts/official/cam21-test1" },
-      { label: "Cam 21 · Test 2", href: "/ielts/official/cam21-test2" },
-      { label: "Cam 21 · Test 3", href: "/ielts/official/cam21-test3" },
-      { label: "Cam 21 · Test 4", href: "/ielts/official/cam21-test4" },
+      { label: "Academic Practice · Test 1", href: "/ielts/official/test-1" },
+      { label: "Academic Practice · Test 2", href: "/ielts/official/test-2" },
+      { label: "Academic Practice · Test 3", href: "/ielts/official/test-3" },
+      { label: "Academic Practice · Test 4", href: "/ielts/official/test-4" },
     ],
   },
   {
