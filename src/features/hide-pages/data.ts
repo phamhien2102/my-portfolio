@@ -118,7 +118,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     blurb:
       "Private practice room for full IELTS Academic tests: Listening audio and transcripts, split-screen Reading, Writing examiner samples and Speaking recording.",
     group: "Learning",
-    access: "Direct URL only",
+    access: "Direct URL only (desktop only)",
     noindex: true,
     alsoOpen: [
       { label: "Academic Practice · Test 1", href: "/ielts/official/test-1" },

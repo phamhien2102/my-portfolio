@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+
+import { cn } from "@/lib/cn";
 
 import { usePersisted } from "../mock/store";
 import {
@@ -31,6 +33,110 @@ export interface ScopeOption {
 }
 
 const SKILL_START: { skill: OfficialSkill } = { skill: "listening" };
+
+function SearchGlassIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+/** Icon button that smoothly expands into a search input when clicked. */
+export function HistorySearchBox({
+  value,
+  onChange,
+  placeholder,
+  ariaLabel,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  placeholder: string;
+  ariaLabel: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const isOpen = expanded || value.length > 0;
+
+  const handleIconClick = () => {
+    if (isOpen && !value.trim()) {
+      setExpanded(false);
+      return;
+    }
+    setExpanded(true);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const closeSearch = () => {
+    onChange("");
+    setExpanded(false);
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      className={cn("of-search-toggle", isOpen && "is-open")}
+      onBlur={(e) => {
+        if (!value.trim() && !wrapRef.current?.contains(e.relatedTarget as Node | null)) {
+          setExpanded(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        className="of-search-icon-btn"
+        aria-label={ariaLabel}
+        aria-expanded={isOpen}
+        title={ariaLabel}
+        data-testid="of-history-search-btn"
+        onClick={handleIconClick}
+      >
+        <SearchGlassIcon />
+      </button>
+      <input
+        ref={inputRef}
+        type="text"
+        tabIndex={isOpen ? 0 : -1}
+        aria-hidden={!isOpen}
+        className="of-history-search-input"
+        value={value}
+        placeholder={placeholder}
+        aria-label={ariaLabel}
+        data-testid="of-history-search-input"
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            closeSearch();
+          }
+        }}
+      />
+      {isOpen && (
+        <button
+          type="button"
+          className="of-search-clear"
+          aria-label="Close search"
+          title="Close search"
+          onClick={closeSearch}
+        >
+          ✕
+        </button>
+      )}
+    </div>
+  );
+}
 
 /** Intro launcher separating Full Exam simulation from 1-click per-part practice. */
 export function ScopeIntro({
@@ -175,13 +281,11 @@ export function SkillHistoryCard({
           </h2>
         </div>
 
-        <input
-          type="search"
-          className="of-history-search"
+        <HistorySearchBox
           value={query}
+          onChange={setQuery}
           placeholder="Search part, score, date…"
-          aria-label={`Search ${skillLabel} history`}
-          onChange={(e) => setQuery(e.target.value)}
+          ariaLabel={`Search ${skillLabel} history`}
         />
       </div>
 
@@ -266,26 +370,30 @@ export function OfficialHistoryModal({ host, onClose }: { host: Element; onClose
         onClick={(e) => e.stopPropagation()}
       >
         <div className="of-history-modal-top">
-          <div>
+          <div className="of-history-modal-title">
             <span className="mx-eyebrow">Academic Practice · Saved attempts</span>
             <h2>
               Result history{" "}
               {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
             </h2>
           </div>
-          <button type="button" className="mx-tool" onClick={onClose}>
+          <div className="of-history-modal-search">
+            <HistorySearchBox
+              value={query}
+              onChange={setQuery}
+              placeholder="Search test, skill, part, score…"
+              ariaLabel="Search result history"
+            />
+          </div>
+          <button
+            type="button"
+            className="mx-tool of-history-modal-close"
+            data-testid="of-history-modal-close"
+            onClick={onClose}
+          >
             Close ✕
           </button>
         </div>
-
-        <input
-          type="search"
-          className="of-history-search is-wide"
-          value={query}
-          placeholder="Search test, skill, part, score, date…"
-          aria-label="Search result history"
-          onChange={(e) => setQuery(e.target.value)}
-        />
 
         {items.length === 0 ? (
           <p className="mx-note">No completed attempts saved yet.</p>

@@ -1,7 +1,79 @@
 /* Full IELTS Academic practice papers (/ielts/official). Builds on ../ielts.css and ../mock/mock.css. */
 
-/* Clear active/focus state for Test tabs, Skill tabs (Listening/Reading/Writing/Speaking), and Part tabs */
-.mx-app .mx-bands a[aria-selected="true"],
+/* Laptop / Desktop only gate (< 1024px shows notice, >= 1024px renders the exam suite) */
+.mx-app.of-laptop-only {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem;
+}
+
+.mx-app.of-desktop-shell {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .mx-app.of-laptop-only {
+    display: none;
+  }
+
+  .mx-app.of-desktop-shell {
+    display: block;
+  }
+}
+
+.mx-app .of-notice-card {
+  width: 100%;
+  max-width: 25rem;
+  padding: 1.65rem 1.5rem;
+  text-align: center;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--pop);
+}
+
+.mx-app .of-notice-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  background: var(--green);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--pop);
+}
+
+.mx-app .of-notice-brand {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.mx-app .of-notice-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mx-app .of-notice-copy {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.mx-app .of-notice-btn {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: 1.15rem;
+  text-decoration: none;
+}
+
+/* Clear active/focus state for Skill tabs (Listening/Reading/Writing/Speaking) and Part tabs */
 .mx-app .mx-tabs button[aria-selected="true"] {
   background: var(--green-2, #86bfe8);
   border-color: var(--ink);
@@ -33,7 +105,6 @@
 }
 
 .mx-app .mx-skills button:focus-visible,
-.mx-app .mx-bands a:focus-visible,
 .mx-app .mx-tabs button:focus-visible {
   outline: 2px solid var(--link, #1f68b8);
   outline-offset: 2px;
@@ -151,19 +222,6 @@
   font-size: 0.76rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-}
-
-.mx-app .of-audio-jumps {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.mx-app .of-audio-jumps span {
-  font-size: 0.7rem;
-  color: var(--muted);
-  font-weight: 700;
 }
 
 /* Full-width Listening question container */
@@ -669,14 +727,67 @@
 }
 
 .mx-app .of-history-head,
-.mx-app .of-result-head,
-.mx-app .of-history-modal-top {
+.mx-app .of-result-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem 1rem;
   margin-bottom: 0.75rem;
+}
+
+.mx-app .of-history-modal-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title search close";
+  align-items: center;
+  gap: 0.6rem 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.mx-app .of-history-modal-title {
+  grid-area: title;
+  min-width: 0;
+}
+
+.mx-app .of-history-modal-search {
+  grid-area: search;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mx-app .of-history-modal-top .of-search-toggle.is-open {
+  width: min(17rem, 42vw);
+}
+
+.mx-app .of-history-modal-close {
+  grid-area: close;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 2.15rem;
+  padding: 0 0.7rem;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 9px;
+}
+
+@media (max-width: 42rem) {
+  .mx-app .of-history-modal-top:has(.of-search-toggle.is-open) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title close"
+      "search search";
+  }
+
+  .mx-app .of-history-modal-top:has(.of-search-toggle.is-open) .of-history-modal-search {
+    width: 100%;
+  }
+
+  .mx-app .of-history-modal-top .of-search-toggle.is-open {
+    width: 100%;
+  }
 }
 
 .mx-app .of-history-head h2,
@@ -705,26 +816,93 @@
   box-shadow: var(--pop);
 }
 
-.mx-app .of-history-search {
-  width: min(19rem, 100%);
-  padding: 0.42rem 0.72rem;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--ink);
+.mx-app .of-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  overflow: hidden;
   background: #fff;
   border: 1.5px solid var(--ink);
   border-radius: 9px;
+  transition:
+    width 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms ease;
 }
 
-.mx-app .of-history-search.is-wide {
-  width: 100%;
-  margin-bottom: 0.85rem;
+.mx-app .of-search-toggle:hover:not(.is-open) {
+  background: #fffdf5;
+  box-shadow: var(--pop);
 }
 
-.mx-app .of-history-search:focus {
-  outline: 2px solid var(--ink);
+.mx-app .of-search-toggle.is-open {
+  width: min(18.5rem, 100%);
+  box-shadow: var(--pop);
+}
+
+@media (max-width: 36rem) {
+  .mx-app .of-search-toggle.is-open {
+    width: 100%;
+  }
+}
+
+.mx-app .of-search-toggle:focus-within {
+  outline: 2px solid var(--link, #1f68b8);
   outline-offset: 1px;
-  background: #fff;
+}
+
+.mx-app .of-search-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 2.05rem;
+  width: 2.05rem;
+  height: 100%;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.mx-app .of-history-search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.mx-app .of-search-toggle.is-open .of-history-search-input {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mx-app .of-search-clear {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.75rem;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.mx-app .of-search-clear:hover {
+  color: var(--ink);
 }
 
 .mx-app .of-history-list {

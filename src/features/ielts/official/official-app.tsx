@@ -20,7 +20,7 @@ import {
   useOfficialHistory,
   type OfficialHistoryItem,
 } from "./history";
-import { OfficialHistoryModal } from "./history-ui";
+import { HistorySearchBox, OfficialHistoryModal } from "./history-ui";
 import { markSections } from "./marking";
 import { OfficialListeningTest } from "./official-listening";
 import { OfficialReadingTest } from "./official-reading";
@@ -186,6 +186,50 @@ function PaperStatusCard({
   );
 }
 
+/** Shown below 1024px — full computer-delivered IELTS papers require a laptop/desktop viewport. */
+function LaptopOnlyNotice({ fontClassName }: { fontClassName: string }) {
+  return (
+    <main
+      data-page-theme="light"
+      data-testid="mobile-notice"
+      className={`ielts-app mx-app of-laptop-only ${fontClassName}`}
+    >
+      <div className="of-notice-card">
+        <div className="of-notice-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+          </svg>
+        </div>
+        <h1 className="brand-name of-notice-brand">
+          Academic <span>Practice</span>
+        </h1>
+        <p className="of-notice-lead">Laptop / Desktop only</p>
+        <p className="of-notice-copy">
+          Full computer-delivered IELTS Academic tests — split-screen Reading passages, Listening
+          audio &amp; 40-question palettes, and side-by-side Writing review — require a laptop or
+          desktop screen (at least 1024 px wide).
+        </p>
+        <p className="of-notice-copy">
+          Open this link on your laptop to take full tests or practice individual parts.
+        </p>
+        <Link href="/ielts" className="mx-btn primary of-notice-btn">
+          Open Course Reader →
+        </Link>
+      </div>
+    </main>
+  );
+}
+
 /** Unlisted index of full IELTS Academic practice papers (/ielts/official). */
 export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const [cardsOpen, setCardsOpen] = useState(false);
@@ -212,137 +256,138 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   }, [items]);
 
   return (
-    <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
-      <header className="topbar">
-        <div className="topbar-left">
-          <Link className="brand" href="/ielts">
-            <span className="brand-name">
-              <span>IELTS Practice</span>
-            </span>
-          </Link>
-        </div>
-        <TopbarActions
-          onOpenCards={() => setCardsOpen(true)}
-          onOpenHistory={(host) => setHistoryHost(host)}
-        />
-      </header>
+    <>
+      <LaptopOnlyNotice fontClassName={fontClassName} />
+      <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
+        <header className="topbar">
+          <div className="topbar-left">
+            <Link className="brand" href="/ielts">
+              <span className="brand-name">
+                <span>IELTS Practice</span>
+              </span>
+            </Link>
+          </div>
+          <TopbarActions
+            onOpenCards={() => setCardsOpen(true)}
+            onOpenHistory={(host) => setHistoryHost(host)}
+          />
+        </header>
 
-      <main className="mx-main">
-        <p className="mx-eyebrow">Private practice room · IELTS Academic</p>
-        <h1>Academic Practice Tests</h1>
-        <p className="mx-note">
-          Take full computer-delivered papers or practice individual parts, with integrated
-          Listening audio and transcripts, split-screen Reading, colour bold-highlighting,
-          Flashcards &amp; Notes, Writing examiner commentary, Speaking recording, and saved result
-          history.
-        </p>
+        <main className="mx-main">
+          <p className="mx-eyebrow">Private practice room · IELTS Academic</p>
+          <h1>Academic Practice Tests</h1>
+          <p className="mx-note">
+            Take full computer-delivered papers or practice individual parts, with integrated
+            Listening audio and transcripts, split-screen Reading, colour bold-highlighting,
+            Flashcards &amp; Notes, Writing examiner commentary, Speaking recording, and saved
+            result history.
+          </p>
 
-        <div className="of-hub-grid">
-          {OFFICIAL_PAPERS.map((paper) => (
-            <PaperStatusCard
-              key={paper.slug}
-              paper={paper}
-              paperHistory={historyByPaper.get(paper.slug) ?? []}
-            />
-          ))}
-          {UPCOMING_PAPERS.map((u) => (
-            <article key={u.testNumber} className="of-paper-card is-upcoming">
-              <div>
-                <div className="of-paper-top">
-                  <span className="mx-eyebrow">Academic Practice</span>
-                  <span className="of-badge muted">Queued</span>
+          <div className="of-hub-grid">
+            {OFFICIAL_PAPERS.map((paper) => (
+              <PaperStatusCard
+                key={paper.slug}
+                paper={paper}
+                paperHistory={historyByPaper.get(paper.slug) ?? []}
+              />
+            ))}
+            {UPCOMING_PAPERS.map((u) => (
+              <article key={u.testNumber} className="of-paper-card is-upcoming">
+                <div>
+                  <div className="of-paper-top">
+                    <span className="mx-eyebrow">Academic Practice</span>
+                    <span className="of-badge muted">Queued</span>
+                  </div>
+                  <h2>{u.title}</h2>
+                  <p className="of-paper-sub">{u.subtitle}</p>
                 </div>
-                <h2>{u.title}</h2>
-                <p className="of-paper-sub">{u.subtitle}</p>
-              </div>
-              <p className="mx-note">Ready to add next practice paper.</p>
-            </article>
-          ))}
-        </div>
-
-        <section className="mx-card of-history-card" data-testid="of-hub-history">
-          <div className="of-history-head">
-            <div>
-              <span className="mx-eyebrow">Saved in this browser</span>
-              <h2>
-                Practice &amp; exam history{" "}
-                {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
-              </h2>
-            </div>
-
-            <input
-              type="search"
-              className="of-history-search"
-              value={historyQuery}
-              placeholder="Search test, skill, part, score…"
-              aria-label="Search practice and exam history"
-              onChange={(e) => setHistoryQuery(e.target.value)}
-            />
+                <p className="mx-note">Ready to add next practice paper.</p>
+              </article>
+            ))}
           </div>
 
-          {items.length === 0 ? (
-            <p className="mx-note">
-              No completed parts or full tests yet. Finish any part inside Test 1–4 and your results
-              will appear here so you can review or delete them anytime.
-            </p>
-          ) : filteredHistory.length === 0 ? (
-            <p className="mx-note">No saved results match &ldquo;{historyQuery.trim()}&rdquo;.</p>
-          ) : (
-            <ul className="of-history-list">
-              {filteredHistory.map((item) => {
-                const paperLabel = displayPaperTitle(item);
-                const targetSlug = resolvePaperSlug(item.paperSlug);
-                return (
-                  <li key={item.id} className="of-history-row" data-testid="of-hub-history-row">
-                    <div className="of-history-info">
-                      <div className="of-history-title">
-                        <span className="of-scope-tag">{paperLabel}</span>
-                        <span className="of-scope-tag muted">
-                          {item.skill[0].toUpperCase() + item.skill.slice(1)}
-                        </span>
-                        <b>{displayScopeLabel(item)}</b>
-                      </div>
-                      <div className="of-history-meta">
-                        <span className="of-score-pill">{formatAttemptScore(item)}</span>
-                        <span>{formatAttemptDuration(item)}</span>
-                        {item.finishedAt > 0 && <span>{formatAttemptDate(item.finishedAt)}</span>}
-                      </div>
-                    </div>
-                    <div className="of-history-actions">
-                      <Link
-                        href={`/ielts/official/${targetSlug}`}
-                        className="mx-btn"
-                        data-testid="of-hub-history-view"
-                        onClick={() => {
-                          setSkill(() => ({ skill: item.skill }));
-                          setReviewTarget(() => ({ attemptId: item.id }));
-                        }}
-                      >
-                        View result
-                      </Link>
-                      <button
-                        type="button"
-                        className="mx-tool of-del-btn"
-                        aria-label={`Delete ${paperLabel} ${displayScopeLabel(item)} result`}
-                        data-testid="of-hub-history-delete"
-                        onClick={() => deleteAttempt(item.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      </main>
+          <section className="mx-card of-history-card" data-testid="of-hub-history">
+            <div className="of-history-head">
+              <div>
+                <span className="mx-eyebrow">Saved in this browser</span>
+                <h2>
+                  Practice &amp; exam history{" "}
+                  {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
+                </h2>
+              </div>
 
-      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
-      {historyHost && (
-        <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
-      )}
-    </div>
+              <HistorySearchBox
+                value={historyQuery}
+                onChange={setHistoryQuery}
+                placeholder="Search test, skill, part, score…"
+                ariaLabel="Search practice and exam history"
+              />
+            </div>
+
+            {items.length === 0 ? (
+              <p className="mx-note">
+                No completed parts or full tests yet. Finish any part inside Test 1–4 and your
+                results will appear here so you can review or delete them anytime.
+              </p>
+            ) : filteredHistory.length === 0 ? (
+              <p className="mx-note">No saved results match &ldquo;{historyQuery.trim()}&rdquo;.</p>
+            ) : (
+              <ul className="of-history-list">
+                {filteredHistory.map((item) => {
+                  const paperLabel = displayPaperTitle(item);
+                  const targetSlug = resolvePaperSlug(item.paperSlug);
+                  return (
+                    <li key={item.id} className="of-history-row" data-testid="of-hub-history-row">
+                      <div className="of-history-info">
+                        <div className="of-history-title">
+                          <span className="of-scope-tag">{paperLabel}</span>
+                          <span className="of-scope-tag muted">
+                            {item.skill[0].toUpperCase() + item.skill.slice(1)}
+                          </span>
+                          <b>{displayScopeLabel(item)}</b>
+                        </div>
+                        <div className="of-history-meta">
+                          <span className="of-score-pill">{formatAttemptScore(item)}</span>
+                          <span>{formatAttemptDuration(item)}</span>
+                          {item.finishedAt > 0 && <span>{formatAttemptDate(item.finishedAt)}</span>}
+                        </div>
+                      </div>
+                      <div className="of-history-actions">
+                        <Link
+                          href={`/ielts/official/${targetSlug}`}
+                          className="mx-btn"
+                          data-testid="of-hub-history-view"
+                          onClick={() => {
+                            setSkill(() => ({ skill: item.skill }));
+                            setReviewTarget(() => ({ attemptId: item.id }));
+                          }}
+                        >
+                          View result
+                        </Link>
+                        <button
+                          type="button"
+                          className="mx-tool of-del-btn"
+                          aria-label={`Delete ${paperLabel} ${displayScopeLabel(item)} result`}
+                          data-testid="of-hub-history-delete"
+                          onClick={() => deleteAttempt(item.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </main>
+
+        {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+        {historyHost && (
+          <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
+        )}
+      </div>
+    </>
   );
 }
 
@@ -364,90 +409,77 @@ export function OfficialExamApp({
   const [historyHost, setHistoryHost] = useState<Element | null>(null);
 
   return (
-    <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
-      <header className="topbar">
-        <div className="topbar-left">
-          <Link className="brand" href="/ielts/official">
-            <span className="brand-name">
-              <span>← Official Tests</span>
-            </span>
-          </Link>
-        </div>
-        <TopbarActions
-          onOpenCards={() => setCardsOpen(true)}
-          onOpenHistory={(host) => setHistoryHost(host)}
-        />
-      </header>
+    <>
+      <LaptopOnlyNotice fontClassName={fontClassName} />
+      <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
+        <header className="topbar">
+          <div className="topbar-left">
+            <Link className="brand" href="/ielts/official">
+              <span className="brand-name">
+                <span>← Official Tests</span>
+              </span>
+            </Link>
+          </div>
+          <TopbarActions
+            onOpenCards={() => setCardsOpen(true)}
+            onOpenHistory={(host) => setHistoryHost(host)}
+          />
+        </header>
 
-      <main className="mx-main">
-        <p className="mx-eyebrow">{paper.book} · Unlisted</p>
-        <h1>{paper.title}</h1>
+        <main className="mx-main">
+          <p className="mx-eyebrow">{paper.book} · Unlisted</p>
+          <h1>{paper.title}</h1>
 
-        {OFFICIAL_PAPERS.length > 1 && (
-          <div className="mx-bands" role="tablist" aria-label="Official test">
-            {OFFICIAL_PAPERS.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/ielts/official/${p.slug}`}
+          <div className="mx-skills" role="tablist" aria-label="Skill">
+            {SKILLS.map((s) => (
+              <button
+                key={s.id}
                 role="tab"
-                aria-selected={p.slug === paper.slug}
-                onClick={() => setReviewTarget(() => ({ attemptId: null }))}
+                type="button"
+                aria-selected={skill === s.id}
+                onClick={() => setSkill(s.id)}
+                data-testid={`of-skill-${s.id}`}
               >
-                Test {p.testNumber}
-              </Link>
+                {s.label}
+                <small>{s.time}</small>
+              </button>
             ))}
           </div>
-        )}
 
-        <div className="mx-skills" role="tablist" aria-label="Skill">
-          {SKILLS.map((s) => (
-            <button
-              key={s.id}
-              role="tab"
-              type="button"
-              aria-selected={skill === s.id}
-              onClick={() => setSkill(s.id)}
-              data-testid={`of-skill-${s.id}`}
-            >
-              {s.label}
-              <small>{s.time}</small>
-            </button>
-          ))}
-        </div>
+          {skill === "listening" && (
+            <OfficialListeningTest
+              key={paper.slug}
+              slug={paper.slug}
+              title={paper.title}
+              test={paper.listening}
+            />
+          )}
+          {skill === "reading" && (
+            <OfficialReadingTest
+              key={paper.slug}
+              slug={paper.slug}
+              title={paper.title}
+              test={paper.reading}
+            />
+          )}
+          {skill === "writing" && (
+            <OfficialWritingTest
+              key={paper.slug}
+              slug={paper.slug}
+              title={paper.title}
+              test={paper.writing}
+            />
+          )}
+          {skill === "speaking" && (
+            <OfficialSpeakingTest key={paper.slug} slug={paper.slug} test={paper.speaking} />
+          )}
+        </main>
 
-        {skill === "listening" && (
-          <OfficialListeningTest
-            key={paper.slug}
-            slug={paper.slug}
-            title={paper.title}
-            test={paper.listening}
-          />
+        {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+        {historyHost && (
+          <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
         )}
-        {skill === "reading" && (
-          <OfficialReadingTest
-            key={paper.slug}
-            slug={paper.slug}
-            title={paper.title}
-            test={paper.reading}
-          />
-        )}
-        {skill === "writing" && (
-          <OfficialWritingTest
-            key={paper.slug}
-            slug={paper.slug}
-            title={paper.title}
-            test={paper.writing}
-          />
-        )}
-        {skill === "speaking" && (
-          <OfficialSpeakingTest key={paper.slug} slug={paper.slug} test={paper.speaking} />
-        )}
-      </main>
-
-      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
-      {historyHost && (
-        <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
-      )}
-    </div>
+      </div>
+    </>
   );
 }
