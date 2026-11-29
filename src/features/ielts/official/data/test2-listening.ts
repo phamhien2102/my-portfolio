@@ -1,7 +1,7 @@
 import type { OfficialListening } from "../types";
 
-export const cam21Test2Listening: OfficialListening = {
-  audioSrc: "/ielts/cam21/test-2.mp3",
+export const test2Listening: OfficialListening = {
+  audioSrc: "/ielts/official/test-2.mp3",
   durationMinutes: 40,
   parts: [
     {
@@ -243,7 +243,7 @@ export const cam21Test2Listening: OfficialListening = {
           title: "Questions 15–20",
           instructions:
             "Label the map below. Write the correct letter, A–I, next to Questions 15–20.",
-          imageSrc: "/ielts/cam21/test-2-listening-map.png",
+          imageSrc: "/ielts/official/test-2-listening-map.png",
           imageAlt: "Melby Coal Mine site map showing buildings A to I",
           hideChoicesBox: true,
           choices: [

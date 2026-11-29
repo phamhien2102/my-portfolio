@@ -1,6 +1,6 @@
 import type { OfficialReading } from "../types";
 
-export const cam21Test2Reading: OfficialReading = {
+export const test2Reading: OfficialReading = {
   passages: [
     {
       title: "Do animals dream?",

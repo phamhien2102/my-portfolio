@@ -1,6 +1,6 @@
 import type { OfficialReading } from "../types";
 
-export const cam21Test3Reading: OfficialReading = {
+export const test3Reading: OfficialReading = {
   passages: [
     {
       title: "Saving the saiga",

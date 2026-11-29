@@ -1,12 +1,12 @@
 import type { OfficialSpeaking, OfficialWriting } from "../types";
 
-export const cam21Test2Writing: OfficialWriting = {
+export const test2Writing: OfficialWriting = {
   task1: {
     prompt:
       "The plans below show a college café before it was redesigned and how it looks now.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     visual: {
       kind: "image",
-      src: "/ielts/cam21/test-2-writing-task1.png",
+      src: "/ielts/official/test-2-writing-task1.png",
       alt: "Floor plans showing a college café before redesign and the café today",
       caption: "College café before redesign and today",
     },
@@ -43,7 +43,7 @@ export const cam21Test2Writing: OfficialWriting = {
   },
 };
 
-export const cam21Test2Speaking: OfficialSpeaking = {
+export const test2Speaking: OfficialSpeaking = {
   part1: [
     {
       topic: "Cities",

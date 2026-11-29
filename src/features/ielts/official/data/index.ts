@@ -1,74 +1,70 @@
 import type { OfficialPaper } from "../types";
-import { cam21Test1Listening } from "./cam21-test1-listening";
-import { cam21Test1Reading } from "./cam21-test1-reading";
-import { cam21Test1Speaking, cam21Test1Writing } from "./cam21-test1-writing-speaking";
-import { cam21Test2Listening } from "./cam21-test2-listening";
-import { cam21Test2Reading } from "./cam21-test2-reading";
-import { cam21Test2Speaking, cam21Test2Writing } from "./cam21-test2-writing-speaking";
-import { cam21Test3Listening } from "./cam21-test3-listening";
-import { cam21Test3Reading } from "./cam21-test3-reading";
-import { cam21Test3Speaking, cam21Test3Writing } from "./cam21-test3-writing-speaking";
-import { cam21Test4Listening } from "./cam21-test4-listening";
-import { cam21Test4Reading } from "./cam21-test4-reading";
-import { cam21Test4Speaking, cam21Test4Writing } from "./cam21-test4-writing-speaking";
+import { test1Listening } from "./test1-listening";
+import { test1Reading } from "./test1-reading";
+import { test1Speaking, test1Writing } from "./test1-writing-speaking";
+import { test2Listening } from "./test2-listening";
+import { test2Reading } from "./test2-reading";
+import { test2Speaking, test2Writing } from "./test2-writing-speaking";
+import { test3Listening } from "./test3-listening";
+import { test3Reading } from "./test3-reading";
+import { test3Speaking, test3Writing } from "./test3-writing-speaking";
+import { test4Listening } from "./test4-listening";
+import { test4Reading } from "./test4-reading";
+import { test4Speaking, test4Writing } from "./test4-writing-speaking";
 
-export const cam21Test1: OfficialPaper = {
-  slug: "cam21-test1",
-  book: "Cambridge IELTS 21 · Academic",
+export const practiceTest1: OfficialPaper = {
+  slug: "test-1",
+  book: "Academic Practice",
   testNumber: 1,
-  title: "Cambridge 21 · Test 1",
-  subtitle:
-    "Oyster Bay Sailing Club & rubber · The Davies Sisters, Silence & Sugar · US sector jobs & high-rise housing · Hairstyles & tourist info",
-  listening: cam21Test1Listening,
-  reading: cam21Test1Reading,
-  writing: cam21Test1Writing,
-  speaking: cam21Test1Speaking,
+  title: "Academic Practice · Test 1",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: test1Listening,
+  reading: test1Reading,
+  writing: test1Writing,
+  speaking: test1Speaking,
 };
 
-export const cam21Test2: OfficialPaper = {
-  slug: "cam21-test2",
-  book: "Cambridge IELTS 21 · Academic",
+export const practiceTest2: OfficialPaper = {
+  slug: "test-2",
+  book: "Academic Practice",
   testNumber: 2,
-  title: "Cambridge 21 · Test 2",
-  subtitle:
-    "Steynford College, Melby Coal Mine & cruise ships · Animal dreams, Mapungubwe & AI solutionism · College café plans & cinemas · Cities & honesty",
-  listening: cam21Test2Listening,
-  reading: cam21Test2Reading,
-  writing: cam21Test2Writing,
-  speaking: cam21Test2Speaking,
+  title: "Academic Practice · Test 2",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: test2Listening,
+  reading: test2Reading,
+  writing: test2Writing,
+  speaking: test2Speaking,
 };
 
-export const cam21Test3: OfficialPaper = {
-  slug: "cam21-test3",
-  book: "Cambridge IELTS 21 · Academic",
+export const practiceTest3: OfficialPaper = {
+  slug: "test-3",
+  book: "Academic Practice",
   testNumber: 3,
-  title: "Cambridge 21 · Test 3",
-  subtitle:
-    "Northern Ferries, street food & invasive species · Saiga antelope, Dar es Salaam BRT & human evolution · Rain-shadow deserts & placements · Money & gardens",
-  listening: cam21Test3Listening,
-  reading: cam21Test3Reading,
-  writing: cam21Test3Writing,
-  speaking: cam21Test3Speaking,
+  title: "Academic Practice · Test 3",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: test3Listening,
+  reading: test3Reading,
+  writing: test3Writing,
+  speaking: test3Speaking,
 };
 
-export const cam21Test4: OfficialPaper = {
-  slug: "cam21-test4",
-  book: "Cambridge IELTS 21 · Academic",
+export const practiceTest4: OfficialPaper = {
+  slug: "test-4",
+  book: "Academic Practice",
   testNumber: 4,
-  title: "Cambridge 21 · Test 4",
-  subtitle:
-    "Broadbeach survey, business exhibition & music therapy · Water hyacinth biofuel, multilingualism & globemakers · Library survey & primary play · Bread & competition",
-  listening: cam21Test4Listening,
-  reading: cam21Test4Reading,
-  writing: cam21Test4Writing,
-  speaking: cam21Test4Speaking,
+  title: "Academic Practice · Test 4",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: test4Listening,
+  reading: test4Reading,
+  writing: test4Writing,
+  speaking: test4Speaking,
 };
 
 export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
-  cam21Test1,
-  cam21Test2,
-  cam21Test3,
-  cam21Test4,
+  practiceTest1,
+  practiceTest2,
+  practiceTest3,
+  practiceTest4,
 ];
 
 export const UPCOMING_PAPERS: readonly {

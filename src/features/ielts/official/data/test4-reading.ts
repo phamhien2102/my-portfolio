@@ -1,6 +1,6 @@
 import type { OfficialReading } from "../types";
 
-export const cam21Test4Reading: OfficialReading = {
+export const test4Reading: OfficialReading = {
   passages: [
     {
       title: "The problems and benefits created by the spread of the water hyacinth in Kenya",
