@@ -113,6 +113,16 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     noindex: false,
   },
   {
+    path: "/ielts/official",
+    title: "Cambridge IELTS 21 · Official Tests",
+    blurb:
+      "Private practice room for full Cambridge IELTS 21 Academic tests: Listening audio and transcripts, split-screen Reading, Writing examiner samples and Speaking recording.",
+    group: "Learning",
+    access: "Direct URL only",
+    noindex: true,
+    alsoOpen: [{ label: "Cam 21 · Test 1", href: "/ielts/official/cam21-test1" }],
+  },
+  {
     path: "/ai-workflow",
     title: "One workflow, built in layers",
     blurb: "A Claude Code roadmap: context, skills, hooks, subagents, MCP and CI.",

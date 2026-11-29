@@ -94,7 +94,13 @@ export function Countdown({ timed, remaining }: { timed: boolean; remaining: num
 }
 
 /** Text size, fullscreen and a way out: the small tools at the top of the exam screen. */
-export function ExamTools({ size = true }: { size?: boolean }) {
+export function ExamTools({
+  size = true,
+  leaveHref = "/ielts",
+}: {
+  size?: boolean;
+  leaveHref?: string;
+}) {
   const [ui, setUi] = useUi();
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -140,7 +146,7 @@ export function ExamTools({ size = true }: { size?: boolean }) {
       </button>
       <Link
         className="mx-tool"
-        href="/ielts"
+        href={leaveHref}
         title="Leave the test. Your answers are kept, and the clock keeps running."
       >
         Leave
