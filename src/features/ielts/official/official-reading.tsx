@@ -204,7 +204,7 @@ export function OfficialReadingTest({
             ))}
           </div>
           <Countdown timed={run.timed} remaining={remaining} />
-          <ExamTools leaveHref="/ielts/official" />
+          <ExamTools leaveHref="/ielts/official" onLeave={() => setRun(() => EMPTY_RUN)} />
           <span className="mx-count">
             {answered} / {total}
           </span>

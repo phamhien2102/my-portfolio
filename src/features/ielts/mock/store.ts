@@ -29,8 +29,16 @@ function subscribeKey(key: string, listener: () => void) {
   let set = listeners.get(key);
   if (!set) listeners.set(key, (set = new Set()));
   set.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === key) {
+      cache.delete(key);
+      listener();
+    }
+  };
+  if (typeof window !== "undefined") window.addEventListener("storage", onStorage);
   return () => {
     set.delete(listener);
+    if (typeof window !== "undefined") window.removeEventListener("storage", onStorage);
   };
 }
 

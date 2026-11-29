@@ -15,7 +15,7 @@ const RULES = [
   "3 passages, 40 questions, 60 minutes. Spend about 20 minutes on each passage.",
   "There is no extra time to copy answers: write them as you go.",
   "Spelling counts. Capital letters do not. Keep to the word limit in each instruction.",
-  "Your answers are saved in this browser, and the clock keeps running if you leave the page.",
+  "Your answers are saved automatically on refresh; clicking Leave resets this section.",
 ];
 
 /** One group of questions (a heading such as "Questions 1–5", its instructions and the items). */
@@ -314,7 +314,7 @@ export function ReadingTest({ test, slot = "" }: { test: ReadingTestData; slot?:
           ))}
         </div>
         <Countdown timed={run.timed} remaining={remaining} />
-        <ExamTools />
+        <ExamTools onLeave={() => setRun(() => EMPTY_RUN)} />
         <span className="mx-count">
           {answered} / {total}
         </span>
