@@ -124,6 +124,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       { label: "Cam 21 · Test 1", href: "/ielts/official/cam21-test1" },
       { label: "Cam 21 · Test 2", href: "/ielts/official/cam21-test2" },
       { label: "Cam 21 · Test 3", href: "/ielts/official/cam21-test3" },
+      { label: "Cam 21 · Test 4", href: "/ielts/official/cam21-test4" },
     ],
   },
   {
