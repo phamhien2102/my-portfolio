@@ -93,6 +93,7 @@ export type OfficialGroup =
       instructions: string;
       limit: string;
       heading?: string;
+      flowChart?: boolean;
       sections: NoteSection[];
     }
   | {

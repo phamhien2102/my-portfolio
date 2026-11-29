@@ -423,43 +423,62 @@ export function OfficialQuestionGroup({
                   <MarkableText scope={`${pfx}:s:${si}:lead`} text={sec.lead} />
                 </p>
               )}
-              <ul className="of-note-bullets">
+              <ul
+                className={group.flowChart ? "mx-questions-list of-flowchart" : "of-note-bullets"}
+              >
                 {sec.items.map((item, ii) => {
+                  const arrow = group.flowChart && ii > 0 && (
+                    <div className="of-flow-arrow" aria-hidden="true">
+                      ↓
+                    </div>
+                  );
                   if (item.kind === "text") {
                     return (
-                      <li key={`t-${ii}`}>
-                        <MarkableText scope={`${pfx}:s:${si}:t:${ii}`} text={item.text} />
+                      <li key={`t-${ii}`} className={group.flowChart ? "of-flow-step" : undefined}>
+                        {arrow}
+                        {group.flowChart ? (
+                          <div className="of-flow-card">
+                            <MarkableText scope={`${pfx}:s:${si}:t:${ii}`} text={item.text} />
+                          </div>
+                        ) : (
+                          <MarkableText scope={`${pfx}:s:${si}:t:${ii}`} text={item.text} />
+                        )}
                       </li>
                     );
                   }
                   const given = answers[item.n] ?? "";
                   const [before, ...rest] = item.text.split("____");
                   const after = rest.join("____");
+                  const gapLine = (
+                    <span className="of-note-gap-line">
+                      {before && <MarkableText scope={`${pfx}:q:${item.n}:b`} text={before} />}
+                      <span className="of-inline-slot">
+                        <span className="of-inline-num">{item.n}</span>
+                        <input
+                          type="text"
+                          className="mx-gap of-inline-input"
+                          value={given}
+                          autoComplete="off"
+                          spellCheck={false}
+                          placeholder="…"
+                          aria-label={`Answer ${item.n}`}
+                          onChange={(e) => onAnswer(item.n, e.target.value)}
+                        />
+                        <FlagButton n={item.n} flagged={flags.includes(item.n)} onFlag={onFlag} />
+                      </span>
+                      {after && <MarkableText scope={`${pfx}:q:${item.n}:a`} text={after} />}
+                    </span>
+                  );
                   return (
                     <li
                       key={`g-${item.n}`}
                       id={`q-${item.n}`}
+                      className={group.flowChart ? "of-flow-step" : undefined}
                       onFocusCapture={() => onCurrent(item.n)}
                       onClick={() => onCurrent(item.n)}
                     >
-                      <span className="of-note-gap-line">
-                        {before && <MarkableText scope={`${pfx}:q:${item.n}:b`} text={before} />}
-                        <span className="of-inline-slot">
-                          <span className="of-inline-num">{item.n}</span>
-                          <input
-                            type="text"
-                            className="mx-gap of-inline-input"
-                            value={given}
-                            autoComplete="off"
-                            spellCheck={false}
-                            placeholder="…"
-                            aria-label={`Answer ${item.n}`}
-                            onChange={(e) => onAnswer(item.n, e.target.value)}
-                          />
-                          <FlagButton n={item.n} flagged={flags.includes(item.n)} onFlag={onFlag} />
-                        </span>
-                        {after && <MarkableText scope={`${pfx}:q:${item.n}:a`} text={after} />}
-                      </span>
+                      {arrow}
+                      {group.flowChart ? <div className="of-flow-card">{gapLine}</div> : gapLine}
                     </li>
                   );
                 })}
