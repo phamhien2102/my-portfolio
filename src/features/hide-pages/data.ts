@@ -121,10 +121,10 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     access: "Direct URL only (desktop only)",
     noindex: true,
     alsoOpen: [
-      { label: "Academic Practice · Test 1", href: "/ielts/official/test-1" },
-      { label: "Academic Practice · Test 2", href: "/ielts/official/test-2" },
-      { label: "Academic Practice · Test 3", href: "/ielts/official/test-3" },
-      { label: "Academic Practice · Test 4", href: "/ielts/official/test-4" },
+      { label: "Academic Practice 1 · Test 1", href: "/ielts/official/test-1" },
+      { label: "Academic Practice 1 · Test 2", href: "/ielts/official/test-2" },
+      { label: "Academic Practice 1 · Test 3", href: "/ielts/official/test-3" },
+      { label: "Academic Practice 1 · Test 4", href: "/ielts/official/test-4" },
     ],
   },
   {

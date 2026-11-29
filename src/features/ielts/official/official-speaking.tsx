@@ -9,6 +9,20 @@ import type { OfficialSpeaking as SpeakingData } from "./types";
 
 const EMPTY_HL: Highlight[] = [];
 
+export interface SpeakingProgressState {
+  done: boolean;
+  checks: boolean[];
+}
+
+export const EMPTY_SPEAKING_STATE: SpeakingProgressState = {
+  done: false,
+  checks: [false, false, false, false],
+};
+
+export function speakingStateKey(slug: string): string {
+  return `ielts.official.speaking.${slug}.state`;
+}
+
 function PartTimer({ seconds, label }: { seconds: number; label: string }) {
   const now = useNow();
   const [endsAt, setEndsAt] = useState(0);
@@ -93,6 +107,10 @@ export function OfficialSpeakingTest({ slug, test }: { slug: string; test: Speak
   const [highlights, setHighlights] = usePersisted<Highlight[]>(
     `ielts.official.speaking.${slug}.hl`,
     EMPTY_HL,
+  );
+  const [progress, setProgress] = usePersisted<SpeakingProgressState>(
+    speakingStateKey(slug),
+    EMPTY_SPEAKING_STATE,
   );
   const [partFilter, setPartFilter] = useState<"all" | 1 | 2 | 3>("all");
 
@@ -230,14 +248,39 @@ export function OfficialSpeakingTest({ slug, test }: { slug: string; test: Speak
               "Lexical Resource: I paraphrased effectively and used natural collocations instead of repeating basic words.",
               "Grammatical Range & Accuracy: I mixed simple and complex structures with clear tense control.",
               "Pronunciation: My word stress, sentence rhythm and intonation stayed clear throughout.",
-            ].map((t) => (
+            ].map((t, ci) => (
               <li key={t}>
                 <label>
-                  <input type="checkbox" /> {t}
+                  <input
+                    type="checkbox"
+                    checked={Boolean(progress.checks[ci])}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setProgress((prev) => {
+                        const nextChecks = [0, 1, 2, 3].map((idx) =>
+                          idx === ci ? checked : Boolean(prev.checks[idx]),
+                        );
+                        return { ...prev, checks: nextChecks };
+                      });
+                    }}
+                  />{" "}
+                  {t}
                 </label>
               </li>
             ))}
           </ul>
+          <div className="of-speaking-complete">
+            <button
+              type="button"
+              className={progress.done ? "mx-btn of-speaking-done-btn" : "mx-btn primary"}
+              data-testid="of-speaking-complete-btn"
+              onClick={() => setProgress((prev) => ({ ...prev, done: !prev.done }))}
+            >
+              {progress.done
+                ? "✓ Speaking completed (click to undo)"
+                : "Mark Speaking as completed ✓"}
+            </button>
+          </div>
         </section>
       </div>
     </MarkableScope>

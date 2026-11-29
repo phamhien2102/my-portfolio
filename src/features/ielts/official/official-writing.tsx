@@ -245,18 +245,26 @@ export function OfficialWritingTest({
 
   const finish = () => {
     const finishedAt = Date.now();
-    recordAttempt(buildHistoryEntry(run, finishedAt));
+    const entry = buildHistoryEntry(run, finishedAt);
+    recordAttempt(entry);
     setConfirming(false);
-    setRun((r) => ({ ...r, phase: "done", finishedAt }));
+    setRun(() => EMPTY);
+    setReviewTarget(() => ({ attemptId: entry.id }));
   };
 
   const timeUp = run.phase === "running" && run.timed && now > 0 && now >= run.endsAt;
   useEffect(() => {
     if (!timeUp) return;
     const finishedAt = Date.now();
-    recordAttempt(buildHistoryEntry(run, finishedAt));
-    setRun((r) => ({ ...r, phase: "done", finishedAt }));
-  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun]);
+    const entry = buildHistoryEntry(run, finishedAt);
+    recordAttempt(entry);
+    setRun(() => EMPTY);
+    setReviewTarget(() => ({ attemptId: entry.id }));
+  }, [timeUp, run, buildHistoryEntry, recordAttempt, setRun, setReviewTarget]);
+
+  useEffect(() => {
+    if (run.phase === "done") setRun(() => EMPTY);
+  }, [run.phase, setRun]);
 
   const renderResultView = (params: {
     scope: PracticeScope;
@@ -369,7 +377,7 @@ export function OfficialWritingTest({
     });
   }
 
-  if (run.phase === "intro") {
+  if (run.phase !== "running") {
     return (
       <div className="of-intro-stack">
         <ScopeIntro
@@ -408,20 +416,6 @@ export function OfficialWritingTest({
 
   const w1 = wordCount(run.t1);
   const w2 = wordCount(run.t2);
-
-  if (run.phase === "done") {
-    const scope = run.scope ?? "full";
-    const currentId = makeAttemptId(slug, "writing", scope, run.startedAt);
-    const existsInHistory = skillHistory.some((x) => x.id === currentId);
-    return renderResultView({
-      scope,
-      t1: run.t1,
-      t2: run.t2,
-      startedAt: run.startedAt,
-      finishedAt: run.finishedAt,
-      historyId: existsInHistory ? currentId : undefined,
-    });
-  }
 
   const runScope: PracticeScope = run.scope === 0 || run.scope === 1 ? run.scope : "full";
   const activeTaskNums: (1 | 2)[] = runScope === 0 ? [1] : runScope === 1 ? [2] : [1, 2];
