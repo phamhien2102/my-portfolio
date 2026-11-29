@@ -1,5 +1,44 @@
 /* Full IELTS Academic practice papers (/ielts/official). Builds on ../ielts.css and ../mock/mock.css. */
 
+/* Clear active/focus state for Test tabs, Skill tabs (Listening/Reading/Writing/Speaking), and Part tabs */
+.mx-app .mx-bands a[aria-selected="true"],
+.mx-app .mx-tabs button[aria-selected="true"] {
+  background: var(--green-2, #86bfe8);
+  border-color: var(--ink);
+  box-shadow: var(--pop);
+}
+
+.mx-app .mx-skills button {
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.mx-app .mx-skills button:hover:not([aria-selected="true"]) {
+  background: var(--tile);
+}
+
+.mx-app .mx-skills button[aria-selected="true"] {
+  color: #fff;
+  background: var(--link, #1f68b8);
+  border-color: var(--ink);
+  box-shadow: 2.5px 3.5px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.mx-app .mx-skills button[aria-selected="true"] small {
+  color: #e0effd;
+}
+
+.mx-app .mx-skills button:focus-visible,
+.mx-app .mx-bands a:focus-visible,
+.mx-app .mx-tabs button:focus-visible {
+  outline: 2px solid var(--link, #1f68b8);
+  outline-offset: 2px;
+}
+
 /* Hub cards (/ielts/official) */
 .mx-app .of-hub-grid {
   display: grid;
@@ -605,9 +644,28 @@
   margin-top: 0.75rem;
 }
 
-/* Result History list & Modal */
-.mx-app .of-history-card {
-  margin-top: 0.2rem;
+/* Result History list & Modal — distinct warm amber/cream surface so it stands apart from blue exam cards */
+.mx-app [data-testid="of-topbar-history"] {
+  background: #fae5a5;
+}
+
+.mx-app [data-testid="of-topbar-history"]:hover {
+  background: #f6dd8a;
+}
+
+.mx-app .mx-card.of-history-card {
+  margin-top: 0.4rem;
+  background: #fdf3d1;
+  border: 1.5px solid var(--ink);
+}
+
+.mx-app .mx-dialog.of-history-dialog {
+  background: #fdf3d1;
+}
+
+.mx-app .of-history-card .mx-eyebrow,
+.mx-app .of-history-dialog .mx-eyebrow {
+  color: #8a5812;
 }
 
 .mx-app .of-history-head,
@@ -637,7 +695,7 @@
   font-size: 0.72rem;
   font-weight: 800;
   vertical-align: middle;
-  background: var(--tile);
+  background: var(--mark, #f6dd8a);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
 }
@@ -653,7 +711,7 @@
   font: inherit;
   font-size: 0.8rem;
   color: var(--ink);
-  background: #fbfdff;
+  background: #fff;
   border: 1.5px solid var(--ink);
   border-radius: 9px;
 }
@@ -685,9 +743,13 @@
   justify-content: space-between;
   gap: 0.65rem 1rem;
   padding: 0.7rem 0.9rem;
-  background: #fbfdff;
-  border: 1px solid var(--line-strong);
+  background: #fffdf8;
+  border: 1.5px solid #dec99a;
   border-radius: 10px;
+}
+
+.mx-app .of-history-row:hover {
+  border-color: var(--ink);
 }
 
 .mx-app .of-history-info {
