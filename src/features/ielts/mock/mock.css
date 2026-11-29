@@ -100,6 +100,7 @@
   font-size: 0.8rem;
   font-weight: 800;
   color: var(--ink);
+  text-decoration: none;
   cursor: pointer;
   background: var(--card);
   border: 1.5px solid var(--ink);
@@ -117,6 +118,15 @@
 
 .mx-app .mx-btn.primary:hover {
   background: var(--green-2);
+}
+
+.mx-app .mx-btn.danger {
+  color: #fff;
+  background: var(--rust);
+}
+
+.mx-app .mx-btn.danger:hover {
+  background: #9e3523;
 }
 
 .mx-app .mx-intro ul,

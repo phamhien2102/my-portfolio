@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import type { Answers } from "./marking";
 import { clock, usePersisted } from "./store";
@@ -97,12 +98,15 @@ export function Countdown({ timed, remaining }: { timed: boolean; remaining: num
 export function ExamTools({
   size = true,
   leaveHref = "/ielts",
+  onLeave,
 }: {
   size?: boolean;
   leaveHref?: string;
+  onLeave?: () => void;
 }) {
   const [ui, setUi] = useUi();
   const [full, setFull] = useState(false);
+  const [leaveHost, setLeaveHost] = useState<Element | null>(null);
   useEffect(() => {
     const on = () => setFull(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", on);
@@ -144,14 +148,79 @@ export function ExamTools({
       >
         {full ? "Exit full screen" : "Full screen"}
       </button>
-      <Link
+      <button
+        type="button"
         className="mx-tool"
-        href={leaveHref}
-        title="Leave the test. Your answers are kept, and the clock keeps running."
+        title="Leave and reset this section"
+        data-testid="mx-leave"
+        onClick={(e) => setLeaveHost(e.currentTarget.closest(".mx-app") ?? document.body)}
       >
         Leave
-      </Link>
+      </button>
+      {leaveHost && (
+        <LeaveDialog
+          host={leaveHost}
+          leaveHref={leaveHref}
+          onConfirm={() => {
+            if (document.fullscreenElement) void document.exitFullscreen();
+            onLeave?.();
+            setLeaveHost(null);
+          }}
+          onClose={() => setLeaveHost(null)}
+        />
+      )}
     </span>
+  );
+}
+
+/** Confirmation popup before leaving an active section, since leaving clears progress & timer. */
+function LeaveDialog({
+  host,
+  leaveHref,
+  onConfirm,
+  onClose,
+}: {
+  host: Element;
+  leaveHref: string;
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return createPortal(
+    <div className="mx-overlay" onClick={onClose}>
+      <div
+        className="mx-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Leave and reset this section?"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2>Leave and reset this section?</h2>
+        <p className="mx-note">
+          Leaving now will clear your answers, highlights, flags, and timer for this section so it
+          starts fresh next time.
+        </p>
+        <div className="mx-dialog-actions">
+          <button type="button" className="mx-btn" onClick={onClose}>
+            Keep working
+          </button>
+          <Link
+            className="mx-btn danger"
+            href={leaveHref}
+            data-testid="mx-leave-confirm"
+            onClick={onConfirm}
+          >
+            Leave &amp; reset
+          </Link>
+        </div>
+      </div>
+    </div>,
+    host,
   );
 }
 

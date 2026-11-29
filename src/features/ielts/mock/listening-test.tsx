@@ -195,7 +195,7 @@ export function ListeningTest({ band }: { band: string }) {
       <div className="mx-bar">
         <b>Answer sheet</b>
         <Countdown timed={run.timed} remaining={remaining} />
-        <ExamTools size={false} />
+        <ExamTools size={false} onLeave={() => setRun(() => EMPTY)} />
         <span className="mx-count">{answered} / 40</span>
         <button
           type="button"

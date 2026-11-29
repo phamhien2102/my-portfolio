@@ -171,7 +171,7 @@ export function WritingTest({ test, slot = "" }: { test: WritingData; slot?: str
           ))}
         </div>
         <Countdown timed={run.timed} remaining={remaining} />
-        <ExamTools size={false} />
+        <ExamTools size={false} onLeave={() => setRun(() => EMPTY)} />
         <button
           type="button"
           className="mx-btn primary"

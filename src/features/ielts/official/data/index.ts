@@ -5,6 +5,9 @@ import { cam21Test1Speaking, cam21Test1Writing } from "./cam21-test1-writing-spe
 import { cam21Test2Listening } from "./cam21-test2-listening";
 import { cam21Test2Reading } from "./cam21-test2-reading";
 import { cam21Test2Speaking, cam21Test2Writing } from "./cam21-test2-writing-speaking";
+import { cam21Test3Listening } from "./cam21-test3-listening";
+import { cam21Test3Reading } from "./cam21-test3-reading";
+import { cam21Test3Speaking, cam21Test3Writing } from "./cam21-test3-writing-speaking";
 
 export const cam21Test1: OfficialPaper = {
   slug: "cam21-test1",
@@ -32,19 +35,26 @@ export const cam21Test2: OfficialPaper = {
   speaking: cam21Test2Speaking,
 };
 
-export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [cam21Test1, cam21Test2];
+export const cam21Test3: OfficialPaper = {
+  slug: "cam21-test3",
+  book: "Cambridge IELTS 21 · Academic",
+  testNumber: 3,
+  title: "Cambridge 21 · Test 3",
+  subtitle:
+    "Northern Ferries, street food & invasive species · Saiga antelope, Dar es Salaam BRT & human evolution · Rain-shadow deserts & placements · Money & gardens",
+  listening: cam21Test3Listening,
+  reading: cam21Test3Reading,
+  writing: cam21Test3Writing,
+  speaking: cam21Test3Speaking,
+};
+
+export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [cam21Test1, cam21Test2, cam21Test3];
 
 export const UPCOMING_PAPERS: readonly {
   testNumber: number;
   title: string;
   subtitle: string;
 }[] = [
-  {
-    testNumber: 3,
-    title: "Cambridge 21 · Test 3",
-    subtitle:
-      "Northern Ferries & invasive species · Saiga antelope, Dar es Salaam BRT & human evolution",
-  },
   {
     testNumber: 4,
     title: "Cambridge 21 · Test 4",
