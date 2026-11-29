@@ -41,17 +41,7 @@ function fmtSec(seconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-function AudioPlayerBar({
-  src,
-  parts,
-  initialStartSec = 0,
-  onSelectPart,
-}: {
-  src: string;
-  parts: ListeningData["parts"];
-  initialStartSec?: number;
-  onSelectPart?: (partNum: number) => void;
-}) {
+function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStartSec?: number }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const cuedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -65,15 +55,6 @@ function AudioPlayerBar({
     const clamped = Math.max(0, Math.min(duration || Infinity, to));
     el.currentTime = clamped;
     setTime(clamped);
-  };
-
-  const jumpToPart = (partNum: number, sec: number) => {
-    onSelectPart?.(partNum);
-    const el = audioRef.current;
-    if (!el) return;
-    el.currentTime = sec;
-    setTime(sec);
-    void el.play();
   };
 
   return (
@@ -155,21 +136,6 @@ function AudioPlayerBar({
           </option>
         ))}
       </select>
-
-      <div className="of-audio-jumps">
-        <span>Jump:</span>
-        {parts.map((p) => (
-          <button
-            key={p.part}
-            type="button"
-            className="mx-tool"
-            title={`Seek to Part ${p.part} (${fmtSec(p.audioStartSec)})`}
-            onClick={() => jumpToPart(p.part, p.audioStartSec)}
-          >
-            P{p.part}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
@@ -375,7 +341,6 @@ export function OfficialListeningTest({
           <AudioPlayerBar
             key={`res-${validScope}-${params.startedAt}`}
             src={test.audioSrc}
-            parts={sections}
             initialStartSec={initialSec}
           />
 
@@ -504,7 +469,6 @@ export function OfficialListeningTest({
     typeof run.scope === "number" && test.parts[run.scope] ? run.scope : "full";
   const activeIndices = runScope === "full" ? test.parts.map((_, i) => i) : [runScope];
   const activeTab = runScope === "full" ? (activeIndices.includes(tab) ? tab : 0) : runScope;
-  const activeParts = activeIndices.map((i) => test.parts[i]);
   const activeNums = activeIndices.flatMap((i) => numsByPart[i]);
   const activeCurrent = activeNums.includes(current) ? current : (activeNums[0] ?? 1);
 
@@ -576,12 +540,7 @@ export function OfficialListeningTest({
         <AudioPlayerBar
           key={`run-${runScope}-${run.startedAt}`}
           src={test.audioSrc}
-          parts={activeParts}
           initialStartSec={runScope === "full" ? 0 : test.parts[runScope].audioStartSec}
-          onSelectPart={(partNum) => {
-            const idx = test.parts.findIndex((p) => p.part === partNum);
-            if (idx >= 0 && activeIndices.includes(idx)) setTab(idx);
-          }}
         />
 
         <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
