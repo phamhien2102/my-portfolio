@@ -153,7 +153,12 @@ export function OfficialListeningTest({
     `ielts.official.listening.${slug}`,
     EMPTY_OFFICIAL_RUN,
   );
-  const { items: allHistory, recordAttempt, deleteAttempt } = useOfficialHistory();
+  const {
+    items: allHistory,
+    recordAttempt,
+    deleteAttempt,
+    updateAttemptHighlights,
+  } = useOfficialHistory();
   const [reviewTarget, setReviewTarget] = useHistoryReviewTarget();
   const [ui] = useUi();
   const now = useNow();
@@ -243,6 +248,7 @@ export function OfficialListeningTest({
         raw: m.raw,
         total: m.total,
         band: scope === "full" ? m.band : null,
+        highlights: r.highlights ?? [],
       };
     },
     [slug, title, test],
@@ -287,6 +293,7 @@ export function OfficialListeningTest({
     startedAt: number;
     finishedAt: number;
     historyId?: string;
+    attemptHighlights?: Highlight[];
   }) => {
     const validScope: PracticeScope =
       typeof params.scope === "number" && test.parts[params.scope] ? params.scope : "full";
@@ -299,6 +306,10 @@ export function OfficialListeningTest({
         : `Listening result · Part ${test.parts[validScope].part}`;
     const initialSec = validScope === "full" ? 0 : test.parts[validScope].audioStartSec;
     const pct = marked.total > 0 ? Math.round((marked.raw / marked.total) * 100) : 0;
+    const activeHighlights = params.historyId ? (params.attemptHighlights ?? []) : highlights;
+    const onChangeHighlights = params.historyId
+      ? (next: Highlight[]) => updateAttemptHighlights(params.historyId!, next)
+      : setHighlights;
 
     const closeReview = () => {
       setReviewTarget(() => ({ attemptId: null }));
@@ -308,8 +319,8 @@ export function OfficialListeningTest({
     return (
       <MarkableScope
         chapterId={`${title} · Listening`}
-        highlights={highlights}
-        onChange={setHighlights}
+        highlights={activeHighlights}
+        onChange={onChangeHighlights}
       >
         <section className="mx-card" data-testid="mx-result">
           <div className="of-result-head">
@@ -428,6 +439,7 @@ export function OfficialListeningTest({
       startedAt: viewingItem.startedAt,
       finishedAt: viewingItem.finishedAt,
       historyId: viewingItem.id,
+      attemptHighlights: viewingItem.highlights,
     });
   }
 

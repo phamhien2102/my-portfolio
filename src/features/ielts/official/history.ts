@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 
+import type { Highlight } from "../mock/run";
 import { clock, usePersisted } from "../mock/store";
 import type { Answers } from "./marking";
 import type { OfficialSkill } from "./types";
@@ -18,6 +19,7 @@ interface BaseHistoryItem {
   timed: boolean;
   startedAt: number;
   finishedAt: number;
+  highlights?: Highlight[];
 }
 
 export interface ScoredHistoryItem extends BaseHistoryItem {
@@ -142,7 +144,14 @@ export function useOfficialHistory() {
     [setItems],
   );
 
-  return { items, recordAttempt, deleteAttempt };
+  const updateAttemptHighlights = useCallback(
+    (id: string, highlights: Highlight[]) => {
+      setItems((prev) => prev.map((x) => (x.id === id ? { ...x, highlights } : x)));
+    },
+    [setItems],
+  );
+
+  return { items, recordAttempt, deleteAttempt, updateAttemptHighlights };
 }
 
 /** Shared pointer so clicking "View result" in any History list jumps straight to that attempt's review. */

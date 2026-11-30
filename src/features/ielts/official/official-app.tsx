@@ -271,7 +271,6 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
 
   return (
     <>
-      <LaptopOnlyNotice fontClassName={fontClassName} />
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
         <header className="topbar">
           <div className="topbar-left">
@@ -415,6 +414,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
           <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
         )}
       </div>
+      <LaptopOnlyNotice fontClassName={fontClassName} />
     </>
   );
 }
@@ -450,7 +450,6 @@ export function OfficialExamApp({
 
   return (
     <>
-      <LaptopOnlyNotice fontClassName={fontClassName} />
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
         <header className="topbar">
           <div className="topbar-left">
@@ -529,6 +528,7 @@ export function OfficialExamApp({
           <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
         )}
       </div>
+      <LaptopOnlyNotice fontClassName={fontClassName} />
     </>
   );
 }
