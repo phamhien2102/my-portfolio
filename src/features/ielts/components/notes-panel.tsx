@@ -12,12 +12,14 @@ interface Props {
   /** Chapter ids in reading order, so the notes follow the course rather than the order they were made. */
   order: readonly string[];
   /** Close the panel and bring the reader to the passage the note is on. */
-  onOpen: (note: Note) => void;
+  onOpen?: (note: Note) => void;
+  /** Optional predicate to hide the "Open" action for notes that come from exam screens rather than chapters. */
+  canOpen?: (note: Note) => boolean;
   onClose: () => void;
 }
 
 /** Every note, grouped by chapter: read it, jump to its passage, edit its text, or delete it. */
-export function NotesPanel({ labels, order, onOpen, onClose }: Props) {
+export function NotesPanel({ labels, order, onOpen, canOpen, onClose }: Props) {
   const { items, update } = useNotes();
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -129,9 +131,11 @@ export function NotesPanel({ labels, order, onOpen, onClose }: Props) {
                           <p>{note.text}</p>
                           <small className="nt-meta">{noteDates(note)}</small>
                           <div className="nt-actions">
-                            <button type="button" onClick={() => onOpen(note)}>
-                              Open
-                            </button>
+                            {onOpen && (canOpen ? canOpen(note) : true) && (
+                              <button type="button" onClick={() => onOpen(note)}>
+                                Open
+                              </button>
+                            )}
                             <button type="button" onClick={() => startEdit(note)}>
                               Edit
                             </button>

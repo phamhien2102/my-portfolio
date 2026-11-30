@@ -1,9 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { FlashcardsPanel } from "../components/flashcards-panel";
+import { NotesPanel } from "../components/notes-panel";
+import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { OFFICIAL_NOTE_LABELS, OFFICIAL_NOTE_ORDER, canOpenNote } from "../official/official-notes";
 import type { Answers } from "./marking";
 import { clock, usePersisted } from "./store";
 
@@ -104,16 +109,50 @@ export function ExamTools({
   leaveHref?: string;
   onLeave?: () => void;
 }) {
+  const router = useRouter();
   const [ui, setUi] = useUi();
   const [full, setFull] = useState(false);
   const [leaveHost, setLeaveHost] = useState<Element | null>(null);
+  const [notesHost, setNotesHost] = useState<Element | null>(null);
+  const [cardsHost, setCardsHost] = useState<Element | null>(null);
+  const noteCount = useNotes().items.length;
+  const cardCount = useFlashcards().items.length;
+
   useEffect(() => {
     const on = () => setFull(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", on);
     return () => document.removeEventListener("fullscreenchange", on);
   }, []);
+
+  const openNoteInExam = (note: Note) => {
+    setNotesHost(null);
+    router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+  };
+
   return (
     <span className="mx-tools">
+      <button
+        type="button"
+        className="mx-tool"
+        aria-label={noteCount > 0 ? `Notes (${noteCount})` : "Notes"}
+        data-testid="mx-notes"
+        onClick={(e) =>
+          setNotesHost(e.currentTarget.closest(".ielts-app:not(.of-laptop-only)") ?? document.body)
+        }
+      >
+        Notes{noteCount > 0 ? ` · ${noteCount}` : ""}
+      </button>
+      <button
+        type="button"
+        className="mx-tool"
+        aria-label={cardCount > 0 ? `Flashcards (${cardCount})` : "Flashcards"}
+        data-testid="mx-cards"
+        onClick={(e) =>
+          setCardsHost(e.currentTarget.closest(".ielts-app:not(.of-laptop-only)") ?? document.body)
+        }
+      >
+        Cards{cardCount > 0 ? ` · ${cardCount}` : ""}
+      </button>
       {size && (
         <>
           <button
@@ -157,6 +196,18 @@ export function ExamTools({
       >
         Leave
       </button>
+      {notesHost &&
+        createPortal(
+          <NotesPanel
+            labels={OFFICIAL_NOTE_LABELS}
+            order={OFFICIAL_NOTE_ORDER}
+            onOpen={openNoteInExam}
+            canOpen={canOpenNote}
+            onClose={() => setNotesHost(null)}
+          />,
+          notesHost,
+        )}
+      {cardsHost && createPortal(<FlashcardsPanel onClose={() => setCardsHost(null)} />, cardsHost)}
       {leaveHost && (
         <LeaveDialog
           host={leaveHost}

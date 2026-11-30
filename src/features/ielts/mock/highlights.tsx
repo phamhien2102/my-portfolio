@@ -24,6 +24,8 @@ import {
   newId,
   noteDates,
   useFlashcards,
+  useNotes,
+  withText,
   type HighlightColor,
 } from "../lib/study-store";
 import type { Highlight } from "./run";
@@ -108,6 +110,7 @@ function carveColorRange(items: Highlight[], seg: Segment): Highlight[] {
 }
 
 const MarkableCtx = createContext<Map<string, Highlight[]> | null>(null);
+const backfilledInlineNoteIds = new Set<string>();
 
 /**
  * Renders a markable text string inside a `MarkableScope`. Highlights use the same `.user-hl`
@@ -207,9 +210,80 @@ export function MarkableScope({
   const rootRef = useRef<HTMLDivElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const flashcards = useFlashcards();
+  const notes = useNotes();
   const [pending, setPending] = useState<Pending | null>(null);
   const [cardDialog, setCardDialog] = useState<{ word: string } | null>(null);
   const [noteDialog, setNoteDialog] = useState<NoteTarget | null>(null);
+
+  const highlightsRef = useRef(highlights);
+  const onChangeRef = useRef(onChange);
+  useLayoutEffect(() => {
+    highlightsRef.current = highlights;
+    onChangeRef.current = onChange;
+  });
+
+  // Keep inline `.user-note` highlights and the global `useNotes()` drawer in sync:
+  // 1) Backfill any pre-existing inline notes on mount so older notes appear in the Notes panel.
+  // 2) Propagate edits or deletions made inside `<NotesPanel />` back to inline highlights.
+  const prevNotesMapRef = useRef<Map<string, string> | null>(null);
+  useEffect(() => {
+    const curMap = new Map(notes.items.map((n) => [n.id, n.text]));
+    const prevMap = prevNotesMapRef.current;
+
+    if (prevMap === null) {
+      prevNotesMapRef.current = curMap;
+      const missing = highlightsRef.current.filter(
+        (h) => Boolean(h.note?.trim()) && !curMap.has(h.id) && !backfilledInlineNoteIds.has(h.id),
+      );
+      if (missing.length > 0) {
+        for (const h of missing) backfilledInlineNoteIds.add(h.id);
+        notes.update((all) => {
+          const existingIds = new Set(all.map((n) => n.id));
+          const toAdd = missing
+            .filter((h) => !existingIds.has(h.id))
+            .map((h) => ({
+              id: h.id,
+              chapterId,
+              start: h.start,
+              end: h.end,
+              quote: h.quote ?? "Selected text",
+              text: h.note!,
+              createdAt: h.createdAt ?? Date.now(),
+              ...(h.updatedAt !== undefined ? { updatedAt: h.updatedAt } : {}),
+            }));
+          return toAdd.length > 0 ? [...all, ...toAdd] : all;
+        });
+      }
+      return;
+    }
+
+    prevNotesMapRef.current = curMap;
+    const deletedIds = new Set<string>();
+    const editedMap = new Map<string, string>();
+    for (const [id, oldText] of prevMap) {
+      const nextText = curMap.get(id);
+      if (nextText === undefined) deletedIds.add(id);
+      else if (nextText !== oldText) editedMap.set(id, nextText);
+    }
+    if (deletedIds.size === 0 && editedMap.size === 0) return;
+
+    const current = highlightsRef.current;
+    const touchesCurrent = current.some((h) => deletedIds.has(h.id) || editedMap.has(h.id));
+    if (!touchesCurrent) return;
+
+    onChangeRef.current(
+      current.flatMap((h) => {
+        if (deletedIds.has(h.id)) {
+          return colorOf(h) === "none" ? [] : [{ ...h, note: "" }];
+        }
+        const nextText = editedMap.get(h.id);
+        if (nextText !== undefined && h.note !== nextText) {
+          return [{ ...h, note: nextText, updatedAt: Date.now() }];
+        }
+        return [h];
+      }),
+    );
+  }, [chapterId, notes]);
 
   const byScope = useMemo(() => {
     const m = new Map<string, Highlight[]>();
@@ -433,10 +507,13 @@ export function MarkableScope({
     if (noteDialog.kind === "new") {
       const seg = noteDialog.segments[0];
       if (seg) {
+        const id = newId();
+        const now = Date.now();
+        prevNotesMapRef.current?.set(id, text);
         onChange([
           ...highlights,
           {
-            id: newId(),
+            id,
             passage: 0,
             para: 0,
             scope: seg.scope,
@@ -445,11 +522,25 @@ export function MarkableScope({
             color: "none",
             quote: noteDialog.quote,
             note: text,
-            createdAt: Date.now(),
+            createdAt: now,
+          },
+        ]);
+        notes.update((all) => [
+          ...all,
+          {
+            id,
+            chapterId,
+            start: seg.start,
+            end: seg.end,
+            quote: noteDialog.quote,
+            text,
+            createdAt: now,
           },
         ]);
       }
     } else {
+      const target = highlights.find((h) => h.id === noteDialog.id);
+      prevNotesMapRef.current?.set(noteDialog.id, text);
       onChange(
         highlights.map((h) =>
           h.id === noteDialog.id
@@ -459,6 +550,25 @@ export function MarkableScope({
             : h,
         ),
       );
+      notes.update((all) => {
+        const exists = all.some((n) => n.id === noteDialog.id);
+        if (exists) {
+          return all.map((n) => (n.id === noteDialog.id ? withText(n, text) : n));
+        }
+        return [
+          ...all,
+          {
+            id: noteDialog.id,
+            chapterId,
+            start: target?.start ?? 0,
+            end: target?.end ?? 0,
+            quote: target?.quote ?? "Selected text",
+            text,
+            createdAt: target?.createdAt ?? Date.now(),
+            updatedAt: Date.now(),
+          },
+        ];
+      });
     }
     window.getSelection()?.removeAllRanges();
     setNoteDialog(null);
@@ -467,12 +577,14 @@ export function MarkableScope({
   const deleteNote = () => {
     if (noteDialog?.kind !== "edit") return;
     const id = noteDialog.id;
+    prevNotesMapRef.current?.delete(id);
     onChange(
       highlights.flatMap((h) => {
         if (h.id !== id) return [h];
         return colorOf(h) === "none" ? [] : [{ ...h, note: "" }];
       }),
     );
+    notes.update((all) => all.filter((n) => n.id !== id));
     setNoteDialog(null);
   };
 

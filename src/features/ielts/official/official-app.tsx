@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { cn } from "@/lib/cn";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
-import { useFlashcards } from "../lib/study-store";
+import { NotesPanel } from "../components/notes-panel";
+import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { usePersisted } from "../mock/store";
 import { OFFICIAL_PAPERS, UPCOMING_PAPERS } from "./data";
 import {
@@ -23,6 +25,12 @@ import {
 } from "./history";
 import { HistorySearchBox, OfficialHistoryModal } from "./history-ui";
 import { OfficialListeningTest } from "./official-listening";
+import {
+  OFFICIAL_NOTE_LABELS,
+  OFFICIAL_NOTE_ORDER,
+  canOpenNote,
+  useSyncOfficialNotes,
+} from "./official-notes";
 import { OfficialReadingTest } from "./official-reading";
 import { EMPTY_SPEAKING_STATE, OfficialSpeakingTest, speakingStateKey } from "./official-speaking";
 import { OfficialWritingTest } from "./official-writing";
@@ -57,15 +65,34 @@ function DoneCheckIcon() {
   );
 }
 
+function OfficialNotesIcon() {
+  return (
+    <svg className="notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function TopbarActions({
+  onOpenNotes,
   onOpenCards,
   onOpenHistory,
 }: {
+  onOpenNotes: () => void;
   onOpenCards: () => void;
   onOpenHistory: (host: Element) => void;
 }) {
+  const notes = useNotes();
   const flashcards = useFlashcards();
   const { items } = useOfficialHistory();
+  const noteCount = notes.items.length;
   const cardCount = flashcards.items.length;
   const historyCount = items.length;
   return (
@@ -77,6 +104,17 @@ function TopbarActions({
         onClick={(e) => onOpenHistory(e.currentTarget.closest(".mx-app") ?? document.body)}
       >
         History{historyCount > 0 && <span>{historyCount}</span>}
+      </button>
+      <button
+        type="button"
+        className="cards-btn notes-btn"
+        aria-label={noteCount > 0 ? `Notes, ${noteCount}` : "Notes"}
+        data-testid="of-topbar-notes"
+        onClick={onOpenNotes}
+      >
+        <OfficialNotesIcon />
+        <b className="btn-label">Notes</b>
+        {noteCount > 0 && <span>{noteCount}</span>}
       </button>
       <button type="button" className="cards-btn" onClick={onOpenCards}>
         Flashcards{cardCount > 0 && <span>{cardCount}</span>}
@@ -229,12 +267,23 @@ function LaptopOnlyNotice({ fontClassName }: { fontClassName: string }) {
 
 /** Unlisted index of full IELTS Academic practice papers (/ielts/official). */
 export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
+  const router = useRouter();
+  const [notesOpen, setNotesOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [historyHost, setHistoryHost] = useState<Element | null>(null);
   const [historyQuery, setHistoryQuery] = useState("");
   const { items, deleteAttempt } = useOfficialHistory();
   const [, setSkill] = usePersisted("ielts.official.skill", START);
   const [, setReviewTarget] = useHistoryReviewTarget();
+  useSyncOfficialNotes();
+
+  const openNoteFromHub = useCallback(
+    (note: Note) => {
+      setNotesOpen(false);
+      router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+    },
+    [router],
+  );
 
   useEffect(() => {
     setReviewTarget(() => ({ attemptId: null }));
@@ -281,6 +330,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
             </Link>
           </div>
           <TopbarActions
+            onOpenNotes={() => setNotesOpen(true)}
             onOpenCards={() => setCardsOpen(true)}
             onOpenHistory={(host) => setHistoryHost(host)}
           />
@@ -409,6 +459,15 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
           </section>
         </main>
 
+        {notesOpen && (
+          <NotesPanel
+            labels={OFFICIAL_NOTE_LABELS}
+            order={OFFICIAL_NOTE_ORDER}
+            onOpen={openNoteFromHub}
+            canOpen={canOpenNote}
+            onClose={() => setNotesOpen(false)}
+          />
+        )}
         {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
         {historyHost && (
           <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />
@@ -427,6 +486,7 @@ export function OfficialExamApp({
   paper: OfficialPaper;
   fontClassName: string;
 }) {
+  const router = useRouter();
   const [{ skill }, setPick] = usePersisted("ielts.official.skill", START);
   const { items } = useOfficialHistory();
   const [speakingState] = usePersisted(speakingStateKey(paper.slug), EMPTY_SPEAKING_STATE);
@@ -435,8 +495,18 @@ export function OfficialExamApp({
     setPick(() => ({ skill: s }));
     setReviewTarget(() => ({ attemptId: null }));
   };
+  const [notesOpen, setNotesOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [historyHost, setHistoryHost] = useState<Element | null>(null);
+  useSyncOfficialNotes();
+
+  const openNoteFromExam = useCallback(
+    (note: Note) => {
+      setNotesOpen(false);
+      router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+    },
+    [router],
+  );
 
   const doneSkills = useMemo(() => {
     const paperItems = items.filter((x) => resolvePaperSlug(x.paperSlug) === paper.slug);
@@ -464,6 +534,7 @@ export function OfficialExamApp({
             </Link>
           </div>
           <TopbarActions
+            onOpenNotes={() => setNotesOpen(true)}
             onOpenCards={() => setCardsOpen(true)}
             onOpenHistory={(host) => setHistoryHost(host)}
           />
@@ -519,10 +590,24 @@ export function OfficialExamApp({
             />
           )}
           {skill === "speaking" && (
-            <OfficialSpeakingTest key={paper.slug} slug={paper.slug} test={paper.speaking} />
+            <OfficialSpeakingTest
+              key={paper.slug}
+              slug={paper.slug}
+              title={paper.title}
+              test={paper.speaking}
+            />
           )}
         </main>
 
+        {notesOpen && (
+          <NotesPanel
+            labels={OFFICIAL_NOTE_LABELS}
+            order={OFFICIAL_NOTE_ORDER}
+            onOpen={openNoteFromExam}
+            canOpen={canOpenNote}
+            onClose={() => setNotesOpen(false)}
+          />
+        )}
         {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
         {historyHost && (
           <OfficialHistoryModal host={historyHost} onClose={() => setHistoryHost(null)} />

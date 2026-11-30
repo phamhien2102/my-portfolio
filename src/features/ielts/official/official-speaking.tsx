@@ -103,7 +103,15 @@ function Recorder({ name }: { name: string }) {
   );
 }
 
-export function OfficialSpeakingTest({ slug, test }: { slug: string; test: SpeakingData }) {
+export function OfficialSpeakingTest({
+  slug,
+  title,
+  test,
+}: {
+  slug: string;
+  title?: string;
+  test: SpeakingData;
+}) {
   const [highlights, setHighlights] = usePersisted<Highlight[]>(
     `ielts.official.speaking.${slug}.hl`,
     EMPTY_HL,
@@ -116,7 +124,7 @@ export function OfficialSpeakingTest({ slug, test }: { slug: string; test: Speak
 
   return (
     <MarkableScope
-      chapterId={`Speaking · ${slug}`}
+      chapterId={title ? `${title} · Speaking` : `Speaking · ${slug}`}
       highlights={highlights}
       onChange={(next) => setHighlights(() => next)}
     >
