@@ -479,10 +479,14 @@ export function MarkableScope({
   const editedNote =
     noteDialog?.kind === "edit" ? highlights.find((h) => h.id === noteDialog.id) : undefined;
 
-  const portalHost =
-    typeof document !== "undefined"
-      ? (document.querySelector<HTMLElement>(".ielts-app") ?? document.body)
-      : null;
+  const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setPortalHost(
+      rootRef.current?.closest<HTMLElement>(".ielts-app") ??
+        document.querySelector<HTMLElement>(".ielts-app:not(.of-laptop-only)") ??
+        document.body,
+    );
+  }, []);
 
   return (
     <MarkableCtx.Provider value={byScope}>

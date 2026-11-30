@@ -54,7 +54,12 @@ export function OfficialReadingTest({
     `ielts.official.reading.${slug}`,
     EMPTY_OFFICIAL_RUN,
   );
-  const { items: allHistory, recordAttempt, deleteAttempt } = useOfficialHistory();
+  const {
+    items: allHistory,
+    recordAttempt,
+    deleteAttempt,
+    updateAttemptHighlights,
+  } = useOfficialHistory();
   const [reviewTarget, setReviewTarget] = useHistoryReviewTarget();
   const [ui, setUi] = useUi();
   const now = useNow();
@@ -144,6 +149,7 @@ export function OfficialReadingTest({
         raw: m.raw,
         total: m.total,
         band: scope === "full" ? m.band : null,
+        highlights: r.highlights ?? [],
       };
     },
     [slug, title, test],
@@ -188,6 +194,7 @@ export function OfficialReadingTest({
     startedAt: number;
     finishedAt: number;
     historyId?: string;
+    attemptHighlights?: Highlight[];
   }) => {
     const validScope: PracticeScope =
       typeof params.scope === "number" && test.passages[params.scope] ? params.scope : "full";
@@ -199,6 +206,10 @@ export function OfficialReadingTest({
         ? "Reading result · Full test"
         : `Reading result · Passage ${validScope + 1}`;
     const pct = marked.total > 0 ? Math.round((marked.raw / marked.total) * 100) : 0;
+    const activeHighlights = params.historyId ? (params.attemptHighlights ?? []) : highlights;
+    const onChangeHighlights = params.historyId
+      ? (next: Highlight[]) => updateAttemptHighlights(params.historyId!, next)
+      : setHighlights;
 
     const closeReview = () => {
       setReviewTarget(() => ({ attemptId: null }));
@@ -208,8 +219,8 @@ export function OfficialReadingTest({
     return (
       <MarkableScope
         chapterId={`${title} · Reading`}
-        highlights={highlights}
-        onChange={setHighlights}
+        highlights={activeHighlights}
+        onChange={onChangeHighlights}
       >
         <section className="mx-card" data-testid="mx-result">
           <div className="of-result-head">
@@ -305,6 +316,7 @@ export function OfficialReadingTest({
       startedAt: viewingItem.startedAt,
       finishedAt: viewingItem.finishedAt,
       historyId: viewingItem.id,
+      attemptHighlights: viewingItem.highlights,
     });
   }
 
