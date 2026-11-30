@@ -126,6 +126,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       { label: "Academic Practice 1 · Test 3", href: "/ielts/official/test-3" },
       { label: "Academic Practice 1 · Test 4", href: "/ielts/official/test-4" },
       { label: "Academic Practice 2 · Test 1", href: "/ielts/official/ap2-test-1" },
+      { label: "Academic Practice 2 · Test 2", href: "/ielts/official/ap2-test-2" },
     ],
   },
   {

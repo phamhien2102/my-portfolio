@@ -14,6 +14,9 @@ import { test4Speaking, test4Writing } from "./test4-writing-speaking";
 import { ap2Test1Listening } from "./ap2-test1-listening";
 import { ap2Test1Reading } from "./ap2-test1-reading";
 import { ap2Test1Speaking, ap2Test1Writing } from "./ap2-test1-writing-speaking";
+import { ap2Test2Listening } from "./ap2-test2-listening";
+import { ap2Test2Reading } from "./ap2-test2-reading";
+import { ap2Test2Speaking, ap2Test2Writing } from "./ap2-test2-writing-speaking";
 
 export const practiceTest1: OfficialPaper = {
   slug: "test-1",
@@ -75,12 +78,25 @@ export const ap2PracticeTest1: OfficialPaper = {
   speaking: ap2Test1Speaking,
 };
 
+export const ap2PracticeTest2: OfficialPaper = {
+  slug: "ap2-test-2",
+  book: "Academic Practice 2",
+  testNumber: 2,
+  title: "Academic Practice 2 · Test 2",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap2Test2Listening,
+  reading: ap2Test2Reading,
+  writing: ap2Test2Writing,
+  speaking: ap2Test2Speaking,
+};
+
 export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
   practiceTest1,
   practiceTest2,
   practiceTest3,
   practiceTest4,
   ap2PracticeTest1,
+  ap2PracticeTest2,
 ];
 
 export const UPCOMING_PAPERS: readonly {
