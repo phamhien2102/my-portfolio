@@ -16,6 +16,7 @@ import type { OutlineChapter, OutlinePart } from "../lib/outline";
 import { useSideCollapsed } from "../lib/layout-store";
 import { useProgress } from "../lib/progress";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { OFFICIAL_NOTE_LABELS, canOpenNote } from "../official/official-notes";
 import { FlashcardsPanel } from "./flashcards-panel";
 import { NotesPanel } from "./notes-panel";
 import { AnswersPopover } from "./answers-popover";
@@ -92,7 +93,10 @@ export function IeltsApp({ title, outline, fontClassName, children }: Props) {
   const [notesOpen, setNotesOpen] = useState(false);
   const cardCount = useFlashcards().items.length;
   const noteCount = useNotes().items.length;
-  const chapterLabels = useMemo(() => Object.fromEntries(flat.map((c) => [c.id, c.label])), [flat]);
+  const chapterLabels = useMemo(
+    () => ({ ...OFFICIAL_NOTE_LABELS, ...Object.fromEntries(flat.map((c) => [c.id, c.label])) }),
+    [flat],
+  );
   const chapterOrder = useMemo(() => flat.map((c) => c.id), [flat]);
   const progress = useProgress();
 
@@ -341,6 +345,7 @@ export function IeltsApp({ title, outline, fontClassName, children }: Props) {
           labels={chapterLabels}
           order={chapterOrder}
           onOpen={openNote}
+          canOpen={canOpenNote}
           onClose={() => setNotesOpen(false)}
         />
       )}

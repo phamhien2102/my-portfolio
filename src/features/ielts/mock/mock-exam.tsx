@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+import { FlashcardsPanel } from "../components/flashcards-panel";
+import { NotesPanel } from "../components/notes-panel";
+import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { OFFICIAL_NOTE_LABELS, OFFICIAL_NOTE_ORDER, canOpenNote } from "../official/official-notes";
 import { READING, SPEAKING, WRITING } from "./data";
 import { ListeningTest } from "./listening-test";
 import { OfficialTests } from "./official-tests";
@@ -25,10 +31,20 @@ const SKILLS: { id: Skill; label: string; time: string }[] = [
 
 /** The mock exam page: pick the band, pick the test, take it. */
 export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName: string }) {
+  const router = useRouter();
   // Remembered, so a reload while writing comes back to the Writing test.
   const [{ skill }, setPick] = usePersisted("ielts.mock.skill", START);
   const setSkill = (s: Skill) => setPick(() => ({ skill: s }));
   const current = BANDS.find((b) => b.id === band) ?? BANDS[0];
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [cardsOpen, setCardsOpen] = useState(false);
+  const noteCount = useNotes().items.length;
+  const cardCount = useFlashcards().items.length;
+
+  const openNote = (note: Note) => {
+    setNotesOpen(false);
+    router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+  };
 
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
@@ -41,6 +57,18 @@ export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName
           </Link>
         </div>
         <div className="topbar-right">
+          <button
+            type="button"
+            className="cards-btn notes-btn"
+            aria-label={noteCount > 0 ? `Notes, ${noteCount}` : "Notes"}
+            onClick={() => setNotesOpen(true)}
+          >
+            <b className="btn-label">Notes</b>
+            {noteCount > 0 && <span>{noteCount}</span>}
+          </button>
+          <button type="button" className="cards-btn" onClick={() => setCardsOpen(true)}>
+            Flashcards{cardCount > 0 && <span>{cardCount}</span>}
+          </button>
           <Link className="cards-btn" href="/ielts#p-mock-exam-1-band-56-overview">
             Mock exam guide
           </Link>
@@ -102,6 +130,17 @@ export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName
           title={`Real ${SKILLS.find((x) => x.id === skill)?.label} tests`}
         />
       </main>
+
+      {notesOpen && (
+        <NotesPanel
+          labels={OFFICIAL_NOTE_LABELS}
+          order={OFFICIAL_NOTE_ORDER}
+          onOpen={openNote}
+          canOpen={canOpenNote}
+          onClose={() => setNotesOpen(false)}
+        />
+      )}
+      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
     </div>
   );
 }
