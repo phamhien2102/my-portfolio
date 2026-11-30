@@ -256,6 +256,19 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
     return map;
   }, [items]);
 
+  const papersByBook = useMemo(() => {
+    const groups: { book: string; papers: OfficialPaper[] }[] = [];
+    for (const paper of OFFICIAL_PAPERS) {
+      const existing = groups.find((g) => g.book === paper.book);
+      if (existing) {
+        existing.papers.push(paper);
+      } else {
+        groups.push({ book: paper.book, papers: [paper] });
+      }
+    }
+    return groups;
+  }, []);
+
   return (
     <>
       <LaptopOnlyNotice fontClassName={fontClassName} />
@@ -284,28 +297,42 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
             result history.
           </p>
 
-          <div className="of-hub-grid">
-            {OFFICIAL_PAPERS.map((paper) => (
-              <PaperStatusCard
-                key={paper.slug}
-                paper={paper}
-                paperHistory={historyByPaper.get(paper.slug) ?? []}
-              />
-            ))}
-            {UPCOMING_PAPERS.map((u) => (
-              <article key={u.testNumber} className="of-paper-card is-upcoming">
-                <div>
-                  <div className="of-paper-top">
-                    <span className="mx-eyebrow">Academic Practice 1</span>
-                    <span className="of-badge muted">Queued</span>
+          {papersByBook.map((group) => (
+            <section key={group.book} className="of-book-section">
+              <div className="of-book-head">
+                <h2>{group.book}</h2>
+                <span className="of-count-pill">
+                  {group.papers.length} {group.papers.length === 1 ? "test" : "tests"}
+                </span>
+              </div>
+              <div className="of-hub-grid">
+                {group.papers.map((paper) => (
+                  <PaperStatusCard
+                    key={paper.slug}
+                    paper={paper}
+                    paperHistory={historyByPaper.get(paper.slug) ?? []}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+          {UPCOMING_PAPERS.length > 0 && (
+            <div className="of-hub-grid">
+              {UPCOMING_PAPERS.map((u) => (
+                <article key={u.testNumber} className="of-paper-card is-upcoming">
+                  <div>
+                    <div className="of-paper-top">
+                      <span className="mx-eyebrow">Academic Practice</span>
+                      <span className="of-badge muted">Queued</span>
+                    </div>
+                    <h2>{u.title}</h2>
+                    <p className="of-paper-sub">{u.subtitle}</p>
                   </div>
-                  <h2>{u.title}</h2>
-                  <p className="of-paper-sub">{u.subtitle}</p>
-                </div>
-                <p className="mx-note">Ready to add next practice paper.</p>
-              </article>
-            ))}
-          </div>
+                  <p className="mx-note">Ready to add next practice paper.</p>
+                </article>
+              ))}
+            </div>
+          )}
 
           <section className="mx-card of-history-card" data-testid="of-hub-history">
             <div className="of-history-head">
