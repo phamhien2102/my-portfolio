@@ -53,7 +53,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     path: "/products",
     title: "Products",
     blurb:
-      "The entry point of the four pages that are live: IELTS, Design System, Algo Lab, Custom Resume.",
+      "The entry point of the pages that are live: Design System, Algo Lab, Custom Resume.",
     group: "Learning",
     access: "Direct URL only",
     noindex: false,
@@ -110,7 +110,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       "Entry hall into Practice Lab, Official Academic papers, and the four-week Study course.",
     group: "Learning",
     access: "Direct URL only",
-    noindex: false,
+    noindex: true,
     alsoOpen: [
       { label: "Practice Lab", href: "/ielts-hub/practice" },
       { label: "Official Tests", href: "/ielts-hub/official" },
@@ -124,7 +124,12 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       "A four-week IELTS course as a reader: a course tree, one chapter at a time, audio, and a mock exam.",
     group: "Learning",
     access: "Hub card on /ielts-hub or direct URL",
-    noindex: false,
+    noindex: true,
+    alsoOpen: [
+      { label: "Mock · Band 5–6", href: "/ielts-hub/mock/56" },
+      { label: "Mock · Band 6–7", href: "/ielts-hub/mock/67" },
+      { label: "Mock · Band 7–8", href: "/ielts-hub/mock/78" },
+    ],
   },
   {
     path: "/ielts-hub/official",
