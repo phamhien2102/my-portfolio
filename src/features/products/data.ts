@@ -1,7 +1,7 @@
 /**
  * The products that are going live, in the order they are shown. Plain copy, not JSX; a card is
  * one entry. The counts are written by hand (a feature may not import another feature's data),
- * so update them when a course grows.
+ * so update them when a course grows. `/ielts-hub` is deliberately unlisted — not a product card.
  */
 
 export interface Product {
@@ -19,21 +19,6 @@ export interface Product {
 }
 
 export const PRODUCTS: readonly Product[] = [
-  {
-    path: "/ielts-hub",
-    name: "IELTS",
-    tagline: "Practice, Official papers, and Study.",
-    blurb:
-      "Three rooms in one place: shadowing & dictation drills, full Academic practice papers, and a four-week Band 6–8 course with notes and flashcards.",
-    facts: ["Practice Lab", "Official papers", "Study course"],
-    highlights: [
-      "Drill Listening with cloze, sentence dictation, and mic recording",
-      "Sit full Academic papers on a laptop, with history saved here",
-      "Work the four-week course chapter by chapter",
-    ],
-    tone: "teal",
-    cta: "Open IELTS",
-  },
   {
     path: "/design-system",
     name: "Design System",

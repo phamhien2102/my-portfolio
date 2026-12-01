@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Mock Exam · Study Course",
   description:
     "Take a full IELTS Academic mock test: timed Reading and Writing with marking, a Listening answer sheet, and Speaking practice.",
+  robots: { index: false, follow: false },
 };
 
 export default async function MockExamPage({ params }: Props) {
