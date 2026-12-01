@@ -460,7 +460,7 @@ export function OfficialWritingTest({
             ))}
           </div>
           <Countdown timed={run.timed} remaining={remaining} />
-          <ExamTools size={false} leaveHref="/ielts/official" onLeave={() => setRun(() => EMPTY)} />
+          <ExamTools size={false} leaveHref="/ielts-hub/official" onLeave={() => setRun(() => EMPTY)} />
           <button
             type="button"
             className="mx-btn primary"

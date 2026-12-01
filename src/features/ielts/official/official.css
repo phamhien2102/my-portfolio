@@ -1,4 +1,4 @@
-/* Full IELTS Academic practice papers (/ielts/official). Builds on ../ielts.css and ../mock/mock.css. */
+/* Full IELTS Academic practice papers (/ielts-hub/official). Builds on ../ielts.css and ../mock/mock.css. */
 
 /* ---- Sketchnote Graph-Paper Theme (outside active timed/untimed .mx-run) ---------- */
 
@@ -208,7 +208,7 @@
   border-radius: 999px;
 }
 
-/* ---- Sketchnote Hero Infographic (/ielts/official) -------------------------------- */
+/* ---- Sketchnote Hero Infographic (/ielts-hub/official) -------------------------------- */
 
 .mx-app .of-hub-main {
   max-width: 82rem;
@@ -540,7 +540,7 @@
   background: #e9d5ff;
 }
 
-/* ---- Book Shelves & 4-Column Pastel Test Cards (/ielts/official) ------------------ */
+/* ---- Book Shelves & 4-Column Pastel Test Cards (/ielts-hub/official) ------------------ */
 
 .mx-app .of-book-section {
   margin: 1.35rem 0 2.1rem;
@@ -804,7 +804,7 @@
   pointer-events: none;
 }
 
-/* ---- Single Exam Screen Header & Pastel Skill Tabs (/ielts/official/[slug]) ------- */
+/* ---- Single Exam Screen Header & Pastel Skill Tabs (/ielts-hub/official/[slug]) ------- */
 
 .mx-app:has(.mx-run) .of-exam-banner,
 .mx-app:has(.mx-run) .of-skill-tabs {

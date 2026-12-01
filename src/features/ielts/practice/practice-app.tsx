@@ -22,7 +22,6 @@ import { MarkableScope, MarkableText } from "../mock/highlights";
 import type { Highlight } from "../mock/run";
 import {
   BookVolumeIcon,
-  CourseBookIcon,
   FlashcardsStackIcon,
   LearnerDeskIllustration,
   ListeningSkillIcon,
@@ -258,8 +257,9 @@ function VocabFlashcardList({
                   ) : null}
                 </div>
               </div>
-              {saved && card && (
-                editing ? (
+              {saved &&
+                card &&
+                (editing ? (
                   <div className="pr-vocab-meaning-edit">
                     <textarea
                       autoFocus
@@ -305,8 +305,7 @@ function VocabFlashcardList({
                     <span>{card.meaning}</span>
                     <small>Edit</small>
                   </button>
-                )
-              )}
+                ))}
             </li>
           );
         })}
@@ -1142,7 +1141,11 @@ function DictationWorkspace({
               <>
                 <section className="pr-settings-block">
                   <h4 className="pr-settings-kicker">Input look</h4>
-                  <div className="pr-settings-options" role="radiogroup" aria-label="Sentence input look">
+                  <div
+                    className="pr-settings-options"
+                    role="radiogroup"
+                    aria-label="Sentence input look"
+                  >
                     {(
                       [
                         ["plain", "Plain", "Empty field — type freely"],
@@ -1154,7 +1157,10 @@ function DictationWorkspace({
                         type="button"
                         role="radio"
                         aria-checked={sentenceInputMode === id}
-                        className={cn("pr-settings-option", sentenceInputMode === id && "is-active")}
+                        className={cn(
+                          "pr-settings-option",
+                          sentenceInputMode === id && "is-active",
+                        )}
                         onClick={() => onChangeSentenceInputMode(id)}
                       >
                         <strong>{title}</strong>
@@ -1175,9 +1181,7 @@ function DictationWorkspace({
                       role="switch"
                       aria-checked={showInitialsSkeleton}
                       aria-label={
-                        showInitialsSkeleton
-                          ? "Initials skeleton on"
-                          : "Initials skeleton off"
+                        showInitialsSkeleton ? "Initials skeleton on" : "Initials skeleton off"
                       }
                       className={cn("pr-settings-switch", showInitialsSkeleton && "is-on")}
                       onClick={() => setShowInitialsSkeleton((v) => !v)}
@@ -1474,9 +1478,7 @@ function DictationWorkspace({
                     onRemove={removeWordFromFlashcards}
                     onDismiss={(word) =>
                       setDismissedHarvest((prev) =>
-                        prev.includes(word.toLowerCase())
-                          ? prev
-                          : [...prev, word.toLowerCase()],
+                        prev.includes(word.toLowerCase()) ? prev : [...prev, word.toLowerCase()],
                       )
                     }
                   />
@@ -1777,7 +1779,7 @@ function DictationWorkspace({
   );
 }
 
-/* ---- Main /ielts/practice Studio App ---------------------------------------------- */
+/* ---- Main /ielts-hub/practice Studio App ---------------------------------------------- */
 
 export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) {
   const router = useRouter();
@@ -1803,7 +1805,7 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
   const [partFilter, setPartFilter] = useState<number | "all">("all");
   const [activeTurn, setActiveTurn] = useState(0);
 
-  // Support deep links like /ielts/practice?paper=ap4-test-1&part=2&mode=dictation cleanly after mount
+  // Support deep links like /ielts-hub/practice?paper=ap4-test-1&part=2&mode=dictation cleanly after mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const qPaper = params.get("paper");
@@ -1903,7 +1905,7 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
   const openNoteFromPractice = useCallback(
     (note: Note) => {
       setNotesOpen(false);
-      router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+      router.push(`/ielts-hub/study#${encodeURIComponent(note.chapterId)}`);
     },
     [router],
   );
@@ -1912,16 +1914,16 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
     <div data-page-theme="light" className={`ielts-app mx-app pr-app-shell ${fontClassName}`}>
       <header className="topbar of-topbar pr-topbar">
         <div className="topbar-left pr-topbar-left">
-          <Link className="brand of-brand" href="/ielts">
+          <Link className="brand of-brand" href="/ielts-hub">
             <ListeningSkillIcon size={22} />
             <span className="brand-name">
-              <span>IELTS Practice Lab</span>
+              <span>Practice Lab</span>
             </span>
           </Link>
         </div>
 
         <div className="topbar-right of-topbar-actions">
-          <Link className="cards-btn of-top-btn is-yellow" href="/ielts/official">
+          <Link className="cards-btn of-top-btn is-yellow" href="/ielts-hub/official">
             <BookVolumeIcon fill="#fef08a" size={18} />
             <span>Official Tests</span>
           </Link>
@@ -1945,10 +1947,6 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
               <span className="of-top-count">{flashcards.items.length}</span>
             )}
           </button>
-          <Link className="cards-btn of-top-btn is-sky" href="/ielts">
-            <CourseBookIcon />
-            <span>Course reader</span>
-          </Link>
         </div>
       </header>
 
@@ -2136,7 +2134,7 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
                 </span>
               </button>
               <Link
-                href={`/ielts/official/${unit.paperSlug}`}
+                href={`/ielts-hub/official/${unit.paperSlug}`}
                 className="pr-exam-jump-link"
                 title="Open the full 4-skill IELTS exam for this paper"
               >

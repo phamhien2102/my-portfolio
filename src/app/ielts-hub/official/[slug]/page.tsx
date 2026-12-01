@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const paper = findOfficialPaper(slug);
   return {
-    title: paper ? `${paper.title} · IELTS Practice` : "IELTS Academic Practice",
+    title: paper ? `${paper.title} · Official Tests` : "Official Tests · ielts-hub",
     description: paper?.subtitle,
     robots: { index: false, follow: false },
   };
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OfficialIeltsExamPage({ params }: Props) {
   const { slug } = await params;
   const legacyMatch = /^cam\d+-test(\d+)$/.exec(slug);
-  if (legacyMatch) redirect(`/ielts/official/test-${legacyMatch[1]}`);
+  if (legacyMatch) redirect(`/ielts-hub/official/test-${legacyMatch[1]}`);
   const paper = findOfficialPaper(slug);
   if (!paper) notFound();
   return <OfficialExam paper={paper} />;

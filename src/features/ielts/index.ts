@@ -1,4 +1,5 @@
 export { IeltsBook } from "./components/ielts-book";
+export { IeltsHub } from "./hub/ielts-hub";
 export { MOCK_BANDS, MockExam } from "./mock/mock-book";
 export {
   findOfficialPaper,
