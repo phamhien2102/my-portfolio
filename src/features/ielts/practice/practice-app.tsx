@@ -142,17 +142,34 @@ function resolveTtsRate(value: number | undefined): number {
 
 const VOCAB_PAGE_SIZE = 6;
 
+function VocabDismissIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <path
+        d="M3.2 4.2h9.6M6.1 4.2V3.1c0-.4.3-.7.7-.7h2.4c.4 0 .7.3.7.7v1.1M5.1 6.1l.4 6.2c0 .4.4.7.8.7h3.4c.4 0 .7-.3.8-.7l.4-6.2M6.8 7.4v4.1M9.2 7.4v4.1"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Sidebar word list with add/unsave Flashcard toggle, inline meaning edit, and paging. */
 function VocabFlashcardList({
   words,
   savedWords,
   onAdd,
   onRemove,
+  onDismiss,
 }: {
   words: readonly string[];
   savedWords: Set<string>;
   onAdd: (word: string) => void;
   onRemove: (word: string) => void;
+  /** Optional harvest dismiss — removes the row without touching Flashcards. */
+  onDismiss?: (word: string) => void;
 }) {
   const flashcards = useFlashcards();
   const [page, setPage] = useState(0);
@@ -216,15 +233,30 @@ function VocabFlashcardList({
             <li key={word} className={cn("pr-key-vocab-item", saved && card && "has-meaning")}>
               <div className="pr-key-vocab-row">
                 <b>{word}</b>
-                <button
-                  type="button"
-                  className={cn("pr-card-add-btn", saved && "is-saved")}
-                  aria-pressed={saved}
-                  title={saved ? `Remove “${word}” from Flashcards` : `Save “${word}” to Flashcards`}
-                  onClick={() => (saved ? onRemove(word) : onAdd(word))}
-                >
-                  {saved ? "✓ Saved" : "+ Flashcard"}
-                </button>
+                <div className="pr-key-vocab-actions">
+                  <button
+                    type="button"
+                    className={cn("pr-card-add-btn", saved && "is-saved")}
+                    aria-pressed={saved}
+                    title={
+                      saved ? `Remove “${word}” from Flashcards` : `Save “${word}” to Flashcards`
+                    }
+                    onClick={() => (saved ? onRemove(word) : onAdd(word))}
+                  >
+                    {saved ? "✓ Saved" : "+ Flashcard"}
+                  </button>
+                  {onDismiss ? (
+                    <button
+                      type="button"
+                      className="pr-vocab-dismiss"
+                      aria-label={`Remove “${word}” from harvest`}
+                      title={`Remove “${word}” from harvest`}
+                      onClick={() => onDismiss(word)}
+                    >
+                      <VocabDismissIcon />
+                    </button>
+                  ) : null}
+                </div>
               </div>
               {saved && card && (
                 editing ? (
@@ -854,6 +886,7 @@ function DictationWorkspace({
   const [peekSentence, setPeekSentence] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsPortalReady, setSettingsPortalReady] = useState(false);
+  const [dismissedHarvest, setDismissedHarvest] = useState<string[]>([]);
 
   const blankRefs = useRef<Map<string, HTMLInputElement>>(new Map());
 
@@ -864,6 +897,7 @@ function DictationWorkspace({
     setSentenceInputs({});
     setSentenceDiffs({});
     setPeekSentence(false);
+    setDismissedHarvest([]);
   }, [unit.id, difficulty]);
 
   useEffect(() => {
@@ -912,8 +946,12 @@ function DictationWorkspace({
     }
     const total = allBlanks.length;
     const pct = total > 0 ? Math.round((solved / total) * 100) : 100;
-    return { solved, revealedCount, total, pct, missedWords: Array.from(new Set(missedWords)) };
-  }, [allBlanks, clozeChecked, clozeRevealed, clozeTyped]);
+    const dismissed = new Set(dismissedHarvest.map((w) => w.toLowerCase()));
+    const uniqueMissed = Array.from(new Set(missedWords)).filter(
+      (w) => !dismissed.has(w.toLowerCase()),
+    );
+    return { solved, revealedCount, total, pct, missedWords: uniqueMissed };
+  }, [allBlanks, clozeChecked, clozeRevealed, clozeTyped, dismissedHarvest]);
 
   const focusNextBlank = (currentId: string) => {
     const idx = allBlanks.findIndex((b) => b.blankId === currentId);
@@ -1216,6 +1254,7 @@ function DictationWorkspace({
                   setClozeTyped({});
                   setClozeRevealed({});
                   setClozeChecked(false);
+                  setDismissedHarvest([]);
                 }}
               >
                 ↺ Reset
@@ -1433,6 +1472,13 @@ function DictationWorkspace({
                     savedWords={savedWords}
                     onAdd={saveWordToFlashcards}
                     onRemove={removeWordFromFlashcards}
+                    onDismiss={(word) =>
+                      setDismissedHarvest((prev) =>
+                        prev.includes(word.toLowerCase())
+                          ? prev
+                          : [...prev, word.toLowerCase()],
+                      )
+                    }
                   />
                 )}
               </section>
