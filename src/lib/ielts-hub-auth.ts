@@ -1,9 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-/** httpOnly cookie that unlocks the whole `/ielts-hub/*` tree for ~30 days. */
+/** httpOnly cookie that unlocks the whole `/ielts-hub/*` tree until cleared or the password rotates. */
 export const IELTS_HUB_COOKIE = "ielts-hub";
-
-export const IELTS_HUB_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
 const TOKEN_MESSAGE = "ielts-hub-ok";
 

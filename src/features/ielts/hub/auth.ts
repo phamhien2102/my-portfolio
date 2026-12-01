@@ -4,7 +4,6 @@ export {
   deriveIeltsHubToken,
   getIeltsHubPassword,
   IELTS_HUB_COOKIE,
-  IELTS_HUB_COOKIE_MAX_AGE,
   isIeltsHubCookieValid,
   sanitizeIeltsHubNext,
 } from "@/lib/ielts-hub-auth";

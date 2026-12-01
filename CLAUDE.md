@@ -36,7 +36,7 @@ Pages are a few lines: metadata plus one component imported from a feature's pub
 | `/dating`                           | `date`                                                                    | date invite as an airport check-in                                                                                                                                                                                                                      |
 | `/bloom-pool`                       | `bloom-pool`                                                              | own `layout.tsx` with a light `viewport` theme                                                                                                                                                                                                          |
 | `/native`                           | `native`                                                                  | SwiftUI + Kotlin roadmap; light page, `robots: noindex`                                                                                                                                                                                                 |
-| `/ielts-hub`                        | `ielts`                                                                   | IELTS hub + `/ielts-hub/{practice,official,study,mock}`; light, `robots: noindex`, password-gated (`IELTS_HUB_PASSWORD`, 30-day cookie via `src/proxy.ts`). Old `/ielts` and `/ielts/*` page URLs redirect here. Static media stays at `public/ielts/`. |
+| `/ielts-hub`                        | `ielts`                                                                   | IELTS hub + `/ielts-hub/{practice,official,study,mock}`; light, `robots: noindex`, password-gated (`IELTS_HUB_PASSWORD`, persistent cookie via `src/proxy.ts`). Old `/ielts` and `/ielts/*` page URLs redirect here. Static media stays at `public/ielts/`. |
 | `/design-system`                    | `design-system`                                                           | interactive system design course; light page, indexable                                                                                                                                                                                                 |
 | `/algo-lab`                         | `algo-lab`                                                                | interactive DSA course; light page, indexable                                                                                                                                                                                                           |
 | `/products`                         | `products`                                                                | entry point to `/design-system`, `/algo-lab`, `/custom-resume`; light page, indexable                                                                                                                                                                   |
@@ -106,8 +106,9 @@ move into client code or data files. Public config goes through `NEXT_PUBLIC_*` 
 `.env.example`).
 
 `/ielts-hub/*` is gated the same way: `IELTS_HUB_PASSWORD` is checked in
-`features/ielts/hub/actions.ts`, then a 30-day httpOnly cookie (`ielts-hub`) is set. Cookie helpers
-live in `lib/ielts-hub-auth.ts`; `src/proxy.ts` redirects locked deep links to `/ielts-hub?next=…`.
+`features/ielts/hub/actions.ts`, then a persistent httpOnly cookie (`ielts-hub`) is set. Cookie
+helpers live in `lib/ielts-hub-auth.ts`; `src/proxy.ts` redirects locked deep links to
+`/ielts-hub?next=…`.
 
 ### Next 16 specifics
 
