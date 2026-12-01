@@ -1,4 +1,4 @@
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Shantell_Sans } from "next/font/google";
 
 import "../ielts.css";
 import "../mock/mock.css";
@@ -13,12 +13,20 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
+const sketch = Shantell_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sketch",
+  display: "swap",
+});
+
+const fontVars = `${mono.variable} ${sketch.variable}`;
+
 export { findOfficialPaper, OFFICIAL_PAPERS };
 
 export function OfficialHub() {
-  return <OfficialHubApp fontClassName={mono.variable} />;
+  return <OfficialHubApp fontClassName={fontVars} />;
 }
 
 export function OfficialExam({ paper }: { paper: OfficialPaper }) {
-  return <OfficialExamApp paper={paper} fontClassName={mono.variable} />;
+  return <OfficialExamApp paper={paper} fontClassName={fontVars} />;
 }

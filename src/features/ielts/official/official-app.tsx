@@ -24,6 +24,21 @@ import {
   type OfficialHistoryItem,
 } from "./history";
 import { HistorySearchBox, OfficialHistoryModal } from "./history-ui";
+import {
+  BookVolumeIcon,
+  ChecklistSheetIcon,
+  CourseBookIcon,
+  ExamLaptopIcon,
+  FlashcardsStackIcon,
+  HistoryClockIcon,
+  LearnerDeskIllustration,
+  SkillSketchIcon,
+  SketchArrowRight,
+  SketchCheckBoxIcon,
+  SketchSparkleIcon,
+  StudyBotIllustration,
+  SyncLoopIcon,
+} from "./official-icons";
 import { OfficialListeningTest } from "./official-listening";
 import {
   OFFICIAL_NOTE_LABELS,
@@ -44,6 +59,19 @@ const SKILLS: { id: OfficialSkill; label: string; time: string }[] = [
   { id: "writing", label: "Writing", time: "60 min · Full / Task 1–2" },
   { id: "speaking", label: "Speaking", time: "11–14 min · Part 1–3" },
 ];
+
+type BookTheme = "yellow" | "sky" | "mint" | "lavender";
+
+const BOOK_THEMES: readonly { theme: BookTheme; fill: string }[] = [
+  { theme: "yellow", fill: "#fef08a" },
+  { theme: "sky", fill: "#bae6fd" },
+  { theme: "mint", fill: "#bbf7d0" },
+  { theme: "lavender", fill: "#e9d5ff" },
+];
+
+function bookThemeAt(index: number): { theme: BookTheme; fill: string } {
+  return BOOK_THEMES[index % BOOK_THEMES.length];
+}
 
 function DoneCheckIcon() {
   return (
@@ -69,12 +97,19 @@ function OfficialNotesIcon() {
   return (
     <svg className="notes-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"
-        fill="none"
+        d="M4 20h4L19 9l-4-4L4 16v4Z"
+        fill="#fef08a"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+      <path
+        d="m13.5 6.5 4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -96,42 +131,196 @@ function TopbarActions({
   const cardCount = flashcards.items.length;
   const historyCount = items.length;
   return (
-    <div className="topbar-right">
+    <div className="topbar-right of-topbar-actions">
       <button
         type="button"
-        className="cards-btn"
+        className="cards-btn of-top-btn is-yellow"
         data-testid="of-topbar-history"
         onClick={(e) => onOpenHistory(e.currentTarget.closest(".mx-app") ?? document.body)}
       >
-        History{historyCount > 0 && <span>{historyCount}</span>}
+        <HistoryClockIcon />
+        <span>History</span>
+        {historyCount > 0 && <span className="of-top-count">{historyCount}</span>}
       </button>
       <button
         type="button"
-        className="cards-btn notes-btn"
+        className="cards-btn notes-btn of-top-btn is-mint"
         aria-label={noteCount > 0 ? `Notes, ${noteCount}` : "Notes"}
         data-testid="of-topbar-notes"
         onClick={onOpenNotes}
       >
         <OfficialNotesIcon />
         <b className="btn-label">Notes</b>
-        {noteCount > 0 && <span>{noteCount}</span>}
+        {noteCount > 0 && <span className="of-top-count">{noteCount}</span>}
       </button>
-      <button type="button" className="cards-btn" onClick={onOpenCards}>
-        Flashcards{cardCount > 0 && <span>{cardCount}</span>}
+      <button type="button" className="cards-btn of-top-btn is-lavender" onClick={onOpenCards}>
+        <FlashcardsStackIcon />
+        <span>Flashcards</span>
+        {cardCount > 0 && <span className="of-top-count">{cardCount}</span>}
       </button>
-      <Link className="cards-btn" href="/ielts">
-        Course reader
+      <Link className="cards-btn of-top-btn is-sky" href="/ielts">
+        <CourseBookIcon />
+        <span>Course reader</span>
       </Link>
     </div>
+  );
+}
+
+/** Sketchnote hero infographic banner with pastel workflow cards, mascot, and checkmarks. */
+function OfficialSketchHero({ totalPapers }: { totalPapers: number }) {
+  return (
+    <section className="of-sketch-hero" aria-label="IELTS practice overview">
+      <div className="of-hero-top">
+        <div className="of-hero-mascot">
+          <LearnerDeskIllustration className="of-learner-svg" />
+        </div>
+
+        <div className="of-hero-headline-wrap">
+          <p className="mx-eyebrow of-hero-eyebrow">Private practice room · IELTS Academic</p>
+          <h1 className="of-hero-title">
+            <span className="of-brush-line is-yellow">
+              <span>Practice Smart First</span>
+              <svg
+                className="of-burst-rays"
+                viewBox="0 0 28 28"
+                width="26"
+                height="26"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 11 14 3M8 18l14-4M9 25l13 1"
+                  stroke="#1b2333"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            <span className="of-brush-line is-lavender">
+              <span>Score Higher Next</span>
+            </span>
+          </h1>
+          <svg
+            className="of-title-swoosh"
+            viewBox="0 0 220 18"
+            width="190"
+            height="16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 11C72 4 148 3 212 6M38 16c52-4 108-5 152-3"
+              stroke="#1b2333"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <p className="of-hero-ribbon">
+            Train across <mark>{totalPapers} full IELTS papers</mark> in a structured, trackable,
+            stress-free study loop.
+          </p>
+        </div>
+
+        <div className="of-hero-mascot">
+          <StudyBotIllustration className="of-bot-svg" />
+        </div>
+      </div>
+
+      {/* 3 Pastel Sketchnote Workflow Cards */}
+      <div className="of-workflow-wrap">
+        <div className="of-workflow-row">
+          <div className="of-step-card is-yellow">
+            <div className="of-step-rays" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <ChecklistSheetIcon size={52} />
+            <span className="of-step-pill is-yellow">1. Pick Scope</span>
+            <p>Choose a full 4-skill paper or drill a single Part, Passage, or Task.</p>
+          </div>
+
+          <SketchArrowRight className="of-step-arrow" />
+
+          <div className="of-step-card is-sky">
+            <ExamLaptopIcon size={52} />
+            <span className="of-step-pill is-sky">2. Take Exam</span>
+            <p>Gapless audio, split-screen Reading, colour highlights &amp; inline notes.</p>
+          </div>
+
+          <SketchArrowRight className="of-step-arrow" />
+
+          <div className="of-step-card is-mint">
+            <div className="of-step-rays is-right" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <SyncLoopIcon size={52} />
+            <span className="of-step-pill is-mint">3. Review &amp; Sync</span>
+            <p>Check answers, transcripts, Writing Band 8+ models, Flashcards &amp; History.</p>
+          </div>
+        </div>
+
+        {/* Return loop bar */}
+        <div className="of-loop-bar" aria-hidden="true">
+          <svg viewBox="0 0 120 42" width="110" height="36" fill="none" className="of-loop-curve">
+            <path
+              d="M112 34C64 38 28 28 14 8M14 8l-2 12M14 8l12 4"
+              stroke="#5b21b6"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="of-loop-pill">Continuous IELTS Band-Up Loop</span>
+          <svg viewBox="0 0 120 42" width="110" height="36" fill="none" className="of-loop-curve">
+            <path
+              d="M106 6C94 26 58 36 8 34M8 34l10-7M8 34l9 7"
+              stroke="#5b21b6"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <SketchSparkleIcon size={22} fill="#e9d5ff" className="of-loop-sparkle" />
+        </div>
+      </div>
+
+      {/* Bottom 3 Green Checkmarks Row */}
+      <ul className="of-pillars-row">
+        <li>
+          <SketchCheckBoxIcon size={21} />
+          <span className="of-pillar-text">Real Exam Format</span>
+        </li>
+        <li className="of-pillar-sep" aria-hidden="true">
+          /
+        </li>
+        <li>
+          <SketchCheckBoxIcon size={21} />
+          <span className="of-pillar-text">Easy Progress Tracking</span>
+        </li>
+        <li className="of-pillar-sep" aria-hidden="true">
+          /
+        </li>
+        <li>
+          <SketchCheckBoxIcon size={21} />
+          <span className="of-pillar-text">Notes &amp; Flashcards Sync</span>
+        </li>
+      </ul>
+    </section>
   );
 }
 
 function PaperStatusCard({
   paper,
   paperHistory,
+  theme,
 }: {
   paper: OfficialPaper;
   paperHistory: OfficialHistoryItem[];
+  theme: BookTheme;
 }) {
   const [speakingState] = usePersisted(speakingStateKey(paper.slug), EMPTY_SPEAKING_STATE);
   const [, setSkill] = usePersisted("ielts.official.skill", START);
@@ -145,30 +334,40 @@ function PaperStatusCard({
   const lastR = bestFor("reading");
   const lastW = bestFor("writing");
 
-  const statuses: { id: OfficialSkill; label: string; done: boolean; hint?: string }[] = [
+  const statuses: {
+    id: OfficialSkill;
+    label: string;
+    meta: string;
+    done: boolean;
+    hint?: string;
+  }[] = [
     {
       id: "listening",
       label: "Listening",
+      meta: "4 parts",
       done: Boolean(lastL),
       hint: lastL ? formatAttemptScore(lastL) : undefined,
     },
     {
       id: "reading",
       label: "Reading",
+      meta: "3 passages",
       done: Boolean(lastR),
       hint: lastR ? formatAttemptScore(lastR) : undefined,
     },
     {
       id: "writing",
       label: "Writing",
+      meta: "2 tasks",
       done: Boolean(lastW),
       hint: lastW ? formatAttemptScore(lastW) : undefined,
     },
     {
       id: "speaking",
       label: "Speaking",
+      meta: "3 parts",
       done: speakingState.done,
-      hint: speakingState.done ? "Completed" : undefined,
+      hint: speakingState.done ? "Done" : undefined,
     },
   ];
 
@@ -180,16 +379,19 @@ function PaperStatusCard({
   };
 
   return (
-    <article className="of-paper-card">
-      <div>
+    <article className={cn("of-paper-card", `theme-${theme}`)}>
+      <div className="of-paper-header">
         <div className="of-paper-top">
-          <span className="mx-eyebrow">{paper.book}</span>
+          <span className="of-book-tag">{paper.book}</span>
           <span className={cn("of-badge", doneCount === 4 && "is-complete")}>
-            {doneCount === 4 ? "✓ Completed" : doneCount > 0 ? `${doneCount} / 4 done` : "Ready"}
+            {doneCount === 4 ? "✓ Completed" : doneCount > 0 ? `${doneCount}/4 done` : "Ready"}
           </span>
         </div>
-        <h2>{paper.title}</h2>
-        <p className="of-paper-sub">{paper.subtitle}</p>
+        <h2>
+          <span className="of-sr-only">{paper.book} · </span>
+          Test {paper.testNumber}
+        </h2>
+        <p className="of-paper-sub">40 Listening · 40 Reading · 2 Writing · 3 Speaking</p>
       </div>
 
       <div className="of-skill-pills">
@@ -199,24 +401,27 @@ function PaperStatusCard({
             href={`/ielts/official/${paper.slug}`}
             className={cn("of-skill-pill", st.done && "is-done")}
             data-testid={`of-pill-${paper.slug}-${st.id}`}
-            title={st.hint ? `${st.label}: ${st.hint}` : st.label}
+            title={st.hint ? `${st.label}: ${st.hint}` : `${st.label} (${st.meta})`}
             onClick={() => openSkill(st.id)}
           >
-            <span>{st.label}</span>
+            <SkillSketchIcon skill={st.id} size={18} className="of-pill-icon" />
+            <span className="of-pill-copy">
+              <span className="of-pill-label">{st.label}</span>
+              <small className="of-pill-sub">{st.hint ?? st.meta}</small>
+            </span>
             {st.done && <DoneCheckIcon />}
           </Link>
         ))}
       </div>
 
-      <div>
-        <Link
-          href={`/ielts/official/${paper.slug}`}
-          className="mx-btn primary"
-          onClick={() => setReviewTarget(() => ({ attemptId: null }))}
-        >
-          Open {paper.title} →
-        </Link>
-      </div>
+      <Link
+        href={`/ielts/official/${paper.slug}`}
+        className="mx-btn primary of-open-btn"
+        onClick={() => setReviewTarget(() => ({ attemptId: null }))}
+      >
+        <span>Open Test {paper.testNumber}</span>
+        <span aria-hidden="true">→</span>
+      </Link>
     </article>
   );
 }
@@ -231,19 +436,7 @@ function LaptopOnlyNotice({ fontClassName }: { fontClassName: string }) {
     >
       <div className="of-notice-card">
         <div className="of-notice-icon" aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="4" width="18" height="12" rx="2" />
-            <path d="M2 20h20" />
-          </svg>
+          <ExamLaptopIcon size={42} />
         </div>
         <h1 className="brand-name of-notice-brand">
           Academic <span>Practice</span>
@@ -272,6 +465,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const [cardsOpen, setCardsOpen] = useState(false);
   const [historyHost, setHistoryHost] = useState<Element | null>(null);
   const [historyQuery, setHistoryQuery] = useState("");
+  const [selectedBook, setSelectedBook] = useState<string>("all");
   const { items, deleteAttempt } = useOfficialHistory();
   const [, setSkill] = usePersisted("ielts.official.skill", START);
   const [, setReviewTarget] = useHistoryReviewTarget();
@@ -318,12 +512,19 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
     return groups;
   }, []);
 
+  const visibleBooks = useMemo(
+    () =>
+      selectedBook === "all" ? papersByBook : papersByBook.filter((g) => g.book === selectedBook),
+    [papersByBook, selectedBook],
+  );
+
   return (
     <>
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
-        <header className="topbar">
+        <header className="topbar of-topbar">
           <div className="topbar-left">
-            <Link className="brand" href="/ielts">
+            <Link className="brand of-brand" href="/ielts">
+              <BookVolumeIcon fill="#fef08a" size={22} />
               <span className="brand-name">
                 <span>IELTS Practice</span>
               </span>
@@ -336,35 +537,73 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
           />
         </header>
 
-        <main className="mx-main">
-          <p className="mx-eyebrow">Private practice room · IELTS Academic</p>
-          <h1>Academic Practice Tests</h1>
-          <p className="mx-note">
-            Take full computer-delivered papers or practice individual parts, with integrated
-            Listening audio and transcripts, split-screen Reading, colour bold-highlighting,
-            Flashcards &amp; Notes, Writing examiner commentary, Speaking recording, and saved
-            result history.
-          </p>
+        <main className="mx-main of-hub-main">
+          <OfficialSketchHero totalPapers={OFFICIAL_PAPERS.length} />
 
-          {papersByBook.map((group) => (
-            <section key={group.book} className="of-book-section">
-              <div className="of-book-head">
-                <h2>{group.book}</h2>
-                <span className="of-count-pill">
-                  {group.papers.length} {group.papers.length === 1 ? "test" : "tests"}
-                </span>
-              </div>
-              <div className="of-hub-grid">
-                {group.papers.map((paper) => (
-                  <PaperStatusCard
-                    key={paper.slug}
-                    paper={paper}
-                    paperHistory={historyByPaper.get(paper.slug) ?? []}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
+          {/* Book Filter Shelf Bar */}
+          <div className="of-shelf-toolbar" role="tablist" aria-label="Filter by practice book">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedBook === "all"}
+              className={cn("of-book-tab", selectedBook === "all" && "is-active")}
+              onClick={() => setSelectedBook("all")}
+            >
+              <SketchSparkleIcon size={16} fill="#fef08a" />
+              <span>All Collections</span>
+              <span className="of-count-pill">{OFFICIAL_PAPERS.length}</span>
+            </button>
+
+            {papersByBook.map((group, idx) => {
+              const palette = bookThemeAt(idx);
+              const isActive = selectedBook === group.book;
+              return (
+                <button
+                  key={group.book}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={cn("of-book-tab", `theme-${palette.theme}`, isActive && "is-active")}
+                  onClick={() => setSelectedBook(group.book)}
+                >
+                  <BookVolumeIcon fill={palette.fill} size={18} />
+                  <span>{group.book}</span>
+                  <span className="of-count-pill">{group.papers.length}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {visibleBooks.map((group) => {
+            const bookIndex = papersByBook.findIndex((g) => g.book === group.book);
+            const palette = bookThemeAt(bookIndex >= 0 ? bookIndex : 0);
+            return (
+              <section key={group.book} className={cn("of-book-section", `theme-${palette.theme}`)}>
+                <div className="of-book-head">
+                  <div className="of-book-title-group">
+                    <BookVolumeIcon fill={palette.fill} size={26} />
+                    <h2>
+                      <span>{group.book}</span>
+                    </h2>
+                  </div>
+                  <span className="of-count-pill">
+                    {group.papers.length} {group.papers.length === 1 ? "test" : "tests"}
+                  </span>
+                </div>
+                <div className="of-hub-grid">
+                  {group.papers.map((paper) => (
+                    <PaperStatusCard
+                      key={paper.slug}
+                      paper={paper}
+                      theme={palette.theme}
+                      paperHistory={historyByPaper.get(paper.slug) ?? []}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+
           {UPCOMING_PAPERS.length > 0 && (
             <div className="of-hub-grid">
               {UPCOMING_PAPERS.map((u) => (
@@ -385,12 +624,15 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
 
           <section className="mx-card of-history-card" data-testid="of-hub-history">
             <div className="of-history-head">
-              <div>
-                <span className="mx-eyebrow">Saved in this browser</span>
-                <h2>
-                  Practice &amp; exam history{" "}
-                  {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
-                </h2>
+              <div className="of-history-heading">
+                <HistoryClockIcon size={24} className="of-history-heading-icon" />
+                <div>
+                  <span className="mx-eyebrow">Saved in this browser</span>
+                  <h2>
+                    Practice &amp; exam history{" "}
+                    {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
+                  </h2>
+                </div>
               </div>
 
               <HistorySearchBox
@@ -419,7 +661,8 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
                         <div className="of-history-title">
                           <span className="of-scope-tag">{paperLabel}</span>
                           <span className="of-scope-tag muted">
-                            {item.skill[0].toUpperCase() + item.skill.slice(1)}
+                            <SkillSketchIcon skill={item.skill} size={13} />
+                            <span>{item.skill[0].toUpperCase() + item.skill.slice(1)}</span>
                           </span>
                           <b>{displayScopeLabel(item)}</b>
                         </div>
@@ -521,13 +764,14 @@ export function OfficialExamApp({
   return (
     <>
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
-        <header className="topbar">
+        <header className="topbar of-topbar">
           <div className="topbar-left">
             <Link
-              className="brand"
+              className="brand of-brand"
               href="/ielts/official"
               onClick={() => setReviewTarget(() => ({ attemptId: null }))}
             >
+              <BookVolumeIcon fill="#fef08a" size={21} />
               <span className="brand-name">
                 <span>← Official Tests</span>
               </span>
@@ -540,11 +784,18 @@ export function OfficialExamApp({
           />
         </header>
 
-        <main className="mx-main">
-          <p className="mx-eyebrow">{paper.book} · Unlisted</p>
-          <h1>{paper.title}</h1>
+        <main className="mx-main of-exam-main">
+          <div className="of-exam-banner">
+            <div>
+              <span className="of-exam-book-pill">{paper.book} · Unlisted</span>
+              <h1 className="of-exam-title">
+                <span>{paper.title}</span>
+              </h1>
+            </div>
+            <StudyBotIllustration className="of-exam-mini-bot" />
+          </div>
 
-          <div className="mx-skills" role="tablist" aria-label="Skill">
+          <div className="mx-skills of-skill-tabs" role="tablist" aria-label="Skill">
             {SKILLS.map((s) => {
               const isDone = doneSkills[s.id];
               return (
@@ -552,13 +803,18 @@ export function OfficialExamApp({
                   key={s.id}
                   role="tab"
                   type="button"
-                  className={cn(isDone && "is-done")}
+                  className={cn("of-skill-tab", `skill-${s.id}`, isDone && "is-done")}
                   aria-selected={skill === s.id}
                   onClick={() => setSkill(s.id)}
                   data-testid={`of-skill-${s.id}`}
                 >
-                  {s.label}
-                  <small>{s.time}</small>
+                  <span className="of-skill-tab-icon">
+                    <SkillSketchIcon skill={s.id} size={24} />
+                  </span>
+                  <span className="of-skill-tab-copy">
+                    <span className="of-skill-tab-label">{s.label}</span>
+                    <small>{s.time}</small>
+                  </span>
                   {isDone && <DoneCheckIcon />}
                 </button>
               );
