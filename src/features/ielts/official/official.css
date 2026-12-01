@@ -227,7 +227,7 @@
 
 .mx-app .of-hero-top {
   display: grid;
-  grid-template-columns: 7.8rem minmax(0, 1fr) 7.8rem;
+  grid-template-columns: 10.5rem minmax(0, 1fr) 10.5rem;
   align-items: center;
   gap: 1rem;
   text-align: center;
@@ -1832,4 +1832,499 @@
   width: min(50rem, 94vw);
   max-height: 84vh;
   overflow-y: auto;
+}
+
+/* ---- Animated StudyBot 9.0 & Sketchnote Micro-Animations -------------------------- */
+
+.mx-app .of-bot-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.mx-app .of-bot-stage.is-hero {
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.mx-app .of-bot-stage.is-compact {
+  flex-direction: row;
+  gap: 0.65rem;
+}
+
+.mx-app .of-bot-bubble {
+  --bubble-hl: #fef08a;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.42rem 0.72rem;
+  font-family: var(--font-sketch), var(--font-jbm), sans-serif;
+  line-height: 1.22;
+  text-align: center;
+  white-space: nowrap;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  box-shadow: 2px 3px 0 var(--ink);
+  animation:
+    ofBubblePop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    ofBubbleFloat 3.2s ease-in-out 380ms infinite;
+}
+
+.mx-app .of-bot-bubble.tone-yellow {
+  --bubble-hl: #fef08a;
+}
+
+.mx-app .of-bot-bubble.tone-sky {
+  --bubble-hl: #bae6fd;
+}
+
+.mx-app .of-bot-bubble.tone-mint {
+  --bubble-hl: #bbf7d0;
+}
+
+.mx-app .of-bot-bubble.tone-lavender {
+  --bubble-hl: #e9d5ff;
+}
+
+.mx-app .of-bot-bubble-top {
+  padding: 0 0.28rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: linear-gradient(transparent 48%, var(--bubble-hl) 48%);
+  border-radius: 4px;
+}
+
+.mx-app .of-bot-bubble-bottom {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Comic speech-bubble pointer tail */
+.mx-app .of-bot-stage.is-hero .of-bot-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.mx-app .of-bot-stage.is-compact .of-bot-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mx-app .of-bot-stage:hover .of-bot-bubble {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.mx-app .of-bot-stage:hover .of-bot-anim .of-bot-arm-r {
+  animation: ofBotExcitedWave 0.65s ease-in-out infinite;
+}
+
+.mx-app .of-bot-stage:hover .of-bot-anim .of-bot-bulb {
+  fill: #fde047;
+}
+
+.mx-app .of-bot-stage:hover .of-bot-anim .of-bot-cheek {
+  opacity: 1;
+  fill: #fb7185;
+}
+
+@keyframes ofBubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translateY(6px) rotate(-3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-1px) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes ofBubbleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+.mx-app .of-bot-anim {
+  cursor: pointer;
+  overflow: visible;
+}
+
+.mx-app .of-bot-anim .of-bot-float {
+  transform-box: view-box;
+  transform-origin: 58px 92px;
+  animation: ofBotFloat 3.2s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-shadow {
+  transform-box: view-box;
+  transform-origin: 58px 114px;
+  animation: ofBotShadow 3.2s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-head {
+  transform-box: view-box;
+  transform-origin: 58px 80px;
+  animation: ofBotHeadTilt 4.4s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-antenna {
+  transform-box: view-box;
+  transform-origin: 58px 29px;
+  animation: ofBotAntennaBob 2.2s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-bulb {
+  animation: ofBotBulbGlow 2.4s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-arm-r {
+  transform-box: view-box;
+  transform-origin: 82px 87px;
+  animation: ofBotWaveRight 4.4s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-arm-l {
+  transform-box: view-box;
+  transform-origin: 34px 87px;
+  animation: ofBotSwingLeft 3.2s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-eyes {
+  transform-box: view-box;
+  transform-origin: 58px 52px;
+  animation: ofBotBlink 4.6s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-face {
+  transform-box: view-box;
+  transform-origin: 58px 55px;
+  animation: ofBotLook 6s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-cheek {
+  animation: ofBotBlush 3.2s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-ray {
+  transform-box: view-box;
+  animation: ofBotRayPop 2.1s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim .of-bot-ray.is-r1 {
+  transform-origin: 84px 16px;
+  animation-delay: 0s;
+}
+
+.mx-app .of-bot-anim .of-bot-ray.is-r2 {
+  transform-origin: 97px 22px;
+  animation-delay: 0.24s;
+}
+
+.mx-app .of-bot-anim .of-bot-ray.is-r3 {
+  transform-origin: 103px 34px;
+  animation-delay: 0.48s;
+}
+
+/* Interactive hover & click cheer burst on StudyBot */
+.mx-app .of-bot-anim:hover .of-bot-arm-r,
+.mx-app .of-bot-anim.is-cheering .of-bot-arm-r {
+  animation: ofBotExcitedWave 0.65s ease-in-out infinite;
+}
+
+.mx-app .of-bot-anim:hover .of-bot-bulb,
+.mx-app .of-bot-anim.is-cheering .of-bot-bulb {
+  fill: #fde047;
+}
+
+.mx-app .of-bot-anim:hover .of-bot-cheek,
+.mx-app .of-bot-anim.is-cheering .of-bot-cheek {
+  opacity: 1;
+  fill: #fb7185;
+}
+
+.mx-app .of-bot-anim.is-cheering .of-bot-float {
+  animation: ofBotCheerHop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+}
+
+/* Companion Learner Illustration subtle animations */
+.mx-app .of-learner-anim .of-learner-head {
+  transform-box: view-box;
+  transform-origin: 54px 76px;
+  animation: ofLearnerNod 5.2s ease-in-out infinite;
+}
+
+.mx-app .of-learner-anim .of-learner-eyes {
+  transform-box: view-box;
+  transform-origin: 55px 53px;
+  animation: ofBotBlink 5.4s ease-in-out 1.2s infinite;
+}
+
+.mx-app .of-learner-anim .of-learner-star {
+  transform-box: view-box;
+  transform-origin: 22px 21px;
+  animation: ofSparklePulse 2.8s ease-in-out infinite;
+}
+
+.mx-app .of-learner-anim .of-coffee-steam {
+  animation: ofCoffeeSteam 2.8s ease-in-out infinite;
+}
+
+.mx-app .of-learner-anim .of-coffee-steam.is-s2 {
+  animation-delay: 1.3s;
+}
+
+/* Workflow step card icon micro-interactions */
+.mx-app .of-step-card svg {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mx-app .of-step-card.is-yellow:hover svg {
+  transform: rotate(-6deg) scale(1.07);
+}
+
+.mx-app .of-step-card.is-sky:hover svg {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.mx-app .of-step-card.is-mint:hover svg {
+  transform: rotate(180deg) scale(1.06);
+}
+
+@keyframes ofBotFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5.5px);
+  }
+}
+
+@keyframes ofBotShadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.82, 0.78);
+    opacity: 0.48;
+  }
+}
+
+@keyframes ofBotHeadTilt {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes ofBotAntennaBob {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes ofBotBulbGlow {
+  0%,
+  100% {
+    fill: #bae6fd;
+  }
+  50% {
+    fill: #fde047;
+  }
+}
+
+@keyframes ofBotWaveRight {
+  0%,
+  52%,
+  100% {
+    transform: rotate(0deg);
+  }
+  64% {
+    transform: rotate(-42deg);
+  }
+  73% {
+    transform: rotate(-16deg);
+  }
+  83% {
+    transform: rotate(-44deg);
+  }
+  92% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes ofBotExcitedWave {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(-48deg);
+  }
+}
+
+@keyframes ofBotCheerHop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-13px) scale(1.05) rotate(-3deg);
+  }
+  68% {
+    transform: translateY(-4px) scale(0.98) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ofBotSwingLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes ofBotBlink {
+  0%,
+  44%,
+  49%,
+  92%,
+  97%,
+  100% {
+    transform: scaleY(1);
+  }
+  46.5%,
+  94.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes ofBotLook {
+  0%,
+  30%,
+  100% {
+    transform: translateX(0);
+  }
+  45%,
+  60% {
+    transform: translateX(1.6px);
+  }
+  75%,
+  88% {
+    transform: translateX(-1.4px);
+  }
+}
+
+@keyframes ofBotBlush {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ofBotRayPop {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.78) translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) translate(2px, -2px);
+  }
+}
+
+@keyframes ofLearnerNod {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes ofSparklePulse {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.14) rotate(10deg);
+  }
+}
+
+@keyframes ofCoffeeSteam {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-app .of-bot-stage .of-bot-bubble,
+  .mx-app .of-bot-anim *,
+  .mx-app .of-learner-anim * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

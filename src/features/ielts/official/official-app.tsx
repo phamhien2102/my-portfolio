@@ -36,7 +36,7 @@ import {
   SketchArrowRight,
   SketchCheckBoxIcon,
   SketchSparkleIcon,
-  StudyBotIllustration,
+  StudyBotMascot,
   SyncLoopIcon,
 } from "./official-icons";
 import { OfficialListeningTest } from "./official-listening";
@@ -223,7 +223,7 @@ function OfficialSketchHero({ totalPapers }: { totalPapers: number }) {
         </div>
 
         <div className="of-hero-mascot">
-          <StudyBotIllustration className="of-bot-svg" />
+          <StudyBotMascot variant="hero" />
         </div>
       </div>
 
@@ -792,7 +792,7 @@ export function OfficialExamApp({
                 <span>{paper.title}</span>
               </h1>
             </div>
-            <StudyBotIllustration className="of-exam-mini-bot" />
+            <StudyBotMascot variant="compact" />
           </div>
 
           <div className="mx-skills of-skill-tabs" role="tablist" aria-label="Skill">

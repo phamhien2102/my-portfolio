@@ -1,4 +1,8 @@
-import type { SVGProps } from "react";
+"use client";
+
+import { useState, type SVGProps } from "react";
+
+import { cn } from "@/lib/cn";
 
 import type { OfficialSkill } from "./types";
 
@@ -7,9 +11,15 @@ type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 /** Cute learner in lavender hoodie with laptop & pen, inspired by the left character in the sketchnote. */
 export function LearnerDeskIllustration({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 124 128" fill="none" className={className} aria-hidden="true">
-      {/* Sparkle above */}
+    <svg
+      viewBox="0 0 124 128"
+      fill="none"
+      className={cn("of-learner-anim", className)}
+      aria-hidden="true"
+    >
+      {/* Twinkling sparkle above */}
       <path
+        className="of-learner-star"
         d="M22 14c1.1 4.8 2.5 6.2 7.3 7.3-4.8 1.1-6.2 2.5-7.3 7.3-1.1-4.8-2.5-6.2-7.3-7.3 4.8-1.1 6.2-2.5 7.3-7.3Z"
         fill="#fef08a"
         stroke="#1b2333"
@@ -34,37 +44,45 @@ export function LearnerDeskIllustration({ className }: { className?: string }) {
         strokeWidth="2.3"
         strokeLinecap="round"
       />
-      {/* Neck & Head */}
+      {/* Neck */}
       <path d="M49 75v9h10v-9" fill="#fde6d2" stroke="#1b2333" strokeWidth="2.3" />
-      <circle cx="54" cy="54" r="20" fill="#fde6d2" stroke="#1b2333" strokeWidth="2.6" />
-      {/* Ear */}
-      <path
-        d="M34 54c-3.5 0-5.5 2.5-5.5 5.5S31 65 34.5 64"
-        fill="#fde6d2"
-        stroke="#1b2333"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-      />
-      {/* Fluffy dark hair */}
-      <path
-        d="M34 51c-2-13 8-24 22-23 11 0 20 7 19 19-4-4-10-6-18-5-9 1-17 4-23 9Z"
-        fill="#1e293b"
-        stroke="#1b2333"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-      />
-      {/* Friendly eyes, brows & smile */}
-      <circle cx="49" cy="53" r="1.9" fill="#1b2333" />
-      <circle cx="62" cy="53" r="1.9" fill="#1b2333" />
-      <path
-        d="M46 47.5c2-1.5 4.5-1.5 6 0M59.5 47.5c2-1.5 4.5-1.5 6 0M52 61.5c2.5 2.2 6.5 2 8.5-.5"
-        stroke="#1b2333"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-      />
+      {/* Subtle nodding head group */}
+      <g className="of-learner-head">
+        <circle cx="54" cy="54" r="20" fill="#fde6d2" stroke="#1b2333" strokeWidth="2.6" />
+        {/* Ear */}
+        <path
+          d="M34 54c-3.5 0-5.5 2.5-5.5 5.5S31 65 34.5 64"
+          fill="#fde6d2"
+          stroke="#1b2333"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+        />
+        {/* Fluffy dark hair */}
+        <path
+          d="M34 51c-2-13 8-24 22-23 11 0 20 7 19 19-4-4-10-6-18-5-9 1-17 4-23 9Z"
+          fill="#1e293b"
+          stroke="#1b2333"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        {/* Blinking eyes */}
+        <g className="of-learner-eyes">
+          <circle cx="49" cy="53" r="1.9" fill="#1b2333" />
+          <circle cx="62" cy="53" r="1.9" fill="#1b2333" />
+        </g>
+        {/* Brows & smile */}
+        <path
+          d="M46 47.5c2-1.5 4.5-1.5 6 0M59.5 47.5c2-1.5 4.5-1.5 6 0M52 61.5c2.5 2.2 6.5 2 8.5-.5"
+          stroke="#1b2333"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+      </g>
       {/* Stylus pen in hand */}
-      <path d="m61 68 9 10" stroke="#ffffff" strokeWidth="4.2" strokeLinecap="round" />
-      <path d="m61 68 9 10" stroke="#1b2333" strokeWidth="2.2" strokeLinecap="round" />
+      <g className="of-learner-pen">
+        <path d="m61 68 9 10" stroke="#ffffff" strokeWidth="4.2" strokeLinecap="round" />
+        <path d="m61 68 9 10" stroke="#1b2333" strokeWidth="2.2" strokeLinecap="round" />
+      </g>
       {/* Laptop back cover */}
       <rect
         x="43"
@@ -87,6 +105,21 @@ export function LearnerDeskIllustration({ className }: { className?: string }) {
       >
         &lt;/&gt;
       </text>
+      {/* Rising coffee steam wisps */}
+      <path
+        className="of-coffee-steam is-s1"
+        d="M19 94c-1.5-3 1.5-5.5 0-8.5"
+        stroke="#94a3b8"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        className="of-coffee-steam is-s2"
+        d="M24.5 93c-1.5-3 1.5-5.5 0-8.5"
+        stroke="#94a3b8"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
       {/* Coffee mug */}
       <rect
         x="14"
@@ -108,112 +141,248 @@ export function LearnerDeskIllustration({ className }: { className?: string }) {
   );
 }
 
-/** Cute smiling AI / IELTS study companion inspired by the sketchnote mascot. */
-export function StudyBotIllustration({ className }: { className?: string }) {
+const BOT_SLOGANS = [
+  { top: "Small Drills Daily", bottom: "Big Bands Next", tone: "yellow" },
+  { top: "One Part a Day", bottom: "Closer to 9.0!", tone: "sky" },
+  { top: "Highlight Smart", bottom: "Sync Your Notes!", tone: "mint" },
+  { top: "Steady Practice", bottom: "Zero Exam Stress!", tone: "lavender" },
+] as const;
+
+/** Cute animated smiling AI / IELTS 9.0 study companion inspired by the sketchnote mascot. */
+export function StudyBotIllustration({
+  className,
+  cheering = false,
+  onAnimationEnd,
+}: {
+  className?: string;
+  cheering?: boolean;
+  onAnimationEnd?: (animationName: string) => void;
+}) {
   return (
-    <svg viewBox="0 0 120 124" fill="none" className={className} aria-hidden="true">
-      {/* Sunny yellow idea rays */}
-      <path
-        d="M84 16 90 6M97 22l10-6M103 34l11-2"
-        stroke="#eab308"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-      {/* Soft shadow puddle */}
-      <ellipse cx="58" cy="114" rx="31" ry="6" fill="#e2e8f0" />
-      {/* Body */}
-      <path
-        d="M35 84c0-9 8-15 23-15s23 6 23 15v21c0 3-2.5 5-6 5H41c-3.5 0-6-2-6-5V84Z"
-        fill="#e0f2fe"
-        stroke="#1b2333"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Arms */}
-      <path
-        d="M34 87c-7 3-10 9-9 15M82 87c7 3 10 9 9 15"
-        stroke="#1b2333"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      {/* Belly label */}
-      <text
-        x="58"
-        y="102"
-        textAnchor="middle"
-        fill="#1b2333"
-        fontSize="13.5"
-        fontWeight="800"
-        fontFamily="var(--font-sketch), sans-serif"
-      >
-        9.0
-      </text>
-      {/* Antenna */}
-      <path d="M58 29v-9" stroke="#1b2333" strokeWidth="2.8" strokeLinecap="round" />
-      <circle cx="58" cy="16" r="5.5" fill="#bae6fd" stroke="#1b2333" strokeWidth="2.6" />
-      {/* Ear headphone cups */}
-      <rect
-        x="14"
-        y="46"
-        width="10"
-        height="21"
-        rx="5"
-        fill="#bfdbfe"
-        stroke="#1b2333"
-        strokeWidth="2.6"
-      />
-      <rect
-        x="92"
-        y="46"
-        width="10"
-        height="21"
-        rx="5"
-        fill="#bfdbfe"
-        stroke="#1b2333"
-        strokeWidth="2.6"
-      />
-      {/* Head shell */}
-      <rect
-        x="22"
-        y="29"
-        width="72"
-        height="52"
-        rx="22"
-        fill="#ffffff"
-        stroke="#1b2333"
-        strokeWidth="2.8"
-      />
-      {/* Soft inner sky highlight */}
-      <path
-        d="M28 52c0-11 8-18 20-18h24c12 0 18 7 18 18"
-        stroke="#dbeafe"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-      {/* Screen visor */}
-      <rect
-        x="32"
-        y="39"
-        width="52"
-        height="32"
-        rx="12"
-        fill="#1e293b"
-        stroke="#1b2333"
-        strokeWidth="2.4"
-      />
-      {/* Happy eyes + smile */}
-      <path
-        d="M43 53c1.6-3.5 5.4-3.5 7 0M66 53c1.6-3.5 5.4-3.5 7 0"
-        stroke="#ffffff"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path d="M53 60c2.2 3 7.8 3 10 0" stroke="#fde047" strokeWidth="2.6" strokeLinecap="round" />
-      {/* Rosy cheeks */}
-      <circle cx="40" cy="59" r="2.6" fill="#fda4af" opacity="0.85" />
-      <circle cx="76" cy="59" r="2.6" fill="#fda4af" opacity="0.85" />
+    <svg
+      viewBox="-4 -6 128 134"
+      fill="none"
+      className={cn("of-bot-anim", cheering && "is-cheering", className)}
+      aria-hidden="true"
+      onAnimationEnd={(e) => onAnimationEnd?.(e.animationName)}
+    >
+      {/* Synchronized breathing ground shadow */}
+      <ellipse className="of-bot-shadow" cx="58" cy="114" rx="31" ry="6" fill="#e2e8f0" />
+
+      {/* Staggered sunny yellow idea rays */}
+      <g className="of-bot-rays">
+        <path
+          className="of-bot-ray is-r1"
+          d="M84 16 90 6"
+          stroke="#eab308"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+        <path
+          className="of-bot-ray is-r2"
+          d="M97 22l10-6"
+          stroke="#eab308"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+        <path
+          className="of-bot-ray is-r3"
+          d="M103 34l11-2"
+          stroke="#eab308"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Floating robot assembly */}
+      <g className="of-bot-float">
+        {/* Left arm (gentle balance swing) */}
+        <path
+          className="of-bot-arm-l"
+          d="M34 87c-7 3-10 9-9 15"
+          stroke="#1b2333"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+        {/* Right arm (friendly periodic wave!) */}
+        <path
+          className="of-bot-arm-r"
+          d="M82 87c7 3 10 9 9 15"
+          stroke="#1b2333"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+
+        {/* Torso */}
+        <path
+          d="M35 84c0-9 8-15 23-15s23 6 23 15v21c0 3-2.5 5-6 5H41c-3.5 0-6-2-6-5V84Z"
+          fill="#e0f2fe"
+          stroke="#1b2333"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Belly 9.0 badge */}
+        <text
+          className="of-bot-score"
+          x="58"
+          y="102"
+          textAnchor="middle"
+          fill="#1b2333"
+          fontSize="13.5"
+          fontWeight="800"
+          fontFamily="var(--font-sketch), sans-serif"
+        >
+          9.0
+        </text>
+
+        {/* Articulated tilting head group */}
+        <g className="of-bot-head">
+          {/* Springy antenna */}
+          <g className="of-bot-antenna">
+            <path d="M58 29v-9" stroke="#1b2333" strokeWidth="2.8" strokeLinecap="round" />
+            <circle
+              className="of-bot-bulb"
+              cx="58"
+              cy="16"
+              r="5.5"
+              fill="#bae6fd"
+              stroke="#1b2333"
+              strokeWidth="2.6"
+            />
+          </g>
+
+          {/* Ear headphone cups */}
+          <rect
+            x="14"
+            y="46"
+            width="10"
+            height="21"
+            rx="5"
+            fill="#bfdbfe"
+            stroke="#1b2333"
+            strokeWidth="2.6"
+          />
+          <rect
+            x="92"
+            y="46"
+            width="10"
+            height="21"
+            rx="5"
+            fill="#bfdbfe"
+            stroke="#1b2333"
+            strokeWidth="2.6"
+          />
+
+          {/* Head shell */}
+          <rect
+            x="22"
+            y="29"
+            width="72"
+            height="52"
+            rx="22"
+            fill="#ffffff"
+            stroke="#1b2333"
+            strokeWidth="2.8"
+          />
+          {/* Soft inner sky highlight */}
+          <path
+            d="M28 52c0-11 8-18 20-18h24c12 0 18 7 18 18"
+            stroke="#dbeafe"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          {/* Screen visor */}
+          <rect
+            x="32"
+            y="39"
+            width="52"
+            height="32"
+            rx="12"
+            fill="#1e293b"
+            stroke="#1b2333"
+            strokeWidth="2.4"
+          />
+
+          {/* Animated visor face (blinking eyes, rosy cheeks, happy smile) */}
+          <g className="of-bot-face">
+            <g className="of-bot-eyes">
+              <path
+                d="M43 53c1.6-3.5 5.4-3.5 7 0M66 53c1.6-3.5 5.4-3.5 7 0"
+                stroke="#ffffff"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+            </g>
+            <path
+              className="of-bot-smile"
+              d="M53 60c2.2 3 7.8 3 10 0"
+              stroke="#fde047"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
+            <circle
+              className="of-bot-cheek"
+              cx="40"
+              cy="59"
+              r="2.7"
+              fill="#fda4af"
+              opacity="0.85"
+            />
+            <circle
+              className="of-bot-cheek"
+              cx="76"
+              cy="59"
+              r="2.7"
+              fill="#fda4af"
+              opacity="0.85"
+            />
+          </g>
+        </g>
+      </g>
     </svg>
+  );
+}
+
+/** Interactive 9.0 StudyBot paired with an animated sketchnote slogan speech bubble (click to cycle). */
+export function StudyBotMascot({
+  variant = "hero",
+  className,
+}: {
+  variant?: "hero" | "compact";
+  className?: string;
+}) {
+  const [index, setIndex] = useState(0);
+  const [cheering, setCheering] = useState(false);
+  const slogan = BOT_SLOGANS[index];
+
+  const handleCycle = () => {
+    setIndex((prev) => (prev + 1) % BOT_SLOGANS.length);
+    setCheering(false);
+    requestAnimationFrame(() => setCheering(true));
+  };
+
+  return (
+    <button
+      type="button"
+      className={cn("of-bot-stage", `is-${variant}`, className)}
+      title="Click StudyBot to cycle slogan"
+      aria-label={`${slogan.top} · ${slogan.bottom}. Click to cycle study slogan.`}
+      onClick={handleCycle}
+    >
+      <span key={index} className={cn("of-bot-bubble", `tone-${slogan.tone}`)}>
+        <span className="of-bot-bubble-top">{slogan.top}</span>
+        <span className="of-bot-bubble-bottom">{slogan.bottom}</span>
+      </span>
+
+      <StudyBotIllustration
+        className={variant === "hero" ? "of-bot-svg" : "of-exam-mini-bot"}
+        cheering={cheering}
+        onAnimationEnd={(name) => {
+          if (name === "ofBotCheerHop") setCheering(false);
+        }}
+      />
+    </button>
   );
 }
 
