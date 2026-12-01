@@ -1023,10 +1023,10 @@
   "6": [
     {
       "letter": "A",
-      "instruction": "Complete the sentences using the words and phrases in the boxes.",
+      "instruction": "Complete using the correct form of the words and phrases in the boxes.",
       "items": [
         {
-          "prompt": "We had our English exam this morning. I hope I've {}.",
+          "prompt": "We had our English exam this morning. I hope I’ve {}!",
           "answers": [["passed"]]
         },
         {
@@ -1074,11 +1074,28 @@
           "answers": [["made sure"]]
         }
       ],
-      "bank": "1–3: achieve · fail · pass / 4–6: degree · experience · instruction / 7–9: course · qualification · skill / 10–12: make progress · make sure · take an exam"
+      "wordBanks": [
+        {
+          "start": 1,
+          "words": "achieve · fail · pass"
+        },
+        {
+          "start": 4,
+          "words": "degree · experience · instruction"
+        },
+        {
+          "start": 7,
+          "words": "course · qualification · skill"
+        },
+        {
+          "start": 10,
+          "words": "make progress · make sure · take an exam"
+        }
+      ]
     },
     {
       "letter": "B",
-      "instruction": "Circle the correct word or phrase.",
+      "instruction": "Circle the correct word.",
       "items": [
         {
           "prompt": "I {} how difficult the maths test tomorrow will be.",
@@ -1129,73 +1146,79 @@
     },
     {
       "letter": "C",
-      "instruction": "Complete the crossword clues.",
+      "instruction": "Complete the crossword. All the answers are words in bold in exercise B.",
       "items": [
         {
-          "prompt": "I want you to {} Unit 6 this weekend because you’ve got a test on Monday. (6)",
+          "prompt": "I want you to {} Unit 6 at the weekend because you’ve got a test on Monday. (6)",
           "answers": [["revise"]],
-          "number": "2 Across"
+          "number": "2 Across",
+          "grid": [2, 4]
         },
         {
-          "prompt": "Another word for “clever” is “{}”. (5)",
+          "prompt": "Another word for ‘clever’ is ‘{}’. (5)",
           "answers": [["smart"]],
-          "number": "4 Across"
+          "number": "4 Across",
+          "grid": [4, 1]
         },
         {
           "prompt": "What’s your favourite {} at school? (7)",
           "answers": [["subject"]],
-          "number": "6 Across"
+          "number": "6 Across",
+          "grid": [6, 7]
         },
         {
-          "prompt": "The other students were talking and laughing, but Jamie {} on his work. (12)",
+          "prompt": "The other students were talking and laughing but Jamie {} on his work. (12)",
           "answers": [["concentrated"]],
-          "number": "8 Across"
+          "number": "8 Across",
+          "grid": [8, 1]
         },
         {
-          "prompt": "If you can do maths problems in your head, you’re good at {} arithmetic. (6)",
+          "prompt": "If you can do maths problems in your head, then you’re good at {} arithmetic. (6)",
           "answers": [["mental"]],
-          "number": "1 Down"
+          "number": "1 Down",
+          "grid": [1, 5]
         },
         {
           "prompt": "I got a {} of nineteen out of twenty in the test. (4)",
           "answers": [["mark"]],
-          "number": "3 Down"
+          "number": "3 Down",
+          "grid": [3, 3]
         },
         {
-          "prompt": "I’ll have to {} for that book. I’ve no idea where it is. (6)",
+          "prompt": "I’ll have to {} for that book because I’ve no idea where it is. (6)",
           "answers": [["search"]],
-          "number": "4 Down"
+          "number": "4 Down",
+          "grid": [4, 1]
         },
         {
-          "prompt": "Kelly didn’t know what to say, so she {} before she answered. (9)",
+          "prompt": "Kelly didn’t know what to say so she {} before she answered. (9)",
           "answers": [["hesitated"]],
-          "number": "5 Down"
+          "number": "5 Down",
+          "grid": [4, 7]
         },
         {
           "prompt": "Everyone uses their {} when they think. (5)",
           "answers": [["brain"]],
-          "number": "7 Down"
+          "number": "7 Down",
+          "grid": [6, 9]
         }
-      ],
-      "image": "crossword",
-      "imageDescription": "Numbered crossword grid for the Across and Down clues.",
-      "imageWidth": 408,
-      "imageHeight": 405
+      ]
     },
     {
       "letter": "D",
-      "instruction": "Write one word in each gap in the diary entry.",
+      "instruction": "Write one word in each gap.",
       "items": [
         {
           "prompt": "We had our English exam today. It was a disaster! We all sat there nervously, waiting for Mrs Jennings to say we could start. Finally, she told us to turn our exam papers {}. Then she read {} the instructions to make sure we all understood. We had to write three essays in two hours! We weren’t allowed to look {} any words in the dictionary, and we had to write in pen. That meant we couldn’t rub anything {} if we made a mistake. We had to cross it {} neatly or just rip {} the whole piece of paper and start again. So, I read through the three questions very carefully and thought about what I was going to write. I’d just written my name {} at the top of the first piece of paper, and was about to start writing the first essay, when Mrs Jennings pointed {} that there were only five minutes left. Oh dear!",
           "answers": [["over"], ["out"], ["up"], ["out"], ["out"], ["up"], ["down"], ["out"]]
         }
       ],
-      "passage": true
+      "passage": true,
+      "passageTitle": "24th June"
     },
     {
       "letter": "E",
-      "instruction": "Replace the word in the wrong sentence with the correct one.",
+      "instruction": "Each of the words in bold is in the wrong sentence. Write the correct word.",
       "items": [
         {
           "prompt": "We learnt that poem by **conclusion** but I've forgotten it now {}",
@@ -1225,46 +1248,46 @@
     },
     {
       "letter": "F",
-      "instruction": "Form a word from the word in capitals.",
+      "instruction": "Complete by changing the form of the word in capitals.",
       "items": [
         {
-          "prompt": "Do you think you get a good {} at your school? EDUCATE",
+          "prompt": "Do you think you get a good {} at your school? **EDUCATE**",
           "answers": [["education"]]
         },
         {
-          "prompt": "I’m not an expert. I’m only a {}! BEGIN",
+          "prompt": "I’m not an expert. I’m only a {}! **BEGIN**",
           "answers": [["beginner"]]
         },
         {
-          "prompt": "The police are going to give Tracy an award for {} BRAVE",
+          "prompt": "The police are going to give Tracy an award for {}. **BRAVE**",
           "answers": [["bravery"]]
         },
         {
-          "prompt": "I’m writing in {} to your advertisement for a guitar teacher. REFER",
+          "prompt": "I’m writing in {} to your advertisement for a guitar teacher. **REFER**",
           "answers": [["reference"]]
         },
         {
-          "prompt": "I want {} at all times during the exam. SILENT",
+          "prompt": "I want {} at all times during the exam. **SILENT**",
           "answers": [["silence"]]
         },
         {
-          "prompt": "Rupert is an {} at a local extreme sports centre. INSTRUCT",
+          "prompt": "Rupert is an {} at a local extreme sports centre. **INSTRUCT**",
           "answers": [["instructor"]]
         },
         {
-          "prompt": "I’m afraid that answer is {} so you haven’t won today’s top prize. What a shame! CORRECT",
+          "prompt": "I’m afraid that answer is {} so you haven’t won today’s top prize. What a shame! **CORRECT**",
           "answers": [["incorrect"]]
         },
         {
-          "prompt": "You don’t understand {}? Look! Twelve divided by four is three. It’s easy! DIVIDE",
+          "prompt": "You don’t understand {}? Look! Twelve divided by four is three. It’s easy! **DIVIDE**",
           "answers": [["division"]]
         },
         {
-          "prompt": "This is really difficult to understand. Why don’t we {} it a little? SIMPLE",
+          "prompt": "This is really difficult to understand. Why don’t we {} it a little? **SIMPLE**",
           "answers": [["simplify"]]
         },
         {
-          "prompt": "Actors have to {} a lot of words when they are in a play. MEMORY",
+          "prompt": "Actors have to {} a lot of words when they are in a play. **MEMORY**",
           "answers": [["memorise", "memorize"]]
         }
       ]
@@ -1301,30 +1324,30 @@
     },
     {
       "letter": "H",
-      "instruction": "Complete the second sentence using two to five words, including the given word.",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
       "items": [
         {
-          "prompt": "Sasha is a really good tango dancer, talented Sasha is really {} tango dancing.",
+          "prompt": "Sasha is a really good tango dancer. **talented**\nSasha is really {} tango dancing.",
           "answers": [["talented at"]]
         },
         {
-          "prompt": "Our teacher wasn’t feeling well but she didn’t stop the lesson, continued Our teacher wasn’t feeling well but she {} the lesson.",
+          "prompt": "Our teacher wasn’t feeling well but she didn’t stop the lesson. **continued**\nOur teacher wasn’t feeling well but she {} the lesson.",
           "answers": [["continued", "continued with"]]
         },
         {
-          "prompt": "I’ve got no experience at designing clothes, know I {} designing clothes at all!",
+          "prompt": "I’ve got no experience at designing clothes. **know**\nI {} designing clothes at all!",
           "answers": [["don’t know anything about", "know nothing about"]]
         },
         {
-          "prompt": "Dan couldn’t do his homework on his own so I’ve been helping him. helping I’ve been {} his homework because he couldn’t do it on his own.",
+          "prompt": "Dan couldn’t do his homework on his own so I’ve been helping him. **helping**\nI’ve been {} his homework because he couldn’t do it on his own.",
           "answers": [["helping Dan with", "helping Dan to do"]]
         },
         {
-          "prompt": "No one can learn all that in one day! capable No one {} all that in one day!",
+          "prompt": "No one can learn all that in one day! **capable**\nNo one {} all that in one day!",
           "answers": [["is capable of learning"]]
         },
         {
-          "prompt": "I really hope you find a solution to the problem. (SUCCEED) I really hope you {} a solution to the problem.",
+          "prompt": "I really hope you find a solution to the problem. **succeed**\nI really hope you {} a solution to the problem.",
           "answers": [["succeed in finding"]]
         }
       ]
@@ -1790,58 +1813,58 @@
       "instruction": "Complete using a word formed from the letters given.",
       "items": [
         {
-          "prompt": "The airline say my {} is too heavy and I have to pay extra. E G U L G A G",
+          "prompt": "The airline say my {} is too heavy and I have to pay extra. **E G U L G A G**",
           "answers": [["luggage"]]
         },
         {
-          "prompt": "This model of Big Ben will be a lovely {} of our holiday. E U N S V O R I",
+          "prompt": "This model of Big Ben will be a lovely {} of our holiday. **E U N S V O R I**",
           "answers": [["souvenir"]]
         },
         {
-          "prompt": "Do you know which {} our train is on? M L F R A P O T",
+          "prompt": "Do you know which {} our train is on? **M L F R A P O T**",
           "answers": [["platform"]]
         },
         {
-          "prompt": "We’ve had a terrible {} and now I’m just happy to be home. Y U N O R J E",
+          "prompt": "We’ve had a terrible {} and now I’m just happy to be home. **Y U N O R J E**",
           "answers": [["journey"]]
         },
         {
-          "prompt": "Let’s walk around the {} and have a look at all the fishing boats. B U R O H A R",
+          "prompt": "Let’s walk around the {} and have a look at all the fishing boats. **B U R O H A R**",
           "answers": [["harbour", "harbor"]]
         },
         {
-          "prompt": "You have to choose your {} and the ticket machine gives you your ticket. I N E T I D S O T A N",
+          "prompt": "You have to choose your {} and the ticket machine gives you your ticket. **I N E T I D S O T A N**",
           "answers": [["destination"]]
         },
         {
-          "prompt": "This {} is suitable for city driving and for rough country roads. H E I C E V L",
+          "prompt": "This {} is suitable for city driving and for rough country roads. **H E I C E V L**",
           "answers": [["vehicle"]]
         },
         {
-          "prompt": "The {} to Australia takes 24 hours! H I G L T F",
+          "prompt": "The {} to Australia takes 24 hours! **H I G L T F**",
           "answers": [["flight"]]
         },
         {
-          "prompt": "Look out! We’re going to {} if you’re not careful! H A C S R",
+          "prompt": "Look out! We’re going to {} if you’re not careful! **H A C S R**",
           "answers": [["crash"]]
         },
         {
-          "prompt": "The cost of the holiday includes {} at a five-star hotel. C O N D I O M A C A O M T",
+          "prompt": "The cost of the holiday includes {} at a five-star hotel. **C O N D I O M A C A O M T**",
           "answers": [["accommodation"]]
         },
         {
-          "prompt": "“Have you ever travelled {}?” “Yes, I went to Italy last year.” D A R A O B",
+          "prompt": "“Have you ever travelled {}?” “Yes, I went to Italy last year.” **D A R A O B**",
           "answers": [["abroad"]]
         },
         {
-          "prompt": "Tina and Julie are going away on a weekend {} to Berlin. K E R A B",
+          "prompt": "Tina and Julie are going away on a weekend {} to Berlin. **K E R A B**",
           "answers": [["break"]]
         }
       ]
     },
     {
       "letter": "B",
-      "instruction": "Choose the word or phrase that matches each picture.",
+      "instruction": "Circle the correct word or phrase.",
       "items": [
         {
           "prompt": "{}",
@@ -1897,7 +1920,8 @@
           "imageWidth": 268,
           "imageHeight": 179
         }
-      ]
+      ],
+      "pictureChoices": true
     },
     {
       "letter": "C",
@@ -1932,7 +1956,7 @@
     },
     {
       "letter": "D",
-      "instruction": "Match the two halves of the sentences.",
+      "instruction": "Match to make sentences.",
       "items": [
         {
           "prompt": "As the plane took {}",
@@ -2047,11 +2071,12 @@
           "correct": 6
         }
       ],
-      "select": true
+      "select": true,
+      "endingBank": true
     },
     {
       "letter": "E",
-      "instruction": "Complete using the phrasal verbs from exercise D.",
+      "instruction": "Complete using the correct form of the phrasal verbs from exercise D.",
       "items": [
         {
           "prompt": "Before Darren {} on his journey, he packed some boots and plenty of warm clothes.",
@@ -2089,7 +2114,7 @@
     },
     {
       "letter": "F",
-      "instruction": "Write the correct phrase using a word from the box.",
+      "instruction": "Complete using the words in the box. Add any other words you need.",
       "items": [
         {
           "prompt": "When you go {}, it always takes a few days to completely relax.",
@@ -2120,7 +2145,7 @@
     },
     {
       "letter": "G",
-      "instruction": "Complete the passage using words formed from the prompts.",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
       "items": [
         {
           "prompt": "Up until the 1960s, not many British people had {} abroad for their holidays. Although the idea was {}, flying was still too expensive for most people. The only {} people had was to go to British resorts. Instead of flying, families {} to the British coast. Places like Blackpool and Brighton had millions of {} every year. During the 60s and 70s, prices dropped and {} began to visit places like Spain. At first, hotels were {}, but they slowly got better. These days, the {} lounges at airports are full and people travel {} and forwards across the world for work and on holiday. Every summer, tourists go in all {} in search of the perfect beach and the perfect resort.",
@@ -2139,7 +2164,19 @@
         }
       ],
       "passage": true,
-      "bank": "1 FLY · 2 ATTRACT · 3 CHOOSE · 4 DRIVE · 5 VISIT · 6 TRAVEL · 7 COMFORT · 8 DEPART · 9 BACK · 10 DIRECT"
+      "passageTitle": "Going abroad",
+      "hints": [
+        "FLY",
+        "ATTRACT",
+        "CHOOSE",
+        "DRIVE",
+        "VISIT",
+        "TRAVEL",
+        "COMFORT",
+        "DEPART",
+        "BACK",
+        "DIRECT"
+      ]
     },
     {
       "letter": "H",
@@ -2166,7 +2203,7 @@
           "answers": [["for"], ["about"]]
         },
         {
-          "prompt": "Jill was late {} his appointment, so he asked me {} some money for a taxi.",
+          "prompt": "Will was late {} his appointment so he asked me {} some money for a taxi.",
           "answers": [["for"], ["for"]]
         }
       ]

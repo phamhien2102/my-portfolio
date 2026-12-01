@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -18,10 +19,13 @@ import { ChevronsIcon, SideFloat } from "../components/side-float";
 import { useSideCollapsed } from "../lib/layout-store";
 import {
   DESTINATION_CHAPTER_ALIASES,
+  DESTINATION_COMING_SOON,
+  DESTINATION_LAST_REVIEW,
   DESTINATION_OPEN_THROUGH,
   type DestChapterMeta,
   type DestPart,
 } from "./data";
+import { resetUnitAnswers } from "./workbook-exercise";
 import "./destination.css";
 
 const useProgress = createChecklist("destination-b1-read");
@@ -30,7 +34,7 @@ interface Props {
   title: string;
   outline: readonly DestPart[];
   fontClassName: string;
-  children: ReactNode;
+  sections: readonly { key: number | string; content: ReactNode }[];
 }
 
 type FlatChapter = DestChapterMeta & { part: DestPart };
@@ -55,7 +59,7 @@ function safeDecode(value: string) {
  * Course shell for Destination B1: hash-routed chapters, foldable tree, mark-as-read.
  * Lighter than the IELTS study app (no notes / flashcards / audio dock).
  */
-export function DestinationApp({ title, outline, fontClassName, children }: Props) {
+export function DestinationApp({ title, outline, fontClassName, sections }: Props) {
   const flat = useMemo<FlatChapter[]>(
     () => outline.flatMap((part) => part.chapters.map((chapter) => ({ ...chapter, part }))),
     [outline],
@@ -92,6 +96,11 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
   const stageRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unitResets, setUnitResets] = useState<Record<number, number>>({});
+  const resettableUnit =
+    active.hasExercises && !active.locked && active.part.kind !== "Review"
+      ? Number(active.part.number)
+      : null;
   const { collapsed, toggle: toggleSide } = useSideCollapsed();
   const progress = useProgress();
 
@@ -101,7 +110,7 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
     for (const el of stage.querySelectorAll<HTMLElement>(":scope > section.chapter")) {
       el.hidden = el.id !== active.id;
     }
-  }, [active.id]);
+  }, [active.id, unitResets]);
 
   useEffect(() => {
     if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start" });
@@ -134,12 +143,15 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const lessonIds = useMemo(
-    () => unlocked.filter((c) => c.part.kind !== "Map").map((c) => c.id),
-    [unlocked],
-  );
+  const lessonIds = useMemo(() => unlocked.map((c) => c.id), [unlocked]);
   const doneTotal = progress.countOf(lessonIds);
   const isDone = !active.locked && progress.isDone(active.id);
+
+  function resetAnswers(unit: number) {
+    if (!window.confirm(`Reset all answers in Unit ${unit}?`)) return;
+    resetUnitAnswers(unit);
+    setUnitResets((previous) => ({ ...previous, [unit]: (previous[unit] ?? 0) + 1 }));
+  }
 
   return (
     <div data-page-theme="light" className={cn("ielts-app", "d1-app", fontClassName)}>
@@ -163,7 +175,9 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
           </a>
         </div>
         <div className="topbar-right">
-          <span className="d1-top-hint">Full book · Units 1–{DESTINATION_OPEN_THROUGH}</span>
+          <span className="d1-top-hint">
+            Units 1–{DESTINATION_OPEN_THROUGH} · Reviews 1–{DESTINATION_LAST_REVIEW}
+          </span>
         </div>
       </header>
 
@@ -186,7 +200,6 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
           <div className="side-head">
             <FolderIcon color="var(--ink)" />
             <span>Course</span>
-            <span className="muted">Full book</span>
             <button
               type="button"
               className="side-collapse"
@@ -214,14 +227,15 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
                     <Chevron open={open} />
                     <FolderIcon color={part.color} />
                     <span className="part-name">
-                      {part.kind === "Map"
-                        ? part.name
-                        : part.kind === "Review"
-                          ? `Review ${part.number.replace(/^R/, "")} · ${part.name}`
+                      <span className="d1-part-kicker">
+                        {part.kind === "Review"
+                          ? `Review ${part.number.slice(1)}`
                           : `Unit ${part.number} · ${part.kind}`}
+                      </span>
+                      <span>{part.name}</span>
                     </span>
                     <span className="count">
-                      {part.kind === "Map" ? "TOC" : `${done}/${partUnlocked.length}`}
+                      {done}/{partUnlocked.length}
                     </span>
                   </button>
                   {open && (
@@ -235,7 +249,7 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
                               aria-disabled="true"
                             >
                               <LockIcon />
-                              <span>{chapter.label}</span>
+                              <span className="d1-leaf-label">{chapter.label}</span>
                             </span>
                           </li>
                         ) : (
@@ -247,7 +261,7 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
                               onClick={() => setMenuOpen(false)}
                             >
                               <FileIcon />
-                              <span>{chapter.label}</span>
+                              <span className="d1-leaf-label">{chapter.label}</span>
                               {progress.isDone(chapter.id) && (
                                 <span className="tick" aria-label="read">
                                   ✓
@@ -264,6 +278,10 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
             })}
           </ul>
 
+          <p className="d1-upcoming">
+            <strong>Coming soon</strong> · {DESTINATION_COMING_SOON}
+          </p>
+
           <div className="progress">
             <span>COURSE PROGRESS</span>
             <strong>
@@ -277,14 +295,30 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
             <p className="crumbs">
               <span>{active.part.kind}</span> / <span>{active.part.name}</span>
             </p>
-            <ul className="chips" aria-label="About this chapter">
-              <li className="chip y">{active.minutes} min</li>
-              {active.locked ? <li className="chip v">Locked</li> : null}
-            </ul>
+            <div className="d1-lesson-tools">
+              <ul className="chips" aria-label="About this chapter">
+                <li className="chip y">{active.minutes} min</li>
+                {active.locked ? <li className="chip v">Locked</li> : null}
+              </ul>
+              {resettableUnit !== null && (
+                <button
+                  type="button"
+                  className="d1-btn d1-unit-reset"
+                  aria-label={`Reset answers for Unit ${resettableUnit}`}
+                  onClick={() => resetAnswers(resettableUnit)}
+                >
+                  Reset answers
+                </button>
+              )}
+            </div>
           </div>
 
           <div ref={stageRef} className="stage">
-            {children}
+            {sections.map(({ key, content }) => (
+              <Fragment key={`${key}-${typeof key === "number" ? (unitResets[key] ?? 0) : 0}`}>
+                {content}
+              </Fragment>
+            ))}
           </div>
 
           <nav className="lesson-foot" aria-label="Chapters">
@@ -312,7 +346,7 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
               </a>
             ) : (
               <span className="btn primary is-disabled" aria-disabled="true">
-                End of open units
+                End of available lessons
               </span>
             )}
           </nav>

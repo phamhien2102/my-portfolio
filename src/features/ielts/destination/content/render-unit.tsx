@@ -6,7 +6,6 @@ import { ChoiceDrill, GapDrill } from "../drills";
 import { HelpfulHints } from "../helpful-hints";
 import { WatchOut } from "../watch-out";
 import { WorkbookPractice, hasWorkbookPractice } from "../workbook-practice";
-import { WorkbookVocabulary } from "../workbook-vocabulary";
 import type { ChapterSpec, LessonBlock, UnitSpec } from "./types";
 
 function Block({ block }: { block: LessonBlock }) {
@@ -79,7 +78,6 @@ function Chapter({
   return (
     <section id={chapter.id} className="chapter d1-chapter">
       <h1>{title}</h1>
-      {chapter.id === "d1-u9-travel" && <WorkbookVocabulary unit={9} />}
       {workbookSection ? (
         <WorkbookPractice unit={workbookSection} />
       ) : (

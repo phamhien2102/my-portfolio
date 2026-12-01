@@ -1,73 +1,349 @@
-const units = {
-  6: {
-    words:
-      "achieve · brain · clever · concentrate · consider · course · degree · experience · expert · fail · guess · hesitate · instruction · make progress · make sure · mark · mental · pass · qualification · remind · report · revise · search · skill · smart · subject · take an exam · talented · term · wonder",
-    verbs: [
-      ["cross out", "draw a line through something written"],
-      ["look up", "search for information"],
-      ["point out", "draw attention to something"],
-      ["read out", "read something aloud"],
-      ["rip up", "tear something into pieces"],
-      ["rub out", "erase something"],
-      ["turn over", "turn something to the other side"],
-      ["write down", "record something in writing"],
+import { VOCABULARY_CHAPTERS, type VocabularyUnit } from "./vocabulary-outline";
+import { WorkbookPractice } from "./workbook-practice";
+
+const topicWords = [
+  [
+    "beat (v)",
+    "board game (n phr)",
+    "captain (n)",
+    "challenge (v, n)",
+    "champion (n)",
+    "cheat (v)",
+    "classical music (n phr)",
+    "club (n)",
+    "coach (n)",
+    "competition (n)",
+  ],
+  [
+    "concert (n)",
+    "defeat (v, n)",
+    "entertaining (adj)",
+    "folk music (n phr)",
+    "group (n)",
+    "gym (n)",
+    "have fun (v phr)",
+    "interest (v, n)",
+    "member (n)",
+    "opponent (n)",
+  ],
+  [
+    "organise (v)",
+    "pleasure (n)",
+    "referee (n)",
+    "rhythm (n)",
+    "risk (v, n)",
+    "score (v, n)",
+    "support (v, n)",
+    "team (n)",
+    "train (v)",
+    "video game (n phr)",
+  ],
+];
+
+const formation = [
+  ["act", "action, (in)active, actor"],
+  ["athlete", "athletic, athletics"],
+  ["child", "children, childhood"],
+  ["collect", "collection, collector"],
+  ["entertain", "entertainment"],
+  ["hero", "heroic, heroine"],
+  ["music", "musical, musician"],
+  ["play", "player, playful"],
+  ["sail", "sailing, sailor"],
+  ["sing", "sang, sung, song, singer, singing"],
+];
+
+const phrasalVerbs = [
+  ["carry on", "continue"],
+  ["eat out", "eat at a restaurant"],
+  ["give up", "stop doing sth you do regularly"],
+  ["join in", "participate, take part"],
+  ["send off", "make a player leave a game (eg, football)"],
+  ["take up", "start (a hobby, sport, etc)"],
+  ["turn down", "lower the volume of"],
+  ["turn up", "increase the volume of"],
+];
+
+function VocabularyList({ items }: { items: string[] }) {
+  return (
+    <ul className="d1-vocabulary-list">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function VocabularyTable({ label, entries }: { label: string; entries: string[][] }) {
+  return (
+    <table className="d1-grammar-table d1-vocabulary-table" aria-label={label}>
+      <tbody>
+        {entries.map(([word, meaning]) => (
+          <tr key={word}>
+            <th scope="row">{word}</th>
+            <td>{meaning}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const references = {
+  3: {
+    topics: topicWords,
+    verbs: phrasalVerbs,
+    phrases: [
+      "for a long time",
+      "for fun",
+      "in the middle (of)",
+      "in time (for)",
+      "on CD/DVD/video",
+      "on stage",
     ],
-    phrases: "by heart · for instance · in conclusion · in fact · in favour of · in general",
-    formation:
-      "begin → began, begun, beginner, beginning · brave → bravery · correct → correction, incorrect · divide → division · educate → education · instruct → instruction, instructor · memory → memorise, memorial · refer → reference · silent → silence, silently · simple → simplify, simplicity",
-    patterns:
-      "capable of · talented at · cheat at/in · confuse something with · continue with · cope with · help someone with · know about · learn about · succeed in · an opinion about/of · a question about",
+    forms: formation,
+    patterns: [
+      [
+        "adjectives",
+        ["bored with", "crazy about", "good at", "interested in", "keen on", "popular with"],
+      ],
+      ["verbs", ["feel like", "listen to", "take part in"]],
+      ["nouns", ["a book (by sb) about", "a fan of", "a game against"]],
+    ],
+  },
+  6: {
+    topics: [
+      [
+        "achieve (v)",
+        "brain (n)",
+        "clever (adj)",
+        "concentrate (v)",
+        "consider (v)",
+        "course (n)",
+        "degree (n)",
+        "experience (v, n)",
+        "expert (n, adj)",
+        "fail (v)",
+      ],
+      [
+        "guess (v, n)",
+        "hesitate (v)",
+        "instruction (n)",
+        "make progress (v phr)",
+        "make sure (v phr)",
+        "mark (v, n)",
+        "mental (adj)",
+        "pass (v)",
+        "qualification (n)",
+        "remind (v)",
+      ],
+      [
+        "report (n)",
+        "revise (v)",
+        "search (v, n)",
+        "skill (n)",
+        "smart (adj)",
+        "subject (n)",
+        "take an exam (v phr)",
+        "talented (adj)",
+        "term (n)",
+        "wonder (v)",
+      ],
+    ],
+    verbs: [
+      ["cross out", "draw a line through sth written"],
+      ["look up", "try to find information in a book, etc"],
+      ["point out", "tell sb important information"],
+      ["read out", "say sth out loud which you are reading"],
+      ["rip up", "tear into pieces"],
+      ["rub out", "remove with a rubber"],
+      ["turn over", "turn sth so the other side is towards you"],
+      ["write down", "write information on a piece of paper"],
+    ],
+    phrases: [
+      "by heart",
+      "for instance",
+      "in conclusion",
+      "in fact",
+      "in favour (of)",
+      "in general",
+    ],
+    forms: [
+      ["begin", "began, begun, beginner, beginning"],
+      ["brave", "bravery"],
+      ["correct", "correction, incorrect"],
+      ["divide", "division"],
+      ["educate", "education"],
+      ["instruct", "instruction, instructor"],
+      ["memory", "memorise, memorial"],
+      ["refer", "reference"],
+      ["silent", "silence, silently"],
+      ["simple", "simplify, simplicity"],
+    ],
+    patterns: [
+      ["adjectives", ["capable of", "talented at"]],
+      [
+        "verbs",
+        [
+          "cheat at/in",
+          "confuse sth with",
+          "continue with",
+          "cope with",
+          "help (sb) with",
+          "know about",
+          "learn about",
+          "succeed in",
+        ],
+      ],
+      ["nouns", ["an opinion about/of", "a question about"]],
+    ],
   },
   9: {
-    words:
-      "abroad · accommodation · book · break · cancel · catch · coach · convenient · crash · crowded · cruise · delay · destination · ferry · flight · foreign · harbour · journey · luggage · nearby · pack · passport · platform · public transport · reach · resort · souvenir · traffic · trip · vehicle",
+    topics: [
+      [
+        "abroad (adv)",
+        "accommodation (n)",
+        "book (v)",
+        "break (n)",
+        "cancel (v)",
+        "catch (v)",
+        "coach (n)",
+        "convenient (adj)",
+        "crash (v, n)",
+        "crowded (adj)",
+      ],
+      [
+        "cruise (n)",
+        "delay (v, n)",
+        "destination (n)",
+        "ferry (n)",
+        "flight (n)",
+        "foreign (adj)",
+        "harbour (n)",
+        "journey (n)",
+        "luggage (n)",
+        "nearby (adj, adv)",
+      ],
+      [
+        "pack (v)",
+        "passport (n)",
+        "platform (n)",
+        "public transport (n phr)",
+        "reach (v)",
+        "resort (n)",
+        "souvenir (n)",
+        "traffic (n)",
+        "trip (n)",
+        "vehicle (n)",
+      ],
+    ],
     verbs: [
-      ["get in / into", "enter a car"],
-      ["get off", "leave a bus, train, or other public transport"],
-      ["get on / onto", "enter a bus, train, or other public transport"],
-      ["get out of", "leave a car, room, or building"],
-      ["go away", "leave a place or person"],
-      ["go back to", "return to a place"],
+      ["get in(to)", "enter a car"],
+      ["get off", "leave a bus/train/etc"],
+      ["get on(to)", "enter a bus/train/etc"],
+      ["get out (of)", "leave a car/building/room/etc"],
+      ["go away", "leave a place/sb"],
+      ["go back (to)", "return (to)"],
       ["set off", "start a journey"],
       ["take off", "leave the ground"],
     ],
-    phrases: "by air/sea/bus/car · on board · on foot · on holiday · on schedule · on the coast",
-    formation:
-      "attract → attractive, attraction · back → backwards · choose → chose, chosen, choice · comfort → comfortable, uncomfortable · depart → departure · direct → direction · drive → drove, driven, driver · fly → flew, flown, flight · travel → traveller · visit → visitor",
-    patterns:
-      "close to · famous for · far from · late for · suitable for · arrive at/in · ask about · ask for · look at · prepare for · provide someone with · wait for",
+    phrases: [
+      "by air/sea/bus/car/etc",
+      "on board",
+      "on foot",
+      "on holiday",
+      "on schedule",
+      "on the coast",
+    ],
+    forms: [
+      ["attract", "attractive, attraction"],
+      ["back", "backwards"],
+      ["choose", "chose, chosen, choice"],
+      ["comfort", "(un)comfortable"],
+      ["depart", "departure"],
+      ["direct", "direction"],
+      ["drive", "drove, driven, driver"],
+      ["fly", "flew, flown, flight"],
+      ["travel", "traveller"],
+      ["visit", "visitor"],
+    ],
+    patterns: [
+      ["adjectives", ["close to", "famous for", "far from", "late for", "suitable for"]],
+      [
+        "verbs",
+        [
+          "arrive at/in",
+          "ask (sb) about",
+          "ask for",
+          "look at",
+          "prepare for",
+          "provide sb with",
+          "wait for",
+        ],
+      ],
+    ],
   },
-};
+} satisfies Record<
+  VocabularyUnit,
+  {
+    topics: string[][];
+    verbs: string[][];
+    phrases: string[];
+    forms: string[][];
+    patterns: [string, string[]][];
+  }
+>;
 
-export function WorkbookVocabulary({ unit }: { unit: keyof typeof units }) {
-  const { words, verbs, phrases, formation, patterns } = units[unit];
-  return (
-    <>
-      <h2>Topic vocabulary</h2>
-      <p>{words}</p>
-      <h2>Phrasal verbs</h2>
-      <table className="d1-grammar-table" aria-label="Phrasal verbs">
-        <thead>
-          <tr>
-            <th scope="col">Verb</th>
-            <th scope="col">Meaning</th>
-          </tr>
-        </thead>
-        <tbody>
-          {verbs.map(([verb, meaning]) => (
-            <tr key={verb}>
-              <th scope="row">{verb}</th>
-              <td>{meaning}</td>
-            </tr>
+function VocabularyReference({
+  unit,
+  section,
+}: {
+  unit: VocabularyUnit;
+  section: (typeof VOCABULARY_CHAPTERS)[VocabularyUnit][number]["section"];
+}) {
+  const { topics, verbs, phrases, forms, patterns } = references[unit];
+  switch (section) {
+    case "topic":
+      return (
+        <div className="d1-vocabulary-columns">
+          {topics.map((column) => (
+            <VocabularyList key={column[0]} items={column} />
           ))}
-        </tbody>
-      </table>
-      <h2>Prepositional phrases</h2>
-      <p>{phrases}</p>
-      <h2>Word formation</h2>
-      <p>{formation}</p>
-      <h2>Word patterns</h2>
-      <p>{patterns}</p>
-    </>
-  );
+        </div>
+      );
+    case "phrasal-verbs":
+      return <VocabularyTable label="Phrasal verbs and meanings" entries={verbs} />;
+    case "prepositional-phrases":
+      return <VocabularyList items={phrases} />;
+    case "word-formation":
+      return (
+        <div className="d1-vocabulary-columns">
+          <VocabularyTable label="Word formation, first group" entries={forms.slice(0, 5)} />
+          <VocabularyTable label="Word formation, second group" entries={forms.slice(5)} />
+        </div>
+      );
+    case "word-patterns":
+      return (
+        <dl className="d1-vocabulary-patterns">
+          {patterns.map(([type, items]) => (
+            <div key={type}>
+              <dt>{type}</dt>
+              <dd>
+                <VocabularyList items={items} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+  }
+}
+
+export function VocabularyUnitChapters({ unit }: { unit: VocabularyUnit }) {
+  return VOCABULARY_CHAPTERS[unit].map(({ id, label, exercises, section }) => (
+    <section key={id} id={id} className="chapter d1-chapter">
+      <h1>{label}</h1>
+      <VocabularyReference unit={unit} section={section} />
+      <WorkbookPractice unit={unit} letters={exercises} />
+    </section>
+  ));
 }

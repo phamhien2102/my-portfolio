@@ -1,6 +1,5 @@
 import { WatchOut } from "./watch-out";
 import { HelpfulHints } from "./helpful-hints";
-import { DESTINATION_CATALOG, destinationOverviewHash, isDestinationUnitOpen } from "./data";
 import { Unit1Practice } from "./unit-1-practice";
 
 function GrammarTable({
@@ -140,38 +139,5 @@ export function Unit1Chapters() {
         <Unit1Practice />
       </section>
     </>
-  );
-}
-
-export function BookMapChapter() {
-  return (
-    <section id="d1-roadmap" className="chapter d1-chapter">
-      <h1>Book map</h1>
-      <p className="lead">
-        The Destination B1 path at a glance. Every unit and review below is open — jump in from here
-        or from the course sidebar.
-      </p>
-      <ol className="d1-map">
-        {DESTINATION_CATALOG.map((unit) => {
-          const open = isDestinationUnitOpen(unit.n);
-          const label =
-            typeof unit.n === "number" ? `Unit ${unit.n}` : `Review ${String(unit.n).slice(1)}`;
-          return (
-            <li key={`${unit.n}-${unit.title}`} className={open ? "is-open" : "is-locked"}>
-              <span className="d1-map-id">{label}</span>
-              <span className="d1-map-kind">{unit.kind}</span>
-              <span className="d1-map-title">{unit.title}</span>
-              {open ? (
-                <a className="d1-map-cta" href={`#${destinationOverviewHash(unit.n)}`}>
-                  Open
-                </a>
-              ) : (
-                <span className="d1-map-cta is-mute">Soon</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </section>
   );
 }

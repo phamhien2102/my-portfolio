@@ -32,6 +32,9 @@ type ExerciseSpec = Illustration & {
   instruction: string;
   items: Item[];
   bank?: string;
+  wordBanks?: { start: number; words: string }[];
+  endingBank?: boolean;
+  pictureChoices?: boolean;
   start?: number;
   example?: string;
   passageTitle?: string;
@@ -181,29 +184,7 @@ export function WorkbookPractice({ unit, letters }: { unit: number | string; let
                 ) : exercise.items.some((item) => "answers" in item && item.grid) ? (
                   <WorkbookCrossword items={exercise.items} state={state} />
                 ) : (
-                  <ol
-                    className={`d1-workbook-list${exercise.items[0]?.number ? "d1-crossword-clues" : ""}`}
-                    start={exercise.start}
-                  >
-                    {exercise.items.map((item, index) => {
-                      const number = index + (exercise.start ?? 1);
-                      return (
-                        <li key={number}>
-                          {item.number && <strong>{item.number}. </strong>}
-                          <WorkbookIllustration unit={unit} illustration={item} />
-                          <WorkbookItem
-                            item={item}
-                            number={number}
-                            state={state}
-                            select={exercise.select}
-                            selfCheck={exercise.selfCheck}
-                            long={exercise.long}
-                            lettered={exercise.lettered}
-                          />
-                        </li>
-                      );
-                    })}
-                  </ol>
+                  <WorkbookItemList exercise={exercise} state={state} unit={unit} />
                 )}
                 {review && <ReviewMarks exercise={exercise} state={state} onChange={updateScore} />}
               </>
@@ -218,6 +199,63 @@ export function WorkbookPractice({ unit, letters }: { unit: number | string; let
         </p>
       )}
     </>
+  );
+}
+
+function WorkbookItemList({
+  exercise,
+  state,
+  unit,
+}: {
+  exercise: ExerciseSpec;
+  state: ExerciseState;
+  unit: number | string;
+}) {
+  const first = exercise.start ?? 1;
+  const groups = exercise.wordBanks ?? [{ start: first, words: "" }];
+  const lead = exercise.items[0];
+  const endings = exercise.endingBank && "options" in lead ? lead.options : null;
+  const lists = groups.map(({ start, words }, index) => {
+    const end = groups[index + 1]?.start ?? first + exercise.items.length;
+    const items = exercise.items.slice(start - first, end - first);
+    return (
+      <Fragment key={start}>
+        {words && <p className="d1-workbook-bank">{words}</p>}
+        <ol
+          className={`d1-workbook-list${exercise.pictureChoices ? "d1-workbook-picture-choices" : ""}${items[0]?.number ? "d1-crossword-clues" : ""}`}
+          start={start}
+        >
+          {items.map((item, offset) => (
+            <li key={start + offset}>
+              {item.number && <strong>{item.number}. </strong>}
+              <WorkbookIllustration unit={unit} illustration={item} />
+              <WorkbookItem
+                item={item}
+                number={start + offset}
+                state={state}
+                select={exercise.select}
+                selfCheck={exercise.selfCheck}
+                long={exercise.long}
+                lettered={exercise.lettered}
+                endingBank={exercise.endingBank}
+              />
+            </li>
+          ))}
+        </ol>
+      </Fragment>
+    );
+  });
+  return endings ? (
+    <div className="d1-workbook-match">
+      <div>{lists}</div>
+      <ol className="d1-workbook-list d1-workbook-endings" type="A" aria-label="Sentence endings">
+        {endings.map((ending) => (
+          <li key={ending}>{ending}</li>
+        ))}
+      </ol>
+    </div>
+  ) : (
+    lists
   );
 }
 
@@ -243,7 +281,13 @@ function WorkbookCrossword({ items, state }: { items: Item[]; state: ExerciseSta
   }
   return (
     <div className="d1-crossword-layout">
-      <div className="d1-crossword-grid" aria-hidden="true">
+      <div
+        className="d1-crossword-grid"
+        aria-hidden="true"
+        style={{
+          gridTemplateColumns: `repeat(${Math.max(...Array.from(cells.values(), ({ column }) => column))}, minmax(0, 1fr))`,
+        }}
+      >
         {Array.from(cells, ([key, cell]) => (
           <div key={key} style={{ gridRow: cell.row, gridColumn: cell.column }}>
             {cell.label && <sup>{cell.label}</sup>}
@@ -281,6 +325,7 @@ function WorkbookItem({
   long,
   hints,
   lettered,
+  endingBank,
 }: {
   item: Item;
   number: number;
@@ -291,6 +336,7 @@ function WorkbookItem({
   long?: boolean;
   hints?: string[];
   lettered?: boolean;
+  endingBank?: boolean;
 }) {
   if ("options" in item)
     return (
@@ -300,6 +346,7 @@ function WorkbookItem({
         state={state}
         select={select}
         lettered={lettered}
+        endingBank={endingBank}
       />
     );
 
@@ -342,12 +389,14 @@ function WorkbookChoices({
   state,
   select,
   lettered: forceLettered = false,
+  endingBank = false,
 }: {
   item: Extract<Item, { options: string[] }>;
   number: number;
   state: ExerciseState;
   select?: boolean;
   lettered?: boolean;
+  endingBank?: boolean;
 }) {
   const name = useId();
   const id = String(number);
@@ -377,7 +426,7 @@ function WorkbookChoices({
           value={answer ?? ""}
           onChange={(event) => state.update(id, event.target.value)}
         >
-          <option value="">Choose an ending</option>
+          <option value="">{endingBank ? "—" : "Choose an ending"}</option>
           {item.options.map((option, index) => (
             <option key={option} value={index}>
               {String.fromCharCode(65 + index)}. {option}

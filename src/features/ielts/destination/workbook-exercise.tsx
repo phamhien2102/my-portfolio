@@ -6,6 +6,34 @@ const storageEvent = "destination-b1-answers";
 const temporaryAnswers = new Map<string, string>();
 const emptySnapshot = () => "{}";
 
+function answerKeyPrefix(section: string) {
+  return `destination-b1:with-answer-key:${section}:`;
+}
+
+export function resetUnitAnswers(unit: number) {
+  const prefix = answerKeyPrefix(`unit-${unit}`);
+  const keys = new Set(Array.from(temporaryAnswers.keys()).filter((key) => key.startsWith(prefix)));
+  try {
+    const storage = window.localStorage;
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (key?.startsWith(prefix)) keys.add(key);
+    }
+  } catch {
+    // In-memory answers still work when persistent storage is unavailable.
+  }
+
+  for (const key of keys) {
+    try {
+      window.localStorage.removeItem(key);
+      temporaryAnswers.delete(key);
+    } catch {
+      temporaryAnswers.set(key, emptySnapshot());
+    }
+  }
+  window.dispatchEvent(new Event(storageEvent));
+}
+
 function subscribe(notify: () => void) {
   window.addEventListener("storage", notify);
   window.addEventListener(storageEvent, notify);
@@ -70,7 +98,7 @@ export function WorkbookExercise({
   children: (state: ExerciseState) => ReactNode;
 }) {
   const section = typeof unit === "number" ? `unit-${unit}` : `review-${unit.slice(1)}`;
-  const key = `destination-b1:with-answer-key:${section}:${storageLetter}`;
+  const key = answerKeyPrefix(section) + storageLetter;
   const heading = useId();
   const answers = parse(useSyncExternalStore(subscribe, () => read(key), emptySnapshot));
   const [checkedAnswers, setCheckedAnswers] = useState<Record<string, string | null> | null>(null);
