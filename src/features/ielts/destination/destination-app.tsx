@@ -16,7 +16,12 @@ import { createChecklist } from "@/lib/checklist";
 import { CourseBookIcon } from "../official/official-icons";
 import { ChevronsIcon, SideFloat } from "../components/side-float";
 import { useSideCollapsed } from "../lib/layout-store";
-import { DESTINATION_OPEN_THROUGH, type DestChapterMeta, type DestPart } from "./data";
+import {
+  DESTINATION_CHAPTER_ALIASES,
+  DESTINATION_OPEN_THROUGH,
+  type DestChapterMeta,
+  type DestPart,
+} from "./data";
 import "./destination.css";
 
 const useProgress = createChecklist("destination-b1-read");
@@ -61,7 +66,10 @@ export function DestinationApp({ title, outline, fontClassName, children }: Prop
   const raw = safeDecode(hash.slice(1));
 
   const { active, anchor } = useMemo(() => {
-    const exact = flat.find((c) => c.id === raw);
+    const chapterId = Object.hasOwn(DESTINATION_CHAPTER_ALIASES, raw)
+      ? DESTINATION_CHAPTER_ALIASES[raw]
+      : raw;
+    const exact = flat.find((c) => c.id === chapterId);
     if (exact) return { active: exact, anchor: null as string | null };
     const part = outline.find((p) => p.id === raw);
     const first = part && flat.find((c) => c.part.id === part.id && !c.locked);

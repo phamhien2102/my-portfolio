@@ -1,24 +1,4 @@
 const units = {
-  3: {
-    words:
-      "beat · board game · captain · challenge · champion · cheat · classical music · club · coach · competition · concert · defeat · entertaining · folk music · group · gym · have fun · interest · member · opponent · organise · pleasure · referee · rhythm · risk · score · support · team · train · video game",
-    verbs: [
-      ["carry on", "continue"],
-      ["eat out", "eat at a restaurant"],
-      ["give up", "stop a regular activity"],
-      ["join in", "take part"],
-      ["send off", "make a player leave a match"],
-      ["take up", "start a hobby or sport"],
-      ["turn down", "make something quieter"],
-      ["turn up", "make something louder"],
-    ],
-    phrases:
-      "for a long time · for fun · in the middle of · in time for · on CD/DVD/video · on stage",
-    formation:
-      "act → action, active, actor · athlete → athletic, athletics · child → children, childhood · collect → collection, collector · entertain → entertainment · hero → heroic, heroine · music → musical, musician · play → player, playful · sail → sailing, sailor · sing → sang, sung, song, singer, singing",
-    patterns:
-      "bored with · crazy about · good at · interested in · keen on · popular with · feel like · listen to · take part in · a book by someone about something · a fan of · a game against",
-  },
   6: {
     words:
       "achieve · brain · clever · concentrate · consider · course · degree · experience · expert · fail · guess · hesitate · instruction · make progress · make sure · mark · mental · pass · qualification · remind · report · revise · search · skill · smart · subject · take an exam · talented · term · wonder",

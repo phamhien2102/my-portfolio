@@ -52,12 +52,31 @@ const UNIT_2_CHAPTERS: readonly DestChapterMeta[] = [
   { id: "d1-u2-mixed", label: "Workbook practice", minutes: 8, locked: false },
 ];
 
-const UNIT_3_CHAPTERS: readonly DestChapterMeta[] = [
-  { id: "d1-u3-overview", label: "Overview", minutes: 2, locked: false },
-  { id: "d1-u3-collocations", label: "play / go / do", minutes: 6, locked: false },
-  { id: "d1-u3-words", label: "Topic words", minutes: 6, locked: false },
-  { id: "d1-u3-mixed", label: "Workbook practice", minutes: 6, locked: false },
-];
+export const UNIT_3_CHAPTERS = [
+  { id: "d1-u3-words", label: "Topic vocabulary", minutes: 12, locked: false, exercises: "ABC" },
+  { id: "d1-u3-phrasal-verbs", label: "Phrasal verbs", minutes: 6, locked: false, exercises: "D" },
+  {
+    id: "d1-u3-prepositional-phrases",
+    label: "Prepositional phrases",
+    minutes: 5,
+    locked: false,
+    exercises: "E",
+  },
+  {
+    id: "d1-u3-word-formation",
+    label: "Word formation",
+    minutes: 9,
+    locked: false,
+    exercises: "FG",
+  },
+  { id: "d1-u3-word-patterns", label: "Word patterns", minutes: 8, locked: false, exercises: "HI" },
+] as const;
+
+export const DESTINATION_CHAPTER_ALIASES: Readonly<Record<string, string>> = {
+  "d1-u3-overview": "d1-u3-words",
+  "d1-u3-collocations": "d1-u3-phrasal-verbs",
+  "d1-u3-mixed": "d1-u3-words",
+};
 
 const UNIT_4_CHAPTERS: readonly DestChapterMeta[] = [
   { id: "d1-u4-overview", label: "Overview", minutes: 3, locked: false },
@@ -190,6 +209,7 @@ export function isDestinationUnitOpen(n: DestUnitRef["n"]): boolean {
 }
 
 export function destinationOverviewHash(n: DestUnitRef["n"]): string {
+  if (n === 3) return UNIT_3_CHAPTERS[0].id;
   if (typeof n === "number") return `d1-u${n}-overview`;
   return `d1-r${String(n).slice(1)}-overview`;
 }

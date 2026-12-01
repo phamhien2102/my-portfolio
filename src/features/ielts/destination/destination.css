@@ -667,6 +667,100 @@
   list-style: none;
 }
 
+.d1-vocabulary-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.d1-vocabulary-columns > * {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.d1-app .chapter .d1-vocabulary-list {
+  padding: 0;
+  border: 1px solid var(--line-strong);
+}
+
+.d1-app .chapter .d1-vocabulary-list li {
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+}
+
+.d1-app .chapter .d1-vocabulary-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.d1-app .chapter .d1-vocabulary-list li::before {
+  content: none;
+}
+
+.d1-app .d1-vocabulary-table th {
+  width: 33%;
+}
+
+.d1-vocabulary-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.d1-vocabulary-patterns > div {
+  flex: 1 1 9rem;
+}
+
+.d1-vocabulary-patterns dt {
+  font-style: italic;
+}
+
+.d1-vocabulary-patterns dd {
+  margin: 0;
+}
+
+.d1-crossword-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 1rem;
+}
+
+.d1-crossword-layout > div:last-child {
+  flex: 1 1 17rem;
+  min-width: 0;
+}
+
+.d1-crossword-grid {
+  display: grid;
+  order: 1;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: min(100%, 17rem);
+  margin-block: 0.75rem;
+}
+
+.d1-crossword-grid > div {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 0.5px var(--line-strong);
+  background: var(--sheet);
+  font-weight: 700;
+}
+
+.d1-crossword-grid sup {
+  position: absolute;
+  inset: 0.1rem auto auto 0.13rem;
+  font-size: 0.58rem;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.d1-workbook-word-hint {
+  margin-inline-start: 0.4em;
+  font-size: 0.85em;
+}
+
 .d1-workbook-select {
   max-width: 100%;
   margin-block: 0.25rem;

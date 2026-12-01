@@ -227,72 +227,79 @@
   "3": [
     {
       "letter": "A",
-      "instruction": "Complete the crossword clues.",
+      "instruction": "Complete the crossword.",
       "items": [
         {
           "prompt": "If he wins this match, he’ll be the world {}! (8)",
           "answers": [["champion"]],
-          "number": "1 Across"
+          "number": "1 Across",
+          "grid": [1, 1]
         },
         {
           "prompt": "I’m thinking of joining a {} to get more exercise. (3)",
           "answers": [["gym"]],
-          "number": "4 Across"
+          "number": "4 Across",
+          "grid": [3, 2]
         },
         {
           "prompt": "Our basketball {} said that I can play on Saturday! (5)",
           "answers": [["coach"]],
-          "number": "5 Across"
+          "number": "5 Across",
+          "grid": [4, 6]
         },
         {
           "prompt": "The {} blew his whistle and the game started. (7)",
           "answers": [["referee"]],
-          "number": "8 Across"
+          "number": "8 Across",
+          "grid": [6, 4]
         },
         {
           "prompt": "Which team do you {}? (7)",
           "answers": [["support"]],
-          "number": "9 Across"
+          "number": "9 Across",
+          "grid": [8, 1]
         },
         {
-          "prompt": "Mark’s band play traditional {} music. They often perform at country fairs and festivals. (4)",
+          "prompt": "Mark’s band play traditional {} music – they often perform at country fairs and festivals. (4)",
           "answers": [["folk"]],
-          "number": "11 Across"
+          "number": "11 Across",
+          "grid": [11, 3]
         },
         {
           "prompt": "I’m sorry, but you have to be a {} of the golf club to play here. (6)",
           "answers": [["member"]],
-          "number": "2 Down"
+          "number": "2 Down",
+          "grid": [1, 4]
         },
         {
           "prompt": "My {} was a brilliant player and I didn’t manage to win the match. (8)",
           "answers": [["opponent"]],
-          "number": "3 Down"
+          "number": "3 Down",
+          "grid": [1, 7]
         },
         {
           "prompt": "Tom is really good at cards. He would never {}! (5)",
           "answers": [["cheat"]],
-          "number": "6 Down"
+          "number": "6 Down",
+          "grid": [4, 9]
         },
         {
           "prompt": "Lisa’s {} has just reached number one with their new song! (5)",
           "answers": [["group"]],
-          "number": "7 Down"
+          "number": "7 Down",
+          "grid": [5, 2]
         },
         {
           "prompt": "I took a big {} by doing the parachute jump, but I loved every second of it! (4)",
           "answers": [["risk"]],
-          "number": "10 Down"
+          "number": "10 Down",
+          "grid": [8, 6]
         }
-      ],
-      "image": "crossword",
-      "imageDescription": "Numbered crossword grid for the Across and Down clues.",
-      "imageWidth": 357,
-      "imageHeight": 385
+      ]
     },
     {
       "letter": "B",
-      "instruction": "Complete Start Your Own Sports Club with words from the box.",
+      "instruction": "Complete using the correct form of the words and phrases in the box.",
       "items": [
         {
           "prompt": "Do you dream of {} the winning goal in a football match, or {} a top tennis player? Sport {} most young people, and it's a great way to stay healthy and {} at the same time. That’s why the local council has decided to help young people who want to {} their own sports club. We know it's a big {} and that's why we'll give you the money you need to get started. We'll help you find a place to {} and give you money to find good players in your area. Contact the Town Hall for details.",
@@ -308,11 +315,12 @@
         }
       ],
       "passage": true,
-      "bank": "beat · challenge · have fun · interest · organise · score · train"
+      "bank": "beat · challenge · have fun · interest · organise · score · train",
+      "passageTitle": "Start your own sports club!"
     },
     {
       "letter": "C",
-      "instruction": "Circle the correct word or phrase.",
+      "instruction": "Circle the correct word.",
       "items": [
         {
           "prompt": "I really like playing {} games like Monopoly and Cluedo.",
@@ -361,7 +369,7 @@
           "correct": 0
         },
         {
-          "prompt": "Just ask and I’m sure the other children will let you join {}",
+          "prompt": "Just ask and I’m sure the other children will let you join {}.",
           "options": ["out", "up", "in"],
           "correct": 2
         },
@@ -390,7 +398,8 @@
           "options": ["up", "off", "out"],
           "correct": 0
         }
-      ]
+      ],
+      "lettered": true
     },
     {
       "letter": "E",
@@ -424,45 +433,45 @@
     },
     {
       "letter": "F",
-      "instruction": "Form a word from the word in capitals.",
+      "instruction": "Complete by changing the form of the word in capitals when this is necessary.",
       "items": [
         {
-          "prompt": "What's the name of that {} you were singing earlier? SING",
+          "prompt": "What's the name of that {} you were singing earlier? **SING**",
           "answers": [["song"]]
         },
         {
-          "prompt": "I started to learn the piano, but I don’t think I’ve got much {} talent, to be honest. MUSIC",
+          "prompt": "I started to learn the piano, but I don’t think I’ve got much {} talent, to be honest. **MUSIC**",
           "answers": [["musical"]]
         },
         {
-          "prompt": "My dad used to be really fit and was on his college {} team. ATHLETE",
+          "prompt": "My dad used to be really fit and was on his college {} team. **ATHLETE**",
           "answers": [["athletics"]]
         },
         {
-          "prompt": "When you were young, did you ever play in the street with other local {}? CHILD",
+          "prompt": "When you were young, did you ever play in the street with other local {}? **CHILD**",
           "answers": [["children"]]
         },
         {
-          "prompt": "Alan is studying to be an {}, but I don’t think he’s enjoying it. ACT",
+          "prompt": "Alan is studying to be an {}, but I don’t think he’s enjoying it. **ACT**",
           "answers": [["actor"]]
         },
         {
-          "prompt": "They have a wonderful {} of old toys at the museum in town. COLLECT",
+          "prompt": "They have a wonderful {} of old toys at the museum in town. **COLLECT**",
           "answers": [["collection"]]
         },
         {
-          "prompt": "My grandad loves to {} and we often go out on his boat. SAIL",
+          "prompt": "My grandad loves to {} and we often go out on his boat. **SAIL**",
           "answers": [["sail"]]
         },
         {
-          "prompt": "You have to practise a lot if you want to work as a {} MUSIC",
+          "prompt": "You have to practise a lot if you want to work as a {} **MUSIC**",
           "answers": [["musician"]]
         }
       ]
     },
     {
       "letter": "G",
-      "instruction": "Complete The Need to Play with words formed from the prompts.",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
       "items": [
         {
           "prompt": "Why are kittens such {} animals? They love chasing a ball or a piece of wool, and they always play in a very {} way. But why? All of a kitten’s {} when playing are, in fact, important for the future. It might look like {}, but the kitten is practising its hunting skills. That {} jump onto a toy teaches the kitten a lot. Think about your own {} and you’ll see that you learnt a lot through play.",
@@ -477,11 +486,28 @@
         }
       ],
       "passage": true,
-      "bank": "1 PLAY · 2 ATHLETE · 3 ACT · 4 ENTERTAIN · 5 HERO · 6 CHILD"
+      "passageTitle": "The need to play",
+      "hints": ["PLAY", "ATHLETE", "ACT", "ENTERTAIN", "HERO", "CHILD"],
+      "image": "kittens",
+      "imageDescription": "Two kittens playing with a ball of wool.",
+      "imageWidth": 441,
+      "imageHeight": 191
     },
     {
       "letter": "H",
-      "instruction": "Replace the incorrect preposition.",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "**Diana:** Hello, is that Jenny? I’m bored {} watching TV and I felt {} a chat. What are you doing?\n**Jenny:** Hi, Diana. Well, I’m reading a book {} a Russian writer. It’s {} how to become a great actor.\n**Diana:** Really? Oh, I’m really interested {} acting. Tell me about it.\n**Jenny:** He says it takes a long time to get good {} acting. To become popular {} the public, you need to really understand people.\n**Diana:** That sounds just like me! Tell me more. What else does he say?",
+          "answers": [["with"], ["like"], ["by"], ["about"], ["in"], ["at"], ["with"]]
+        }
+      ],
+      "passage": true,
+      "storageLetter": "I"
+    },
+    {
+      "letter": "I",
+      "instruction": "Each of the words in bold is wrong. Write the correct word.",
       "items": [
         {
           "prompt": "I’m completely crazy **with** skateboarding! I love it! {}",
@@ -507,18 +533,8 @@
           "prompt": "I was really scared when I took part **to** the singing competition last year {}",
           "answers": [["in"]]
         }
-      ]
-    },
-    {
-      "letter": "I",
-      "instruction": "Complete the conversation with one word in each gap.",
-      "items": [
-        {
-          "prompt": "Diana: Hello, is that Jenny? I’m bored {} watching TV and I felt {} a chat. What are you doing? Jenny: Hi, Diana. Well, I’m reading a book {} a Russian writer. It’s {} how to become a great actor. Diana: Really? Oh, I’m really interested {} acting. Tell me about it. Jenny: He says it takes a long time to get good {} acting. To become popular {} the public, you need to really understand people. Diana: That sounds just like me! Tell me more. What else does he say?",
-          "answers": [["with"], ["like"], ["by"], ["about"], ["in"], ["at"], ["with"]]
-        }
       ],
-      "passage": true
+      "storageLetter": "H"
     }
   ],
   "4": [

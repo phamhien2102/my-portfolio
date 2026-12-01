@@ -31,6 +31,7 @@ Save responses under stable identifiers for the edition, unit, exercise, and ite
 1. Map the book’s units, reviews, tests, and reference sections to entries in the existing sidebar. Record source page numbers in the authoring inventory so reviewers can locate each section.
 2. Integrate the lesson content through `src/features/ielts/destination/destination-book.tsx`. Reuse the existing drill components where they match the printed task. Keep existing lesson links and completion records wherever the corresponding lesson can be identified.
 3. Author and verify one unit at a time. Check each explanation, picture, prompt, answer option, and keyed answer against the book. Add a new exercise control when a task requires a different learner action.
+4. Use the book’s section names and order in each unit’s sidebar. Place each workbook exercise under its corresponding section and verify its letter against the visible page. Preserve old links and saved answers when correcting navigation or exercise labels.
 
 ## 4. Apply the same workbook rules to reviews
 

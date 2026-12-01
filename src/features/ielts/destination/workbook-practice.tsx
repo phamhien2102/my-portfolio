@@ -24,16 +24,19 @@ type Illustration = {
 type Item = Illustration & {
   number?: string;
   prompt: string;
-} & ({ answers: string[][] } | { options: string[]; correct: number });
+} & ({ answers: string[][]; grid?: number[] } | { options: string[]; correct: number });
 
 type ExerciseSpec = Illustration & {
   letter: string;
+  storageLetter?: string;
   instruction: string;
   items: Item[];
   bank?: string;
   start?: number;
   example?: string;
   passageTitle?: string;
+  hints?: string[];
+  lettered?: boolean;
   marks?: number;
   passage?: boolean;
   select?: boolean;
@@ -131,7 +134,7 @@ function ReviewMarks({
   );
 }
 
-export function WorkbookPractice({ unit }: { unit: number | string }) {
+export function WorkbookPractice({ unit, letters }: { unit: number | string; letters?: string }) {
   const review = typeof unit === "string";
   const sections = review ? reviews[unit] : exercises[unit];
   const [scores, setScores] = useState<Record<string, number>>({});
@@ -149,57 +152,64 @@ export function WorkbookPractice({ unit }: { unit: number | string }) {
 
   return (
     <>
-      {sections.map((exercise) => (
-        <WorkbookExercise
-          key={exercise.letter}
-          unit={unit}
-          letter={exercise.letter}
-          instruction={exercise.instruction}
-        >
-          {(state) => (
-            <>
-              <WorkbookIllustration unit={unit} illustration={exercise} />
-              {exercise.passageTitle && <h3>{exercise.passageTitle}</h3>}
-              {exercise.bank && <p className="d1-workbook-bank">{exercise.bank}</p>}
-              {exercise.example && <p className="d1-workbook-example">{exercise.example}</p>}
-              {exercise.passage ? (
-                <p className="d1-workbook-bank">
-                  <WorkbookItem
-                    item={exercise.items[0]}
-                    number={1}
-                    state={state}
-                    passageStart={exercise.start ?? 1}
-                  />
-                </p>
-              ) : (
-                <ol
-                  className={`d1-workbook-list${exercise.items[0]?.number ? "d1-crossword-clues" : ""}`}
-                  start={exercise.start}
-                >
-                  {exercise.items.map((item, index) => {
-                    const number = index + (exercise.start ?? 1);
-                    return (
-                      <li key={number}>
-                        {item.number && <strong>{item.number}. </strong>}
-                        <WorkbookIllustration unit={unit} illustration={item} />
-                        <WorkbookItem
-                          item={item}
-                          number={number}
-                          state={state}
-                          select={exercise.select}
-                          selfCheck={exercise.selfCheck}
-                          long={exercise.long}
-                        />
-                      </li>
-                    );
-                  })}
-                </ol>
-              )}
-              {review && <ReviewMarks exercise={exercise} state={state} onChange={updateScore} />}
-            </>
-          )}
-        </WorkbookExercise>
-      ))}
+      {sections
+        .filter(({ letter }) => !letters || letters.includes(letter))
+        .map((exercise) => (
+          <WorkbookExercise
+            key={exercise.letter}
+            unit={unit}
+            letter={exercise.letter}
+            storageLetter={exercise.storageLetter}
+            instruction={exercise.instruction}
+          >
+            {(state) => (
+              <>
+                {exercise.passageTitle && <h3>{exercise.passageTitle}</h3>}
+                <WorkbookIllustration unit={unit} illustration={exercise} />
+                {exercise.bank && <p className="d1-workbook-bank">{exercise.bank}</p>}
+                {exercise.example && <p className="d1-workbook-example">{exercise.example}</p>}
+                {exercise.passage ? (
+                  <p className="d1-workbook-bank">
+                    <WorkbookItem
+                      item={exercise.items[0]}
+                      number={1}
+                      state={state}
+                      passageStart={exercise.start ?? 1}
+                      hints={exercise.hints}
+                    />
+                  </p>
+                ) : exercise.items.some((item) => "answers" in item && item.grid) ? (
+                  <WorkbookCrossword items={exercise.items} state={state} />
+                ) : (
+                  <ol
+                    className={`d1-workbook-list${exercise.items[0]?.number ? "d1-crossword-clues" : ""}`}
+                    start={exercise.start}
+                  >
+                    {exercise.items.map((item, index) => {
+                      const number = index + (exercise.start ?? 1);
+                      return (
+                        <li key={number}>
+                          {item.number && <strong>{item.number}. </strong>}
+                          <WorkbookIllustration unit={unit} illustration={item} />
+                          <WorkbookItem
+                            item={item}
+                            number={number}
+                            state={state}
+                            select={exercise.select}
+                            selfCheck={exercise.selfCheck}
+                            long={exercise.long}
+                            lettered={exercise.lettered}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+                {review && <ReviewMarks exercise={exercise} state={state} onChange={updateScore} />}
+              </>
+            )}
+          </WorkbookExercise>
+        ))}
       {review && (
         <p className="d1-review-marks" aria-live="polite">
           {checkedCount === 0
@@ -211,6 +221,56 @@ export function WorkbookPractice({ unit }: { unit: number | string }) {
   );
 }
 
+function WorkbookCrossword({ items, state }: { items: Item[]; state: ExerciseState }) {
+  const clues = items.flatMap((item, index) => {
+    if (!("answers" in item) || !item.grid || !item.number) return [];
+    const [row, column] = item.grid;
+    const [label, direction] = item.number.split(" ");
+    return [{ item, row, column, label, direction, number: index + 1 }];
+  });
+  const cells = new Map<string, { row: number; column: number; label?: string; value?: string }>();
+  for (const clue of clues) {
+    const entry = state.answers[`${clue.number}-1`]?.trim() ?? "";
+    for (let offset = 0; offset < clue.item.answers[0][0].length; offset += 1) {
+      const row = clue.row + (clue.direction === "Down" ? offset : 0);
+      const column = clue.column + (clue.direction === "Across" ? offset : 0);
+      const key = `${row}-${column}`;
+      const cell = cells.get(key) ?? { row, column };
+      if (offset === 0) cell.label = clue.label;
+      cell.value ||= entry[offset]?.toUpperCase();
+      cells.set(key, cell);
+    }
+  }
+  return (
+    <div className="d1-crossword-layout">
+      <div className="d1-crossword-grid" aria-hidden="true">
+        {Array.from(cells, ([key, cell]) => (
+          <div key={key} style={{ gridRow: cell.row, gridColumn: cell.column }}>
+            {cell.label && <sup>{cell.label}</sup>}
+            {cell.value}
+          </div>
+        ))}
+      </div>
+      <div>
+        {["Across", "Down"].map((direction) => (
+          <section key={direction}>
+            <h3>{direction}</h3>
+            <ol className="d1-workbook-list">
+              {clues
+                .filter((clue) => clue.direction === direction)
+                .map(({ item, label, number }) => (
+                  <li key={label} value={Number(label)}>
+                    <WorkbookItem item={item} number={number} state={state} />
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function WorkbookItem({
   item,
   number,
@@ -219,6 +279,8 @@ function WorkbookItem({
   select,
   selfCheck,
   long,
+  hints,
+  lettered,
 }: {
   item: Item;
   number: number;
@@ -227,9 +289,19 @@ function WorkbookItem({
   select?: boolean;
   selfCheck?: boolean;
   long?: boolean;
+  hints?: string[];
+  lettered?: boolean;
 }) {
   if ("options" in item)
-    return <WorkbookChoices item={item} number={number} state={state} select={select} />;
+    return (
+      <WorkbookChoices
+        item={item}
+        number={number}
+        state={state}
+        select={select}
+        lettered={lettered}
+      />
+    );
 
   const parts = item.prompt.split("{}");
   return parts.map((part, index) => (
@@ -239,7 +311,11 @@ function WorkbookItem({
           {passageStart !== undefined && <sup>{passageStart + index - 1}</sup>}
           <AnswerField
             state={state}
-            item={passageStart === undefined ? number : passageStart + index - 1}
+            item={
+              passageStart === undefined
+                ? Number.parseInt(item.number ?? "", 10) || number
+                : passageStart + index - 1
+            }
             id={`${number}-${index}`}
             detail={
               item.number ??
@@ -250,6 +326,9 @@ function WorkbookItem({
             model={selfCheck}
             selfCheck={selfCheck}
           />
+          {hints?.[index - 1] && (
+            <strong className="d1-workbook-word-hint">{hints[index - 1]}</strong>
+          )}
         </>
       )}
       {promptText(part)}
@@ -262,11 +341,13 @@ function WorkbookChoices({
   number,
   state,
   select,
+  lettered: forceLettered = false,
 }: {
   item: Extract<Item, { options: string[] }>;
   number: number;
   state: ExerciseState;
   select?: boolean;
+  lettered?: boolean;
 }) {
   const name = useId();
   const id = String(number);
@@ -274,7 +355,7 @@ function WorkbookChoices({
   const result = answerResult(state.isChecked(id), answer, answer === String(item.correct));
   const label = `Exercise ${state.letter}, question ${number}`;
   const [before, after] = item.prompt.split("{}");
-  const lettered = !select && item.options.length === 4;
+  const lettered = !select && (forceLettered || item.options.length === 4);
   return (
     <>
       {lettered ? (

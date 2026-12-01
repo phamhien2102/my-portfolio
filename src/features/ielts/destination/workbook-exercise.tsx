@@ -59,16 +59,18 @@ export type ExerciseState = {
 export function WorkbookExercise({
   unit = 1,
   letter,
+  storageLetter = letter,
   instruction,
   children,
 }: {
   unit?: number | string;
   letter: string;
+  storageLetter?: string;
   instruction: string;
   children: (state: ExerciseState) => ReactNode;
 }) {
   const section = typeof unit === "number" ? `unit-${unit}` : `review-${unit.slice(1)}`;
-  const key = `destination-b1:with-answer-key:${section}:${letter}`;
+  const key = `destination-b1:with-answer-key:${section}:${storageLetter}`;
   const heading = useId();
   const answers = parse(useSyncExternalStore(subscribe, () => read(key), emptySnapshot));
   const [checkedAnswers, setCheckedAnswers] = useState<Record<string, string | null> | null>(null);
