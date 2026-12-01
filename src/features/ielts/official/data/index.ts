@@ -35,6 +35,18 @@ import { ap3Test3Speaking, ap3Test3Writing } from "./ap3-test3-writing-speaking"
 import { ap3Test4Listening } from "./ap3-test4-listening";
 import { ap3Test4Reading } from "./ap3-test4-reading";
 import { ap3Test4Speaking, ap3Test4Writing } from "./ap3-test4-writing-speaking";
+import { ap4Test1Listening } from "./ap4-test1-listening";
+import { ap4Test1Reading } from "./ap4-test1-reading";
+import { ap4Test1Speaking, ap4Test1Writing } from "./ap4-test1-writing-speaking";
+import { ap4Test2Listening } from "./ap4-test2-listening";
+import { ap4Test2Reading } from "./ap4-test2-reading";
+import { ap4Test2Speaking, ap4Test2Writing } from "./ap4-test2-writing-speaking";
+import { ap4Test3Listening } from "./ap4-test3-listening";
+import { ap4Test3Reading } from "./ap4-test3-reading";
+import { ap4Test3Speaking, ap4Test3Writing } from "./ap4-test3-writing-speaking";
+import { ap4Test4Listening } from "./ap4-test4-listening";
+import { ap4Test4Reading } from "./ap4-test4-reading";
+import { ap4Test4Speaking, ap4Test4Writing } from "./ap4-test4-writing-speaking";
 
 export const practiceTest1: OfficialPaper = {
   slug: "test-1",
@@ -180,6 +192,54 @@ export const ap3PracticeTest4: OfficialPaper = {
   speaking: ap3Test4Speaking,
 };
 
+export const ap4PracticeTest1: OfficialPaper = {
+  slug: "ap4-test-1",
+  book: "Academic Practice 4",
+  testNumber: 1,
+  title: "Academic Practice 4 · Test 1",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap4Test1Listening,
+  reading: ap4Test1Reading,
+  writing: ap4Test1Writing,
+  speaking: ap4Test1Speaking,
+};
+
+export const ap4PracticeTest2: OfficialPaper = {
+  slug: "ap4-test-2",
+  book: "Academic Practice 4",
+  testNumber: 2,
+  title: "Academic Practice 4 · Test 2",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap4Test2Listening,
+  reading: ap4Test2Reading,
+  writing: ap4Test2Writing,
+  speaking: ap4Test2Speaking,
+};
+
+export const ap4PracticeTest3: OfficialPaper = {
+  slug: "ap4-test-3",
+  book: "Academic Practice 4",
+  testNumber: 3,
+  title: "Academic Practice 4 · Test 3",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap4Test3Listening,
+  reading: ap4Test3Reading,
+  writing: ap4Test3Writing,
+  speaking: ap4Test3Speaking,
+};
+
+export const ap4PracticeTest4: OfficialPaper = {
+  slug: "ap4-test-4",
+  book: "Academic Practice 4",
+  testNumber: 4,
+  title: "Academic Practice 4 · Test 4",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap4Test4Listening,
+  reading: ap4Test4Reading,
+  writing: ap4Test4Writing,
+  speaking: ap4Test4Speaking,
+};
+
 export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
   practiceTest1,
   practiceTest2,
@@ -193,6 +253,10 @@ export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
   ap3PracticeTest2,
   ap3PracticeTest3,
   ap3PracticeTest4,
+  ap4PracticeTest1,
+  ap4PracticeTest2,
+  ap4PracticeTest3,
+  ap4PracticeTest4,
 ];
 
 export const UPCOMING_PAPERS: readonly {
