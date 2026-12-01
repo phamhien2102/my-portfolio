@@ -1686,6 +1686,33 @@
   gap: 0.5rem;
 }
 
+.mx-app .pr-key-vocab-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mx-app .pr-vocab-dismiss {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+  background: #fff7ed;
+  border: 1.3px solid var(--ink);
+  border-radius: 8px;
+}
+
+.mx-app .pr-vocab-dismiss:hover,
+.mx-app .pr-vocab-dismiss:focus-visible {
+  background: #fecaca;
+  outline: none;
+}
+
 .mx-app .pr-vocab-meaning {
   display: flex;
   align-items: flex-start;
