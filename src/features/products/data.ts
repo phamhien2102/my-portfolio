@@ -20,19 +20,19 @@ export interface Product {
 
 export const PRODUCTS: readonly Product[] = [
   {
-    path: "/ielts",
-    name: "IELTS Practice",
-    tagline: "A course reader for Band 6–8.",
+    path: "/ielts-hub",
+    name: "IELTS",
+    tagline: "Practice, Official papers, and Study.",
     blurb:
-      "Sixteen chapters across four weeks of listening, reading, writing and speaking, in English with Vietnamese beside it.",
-    facts: ["16 chapters", "EN + VI", "Notes & flashcards"],
+      "Three rooms in one place: shadowing & dictation drills, full Academic practice papers, and a four-week Band 6–8 course with notes and flashcards.",
+    facts: ["Practice Lab", "Official papers", "Study course"],
     highlights: [
-      "Take notes on any passage and export them",
-      "Make flashcards, import or export a deck",
-      "Your progress is saved in this browser",
+      "Drill Listening with cloze, sentence dictation, and mic recording",
+      "Sit full Academic papers on a laptop, with history saved here",
+      "Work the four-week course chapter by chapter",
     ],
     tone: "teal",
-    cta: "Open IELTS Practice",
+    cta: "Open IELTS",
   },
   {
     path: "/design-system",

@@ -36,7 +36,7 @@ export const OFFICIAL_NOTE_LABELS: Record<string, string> = (() => {
   return out;
 })();
 
-/** Resolves a note's `chapterId` back to an Official paper slug + skill when it came from `/ielts/official`. */
+/** Resolves a note's `chapterId` back to an Official paper slug + skill when it came from `/ielts-hub/official`. */
 export function parseOfficialNoteChapter(
   chapterId: string,
 ): { slug: string; skill: OfficialSkill } | null {

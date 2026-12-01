@@ -21,7 +21,7 @@ export interface UnitPracticeProgress {
   clozeBestPct: number | null;
   /** Optional user-pinned audio timestamps (seconds in MP3) per turn index. */
   lineCues: Record<number, number>;
-  /** Saved highlights/notes made on this transcript inside /ielts/practice. */
+  /** Saved highlights/notes made on this transcript inside /ielts-hub/practice. */
   highlights?: Highlight[];
   lastPracticedAt: number;
 }

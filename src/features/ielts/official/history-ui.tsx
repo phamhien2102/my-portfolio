@@ -364,7 +364,7 @@ export function SkillHistoryCard({
   );
 }
 
-/** Global History modal opened from the Topbar on /ielts/official and /ielts/official/[slug]. */
+/** Global History modal opened from the Topbar on /ielts-hub/official and /ielts-hub/official/[slug]. */
 export function OfficialHistoryModal({ host, onClose }: { host: Element; onClose: () => void }) {
   const { items, deleteAttempt } = useOfficialHistory();
   const [, setSkill] = usePersisted("ielts.official.skill", SKILL_START);
@@ -449,7 +449,7 @@ export function OfficialHistoryModal({ host, onClose }: { host: Element; onClose
                   </div>
                   <div className="of-history-actions">
                     <Link
-                      href={`/ielts/official/${targetSlug}`}
+                      href={`/ielts-hub/official/${targetSlug}`}
                       className="mx-btn"
                       onClick={() => {
                         setSkill(() => ({ skill: item.skill }));

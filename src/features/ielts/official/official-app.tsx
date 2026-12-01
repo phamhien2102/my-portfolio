@@ -27,7 +27,6 @@ import { HistorySearchBox, OfficialHistoryModal } from "./history-ui";
 import {
   BookVolumeIcon,
   ChecklistSheetIcon,
-  CourseBookIcon,
   ExamLaptopIcon,
   FlashcardsStackIcon,
   HistoryClockIcon,
@@ -119,12 +118,10 @@ function TopbarActions({
   onOpenNotes,
   onOpenCards,
   onOpenHistory,
-  paperSlug,
 }: {
   onOpenNotes: () => void;
   onOpenCards: () => void;
   onOpenHistory: (host: Element) => void;
-  paperSlug?: string;
 }) {
   const notes = useNotes();
   const flashcards = useFlashcards();
@@ -132,15 +129,8 @@ function TopbarActions({
   const noteCount = notes.items.length;
   const cardCount = flashcards.items.length;
   const historyCount = items.length;
-  const practiceHref = paperSlug
-    ? `/ielts/practice?paper=${encodeURIComponent(paperSlug)}`
-    : "/ielts/practice";
   return (
     <div className="topbar-right of-topbar-actions">
-      <Link className="cards-btn of-top-btn is-mint" href={practiceHref}>
-        <SkillSketchIcon skill="speaking" size={17} />
-        <span>Shadow &amp; Dictate</span>
-      </Link>
       <button
         type="button"
         className="cards-btn of-top-btn is-yellow"
@@ -167,10 +157,6 @@ function TopbarActions({
         <span>Flashcards</span>
         {cardCount > 0 && <span className="of-top-count">{cardCount}</span>}
       </button>
-      <Link className="cards-btn of-top-btn is-sky" href="/ielts">
-        <CourseBookIcon />
-        <span>Course reader</span>
-      </Link>
     </div>
   );
 }
@@ -407,7 +393,7 @@ function PaperStatusCard({
         {statuses.map((st) => (
           <Link
             key={st.id}
-            href={`/ielts/official/${paper.slug}`}
+            href={`/ielts-hub/official/${paper.slug}`}
             className={cn("of-skill-pill", st.done && "is-done")}
             data-testid={`of-pill-${paper.slug}-${st.id}`}
             title={st.hint ? `${st.label}: ${st.hint}` : `${st.label} (${st.meta})`}
@@ -424,7 +410,7 @@ function PaperStatusCard({
       </div>
 
       <Link
-        href={`/ielts/official/${paper.slug}`}
+        href={`/ielts-hub/official/${paper.slug}`}
         className="mx-btn primary of-open-btn"
         onClick={() => setReviewTarget(() => ({ attemptId: null }))}
       >
@@ -459,7 +445,7 @@ function LaptopOnlyNotice({ fontClassName }: { fontClassName: string }) {
         <p className="of-notice-copy">
           Open this link on your laptop to take full tests or practice individual parts.
         </p>
-        <Link href="/ielts" className="mx-btn primary of-notice-btn">
+        <Link href="/ielts-hub/study" className="mx-btn primary of-notice-btn">
           Open Course Reader →
         </Link>
       </div>
@@ -467,7 +453,7 @@ function LaptopOnlyNotice({ fontClassName }: { fontClassName: string }) {
   );
 }
 
-/** Unlisted index of full IELTS Academic practice papers (/ielts/official). */
+/** Unlisted index of full IELTS Academic practice papers (/ielts-hub/official). */
 export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const router = useRouter();
   const [notesOpen, setNotesOpen] = useState(false);
@@ -483,7 +469,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   const openNoteFromHub = useCallback(
     (note: Note) => {
       setNotesOpen(false);
-      router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+      router.push(`/ielts-hub/study#${encodeURIComponent(note.chapterId)}`);
     },
     [router],
   );
@@ -532,10 +518,10 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
       <div data-page-theme="light" className={`ielts-app mx-app of-desktop-shell ${fontClassName}`}>
         <header className="topbar of-topbar">
           <div className="topbar-left">
-            <Link className="brand of-brand" href="/ielts">
+            <Link className="brand of-brand" href="/ielts-hub">
               <BookVolumeIcon fill="#fef08a" size={22} />
               <span className="brand-name">
-                <span>IELTS Practice</span>
+                <span>Official Tests</span>
               </span>
             </Link>
           </div>
@@ -683,7 +669,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
                       </div>
                       <div className="of-history-actions">
                         <Link
-                          href={`/ielts/official/${targetSlug}`}
+                          href={`/ielts-hub/official/${targetSlug}`}
                           className="mx-btn"
                           data-testid="of-hub-history-view"
                           onClick={() => {
@@ -730,7 +716,7 @@ export function OfficialHubApp({ fontClassName }: { fontClassName: string }) {
   );
 }
 
-/** Full 4-skill exam screen for one official paper (/ielts/official/[slug]). */
+/** Full 4-skill exam screen for one official paper (/ielts-hub/official/[slug]). */
 export function OfficialExamApp({
   paper,
   fontClassName,
@@ -755,7 +741,7 @@ export function OfficialExamApp({
   const openNoteFromExam = useCallback(
     (note: Note) => {
       setNotesOpen(false);
-      router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+      router.push(`/ielts-hub/study#${encodeURIComponent(note.chapterId)}`);
     },
     [router],
   );
@@ -777,7 +763,7 @@ export function OfficialExamApp({
           <div className="topbar-left">
             <Link
               className="brand of-brand"
-              href="/ielts/official"
+              href="/ielts-hub/official"
               onClick={() => setReviewTarget(() => ({ attemptId: null }))}
             >
               <BookVolumeIcon fill="#fef08a" size={21} />
@@ -787,7 +773,6 @@ export function OfficialExamApp({
             </Link>
           </div>
           <TopbarActions
-            paperSlug={paper.slug}
             onOpenNotes={() => setNotesOpen(true)}
             onOpenCards={() => setCardsOpen(true)}
             onOpenHistory={(host) => setHistoryHost(host)}

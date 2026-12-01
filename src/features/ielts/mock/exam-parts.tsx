@@ -102,7 +102,7 @@ export function Countdown({ timed, remaining }: { timed: boolean; remaining: num
 /** Text size, fullscreen and a way out: the small tools at the top of the exam screen. */
 export function ExamTools({
   size = true,
-  leaveHref = "/ielts",
+  leaveHref = "/ielts-hub",
   onLeave,
 }: {
   size?: boolean;
@@ -126,7 +126,7 @@ export function ExamTools({
 
   const openNoteInExam = (note: Note) => {
     setNotesHost(null);
-    router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+    router.push(`/ielts-hub/study#${encodeURIComponent(note.chapterId)}`);
   };
 
   return (

@@ -1,0 +1,42 @@
+/**
+ * The three rooms on the /ielts-hub. Plain copy, not JSX — the hub renders one card per entry.
+ */
+
+export interface HubEntry {
+  path: string;
+  eyebrow: string;
+  title: string;
+  blurb: string;
+  cta: string;
+  tone: "mint" | "yellow" | "sky";
+}
+
+export const HUB_ENTRIES: readonly HubEntry[] = [
+  {
+    path: "/ielts-hub/practice",
+    eyebrow: "Ear & voice",
+    title: "Practice Lab",
+    blurb:
+      "Shadowing and dictation drills built on official Listening transcripts — cloze blanks, sentence typing, and mic recording.",
+    cta: "Open Practice",
+    tone: "mint",
+  },
+  {
+    path: "/ielts-hub/official",
+    eyebrow: "Full papers",
+    title: "Official Tests",
+    blurb:
+      "Sit full Academic papers at a laptop: Listening audio, split-screen Reading, Writing models, and Speaking recording.",
+    cta: "Open Official",
+    tone: "yellow",
+  },
+  {
+    path: "/ielts-hub/study",
+    eyebrow: "Course reader",
+    title: "Study Course",
+    blurb:
+      "A four-week Band 6–8 course: weekly units with answers, transcripts, notes, flashcards, and mock exams.",
+    cta: "Open Study",
+    tone: "sky",
+  },
+];

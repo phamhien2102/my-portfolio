@@ -690,7 +690,7 @@ export function MarkableScope({
 
 /**
  * Reading passage paragraphs. Uses an enclosing `MarkableScope` when present, or wraps itself in
- * one when rendered standalone (e.g. `/ielts/mock/[band]`).
+ * one when rendered standalone (e.g. `/ielts-hub/mock/[band]`).
  */
 export function MarkablePassage({
   paragraphs,

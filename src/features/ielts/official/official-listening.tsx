@@ -397,7 +397,7 @@ export function OfficialListeningTest({
             <div className="of-result-head">
               <h3>Audioscript{sections.length > 1 ? "s" : ""}</h3>
               <Link
-                href={`/ielts/practice?paper=${encodeURIComponent(slug)}&part=${sections[0]?.part ?? 1}`}
+                href={`/ielts-hub/practice?paper=${encodeURIComponent(slug)}&part=${sections[0]?.part ?? 1}`}
                 className="mx-btn"
               >
                 🎙️ Shadow &amp; Dictate Transcript →
@@ -538,7 +538,7 @@ export function OfficialListeningTest({
             })}
           </div>
           <Countdown timed={run.timed} remaining={remaining} />
-          <ExamTools leaveHref="/ielts/official" onLeave={() => setRun(() => EMPTY_OFFICIAL_RUN)} />
+          <ExamTools leaveHref="/ielts-hub/official" onLeave={() => setRun(() => EMPTY_OFFICIAL_RUN)} />
           <span className="mx-count">
             {answered} / {activeNums.length}
           </span>

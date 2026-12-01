@@ -7,6 +7,7 @@ import { useState } from "react";
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { NotesPanel } from "../components/notes-panel";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { CourseBookIcon } from "../official/official-icons";
 import { OFFICIAL_NOTE_LABELS, OFFICIAL_NOTE_ORDER, canOpenNote } from "../official/official-notes";
 import { READING, SPEAKING, WRITING } from "./data";
 import { ListeningTest } from "./listening-test";
@@ -43,16 +44,17 @@ export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName
 
   const openNote = (note: Note) => {
     setNotesOpen(false);
-    router.push(`/ielts#${encodeURIComponent(note.chapterId)}`);
+    router.push(`/ielts-hub/study#${encodeURIComponent(note.chapterId)}`);
   };
 
   return (
     <div data-page-theme="light" className={`ielts-app mx-app ${fontClassName}`}>
       <header className="topbar">
         <div className="topbar-left">
-          <Link className="brand" href="/ielts">
+          <Link className="brand" href="/ielts-hub">
+            <CourseBookIcon size={22} />
             <span className="brand-name">
-              <span>IELTS Practice</span>
+              <span>Study Course</span>
             </span>
           </Link>
         </div>
@@ -69,7 +71,7 @@ export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName
           <button type="button" className="cards-btn" onClick={() => setCardsOpen(true)}>
             Flashcards{cardCount > 0 && <span>{cardCount}</span>}
           </button>
-          <Link className="cards-btn" href="/ielts#p-mock-exam-1-band-56-overview">
+          <Link className="cards-btn" href="/ielts-hub/study#p-mock-exam-1-band-56-overview">
             Mock exam guide
           </Link>
         </div>
@@ -80,7 +82,7 @@ export function MockExamApp({ band, fontClassName }: { band: Band; fontClassName
         <h1>Take the test</h1>
         <div className="mx-bands" role="tablist" aria-label="Level">
           {BANDS.map((b) => (
-            <Link key={b.id} href={`/ielts/mock/${b.id}`} role="tab" aria-selected={b.id === band}>
+            <Link key={b.id} href={`/ielts-hub/mock/${b.id}`} role="tab" aria-selected={b.id === band}>
               {b.label}
             </Link>
           ))}

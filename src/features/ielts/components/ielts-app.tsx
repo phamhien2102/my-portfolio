@@ -16,6 +16,7 @@ import type { OutlineChapter, OutlinePart } from "../lib/outline";
 import { useSideCollapsed } from "../lib/layout-store";
 import { useProgress } from "../lib/progress";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { CourseBookIcon } from "../official/official-icons";
 import { OFFICIAL_NOTE_LABELS, canOpenNote } from "../official/official-notes";
 import { FlashcardsPanel } from "./flashcards-panel";
 import { NotesPanel } from "./notes-panel";
@@ -176,7 +177,8 @@ export function IeltsApp({ title, outline, fontClassName, children }: Props) {
           >
             <MenuIcon open={menuOpen} />
           </button>
-          <a className="brand" href="#">
+          <a className="brand" href="/ielts-hub" aria-label="Back to ielts-hub">
+            <CourseBookIcon size={22} />
             <span className="brand-name">
               <span>{title}</span>
             </span>

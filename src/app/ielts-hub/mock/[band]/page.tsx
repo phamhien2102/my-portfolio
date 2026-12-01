@@ -12,7 +12,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "IELTS Mock Exam",
+  title: "Mock Exam · Study Course",
   description:
     "Take a full IELTS Academic mock test: timed Reading and Writing with marking, a Listening answer sheet, and Speaking practice.",
 };

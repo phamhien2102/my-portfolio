@@ -1,17 +1,19 @@
 # IELTS Study Tools & Official Practice Architecture
 
-Architecture and behaviour notes for **Bold-Highlighting**, **Notes**, **Flashcards**, **Attempt History**, and paper authoring across `/ielts`, `/ielts/mock/[band]`, and `/ielts/official`.
+Architecture and behaviour notes for **Bold-Highlighting**, **Notes**, **Flashcards**, **Attempt History**, and paper authoring across `/ielts-hub`, `/ielts-hub/study`, `/ielts-hub/mock/[band]`, and `/ielts-hub/official`.
 
 ---
 
 ## 1. Route Overview
 
-| Route                    | Root Component                                                     | Visibility                                         | Purpose                                                                                                            |
-| ------------------------ | ------------------------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `/ielts`                 | `IeltsApp` (`src/features/ielts/components/ielts-app.tsx`)         | Public, mobile + desktop                           | Course Reader with hash-routed chapters (`#chapter-id`).                                                           |
-| `/ielts/mock/[band]`     | `MockExamApp` (`src/features/ielts/mock/mock-exam.tsx`)            | Public                                             | Original mock exams by target band (`56`, `67`, `78`).                                                             |
-| `/ielts/official`        | `OfficialHubApp` (`src/features/ielts/official/official-app.tsx`)  | Unlisted (`noindex`), laptop/desktop (`>= 1024px`) | Practice hub grouped by book (`Academic Practice 1`, `Academic Practice 2`, …) plus browser-saved attempt history. |
-| `/ielts/official/[slug]` | `OfficialExamApp` (`src/features/ielts/official/official-app.tsx`) | Unlisted (`noindex`), laptop/desktop (`>= 1024px`) | 4-skill computer-delivered exam room (`Listening`, `Reading`, `Writing`, `Speaking`).                              |
+| Route                    | Root Component                                                     | Visibility                                         | Purpose                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/ielts-hub`             | `IeltsHub` (`src/features/ielts/hub/ielts-hub.tsx`)                | Public, mobile + desktop                           | Hub with entry cards into Practice, Official, and Study. `/ielts` redirects here; `#chapter` hashes go to `/ielts-hub/study`. |
+| `/ielts-hub/study`           | `IeltsApp` (`src/features/ielts/components/ielts-app.tsx`)         | Public, mobile + desktop                           | Course Reader with hash-routed chapters (`#chapter-id`).                                                            |
+| `/ielts-hub/practice`        | `PracticeStudio` (`src/features/ielts/practice/practice-book.tsx`) | Unlisted (`noindex`)                               | Shadowing & Dictation Lab on official Listening transcripts.                                                        |
+| `/ielts-hub/mock/[band]`     | `MockExamApp` (`src/features/ielts/mock/mock-exam.tsx`)            | Public                                             | Original mock exams by target band (`56`, `67`, `78`).                                                              |
+| `/ielts-hub/official`        | `OfficialHubApp` (`src/features/ielts/official/official-app.tsx`)  | Unlisted (`noindex`), laptop/desktop (`>= 1024px`) | Practice hub grouped by book (`Academic Practice 1`, `Academic Practice 2`, …) plus browser-saved attempt history.  |
+| `/ielts-hub/official/[slug]` | `OfficialExamApp` (`src/features/ielts/official/official-app.tsx`) | Unlisted (`noindex`), laptop/desktop (`>= 1024px`) | 4-skill computer-delivered exam room (`Listening`, `Reading`, `Writing`, `Speaking`).                               |
 
 > **Naming rule**:
 > Keep publisher names and book-code shorthands out of filenames, URL slugs, TypeScript identifiers, UI copy, metadata, and `/hide-pages`. Use neutral labels and slugs: `Academic Practice 1 · Test 1..4` (`test-1..4`), `Academic Practice 2 · Test 1..4` (`ap2-test-1..4`).
@@ -27,7 +29,7 @@ Core implementation: `src/features/ielts/mock/highlights.tsx`
 - Exam passages, prompts, options, and transcripts are wrapped in `<MarkableScope chapterId="..." highlights={...} onChange={...}>` and rendered through `<MarkableText scope="..." text="..." />` (or `<MarkablePassage />`).
 - Selecting text (or clicking an existing `.user-hl` span) opens the `.sel-tip` toolbar (Red / Yellow / Green bold-highlight swatches, Eraser, Flashcard, and Note), plus `<FlashcardDialog />` and `<ExamNoteDialog />` via `createPortal(..., portalHost)`.
 - **`portalHost` & `<LaptopOnlyNotice />` gotcha**:
-  - On `/ielts/official` and `/ielts/official/[slug]`, `<LaptopOnlyNotice />` also carries `.ielts-app.mx-app.of-laptop-only`, which has `display: none` at desktop widths (`>= 1024px`).
+  - On `/ielts-hub/official` and `/ielts-hub/official/[slug]`, `<LaptopOnlyNotice />` also carries `.ielts-app.mx-app.of-laptop-only`, which has `display: none` at desktop widths (`>= 1024px`).
   - Therefore:
     1. `MarkableScope` resolves `portalHost` via `rootRef.current?.closest(".ielts-app")` (with `.ielts-app:not(.of-laptop-only)` as fallback) — **never** a bare `document.querySelector(".ielts-app")`, which would mount `.sel-tip` inside a hidden container if `<LaptopOnlyNotice />` appeared first.
     2. `<LaptopOnlyNotice />` is rendered **after** `<div className="ielts-app mx-app of-desktop-shell">` in `official-app.tsx`.
@@ -56,7 +58,7 @@ Key files:
 
 ### 3.1. Where `Notes` and `Flashcards` buttons appear
 
-1. **Outside an active timed/untimed run** (`/ielts`, `/ielts/official`, Intro / Result / Speaking views on `/ielts/official/[slug]`, and `/ielts/mock/[band]`):
+1. **Outside an active timed/untimed run** (`/ielts-hub/study`, `/ielts-hub/official`, Intro / Result / Speaking views on `/ielts-hub/official/[slug]`, and `/ielts-hub/mock/[band]`):
    - **`Notes`** and **`Flashcards`** buttons (with live item counts) sit in the top `.topbar`.
 2. **Inside an active exam run (`.mx-run`)**:
    - `.mx-app:has(.mx-run) > .topbar { display: none; }` hides the outer `.topbar` to mimic the real computer-delivered test interface.
@@ -75,23 +77,23 @@ Key files:
 
 Inside `<NotesPanel />`:
 
-- **Course Reader notes (`/ielts`)**: Render **`Open` · `Edit` · `Delete`**. Course chapters are static hash-routed sections (`#chapter-id`), so `Open` jumps straight to the chapter and flashes the underlined quote.
-- **Official Practice (`/ielts/official/*`) and Mock Exam (`/ielts/mock/*`) notes**: Render **`Edit` · `Delete` only** — the **`Open`** button is intentionally hidden via `canOpen={canOpenNote}` (`official-notes.ts`), since exam passages only mount inside an active run or a specific history attempt rather than a static chapter URL.
+- **Course Reader notes (`/ielts-hub/study`)**: Render **`Open` · `Edit` · `Delete`**. Course chapters are static hash-routed sections (`#chapter-id`), so `Open` jumps straight to `/ielts-hub/study#chapter-id` and flashes the underlined quote.
+- **Official Practice (`/ielts-hub/official/*`) and Mock Exam (`/ielts-hub/mock/*`) notes**: Render **`Edit` · `Delete` only** — the **`Open`** button is intentionally hidden via `canOpen={canOpenNote}` (`official-notes.ts`), since exam passages only mount inside an active run or a specific history attempt rather than a static chapter URL.
 
 ---
 
-## 4. Checklist for Adding a New Paper to `/ielts/official`
+## 4. Checklist for Adding a New Paper to `/ielts-hub/official`
 
-1. **Media assets (`public/ielts/official/`)**:
+1. **Media assets (`public/ielts-hub/official/`)**:
    - Concatenate the 4 Listening recordings into a single `.mp3` (e.g. `ap2-test-3.mp3`) and record the exact `audioStartSec` for Parts 1–4.
-   - Export any Writing Task 1 chart, map, table, or diagram to `public/ielts/official/<slug>-writing-task1.png`.
+   - Export any Writing Task 1 chart, map, table, or diagram to `public/ielts-hub/official/<slug>-writing-task1.png`.
 2. **Data modules (`src/features/ielts/official/data/`)**:
    - `<prefix>-listening.ts` — Parts 1–4, Q1–40, and full `transcript` arrays.
    - `<prefix>-reading.ts` — Passages 1–3 and Q1–40.
    - `<prefix>-writing-speaking.ts` — Task 1 & Task 2 prompts, model/candidate essays, examiner commentary, and Speaking Parts 1–3.
 3. **Registration**:
    - Append the `OfficialPaper` entry to `OFFICIAL_PAPERS` in `src/features/ielts/official/data/index.ts` (`book`, `testNumber`, `slug`, `title`).
-   - Add `/ielts/official/<slug>` to `src/features/hide-pages/data.ts` (keep it unlisted / `noindex`; do **not** add it to `src/app/sitemap.ts` or `SITE.nav`).
+   - Add `/ielts-hub/official/<slug>` to `src/features/hide-pages/data.ts` (keep it unlisted / `noindex`; do **not** add it to `src/app/sitemap.ts` or `SITE.nav`).
 4. **Verification**:
    - `npx prettier --write <touched-files>`
    - `npx tsc --noEmit && npm run lint && npm run build`
