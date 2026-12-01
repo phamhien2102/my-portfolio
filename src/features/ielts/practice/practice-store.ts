@@ -8,6 +8,7 @@ import type {
   ClozeDifficulty,
   DictationSubmode,
   PracticeMode,
+  SentenceInputMode,
   ShadowVisibility,
 } from "./practice-utils";
 
@@ -32,6 +33,8 @@ export interface PracticePrefs {
   partNumber: 1 | 2 | 3 | 4;
   mode: PracticeMode;
   dictationSubmode: DictationSubmode;
+  /** Full-sentence typing UI: plain textarea or interactive `_` mask. */
+  sentenceInputMode: SentenceInputMode;
   clozeDifficulty: ClozeDifficulty;
   firstLetterHints: boolean;
   shadowVisibility: ShadowVisibility;
@@ -54,6 +57,7 @@ export const DEFAULT_PRACTICE_PREFS: PracticePrefs = {
   partNumber: 1,
   mode: "shadowing",
   dictationSubmode: "cloze",
+  sentenceInputMode: "plain",
   clozeDifficulty: "exam",
   firstLetterHints: true,
   shadowVisibility: "full",

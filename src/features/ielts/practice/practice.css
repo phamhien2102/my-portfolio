@@ -1372,14 +1372,100 @@
 
 .mx-app .pr-key-vocab-item {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.35rem;
   padding: 0.38rem 0.6rem;
   font-size: 0.82rem;
   background: #ffffff;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
+}
+
+.mx-app .pr-key-vocab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mx-app .pr-vocab-meaning {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.28rem 0.4rem;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  background: #f8fafc;
+  border: 1.2px dashed var(--line-strong);
+  border-radius: 8px;
+}
+
+.mx-app .pr-vocab-meaning span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mx-app .pr-vocab-meaning small {
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mx-app .pr-vocab-meaning:hover,
+.mx-app .pr-vocab-meaning:focus-visible {
+  color: var(--ink);
+  background: #e0f2fe;
+  border-color: #0284c7;
+  outline: none;
+}
+
+.mx-app .pr-vocab-meaning-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.mx-app .pr-vocab-meaning-edit textarea {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.45rem;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  resize: vertical;
+  background: #ffffff;
+  border: 1.5px solid #0284c7;
+  border-radius: 8px;
+  outline: none;
+}
+
+.mx-app .pr-vocab-meaning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mx-app .pr-vocab-meaning-actions small {
+  margin-left: auto;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .mx-app .pr-card-add-btn {
@@ -1507,41 +1593,113 @@
   color: #ca8a04;
 }
 
-.mx-app .pr-cloze-input {
-  padding: 0.12rem 0.38rem;
-  font-family: var(--font-jbm), monospace;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink);
-  text-align: center;
+.mx-app .pr-blank-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: baseline;
+  isolation: isolate;
   background: #ffffff;
   border: 1.7px solid var(--ink);
   border-bottom-width: 2.6px;
   border-radius: 8px;
-  outline: none;
   transition:
     background 110ms ease,
     border-color 110ms ease;
 }
 
-.mx-app .pr-cloze-input.is-exam {
+.mx-app .pr-blank-slot.is-exam {
   background: #fefce8;
 }
 
-.mx-app .pr-cloze-input:focus {
+.mx-app .pr-blank-slot:focus-within {
   background: #e0f2fe;
   border-color: #0284c7;
 }
 
-.mx-app .pr-cloze-input.is-correct {
-  color: #14532d;
+.mx-app .pr-blank-slot.is-correct {
   background: #bbf7d0;
   border-color: #15803d;
 }
 
-.mx-app .pr-cloze-input.is-wrong {
+.mx-app .pr-blank-slot.is-wrong {
   background: #fee2e2;
   border-color: #dc2626;
+}
+
+.mx-app .pr-blank-slot.is-wrong:focus-within {
+  background: #fecaca;
+  border-color: #dc2626;
+}
+
+.mx-app .pr-blank-entry {
+  position: relative;
+  display: inline-grid;
+  width: 100%;
+  min-width: 0;
+}
+
+.mx-app .pr-blank-mask,
+.mx-app .pr-cloze-input {
+  grid-area: 1 / 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mx-app .pr-blank-mask {
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0.12rem 0.38rem;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+}
+
+.mx-app .pr-blank-cell.is-typed {
+  color: var(--ink);
+}
+
+.mx-app .pr-blank-cell.is-hint {
+  color: #0284c7;
+}
+
+.mx-app .pr-blank-cell.is-slot {
+  color: #94a3b8;
+}
+
+.mx-app .pr-blank-slot.is-correct .pr-blank-cell {
+  color: #14532d;
+}
+
+.mx-app .pr-blank-slot.is-wrong .pr-blank-cell.is-typed {
+  color: #b91c1c;
+}
+
+.mx-app .pr-cloze-input {
+  position: relative;
+  z-index: 1;
+  padding: 0.12rem 0.38rem;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--ink);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  outline: none;
 }
 
 .mx-app .pr-peek-dot {
@@ -1686,6 +1844,86 @@
 .mx-app .pr-dictation-textarea:focus {
   background: #ffffff;
   box-shadow: 2px 3px 0 #bae6fd;
+}
+
+.mx-app .pr-sentence-mask-slot {
+  position: relative;
+  display: grid;
+  width: 100%;
+  isolation: isolate;
+  background: #fdfcf7;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  transition:
+    background 110ms ease,
+    box-shadow 110ms ease;
+}
+
+.mx-app .pr-sentence-mask-slot:focus-within {
+  background: #ffffff;
+  box-shadow: 2px 3px 0 #bae6fd;
+}
+
+.mx-app .pr-sentence-mask,
+.mx-app .pr-sentence-mask-input {
+  grid-area: 1 / 1;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 5.2rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-jbm), monospace;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mx-app .pr-sentence-mask {
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  color: transparent;
+}
+
+.mx-app .pr-sentence-mask-cell {
+  white-space: pre-wrap;
+}
+
+.mx-app .pr-sentence-mask-cell.is-typed {
+  color: var(--ink);
+}
+
+.mx-app .pr-sentence-mask-cell.is-slot {
+  color: #94a3b8;
+}
+
+.mx-app .pr-sentence-mask-cell.is-hint {
+  color: #0284c7;
+}
+
+.mx-app .pr-sentence-mask-cell.is-fixed {
+  color: #64748b;
+}
+
+.mx-app .pr-sentence-mask-input {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  resize: vertical;
+  outline: none;
+  box-shadow: none;
+}
+
+.mx-app .pr-sentence-mask-input:focus {
+  background: transparent;
+  box-shadow: none;
 }
 
 .mx-app .pr-diff-panel {
