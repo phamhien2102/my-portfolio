@@ -20,6 +20,13 @@ import {
   type OfficialHistoryItem,
   type PracticeScope,
 } from "./history";
+import {
+  ChecklistSheetIcon,
+  ExamLaptopIcon,
+  HistoryClockIcon,
+  SkillSketchIcon,
+  TimerSketchIcon,
+} from "./official-icons";
 import type { OfficialSkill } from "./types";
 
 export interface ScopeOption {
@@ -168,10 +175,11 @@ export function ScopeIntro({
   const fullLast = latestByScope.get("full");
 
   return (
-    <section className="mx-card mx-intro">
+    <section className="mx-card mx-intro of-scope-card">
       <div className="of-intro-top">
         <h2>{title}</h2>
         <div className="of-timing-bar">
+          <TimerSketchIcon size={17} />
           <span className="of-timing-label">Timer:</span>
           <div className="mx-mode of-timing-toggle" role="group" aria-label="Timer mode">
             <button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>
@@ -184,22 +192,25 @@ export function ScopeIntro({
         </div>
       </div>
 
-      <ul>
+      <ul className="of-rules-list">
         {rules.map((r) => (
           <li key={r}>{r}</li>
         ))}
       </ul>
 
       <div className={cn("of-full-row", Boolean(fullLast) && "is-done")}>
-        <div className="of-full-info">
-          <div className="of-part-head">
-            <b>Full Test</b>
-            <span className="of-exam-tag">Exam simulation</span>
-            {fullLast && <span className="of-scope-last">✓ {formatAttemptScore(fullLast)}</span>}
+        <div className="of-full-left">
+          <ExamLaptopIcon size={44} className="of-full-icon" />
+          <div className="of-full-info">
+            <div className="of-part-head">
+              <b>Full Test</b>
+              <span className="of-exam-tag">Exam simulation</span>
+              {fullLast && <span className="of-scope-last">✓ {formatAttemptScore(fullLast)}</span>}
+            </div>
+            <p className="of-part-meta">
+              {fullOption.meta} · {timed ? `${fullOption.minutes} min` : "Untimed"}
+            </p>
           </div>
-          <p className="of-part-meta">
-            {fullOption.meta} · {timed ? `${fullOption.minutes} min` : "Untimed"}
-          </p>
         </div>
         <button
           type="button"
@@ -225,14 +236,19 @@ export function ScopeIntro({
                   key={String(opt.scope)}
                   className={cn("of-part-card", Boolean(last) && "is-done")}
                 >
-                  <div className="of-part-body">
-                    <div className="of-part-head">
-                      <b>{opt.label}</b>
-                      {last && <span className="of-scope-last">✓ {formatAttemptScore(last)}</span>}
+                  <div className="of-part-left">
+                    <ChecklistSheetIcon size={34} className="of-part-icon" />
+                    <div className="of-part-body">
+                      <div className="of-part-head">
+                        <b>{opt.label}</b>
+                        {last && (
+                          <span className="of-scope-last">✓ {formatAttemptScore(last)}</span>
+                        )}
+                      </div>
+                      <p className="of-part-meta">
+                        {opt.meta} · {timed ? `${opt.minutes} min` : "Untimed"}
+                      </p>
                     </div>
-                    <p className="of-part-meta">
-                      {opt.meta} · {timed ? `${opt.minutes} min` : "Untimed"}
-                    </p>
                   </div>
                   <button
                     type="button"
@@ -276,12 +292,15 @@ export function SkillHistoryCard({
   return (
     <section className="mx-card of-history-card" data-testid="of-skill-history">
       <div className="of-history-head">
-        <div>
-          <span className="mx-eyebrow">Saved in this browser</span>
-          <h2>
-            {skillLabel} history{" "}
-            {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
-          </h2>
+        <div className="of-history-heading">
+          <HistoryClockIcon size={24} className="of-history-heading-icon" />
+          <div>
+            <span className="mx-eyebrow">Saved in this browser</span>
+            <h2>
+              {skillLabel} history{" "}
+              {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
+            </h2>
+          </div>
         </div>
 
         <HistorySearchBox
@@ -373,12 +392,15 @@ export function OfficialHistoryModal({ host, onClose }: { host: Element; onClose
         onClick={(e) => e.stopPropagation()}
       >
         <div className="of-history-modal-top">
-          <div className="of-history-modal-title">
-            <span className="mx-eyebrow">Academic Practice · Saved attempts</span>
-            <h2>
-              Result history{" "}
-              {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
-            </h2>
+          <div className="of-history-modal-title of-history-heading">
+            <HistoryClockIcon size={24} className="of-history-heading-icon" />
+            <div>
+              <span className="mx-eyebrow">Academic Practice · Saved attempts</span>
+              <h2>
+                Result history{" "}
+                {items.length > 0 && <span className="of-count-pill">{items.length}</span>}
+              </h2>
+            </div>
           </div>
           <div className="of-history-modal-search">
             <HistorySearchBox
@@ -414,7 +436,8 @@ export function OfficialHistoryModal({ host, onClose }: { host: Element; onClose
                     <div className="of-history-title">
                       <span className="of-scope-tag">{paperLabel}</span>
                       <span className="of-scope-tag muted">
-                        {item.skill[0].toUpperCase() + item.skill.slice(1)}
+                        <SkillSketchIcon skill={item.skill} size={13} />
+                        <span>{item.skill[0].toUpperCase() + item.skill.slice(1)}</span>
                       </span>
                       <b>{label}</b>
                     </div>
