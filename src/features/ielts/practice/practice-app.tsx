@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { cn } from "@/lib/cn";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { NotesPanel } from "../components/notes-panel";
+import { ChevronsIcon } from "../components/side-float";
 import {
   MAX_MEANING,
   newId,
@@ -850,6 +852,8 @@ function DictationWorkspace({
   const [sentenceDiffs, setSentenceDiffs] = useState<Record<number, SentenceDiffResult>>({});
   const [showInitialsSkeleton, setShowInitialsSkeleton] = useState(false);
   const [peekSentence, setPeekSentence] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsPortalReady, setSettingsPortalReady] = useState(false);
 
   const blankRefs = useRef<Map<string, HTMLInputElement>>(new Map());
 
@@ -865,6 +869,19 @@ function DictationWorkspace({
   useEffect(() => {
     setPeekSentence(false);
   }, [activeTurn]);
+
+  useEffect(() => {
+    setSettingsPortalReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSettingsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [settingsOpen]);
 
   const clozeByTurn = useMemo(
     () => unit.turns.map((t) => buildTurnCloze(unit, t, difficulty)),
@@ -964,103 +981,201 @@ function DictationWorkspace({
     }
   };
 
+  const settingsOverlay =
+    settingsPortalReady &&
+    createPortal(
+      <div className="mx-app pr-settings-portal" data-page-theme="light">
+        {/*
+          Fixed tab (same language as /ielts `.side-float`) — kept outside the drawer shell so
+          Chrome cannot clip it when the panel is translated off-screen. Open state uses the same
+          translate duration/easing as the drawer so they still ride together.
+        */}
+        <button
+          type="button"
+          className={cn("pr-settings-fab", settingsOpen && "is-open")}
+          aria-expanded={settingsOpen}
+          aria-controls="pr-dictation-settings"
+          aria-label={settingsOpen ? "Close dictation settings" : "Open dictation settings"}
+          title={settingsOpen ? "Close settings" : "Dictation settings"}
+          onClick={() => setSettingsOpen((open) => !open)}
+        >
+          <ChevronsIcon flipped={!settingsOpen} />
+        </button>
+
+        <aside
+          id="pr-dictation-settings"
+          className={cn("pr-settings-drawer", settingsOpen && "is-open")}
+          role="dialog"
+          aria-modal={false}
+          aria-hidden={!settingsOpen}
+          aria-label="Dictation settings"
+          inert={!settingsOpen ? true : undefined}
+        >
+          <div className="pr-settings-drawer-head">
+            <h3>Settings</h3>
+            <p className="pr-settings-drawer-sub">Applies to this Dictation Lab session.</p>
+          </div>
+
+          <div className="pr-settings-drawer-body">
+            <section className="pr-settings-block">
+              <h4 className="pr-settings-kicker">Mode</h4>
+              <div className="pr-settings-cards" role="radiogroup" aria-label="Dictation mode">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={submode === "cloze"}
+                  className={cn("pr-settings-card", submode === "cloze" && "is-active")}
+                  onClick={() => onChangeSubmode("cloze")}
+                >
+                  <strong>Fill the blanks</strong>
+                  <span>Hide key words and type into the gaps.</span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={submode === "sentence"}
+                  className={cn("pr-settings-card", submode === "sentence" && "is-active")}
+                  onClick={() => onChangeSubmode("sentence")}
+                >
+                  <strong>Type the sentence</strong>
+                  <span>Hear the line, then type the whole sentence.</span>
+                </button>
+              </div>
+            </section>
+
+            {submode === "cloze" ? (
+              <>
+                <section className="pr-settings-block">
+                  <h4 className="pr-settings-kicker">How many blanks</h4>
+                  <div className="pr-settings-options" role="radiogroup" aria-label="Blank density">
+                    {(
+                      [
+                        ["exam", "Easy", "Exam keys only · ~18%"],
+                        ["standard", "Standard", "About 1 in 3 words"],
+                        ["hard", "Hard", "About half the words"],
+                      ] as const
+                    ).map(([id, title, hint]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="radio"
+                        aria-checked={difficulty === id}
+                        className={cn("pr-settings-option", difficulty === id && "is-active")}
+                        onClick={() => onChangeDifficulty(id)}
+                      >
+                        <strong>{title}</strong>
+                        <span>{hint}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="pr-settings-block">
+                  <div className="pr-settings-switch-row">
+                    <div className="pr-settings-switch-copy">
+                      <strong>First-letter hints</strong>
+                      <span>Show the first letter of each blank.</span>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={firstLetterHints}
+                      aria-label={
+                        firstLetterHints ? "First-letter hints on" : "First-letter hints off"
+                      }
+                      className={cn("pr-settings-switch", firstLetterHints && "is-on")}
+                      onClick={onToggleHints}
+                    >
+                      <span className="pr-settings-switch-track" aria-hidden="true">
+                        <span className="pr-settings-switch-knob" />
+                      </span>
+                    </button>
+                  </div>
+                </section>
+
+                <section className="pr-settings-block">
+                  <h4 className="pr-settings-kicker">Playback speed</h4>
+                  <div className="pr-settings-row">
+                    <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
+                  </div>
+                </section>
+              </>
+            ) : (
+              <>
+                <section className="pr-settings-block">
+                  <h4 className="pr-settings-kicker">Input look</h4>
+                  <div className="pr-settings-options" role="radiogroup" aria-label="Sentence input look">
+                    {(
+                      [
+                        ["plain", "Plain", "Empty field — type freely"],
+                        ["underscore", "Underscore", "Dashes mark each missing letter"],
+                      ] as const
+                    ).map(([id, title, hint]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="radio"
+                        aria-checked={sentenceInputMode === id}
+                        className={cn("pr-settings-option", sentenceInputMode === id && "is-active")}
+                        onClick={() => onChangeSentenceInputMode(id)}
+                      >
+                        <strong>{title}</strong>
+                        <span>{hint}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="pr-settings-block">
+                  <div className="pr-settings-switch-row">
+                    <div className="pr-settings-switch-copy">
+                      <strong>Show initials skeleton</strong>
+                      <span>Reveal first letters as a typing guide.</span>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={showInitialsSkeleton}
+                      aria-label={
+                        showInitialsSkeleton
+                          ? "Initials skeleton on"
+                          : "Initials skeleton off"
+                      }
+                      className={cn("pr-settings-switch", showInitialsSkeleton && "is-on")}
+                      onClick={() => setShowInitialsSkeleton((v) => !v)}
+                    >
+                      <span className="pr-settings-switch-track" aria-hidden="true">
+                        <span className="pr-settings-switch-knob" />
+                      </span>
+                    </button>
+                  </div>
+                </section>
+
+                <section className="pr-settings-block">
+                  <h4 className="pr-settings-kicker">Playback speed</h4>
+                  <div className="pr-settings-row">
+                    <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
+                  </div>
+                </section>
+              </>
+            )}
+          </div>
+
+          {submode === "sentence" && (
+            <div className="pr-settings-drawer-foot">
+              <span>
+                {dictatedTurns.length}/{unit.turns.length} lines mastered
+              </span>
+            </div>
+          )}
+        </aside>
+      </div>,
+      document.body,
+    );
+
   return (
     <div className="pr-workspace">
-      {/* Submode & Difficulty Toolbar */}
-      <div className="pr-toolbar-card">
-        <div className="pr-toolbar-group">
-          <span className="pr-toolbar-label">Dictation style:</span>
-          <div className="pr-seg-pills" role="tablist" aria-label="Dictation submode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={submode === "cloze"}
-              className={cn("pr-seg-pill", submode === "cloze" && "is-active")}
-              onClick={() => onChangeSubmode("cloze")}
-            >
-              🧩 Smart Cloze Blanks
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={submode === "sentence"}
-              className={cn("pr-seg-pill", submode === "sentence" && "is-active")}
-              onClick={() => onChangeSubmode("sentence")}
-            >
-              ⌨️ Full Sentence Typing
-            </button>
-          </div>
-        </div>
-
-        {submode === "cloze" ? (
-          <div className="pr-toolbar-group">
-            <div className="pr-seg-pills" role="group" aria-label="Cloze blank density">
-              {(
-                [
-                  ["exam", "★ Exam Keys (~18%)"],
-                  ["standard", "Standard (~32%)"],
-                  ["hard", "Hard (~55%)"],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={cn("pr-seg-pill", difficulty === id && "is-active")}
-                  onClick={() => onChangeDifficulty(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className={cn("pr-toggle-chip", firstLetterHints && "is-on")}
-              onClick={onToggleHints}
-            >
-              {firstLetterHints ? "✓ First-letter hints" : "○ Blind blanks"}
-            </button>
-          </div>
-        ) : (
-          <div className="pr-toolbar-group">
-            <div className="pr-seg" role="tablist" aria-label="Sentence input mode">
-              {(
-                [
-                  ["plain", "Plain"],
-                  ["underscore", "Underscore _"],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={sentenceInputMode === id}
-                  className={cn("pr-seg-pill", sentenceInputMode === id && "is-active")}
-                  onClick={() => onChangeSentenceInputMode(id)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className={cn("pr-toggle-chip", showInitialsSkeleton && "is-on")}
-              onClick={() => setShowInitialsSkeleton((v) => !v)}
-            >
-              {showInitialsSkeleton ? "✓ Initials skeleton ON" : "○ Initials skeleton"}
-            </button>
-            <span className="pr-progress-pill">
-              {dictatedTurns.length}/{unit.turns.length} lines mastered
-            </span>
-          </div>
-        )}
-
-        {submode === "cloze" && (
-          <div className="pr-toolbar-group">
-            <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
-          </div>
-        )}
-      </div>
+      {settingsOverlay}
 
       {submode === "cloze" ? (
         <>
