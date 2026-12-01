@@ -108,7 +108,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     blurb:
       "Entry hall into Practice Lab, Official Academic papers, and the four-week Study course.",
     group: "Learning",
-    access: "Direct URL + password (IELTS_HUB_PASSWORD); cookie remembers ~30 days",
+    access: "Direct URL + password (IELTS_HUB_PASSWORD); cookie remembers until cleared",
     noindex: true,
     alsoOpen: [
       { label: "Practice Lab", href: "/ielts-hub/practice" },

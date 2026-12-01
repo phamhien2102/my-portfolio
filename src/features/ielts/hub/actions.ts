@@ -4,17 +4,13 @@ import { timingSafeEqual } from "node:crypto";
 
 import { cookies } from "next/headers";
 
-import {
-  deriveIeltsHubToken,
-  getIeltsHubPassword,
-  IELTS_HUB_COOKIE,
-  IELTS_HUB_COOKIE_MAX_AGE,
-} from "./auth";
+import { deriveIeltsHubToken, getIeltsHubPassword, IELTS_HUB_COOKIE } from "./auth";
 
 const MAX_PASSWORD_LENGTH = 128;
 
 /**
- * Unlock `/ielts-hub/*`. Password stays on the server; success sets a 30-day httpOnly cookie.
+ * Unlock `/ielts-hub/*`. Password stays on the server; success sets a persistent httpOnly cookie
+ * (no max-age — lasts until the browser clears it or the password rotates).
  * Anyone can POST this action, so the input is type-checked before compare.
  */
 export async function verifyIeltsHubPassword(password: unknown): Promise<boolean> {
@@ -38,7 +34,8 @@ export async function verifyIeltsHubPassword(password: unknown): Promise<boolean
     httpOnly: true,
     sameSite: "lax",
     path: "/ielts-hub",
-    maxAge: IELTS_HUB_COOKIE_MAX_AGE,
+    // Far-future expiry so unlock is not time-capped; browsers may still cap long-lived cookies.
+    expires: new Date("9999-12-31T00:00:00.000Z"),
     secure: process.env.NODE_ENV === "production",
   });
 

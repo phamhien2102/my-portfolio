@@ -28,7 +28,7 @@ interface Props {
 }
 
 /**
- * Password door for `/ielts-hub/*`. Success sets a 30-day httpOnly cookie via the server action,
+ * Password door for `/ielts-hub/*`. Success sets a persistent httpOnly cookie via the server action,
  * then routes to the sanitized `next` path (hub or a deep link that bounced here).
  */
 export function IeltsHubGate({ nextPath }: Props) {
@@ -77,8 +77,8 @@ export function IeltsHubGate({ nextPath }: Props) {
             <p className="ih-brand-hero">ielts-hub</p>
             <h1 className="ih-headline">Enter to open the three rooms.</h1>
             <p className="ih-support">
-              This hall stays off the public site. Unlock once and this browser remembers for about
-              a month.
+              This hall stays off the public site. Unlock once and this browser remembers until you
+              clear site data.
             </p>
 
             <form className="ih-gate-form" onSubmit={onSubmit}>
