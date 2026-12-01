@@ -140,6 +140,15 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     ],
   },
   {
+    path: "/ielts/practice",
+    title: "Shadowing & Dictation Lab · IELTS",
+    blurb:
+      "Active ear-and-voice drill studio built on all 64 Official IELTS Listening transcripts: 4-stage Shadowing with mic recording, Smart Cloze blanks, and Word-Diff Sentence Dictation.",
+    group: "Learning",
+    access: "Button in /ielts/official topbar or direct URL",
+    noindex: true,
+  },
+  {
     path: "/ai-workflow",
     title: "One workflow, built in layers",
     blurb: "A Claude Code roadmap: context, skills, hooks, subagents, MCP and CI.",
