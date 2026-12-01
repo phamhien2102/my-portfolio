@@ -322,6 +322,66 @@ const hints = {
       </ul>
     </HintBox>
   ),
+  "d1-u16-forms": (
+    <HintBox>
+      <p>Use these forms to avoid repeating a noun:</p>
+      <ul>
+        <li>
+          determiner + noun:{" "}
+          <em>
+            This is <strong>their</strong> house.
+          </em>
+        </li>
+        <li>
+          possessive pronoun alone:{" "}
+          <em>
+            This house is <strong>theirs</strong>.
+          </em>
+        </li>
+        <li>
+          reflexive pronoun when subject and object are the same:{" "}
+          <em>
+            She taught <strong>herself</strong>.
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u17-clauses": (
+    <HintBox>
+      <p>
+        Use <strong>who</strong> for people, <strong>which</strong> for things,{" "}
+        <strong>where</strong> for places and <strong>whose</strong> for possession.
+      </p>
+      <ul>
+        <li>
+          Defining:{" "}
+          <em>
+            The girl <strong>who lives next door</strong> is friendly.
+          </em>
+        </li>
+        <li>
+          Non-defining:{" "}
+          <em>
+            My brother, <strong>who lives in Paris</strong>, is visiting.
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u19-modals": (
+    <HintBox>
+      <p>
+        Use <strong>can</strong> for present ability and permission, <strong>could</strong> for past
+        ability or polite requests, and <strong>may</strong> for formal permission.
+      </p>
+      <p>
+        For advice, use <strong>should + infinitive</strong> or{" "}
+        <strong>ought to + infinitive</strong>. Use <strong>be able to</strong> for ability in other
+        tenses.
+      </p>
+    </HintBox>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function HelpfulHints({ chapter }: { chapter: string }) {

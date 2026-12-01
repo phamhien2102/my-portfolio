@@ -6,8 +6,10 @@ import { Fragment, useCallback, useEffect, useId, useState } from "react";
 import practiceData from "./content/workbook-units-2-10.json";
 import newUnitData from "./content/workbook-units-11-12.json";
 import laterUnitData from "./content/workbook-units-13-15.json";
+import latestUnitData from "./content/workbook-units-16-19.json";
 import reviewData from "./content/workbook-reviews-1-3.json";
 import laterReviewData from "./content/workbook-reviews-4-5.json";
+import latestReviewData from "./content/workbook-reviews-6.json";
 import {
   AnswerFeedback,
   AnswerField,
@@ -54,8 +56,13 @@ const exercises: Record<number, ExerciseSpec[]> = {
   ...practiceData,
   ...newUnitData,
   ...laterUnitData,
+  ...latestUnitData,
 };
-const reviews: Record<string, ExerciseSpec[]> = { ...reviewData, ...laterReviewData };
+const reviews: Record<string, ExerciseSpec[]> = {
+  ...reviewData,
+  ...laterReviewData,
+  ...latestReviewData,
+};
 
 export function hasWorkbookPractice(section: number | string) {
   return typeof section === "number"

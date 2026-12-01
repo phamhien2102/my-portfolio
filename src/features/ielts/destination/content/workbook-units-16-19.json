@@ -1,0 +1,1200 @@
+{
+  "16": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the words in the box. You have to use some words more than once.",
+      "bank": "I · you · he · she · it · we · they",
+      "items": [
+        {
+          "prompt": "{} asked Mr Simons, my science teacher, what glass was and {} said that {} is a liquid!",
+          "answers": [["I"], ["he"], ["it"]]
+        },
+        {
+          "prompt": "Hi Diana! Are {} still coming shopping with us tomorrow?",
+          "answers": [["you"]]
+        },
+        {
+          "prompt": "My mum studied history at university. {} says {} was a really interesting course.",
+          "answers": [["she"], ["it"]]
+        },
+        {
+          "prompt": "Scientists are working hard to find cures for lots of diseases, but {} haven't found a cure for the common cold yet.",
+          "answers": [["they"]]
+        },
+        {
+          "prompt": "Adam, do {} think {} should all bring some food with us to your party?",
+          "answers": [["you"], ["we"]]
+        },
+        {
+          "prompt": "Dad, do {} know if {} sell computer games in the market?",
+          "answers": [["you"], ["they"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Replace each bold word or phrase with a word from the box. You have to use some words more than once.",
+      "bank": "him · her · it · us · them",
+      "items": [
+        {
+          "prompt": "Did you give {} back to Alicia?",
+          "answers": [["it"]]
+        },
+        {
+          "prompt": "I told {} that you don't eat meat.",
+          "answers": [["him"]]
+        },
+        {
+          "prompt": "Why does she always give {} more tests than the other class?",
+          "answers": [["us"]]
+        },
+        {
+          "prompt": "They paid {} a lot of money to be in this film.",
+          "answers": [["her"]]
+        },
+        {
+          "prompt": "I haven't seen {} for ages.",
+          "answers": [["them"]]
+        },
+        {
+          "prompt": "Did you give an invitation to {}?",
+          "answers": [["them"]]
+        },
+        {
+          "prompt": "A TV channel has invited {} to take part in a game show!",
+          "answers": [["us"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Rewrite the sentences using the word given.",
+      "items": [
+        {
+          "prompt": "This is where we live, house\nThis is {}.",
+          "answers": [["our house"]]
+        },
+        {
+          "prompt": "That wallet belongs to me!\nThat {} wallet!",
+          "answers": [["is my"]]
+        },
+        {
+          "prompt": "Do those shoes belong to you? your\nAre {}?",
+          "answers": [["those your shoes"]]
+        },
+        {
+          "prompt": "That car doesn't belong to them, car\nThat's {}.",
+          "answers": [["not their car"]]
+        },
+        {
+          "prompt": "This is where she sleeps, bed\nThis {}.",
+          "answers": [["is her bed"]]
+        },
+        {
+          "prompt": "That isn't what he does, job\nThat {}.",
+          "answers": [["isn't his job", "is not his job"]]
+        },
+        {
+          "prompt": "Have you seen the dog's blanket? its\nWhere's {}?",
+          "answers": [["its blanket"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "If a sentence is correct, put a tick (✓). If there is an extra word, write the word.",
+      "items": [
+        {
+          "prompt": "Is that my milkshake or yours milkshake? {}",
+          "answers": [["milkshake"]]
+        },
+        {
+          "prompt": "Look where the dog has put its bone! {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "I haven't got a camera with me because I've lent mine to my brother. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "Your DVD player is just the same as theirs is. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "Was it your decision or hers decision? {}",
+          "answers": [["decision"]]
+        },
+        {
+          "prompt": "You can borrow my laptop, but why aren't you using yours laptop? {}",
+          "answers": [["laptop"]]
+        },
+        {
+          "prompt": "I think those are your CDs and these are ours. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "This is her book, these are your books and these two are mine books. {}",
+          "answers": [["books"]]
+        },
+        {
+          "prompt": "That video belongs to Carol and Doug — at least, I think it's theirs video. {}",
+          "answers": [["video"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Each bold word is in the wrong sentence. Write the correct word.",
+      "items": [
+        {
+          "prompt": "That's great, Cathy. Did you make that **herself**? {}",
+          "answers": [["yourself"]]
+        },
+        {
+          "prompt": "Doug hit **myself** in the eye by mistake with his toothbrush! {}",
+          "answers": [["himself"]]
+        },
+        {
+          "prompt": "Cats can look after **yourself**, can't they? {}",
+          "answers": [["themselves"]]
+        },
+        {
+          "prompt": "I hope you all enjoy **himself** on holiday! {}",
+          "answers": [["yourselves"]]
+        },
+        {
+          "prompt": "Dad didn't help me. I did it all **themselves**! {}",
+          "answers": [["myself"]]
+        },
+        {
+          "prompt": "We painted the room **yourselves**; we didn't pay anyone to do it. {}",
+          "answers": [["ourselves"]]
+        },
+        {
+          "prompt": "This kitchen isn't going to clean **ourselves**, you know! {}",
+          "answers": [["itself"]]
+        },
+        {
+          "prompt": "Wendy decided that she would buy **itself** a new dress in the sales. {}",
+          "answers": [["herself"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete using the correct pronouns or determiners.",
+      "passageTitle": "Inventions",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "If you invented something important, {} would want to make money out of {}, right? Most of us would want to make some money from {} invention. It seems only fair — we did the work, so the money should be {} too. Many inventors who have had {} inventions produced have become rich and famous and we shouldn't blame {} for that. But have {} heard of Tim Berners-Lee? {} invented the World Wide Web on the Internet, one of the most important inventions of the last fifty years. Millions of lives have been changed by {} introduction. When Tim Berners-Lee invented the Web, he made a promise to {} — that he wouldn't make any money out of it, and that he would give {} invention to the world. He did, and now the Web belongs to all of {}. Ask {} what life would be like if the World Wide Web wasn't free. We should be grateful to Tim Berners-Lee, and thank {} for {} amazing gift to the world.",
+          "answers": [
+            ["you"],
+            ["it"],
+            ["our", "the"],
+            ["ours"],
+            ["their"],
+            ["them"],
+            ["you"],
+            ["He"],
+            ["its"],
+            ["himself"],
+            ["his", "the", "this"],
+            ["us"],
+            ["yourself", "yourselves"],
+            ["him"],
+            ["his", "this"]
+          ]
+        }
+      ]
+    }
+  ],
+  "17": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the words in the box. You have to use some words more than once.",
+      "bank": "where · which · who · whose",
+      "items": [
+        {
+          "prompt": "There's a film on tonight {} I really want to see.",
+          "answers": [["which"]]
+        },
+        {
+          "prompt": "Do you know any restaurants {} they serve vegetarian dishes?",
+          "answers": [["where"]]
+        },
+        {
+          "prompt": "Can you remember {} told you about the new nightclub?",
+          "answers": [["who"]]
+        },
+        {
+          "prompt": "The film, {} stars Tom Hanks, is based on a book by Dan Brown.",
+          "answers": [["which"]]
+        },
+        {
+          "prompt": "I've never met anyone before {} mother was famous!",
+          "answers": [["whose"]]
+        },
+        {
+          "prompt": "Lorenzo, {} is from Spain originally, has lived here for about ten years.",
+          "answers": [["who"]]
+        },
+        {
+          "prompt": "Carla, {} parents are from Mexico, was born in the UK.",
+          "answers": [["whose"]]
+        },
+        {
+          "prompt": "Here's a photo of the hotel {} we stayed.",
+          "answers": [["where"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Circle the extra word in each sentence.",
+      "items": [
+        {
+          "prompt": "The boy who he sits next to me in class is called Vladimir. {}",
+          "answers": [["he"]]
+        },
+        {
+          "prompt": "This book, which I started reading it last week, is really funny. {}",
+          "answers": [["it"]]
+        },
+        {
+          "prompt": "Jean, whose her mother is a nurse, wants to be a doctor. {}",
+          "answers": [["her"]]
+        },
+        {
+          "prompt": "My mum and dad, who they got married fifteen years ago, met over thirty years ago. {}",
+          "answers": [["they"]]
+        },
+        {
+          "prompt": "The jeans which I was telling you about them are over there. {}",
+          "answers": [["them"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Rewrite as one sentence using a relative clause.",
+      "start": 2,
+      "items": [
+        {
+          "prompt": "Friendly People is a comedy. It's my favourite programme. {}",
+          "answers": [["Friendly People, which is my favourite programme, is a comedy."]]
+        },
+        {
+          "prompt": "My friend Michael often comes to play with me. He hasn't got any brothers and sisters. {}",
+          "answers": [
+            [
+              "My friend Michael, who hasn't got any brothers and sisters, often comes to play with me."
+            ]
+          ]
+        },
+        {
+          "prompt": "My sister loves wearing hats. Her hair is brown. {}",
+          "answers": [["My sister, whose hair is brown, loves wearing hats."]]
+        },
+        {
+          "prompt": "New York is an enormous city. It's where I was born. {}",
+          "answers": [["New York, where I was born, is an enormous city."]]
+        },
+        {
+          "prompt": "This CD is scratched. I only bought it yesterday. {}",
+          "answers": [["This CD, which I only bought yesterday, is scratched."]]
+        },
+        {
+          "prompt": "My brother George has got some great shirts! He hates me borrowing his clothes. {}",
+          "answers": [
+            ["My brother George, who hates me borrowing his clothes, has got some great shirts!"]
+          ]
+        },
+        {
+          "prompt": "Our neighbours have never invited us to dinner. Their house is directly opposite ours. {}",
+          "answers": [
+            [
+              "Our neighbours, whose house is directly opposite ours, have never invited us to dinner."
+            ]
+          ]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Look at the pictures and use the prompts to write sentences.",
+      "example": "1A · The tree which is tall doesn't have any leaves.",
+      "items": [
+        {
+          "prompt": "1B · trees / have / leaves / be / short {}",
+          "answers": [["The trees which have leaves are short."]],
+          "image": "trees",
+          "imageDescription": "Three trees; the tallest tree has no leaves, while the two short trees have leaves.",
+          "imageWidth": 244,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "2A · a bottle / big / full {}",
+          "answers": [["The bottle which is big is full."]],
+          "image": "bottles",
+          "imageDescription": "Three bottles; the largest bottle is full.",
+          "imageWidth": 244,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "2B · bottles / small / empty {}",
+          "answers": [["The bottles which are small are empty."]],
+          "image": "bottles",
+          "imageDescription": "Three bottles; the two small bottles are empty.",
+          "imageWidth": 244,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "3A · a girl / has / short hair / be called / Melissa {}",
+          "answers": [["The girl who has short hair is called Melissa."]],
+          "image": "girls",
+          "imageDescription": "Four girls with different hairstyles, labelled Lucy, Tina, Debbie and Melissa.",
+          "imageWidth": 246,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "3B · girls / hair / be / long / be called / Lucy, Tina and Debbie {}",
+          "answers": [["The girls whose hair is long are called Lucy, Tina and Debbie."]],
+          "image": "girls",
+          "imageDescription": "Four girls with different hairstyles, labelled Lucy, Tina, Debbie and Melissa.",
+          "imageWidth": 246,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "4A · a boy / hold / black basketball / wear / school uniform {}",
+          "answers": [
+            [
+              "The boy who is holding the black basketball is wearing a school uniform.",
+              "The boy who is holding the black basketball is wearing his school uniform."
+            ]
+          ],
+          "image": "boys",
+          "imageDescription": "Three boys; one holds a black basketball and wears a school uniform, while two hold white basketballs and wear tracksuits.",
+          "imageWidth": 246,
+          "imageHeight": 286
+        },
+        {
+          "prompt": "4B · boys / basketballs / be / white / wear / tracksuits {}",
+          "answers": [["The boys whose basketballs are white are wearing tracksuits."]],
+          "image": "boys",
+          "imageDescription": "Three boys; one holds a black basketball and wears a school uniform, while two hold white basketballs and wear tracksuits.",
+          "imageWidth": 246,
+          "imageHeight": 286
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Tick (✓) the sentences in exercise D where the relative pronoun can be replaced by that. Put a cross (✗) where that cannot replace the relative pronoun.",
+      "items": [
+        {
+          "prompt": "1A",
+          "options": ["✓", "✗"],
+          "correct": 0
+        },
+        {
+          "prompt": "1B",
+          "options": ["✓", "✗"],
+          "correct": 0
+        },
+        {
+          "prompt": "2A",
+          "options": ["✓", "✗"],
+          "correct": 0
+        },
+        {
+          "prompt": "2B",
+          "options": ["✓", "✗"],
+          "correct": 1
+        },
+        {
+          "prompt": "3A",
+          "options": ["✓", "✗"],
+          "correct": 0
+        },
+        {
+          "prompt": "3B",
+          "options": ["✓", "✗"],
+          "correct": 1
+        },
+        {
+          "prompt": "4A",
+          "options": ["✓", "✗"],
+          "correct": 0
+        },
+        {
+          "prompt": "4B",
+          "options": ["✓", "✗"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write one word in each gap.",
+      "passageTitle": "Actuaries",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Did you know that there are people {} are paid to predict the future? They're called actuaries. I'd never heard of actuaries until my friend Greg, {} mother is an actuary, told me about them. It's a job {} sounds quite interesting. Actuaries usually work for companies, like insurance companies, {} deal with the chances of things happening in the future. It's more probable that buildings will be flooded in places {} it rains a lot. Greg's mum, {} has been an actuary for about five years, is involved with car insurance. She works in an office {} they decide how much car insurance people should pay. It's more probable that a car {} is new is safer and more reliable than a very old car, so people {} cars are new pay less insurance. If there are drivers {} she thinks will probably have more accidents, she makes them pay more insurance!",
+          "answers": [
+            ["who", "that"],
+            ["whose"],
+            ["which", "that"],
+            ["which", "that"],
+            ["where"],
+            ["who"],
+            ["where"],
+            ["which", "that"],
+            ["whose"],
+            ["who", "that"]
+          ]
+        }
+      ]
+    }
+  ],
+  "18": [
+    {
+      "letter": "A",
+      "instruction": "Match the pictures with the words in the box.",
+      "bank": "equipment · experiment · gadgets · hardware · laboratory · laptop · screen · software",
+      "select": true,
+      "items": [
+        {
+          "prompt": "Picture 1 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 4,
+          "image": "laboratory",
+          "imageDescription": "A laboratory sink and lab apparatus.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 2 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 6,
+          "image": "screen",
+          "imageDescription": "A computer monitor screen.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 3 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 1,
+          "image": "experiment",
+          "imageDescription": "A scientist carrying out an experiment.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 4 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 0,
+          "image": "equipment",
+          "imageDescription": "Laboratory equipment, including test tubes and bottles.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 5 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 5,
+          "image": "laptop",
+          "imageDescription": "An open laptop computer.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 6 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 2,
+          "image": "gadgets",
+          "imageDescription": "A corkscrew and a remote control, examples of gadgets.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 7 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 7,
+          "image": "software",
+          "imageDescription": "Computer software on a CD-ROM and floppy disks.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        },
+        {
+          "prompt": "Picture 8 {}",
+          "options": [
+            "equipment",
+            "experiment",
+            "gadgets",
+            "hardware",
+            "laboratory",
+            "laptop",
+            "screen",
+            "software"
+          ],
+          "correct": 3,
+          "image": "hardware",
+          "imageDescription": "Computer hardware, including a keyboard, mouse and disc drive.",
+          "imageWidth": 166,
+          "imageHeight": 165
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the words in the box.",
+      "bank": "artificial · automatic · complicated · digital · exact · maximum · minimum · plastic · sudden · unique",
+      "items": [
+        {
+          "prompt": "It's not a/an {} watch. It's got hands.",
+          "answers": [["digital"]]
+        },
+        {
+          "prompt": "If you play this stereo on {} volume, you'll go deaf!",
+          "answers": [["maximum"]]
+        },
+        {
+          "prompt": "It's not a/an {} experiment. In fact, it's really simple.",
+          "answers": [["complicated"]]
+        },
+        {
+          "prompt": "Are leather chairs more comfortable than {} ones?",
+          "answers": [["plastic"]]
+        },
+        {
+          "prompt": "There aren't any windows in the lab, so all the light is {}.",
+          "answers": [["artificial"]]
+        },
+        {
+          "prompt": "Was it a/an {} decision, or had you thought about it for a long time?",
+          "answers": [["sudden"]]
+        },
+        {
+          "prompt": "The lights are {} — they come on when you enter the room, and go off when you leave.",
+          "answers": [["automatic"]]
+        },
+        {
+          "prompt": "Each person's fingerprints are {}. No two people have the same fingerprints.",
+          "answers": [["unique"]]
+        },
+        {
+          "prompt": "The {} number of patients necessary to test the new drug is 50.",
+          "answers": [["minimum"]]
+        },
+        {
+          "prompt": "I can't remember the {} year it was discovered, but it was around 1976.",
+          "answers": [["exact"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "Do you know who {} the planet Mars?",
+          "options": ["invented", "discovered"],
+          "correct": 1
+        },
+        {
+          "prompt": "The number of people dying of malaria has {} enormously over the last 100 years.",
+          "options": ["run", "decreased"],
+          "correct": 1
+        },
+        {
+          "prompt": "You need at least three people to {} this machine safely.",
+          "options": ["operate", "estimate"],
+          "correct": 0
+        },
+        {
+          "prompt": "Modern {} makes all our lives easier.",
+          "options": ["technology", "equipment"],
+          "correct": 0
+        },
+        {
+          "prompt": "We've done a lot of {} into why people are scared of spiders.",
+          "options": ["research", "experiment"],
+          "correct": 0
+        },
+        {
+          "prompt": "I'm using a computer {} that translates from English into Greek.",
+          "options": ["research", "program"],
+          "correct": 1
+        },
+        {
+          "prompt": "This drug seems to have no {} on humans at all.",
+          "options": ["effect", "lack"],
+          "correct": 0
+        },
+        {
+          "prompt": "The experiment just {} answering a few questions.",
+          "options": ["involves", "operates"],
+          "correct": 0
+        },
+        {
+          "prompt": "Could you {} how many times a week you eat cheese?",
+          "options": ["program", "estimate"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you think anyone will ever {} a time machine?",
+          "options": ["invent", "discover"],
+          "correct": 0
+        },
+        {
+          "prompt": "Professor Reinhart {} the computer lab with her three assistants.",
+          "options": ["decreases", "runs"],
+          "correct": 1
+        },
+        {
+          "prompt": "There's {} of phones in this office. We need some more!",
+          "options": ["a lack", "an effect"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "I {} across this book about the moon in the library. It's really interesting!",
+          "options": ["went", "found", "came", "looked"],
+          "correct": 2
+        },
+        {
+          "prompt": "Jenny pulled {} the handle, so we can't open the cupboard now.",
+          "options": ["off", "away", "in", "over"],
+          "correct": 0
+        },
+        {
+          "prompt": "I'd like to find {} more about being a computer programmer.",
+          "options": ["across", "up", "off", "out"],
+          "correct": 3
+        },
+        {
+          "prompt": "Our car has broken {} again.",
+          "options": ["off", "down", "out", "in"],
+          "correct": 1
+        },
+        {
+          "prompt": "Dean was late for physics, so he {} up a story about being attacked by a cat!",
+          "options": ["took", "wrote", "created", "made"],
+          "correct": 3
+        },
+        {
+          "prompt": "{} the TV off. This show is boring.",
+          "options": ["Put", "Set", "Turn", "Make"],
+          "correct": 2
+        },
+        {
+          "prompt": "I'm going to throw these old shoes {}. I never wear them anymore.",
+          "options": ["off", "away", "down", "back"],
+          "correct": 1
+        },
+        {
+          "prompt": "I turned {} the tap but no water came out.",
+          "options": ["over", "up", "round", "on"],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using the words in the box.",
+      "bank": "chance · end · future · last · opinion · order",
+      "items": [
+        {
+          "prompt": "These toilets have been out of {} for a week now. When are they going to fix them?",
+          "answers": [["order"]]
+        },
+        {
+          "prompt": "In my {}, humans will never live on other planets.",
+          "answers": [["opinion"]]
+        },
+        {
+          "prompt": "Alexander Fleming discovered penicillin by {}. He didn't expect to find it at all.",
+          "answers": [["chance"]]
+        },
+        {
+          "prompt": "I wonder what new technology will be invented in the {}.",
+          "answers": [["future"]]
+        },
+        {
+          "prompt": "Helen couldn't get the experiment to work for ages, but in the {} it was fine.",
+          "answers": [["end"]]
+        },
+        {
+          "prompt": "It's so nice to have my own computer at {}.",
+          "answers": [["last"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits the gap.",
+      "passageTitle": "Mr Thomas",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Mr Thomas was a teacher at our school. He'd trained as a {} (HISTORY) and usually taught history. He definitely wasn't a {} (SCIENCE), but for some strange reason he taught us {} (CHEMIST) for a term. His lessons were always {} (FASCINATE), but that was mainly because his experiments always went wrong! If he was supposed to use {} (BOIL) water for an experiment, Mr Thomas would use cold water by mistake. Once, he was measuring the {} (LONG) of some pieces of sodium. I can't remember exactly why he needed this {} (MEASURE), but I think he wanted all the pieces to react {} (IDENTICAL). As he picked up the ruler, his arm knocked over a jug of water and the sodium caught fire. He almost burnt the lab down and they had to call the fire brigade. I think after that Mr Thomas came to the {} (CONCLUDE) that he should stick to history! I learnt a lot from him, though. Whenever there was a question in a science {} (EXAMINE) about what happens when sodium reacts with water, I always got the answer right!",
+          "answers": [
+            ["historian"],
+            ["scientist"],
+            ["chemistry"],
+            ["fascinating"],
+            ["boiling"],
+            ["length"],
+            ["measurement"],
+            ["identically"],
+            ["conclusion"],
+            ["examination", "exam"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Match to make sentences.",
+      "select": true,
+      "endingBank": true,
+      "items": [
+        {
+          "prompt": "What's the difference {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "This box is full {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "This resulted {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Connect this cable {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "I've had an idea {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Could you fill this bottle {}",
+          "options": [
+            "in us having to call the fire brigade.",
+            "to that piece of equipment over there.",
+            "about how to do this experiment.",
+            "between H2O and H2SO4?",
+            "with water?",
+            "of old camping equipment."
+          ],
+          "correct": 4
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "This program is very different {} the one you're using at the moment.",
+          "answers": [["from", "to"]]
+        },
+        {
+          "prompt": "Let's begin the lesson {} a short test on the names of the different parts of an insect.",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "Disconnect your PC {} the power supply before you take the case off.",
+          "answers": [["from"]]
+        },
+        {
+          "prompt": "There are a number {} different ways of doing this experiment.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "How many types {} building can you think of?",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "What were your reasons {} choosing to do biology at university?",
+          "answers": [["for"]]
+        }
+      ]
+    }
+  ],
+  "19": [
+    {
+      "letter": "A",
+      "instruction": "Underline the mistake in each sentence and write the correct words.",
+      "items": [
+        {
+          "prompt": "My older brother can **to ride** a motorbike, but I can't. {}",
+          "answers": [["ride"]]
+        },
+        {
+          "prompt": "He'll **has** his dinner early today because he's going out. {}",
+          "answers": [["have"]]
+        },
+        {
+          "prompt": "**Do you can** come to my party? {}",
+          "answers": [["Can you"]]
+        },
+        {
+          "prompt": "You **should to see** a doctor about your foot. {}",
+          "answers": [["should see"]]
+        },
+        {
+          "prompt": "I **couldn't bought** any bread because the baker's was closed. {}",
+          "answers": [["couldn't buy", "could not buy"]]
+        },
+        {
+          "prompt": "You **needn't to do** the washing-up. I've already done it. {}",
+          "answers": [["needn't do", "need not do"]]
+        },
+        {
+          "prompt": "The school **ought listen** to pupils' opinions. {}",
+          "answers": [["ought to listen"]]
+        },
+        {
+          "prompt": "People **shouldn't to drop** their rubbish in the street. {}",
+          "answers": [["shouldn't drop", "should not drop"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Look at the pictures and complete the sentences using can, could or the correct form of be able to. You may have to use some negative forms.",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Amy really loves playing chess and she {} play very well. When she was a baby she {} play chess. She thinks that when she's older, she'll {} win the national championships. Amy has {} ride a bicycle since she was three. She wants to learn to drive when she grows up, though. When she's eighteen, she hopes she'll {} do her driving test. She {} drive a car now, though. It's against the law!",
+          "answers": [
+            ["can"],
+            ["couldn't", "could not"],
+            ["be able to"],
+            ["been able to"],
+            ["be able to"],
+            ["can't", "cannot"]
+          ]
+        }
+      ],
+      "image": "amy",
+      "imageDescription": "A sequence of pictures showing Amy growing from a baby to an adult: playing chess, riding a bicycle, and driving a car.",
+      "imageWidth": 1455,
+      "imageHeight": 240
+    },
+    {
+      "letter": "C",
+      "instruction": "Write what they say using the word given.",
+      "example": "1 · Tony wants to borrow his friend's pencil, could · ‘Could I borrow your pencil?’",
+      "start": 2,
+      "items": [
+        {
+          "prompt": "Alex wants to allow her friend to use her dictionary, can {}",
+          "answers": [["You can use my dictionary"]]
+        },
+        {
+          "prompt": "Julie wants permission from her teacher to leave the classroom, may {}",
+          "answers": [["May I leave the classroom"]]
+        },
+        {
+          "prompt": "Lou wants to wear his brother's new trainers, can {}",
+          "answers": [["Can I wear your new trainers"]]
+        },
+        {
+          "prompt": "Terry wants to ask her boss for permission to take the day off work, could {}",
+          "answers": [["Could I take the day off work"]]
+        },
+        {
+          "prompt": "Diane wants to use her dad's car this weekend, can {}",
+          "answers": [["Can I use your car this weekend"]]
+        },
+        {
+          "prompt": "A teacher wants to give her students five extra minutes to finish the test, may {}",
+          "answers": [["You may have five extra minutes to finish the test"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Rewrite the sentences using should or ought to and the words in brackets. You may have to use some negative forms.",
+      "example": "1 · ‘I need to earn more money.’ (a, get, job, new, you) · ‘You should/ought to get a new job.’",
+      "start": 2,
+      "items": [
+        {
+          "prompt": "‘Brenda is angry about what I said.’ (are, say, sorry, you, you) {}",
+          "answers": [
+            [
+              "You should say you're sorry",
+              "You ought to say you're sorry",
+              "You should say you are sorry",
+              "You ought to say you are sorry"
+            ]
+          ]
+        },
+        {
+          "prompt": "‘Tom doesn't understand his homework.’ (about, ask, it, he, his, teacher) {}",
+          "answers": [
+            ["He should ask his teacher about it", "He ought to ask his teacher about it"]
+          ]
+        },
+        {
+          "prompt": "‘I'd like to learn to play the piano.’ (having, lessons, start, you) {}",
+          "answers": [["You should start having lessons", "You ought to start having lessons"]]
+        },
+        {
+          "prompt": "‘Tina is often tired at work.’ (at, late, night, she, TV, watch) {}",
+          "answers": [
+            ["She shouldn't watch TV late at night", "She oughtn't to watch TV late at night"]
+          ]
+        },
+        {
+          "prompt": "‘I don't seem to have much energy at the moment.’ (exercise, get, some, you) {}",
+          "answers": [["You should get some exercise", "You ought to get some exercise"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "I've been having swimming lessons and now I {} swim really well.",
+          "options": ["can", "could"],
+          "correct": 0
+        },
+        {
+          "prompt": "Please {} I use your mobile phone? Mine doesn't have any power.",
+          "options": ["could", "should"],
+          "correct": 0
+        },
+        {
+          "prompt": "Sam {} get a job instead of complaining about having no money.",
+          "options": ["could", "ought to"],
+          "correct": 1
+        },
+        {
+          "prompt": "Okay, yes — you {} leave five minutes early today.",
+          "options": ["can", "should"],
+          "correct": 0
+        },
+        {
+          "prompt": "Do you think I {} tell Michael the truth about what happened?",
+          "options": ["must", "should"],
+          "correct": 1
+        },
+        {
+          "prompt": "I {} read until I was five years old.",
+          "options": ["can't", "couldn't"],
+          "correct": 1
+        },
+        {
+          "prompt": "I'm sorry, but you {} leave your car there.",
+          "options": ["can't", "couldn't"],
+          "correct": 0
+        },
+        {
+          "prompt": "If you want to pass the exam, you {} do some revision.",
+          "options": ["can", "ought to"],
+          "correct": 1
+        },
+        {
+          "prompt": "I know John lived in Tokyo, but I don't think he {} speak Japanese.",
+          "options": ["can", "may"],
+          "correct": 0
+        },
+        {
+          "prompt": "Tracy {} sing really well now that she's had a few lessons.",
+          "options": ["can", "could"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Match to make sentences.",
+      "select": true,
+      "endingBank": true,
+      "items": [
+        {
+          "prompt": "There's a lot of washing-up; I think we should {}",
+          "options": [
+            "wait for their flight in the VIP area.",
+            "borrow some if you need it.",
+            "to think about getting a taxi.",
+            "offer to do it.",
+            "walk when he was just six months old."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "It's getting quite late and we ought {}",
+          "options": [
+            "wait for their flight in the VIP area.",
+            "borrow some if you need it.",
+            "to think about getting a taxi.",
+            "offer to do it.",
+            "walk when he was just six months old."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "I don't have much money, but you can {}",
+          "options": [
+            "wait for their flight in the VIP area.",
+            "borrow some if you need it.",
+            "to think about getting a taxi.",
+            "offer to do it.",
+            "walk when he was just six months old."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "It's amazing that Andrew could {}",
+          "options": [
+            "wait for their flight in the VIP area.",
+            "borrow some if you need it.",
+            "to think about getting a taxi.",
+            "offer to do it.",
+            "walk when he was just six months old."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "Passengers travelling in first class may {}",
+          "options": [
+            "wait for their flight in the VIP area.",
+            "borrow some if you need it.",
+            "to think about getting a taxi.",
+            "offer to do it.",
+            "walk when he was just six months old."
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ]
+}

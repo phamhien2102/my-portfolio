@@ -1,0 +1,228 @@
+{
+  "R6": [
+    {
+      "letter": "A",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first. Write between two and five words.",
+      "start": 1,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "I found the photo by chance when I was tidying my room, across\n{} the photo when I was tidying my room.",
+          "answers": [["I came across"]]
+        },
+        {
+          "prompt": "Fridges and freezers are not the same thing, difference\nThere {} fridges and freezers.",
+          "answers": [["is a difference between"]]
+        },
+        {
+          "prompt": "Scientists should never invent their results, made\nResults should never {} scientists.",
+          "answers": [["be made up by"]]
+        },
+        {
+          "prompt": "Don't put those plastic bags in the bin — use them again! away\nDon't {} — use them again!",
+          "answers": [["throw away those plastic bags", "throw those plastic bags away"]]
+        },
+        {
+          "prompt": "Our car stopped working on the motorway, so we had to call a mechanic, down\nWe had to call a mechanic when our car {} on the motorway.",
+          "answers": [["broke down"]]
+        },
+        {
+          "prompt": "A new medicine was developed because of the work Dr Wang did, resulted\nDr Wang's {} a new medicine being developed.",
+          "answers": [["work resulted in"]]
+        },
+        {
+          "prompt": "There are quite a few things that I'd like to invent! number\nThere are {} things that I'd like to invent!",
+          "answers": [["a number of"]]
+        },
+        {
+          "prompt": "Make sure you fill the bottle with water before you start the experiment, full\nMake sure the bottle {} water before you start the experiment.",
+          "answers": [["is full of"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "start": 9,
+      "items": [
+        {
+          "prompt": "Turn all the lights {} when you leave the room. We don't want to waste electricity!",
+          "answers": [["off"]]
+        },
+        {
+          "prompt": "{} my opinion, modern technology has improved all our lives.",
+          "answers": [["In"]]
+        },
+        {
+          "prompt": "Could you disconnect your laptop {} the Internet when you've finished checking your e-mail?",
+          "answers": [["from"]]
+        },
+        {
+          "prompt": "We thought the experiment would work, but {} the end it didn't.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "{} last, someone has built a battery-powered skateboard!",
+          "answers": [["At"]]
+        },
+        {
+          "prompt": "How many different types {} building can you think of?",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "That programme is about to start, so I'll turn {} the TV.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Ice floats in water. Can you think of a reason {} that?",
+          "answers": [["for"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete by changing the form of the word in capitals.",
+      "start": 17,
+      "items": [
+        {
+          "prompt": "The {} of the train is exactly 100 metres. (LONG)",
+          "answers": [["length"]]
+        },
+        {
+          "prompt": "I think astronomy is absolutely {}! (FASCINATE)",
+          "answers": [["fascinating"]]
+        },
+        {
+          "prompt": "Lee and Greg are twins, but they don't dress {}. (IDENTICAL)",
+          "answers": [["identically"]]
+        },
+        {
+          "prompt": "I've come to the {} that no one should have a car. (CONCLUDE)",
+          "answers": [["conclusion"]]
+        },
+        {
+          "prompt": "Why do all {} have untidy hair? (SCIENCE)",
+          "answers": [["scientists"]]
+        },
+        {
+          "prompt": "Pour the {} water over the tea bag and leave for a few minutes. (BOIL)",
+          "answers": [["boiling"]]
+        },
+        {
+          "prompt": "Make sure your {} are accurate. (MEASURE)",
+          "answers": [["measurements"]]
+        },
+        {
+          "prompt": "My brother is studying {} at university. (CHEMIST)",
+          "answers": [["chemistry"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 25,
+      "items": [
+        {
+          "prompt": "Did someone help Alison, or did she do all the calculations {}?",
+          "options": ["her", "hers", "herself"],
+          "correct": 2
+        },
+        {
+          "prompt": "That's not your calculator. It's {}.",
+          "options": ["me", "mine", "my"],
+          "correct": 1
+        },
+        {
+          "prompt": "Einstein is the person {} showed that time can speed up and slow down.",
+          "options": ["which", "who", "whose"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you know {} idea it was? Was it Greg's or Fiona's?",
+          "options": ["who", "which", "whose"],
+          "correct": 2
+        },
+        {
+          "prompt": "This is the laboratory {} we do all the experiments.",
+          "options": ["that", "which", "where"],
+          "correct": 2
+        },
+        {
+          "prompt": "Novosibirsk, {} is a big city in Siberia, is famous for its university.",
+          "options": ["who", "which", "where"],
+          "correct": 1
+        },
+        {
+          "prompt": "That's the girl {} father says he's invented a time machine!",
+          "options": ["who", "whose", "that"],
+          "correct": 1
+        },
+        {
+          "prompt": "Is this our DVD or is it {}?",
+          "options": ["them", "their", "theirs"],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "passageTitle": "Technology and the young",
+      "passage": false,
+      "start": 33,
+      "items": [
+        {
+          "prompt": "Every month scientists {} new gadgets.",
+          "options": ["estimate", "invent", "involve", "experiment"],
+          "correct": 1
+        },
+        {
+          "prompt": "Scientists also develop {} to help our daily lives.",
+          "options": ["experiments", "effects", "laboratories", "equipment"],
+          "correct": 3
+        },
+        {
+          "prompt": "They {} ways to make existing technology better.",
+          "options": ["involve", "discover", "decrease", "connect"],
+          "correct": 1
+        },
+        {
+          "prompt": "Homes contain hardware and {} (such as computer games and MP3s).",
+          "options": ["screens", "gadgets", "software", "laptops"],
+          "correct": 2
+        },
+        {
+          "prompt": "{} suggests young people adapt best to change.",
+          "options": ["Research", "Experiment", "Program", "Technology"],
+          "correct": 0
+        },
+        {
+          "prompt": "Teenagers have no problem {} a DVD player.",
+          "options": ["involving", "operating", "discovering", "inventing"],
+          "correct": 1
+        },
+        {
+          "prompt": "Adults may find new technology {} and difficult.",
+          "options": ["automatic", "unique", "sudden", "complicated"],
+          "correct": 3
+        },
+        {
+          "prompt": "Parents may have a {} of awareness of technology.",
+          "options": ["research", "experiment", "effect", "lack"],
+          "correct": 3
+        },
+        {
+          "prompt": "Some time {} the future, abilities may change.",
+          "options": ["to", "in", "on", "at"],
+          "correct": 1
+        },
+        {
+          "prompt": "Your ability to deal with new technology will probably {}.",
+          "options": ["decrease", "involve", "lack", "estimate"],
+          "correct": 0
+        }
+      ]
+    }
+  ]
+}

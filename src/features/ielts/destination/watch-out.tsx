@@ -258,6 +258,46 @@ const warnings = {
       </ul>
     </>
   ),
+  "d1-u16-forms": (
+    <ul>
+      <li>
+        A possessive determiner comes before a noun; a possessive pronoun replaces the noun.
+        <Example>
+          This is <strong>my book</strong>. The book is <strong>mine</strong>.
+        </Example>
+      </li>
+      <li>
+        <em>Its</em> shows possession. <em>It’s</em> means <em>it is</em> or <em>it has</em>.
+      </li>
+    </ul>
+  ),
+  "d1-u17-clauses": (
+    <ul>
+      <li>
+        Do not repeat the subject or object after a relative pronoun.
+        <Example incorrect>
+          The boy who <s>he</s> sits next to me is called Vladimir.
+        </Example>
+      </li>
+      <li>
+        Do not use <em>that</em> in non-defining clauses, which are separated by commas.
+      </li>
+    </ul>
+  ),
+  "d1-u19-modals": (
+    <ul>
+      <li>
+        Use the bare infinitive after most modal verbs; <em>ought</em> is followed by <em>to</em>.
+        <Example incorrect>
+          You should <s>to see</s> a doctor.
+        </Example>
+      </li>
+      <li>
+        Use <em>be able to</em> when another tense is needed, and keep <em>be</em> after a modal in
+        the passive: <em>The form should be signed.</em>
+      </li>
+    </ul>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function WatchOut({ chapter }: { chapter: string }) {

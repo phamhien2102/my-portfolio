@@ -643,4 +643,277 @@ export const UNITS_LATER: readonly UnitSpec[] = [
       },
     ],
   },
+  {
+    key: 16,
+    kind: "Grammar",
+    name: "Pronouns and possessive determiners",
+    chapters: [
+      {
+        id: "d1-u16-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 16 · Pronouns and possessive determiners",
+        blocks: [
+          {
+            type: "lead",
+            text: "Choose subject and object pronouns, possessive forms and reflexive pronouns.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Use pronouns to avoid repeating nouns.",
+              "Choose possessive determiners, possessive pronouns and reflexive pronouns correctly.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u16-forms",
+        label: "Pronoun forms",
+        minutes: 7,
+        title: "Pronouns and possessive determiners · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Pronoun forms",
+            headers: [
+              "Subject",
+              "Object",
+              "Possessive determiner",
+              "Possessive pronoun",
+              "Reflexive",
+            ],
+            rows: [
+              ["I", "me", "my", "mine", "myself"],
+              ["you", "you", "your", "yours", "yourself/yourselves"],
+              ["he", "him", "his", "his", "himself"],
+              ["she", "her", "her", "hers", "herself"],
+              ["it", "it", "its", "—", "itself"],
+              ["we", "us", "our", "ours", "ourselves"],
+              ["they", "them", "their", "theirs", "themselves"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use a possessive determiner before a noun (my book); use a possessive pronoun without a noun (The book is mine). Reflexive pronouns refer back to the subject.",
+          },
+        ],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 17,
+    kind: "Grammar",
+    name: "Relative clauses",
+    chapters: [
+      {
+        id: "d1-u17-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 17 · Relative clauses",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use relative clauses to identify people and things or add extra information.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Choose who, which, where or whose.",
+              "Punctuate defining and non-defining relative clauses correctly.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u17-clauses",
+        label: "Relative clauses",
+        minutes: 8,
+        title: "Relative clauses · Forms and punctuation",
+        blocks: [
+          {
+            type: "table",
+            caption: "Relative pronouns",
+            headers: ["Use", "Relative word", "Example"],
+            rows: [
+              ["People", "who", "The girl who lives next door is friendly."],
+              ["Things and animals", "which", "The book which you lent me is great."],
+              ["Places", "where", "This is the café where we met."],
+              ["Possession", "whose", "I know a boy whose dad is a pilot."],
+            ],
+          },
+          {
+            type: "p",
+            text: "Defining clauses identify which person or thing we mean and have no commas. Non-defining clauses add extra information and use commas. We can use that instead of who or which in defining clauses.",
+          },
+        ],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 18,
+    kind: "Vocabulary",
+    name: "Inventions and discoveries",
+    chapters: [
+      {
+        id: "d1-u18-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 18 · Inventions and discoveries",
+        blocks: [
+          {
+            type: "lead",
+            text: "Learn vocabulary for science and technology, common phrasal verbs and word patterns.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Use topic vocabulary and phrasal verbs in context.",
+              "Build word families and learn adjective, verb and noun patterns.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u18-topic-vocabulary",
+        label: "Topic vocabulary",
+        minutes: 8,
+        title: "Inventions and discoveries · Topic vocabulary",
+        blocks: [
+          {
+            type: "p",
+            text: "Words for science and technology include artificial, automatic, complicated, digital, equipment, experiment, gadget, hardware, invent, laboratory, operate, program, research, screen, software and technology.",
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u18-phrases-patterns",
+        label: "Phrases and word patterns",
+        minutes: 12,
+        title: "Inventions and discoveries · Phrases and word patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrasal verbs and prepositional phrases",
+            headers: ["Group", "Examples"],
+            rows: [
+              [
+                "Phrasal verbs",
+                "break down · come across · find out · make up · pull off · throw away · turn off/on",
+              ],
+              [
+                "Prepositional phrases",
+                "at last · by chance · in my opinion · in the end · in the future · out of order",
+              ],
+            ],
+          },
+          {
+            type: "table",
+            caption: "Word patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              ["Adjectives", "different from/to · full of"],
+              [
+                "Verbs",
+                "begin something with · connect something to/with · disconnect something from · fill something with · result in",
+              ],
+              ["Nouns", "difference between · idea about · number of · reason for · type of"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Word families include boil/boiling, chemist/chemistry, conclude/conclusion, examine/examination, fascinate/fascinating, history/historian, identical/identically, long/length, measure/measurement and science/scientist.",
+          },
+        ],
+        workbookLetters: "DEFGH",
+      },
+    ],
+  },
+  {
+    key: "R6",
+    kind: "Review",
+    name: "Units 16–18",
+    chapters: [
+      {
+        id: "d1-r6-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 6 · Units 16–18",
+        blocks: [
+          {
+            type: "lead",
+            text: "Review pronouns, relative clauses, inventions and discoveries vocabulary from Units 16–18.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Recall key language from Units 16–18.",
+              "Complete the mixed review and check your answers against the key.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-r6-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 6 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 19,
+    kind: "Grammar",
+    name: "Modals 1: ability, permission, advice",
+    chapters: [
+      {
+        id: "d1-u19-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 19 · Modals 1: ability, permission, advice",
+        blocks: [
+          { type: "lead", text: "Use modal verbs to talk about ability, permission and advice." },
+          {
+            type: "goals",
+            items: [
+              "Form modal verbs and questions correctly.",
+              "Choose can, could, be able to, may, should and ought to for the right meaning.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u19-modals",
+        label: "Modal verbs",
+        minutes: 9,
+        title: "Modals 1 · Forms and uses",
+        blocks: [
+          {
+            type: "table",
+            caption: "Ability, permission and advice",
+            headers: ["Meaning", "Forms", "Example"],
+            rows: [
+              [
+                "Ability",
+                "can (present); could (past); be able to (other tenses)",
+                "She can swim. She'll be able to drive next year.",
+              ],
+              ["Permission", "can, could, may", "May I leave early?"],
+              ["Advice", "should, ought to", "You should talk to your teacher."],
+            ],
+          },
+          {
+            type: "p",
+            text: "A modal is followed by the bare infinitive. Make questions by putting the modal before the subject. Use a modal plus be plus a past participle to form a passive: The form should be signed.",
+          },
+        ],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
 ];

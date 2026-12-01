@@ -23,9 +23,9 @@ export interface DestPart {
 
 const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"] as const;
 
-export const DESTINATION_OPEN_THROUGH = 15;
-export const DESTINATION_LAST_REVIEW = 5;
-export const DESTINATION_COMING_SOON = "Units 16–42 and Reviews 6–14";
+export const DESTINATION_OPEN_THROUGH = 19;
+export const DESTINATION_LAST_REVIEW = 6;
+export const DESTINATION_COMING_SOON = "Units 20–42 and Reviews 7–14";
 
 const UNIT_1_CHAPTERS: readonly DestChapterMeta[] = [
   { id: "d1-u1-overview", label: "Overview", minutes: 3, locked: false },
@@ -117,7 +117,7 @@ function unitPart(
 }
 
 /**
- * Sidebar order follows the book: Units 1–3, R1, 4–6, R2, then Units 7–15 with Reviews 3–5.
+ * Sidebar order follows the book through Unit 19 and Review 6.
  */
 export const DESTINATION_PARTS: readonly DestPart[] = [
   unitPart(1, "Grammar", "Present simple, present continuous, stative verbs", 0, UNIT_1_CHAPTERS),
