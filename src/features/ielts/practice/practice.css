@@ -690,26 +690,9 @@
   cursor: pointer;
 }
 
-.mx-app .pr-speed-control {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.mx-app .pr-seg-pills.is-speed {
-  flex-wrap: wrap;
-}
-
-.mx-app .pr-seg-pills.is-speed .pr-seg-pill {
-  min-width: 2.6rem;
-  justify-content: center;
+.mx-app .pr-speed-select select {
   font-variant-numeric: tabular-nums;
-  padding-inline: 0.55rem;
-}
-
-.mx-app .pr-seg-pills.is-speed .pr-seg-pill.is-active {
-  background: #fef08a;
+  min-width: 3.6rem;
 }
 
 .mx-app .pr-action-btn {
@@ -769,7 +752,8 @@
 /* ---- Focus Stage (Shadowing & Sentence Dictation) --------------------------------- */
 
 .mx-app .pr-focus-stage {
-  padding: 1.15rem 1.3rem;
+  overflow: visible;
+  padding: 1.15rem 1.3rem 1.35rem;
   background: #ffffff;
   border: 2.2px solid var(--ink);
   border-radius: 20px;
@@ -800,8 +784,8 @@
 
 .mx-app .pr-stage-nav.is-footer {
   justify-content: space-between;
-  margin-top: 0.85rem;
-  padding-top: 0.75rem;
+  margin-top: 0.95rem;
+  padding: 0.75rem 0 0.15rem;
   border-top: 1.5px dashed var(--line-strong);
 }
 
@@ -849,17 +833,37 @@
   border-radius: 999px;
 }
 
+.mx-app .pr-cadence-slot {
+  display: grid;
+  align-items: stretch;
+  min-height: 3rem;
+  margin-bottom: 0.7rem;
+}
+
 .mx-app .pr-cadence-banner {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 0.85rem;
-  padding: 0.55rem 0.85rem;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
   font-family: var(--font-sketch), var(--font-jbm), sans-serif;
   font-size: 0.86rem;
   font-weight: 800;
   border: 1.8px solid var(--ink);
   border-radius: 12px;
+  opacity: 1;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.mx-app .pr-cadence-banner.is-idle {
+  opacity: 0;
+  visibility: hidden;
+  border-color: transparent;
+  background: transparent;
 }
 
 .mx-app .pr-cadence-banner.is-listening {
@@ -877,10 +881,38 @@
   border-radius: 999px;
 }
 
-.mx-app .pr-cadence-bar > div {
+.mx-app .pr-cadence-fill {
+  width: 100%;
   height: 100%;
+  transform-origin: left center;
   background: #16a34a;
-  transition: width 90ms linear;
+  animation-name: prCadenceDrain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes prCadenceDrain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-app .pr-cadence-banner {
+    transition: none;
+  }
+
+  .mx-app .pr-cadence-fill {
+    animation: none;
+  }
+}
+
+.mx-app .pr-auto-shadow-btn {
+  min-width: 11.5rem;
+  justify-content: center;
 }
 
 .mx-app .pr-stage-sentence {

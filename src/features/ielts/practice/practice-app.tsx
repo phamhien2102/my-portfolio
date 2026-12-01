@@ -99,24 +99,27 @@ function PracticeSpeedControl({
   value: number;
   onChange: (rate: number) => void;
 }) {
+  const selected = PRACTICE_SPEEDS.includes(value as (typeof PRACTICE_SPEEDS)[number])
+    ? value
+    : PRACTICE_SPEEDS.reduce((best, speed) =>
+        Math.abs(speed - value) < Math.abs(best - value) ? speed : best,
+      );
+
   return (
-    <div className="pr-speed-control" role="group" aria-label="Playback speed">
-      <span className="pr-toolbar-label">Speed</span>
-      <div className="pr-seg-pills is-speed">
+    <label className="pr-inline-select pr-speed-select" title="Playback speed for Speak Line">
+      <span>Speed</span>
+      <select
+        aria-label="Playback speed"
+        value={selected}
+        onChange={(e) => onChange(Number(e.target.value))}
+      >
         {PRACTICE_SPEEDS.map((speed) => (
-          <button
-            key={speed}
-            type="button"
-            className={cn("pr-seg-pill", value === speed && "is-active")}
-            aria-pressed={value === speed}
-            onClick={() => onChange(speed)}
-            title={`Speak lines at ${speed}×`}
-          >
+          <option key={speed} value={speed}>
             {speed}×
-          </button>
+          </option>
         ))}
-      </div>
-    </div>
+      </select>
+    </label>
   );
 }
 
@@ -306,10 +309,9 @@ function ShadowingWorkspace({
 
   const progressPct =
     unit.turns.length > 0 ? Math.round((shadowedTurns.length / unit.turns.length) * 100) : 0;
-  const speakCountdownPct =
-    coach.countdownTotalMs > 0
-      ? Math.max(0, Math.min(100, (coach.countdownLeftMs / coach.countdownTotalMs) * 100))
-      : 0;
+  const autoRunning = autoAdvance && coach.phase !== "idle";
+  const showCadence =
+    coach.shadowDrill && coach.speakingTurn === turn.index && coach.phase !== "idle";
 
   return (
     <div className="pr-workspace">
@@ -352,23 +354,20 @@ function ShadowingWorkspace({
 
           <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
 
-          {coach.phase !== "idle" && autoAdvance ? (
-            <button type="button" className="pr-action-btn is-stop" onClick={stopAutoDrill}>
-              ⏹ Stop Auto-Shadow
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="pr-action-btn is-mint"
-              onClick={() => {
+          <button
+            type="button"
+            className={cn("pr-action-btn pr-auto-shadow-btn", autoRunning ? "is-stop" : "is-mint")}
+            onClick={() => {
+              if (autoRunning) stopAutoDrill();
+              else {
                 setAutoAdvance(true);
                 runGuidedDrill(turn.index);
-              }}
-              title="Automatically plays each turn, pauses while you shadow out loud, ticks it off, and moves to the next turn"
-            >
-              ▶ Auto-Shadow Flow
-            </button>
-          )}
+              }
+            }}
+            title="Automatically plays each turn, pauses while you shadow out loud, ticks it off, and moves to the next turn"
+          >
+            {autoRunning ? "⏹ Stop Auto-Shadow" : "▶ Auto-Shadow Flow"}
+          </button>
         </div>
       </div>
 
@@ -392,21 +391,31 @@ function ShadowingWorkspace({
           </div>
         </div>
 
-        {/* Guided Listen -> Speak Banner when active */}
-        {coach.speakingTurn === turn.index && coach.phase !== "idle" && (
-          <div className={cn("pr-cadence-banner", `is-${coach.phase}`)}>
-            {coach.phase === "listening" ? (
-              <span>🎧 Listen closely to rhythm, linking &amp; stress…</span>
-            ) : (
+        {/* Reserved slot keeps layout stable; banner sits above the sentence (never covers it). */}
+        <div className="pr-cadence-slot" aria-hidden={!showCadence}>
+          <div
+            className={cn(
+              "pr-cadence-banner",
+              showCadence ? `is-${coach.phase}` : "is-idle",
+              coach.phase === "speaking" && coach.speakWindowMs > 0 && "has-timer",
+            )}
+          >
+            {coach.phase === "speaking" ? (
               <>
-                <span>🗣️ Shadow out loud now! ({(coach.countdownLeftMs / 1000).toFixed(1)}s)</span>
-                <div className="pr-cadence-bar">
-                  <div style={{ width: `${speakCountdownPct}%` }} />
+                <span>🗣️ Shadow out loud now</span>
+                <div className="pr-cadence-bar" aria-hidden="true">
+                  <div
+                    key={coach.speakWindowMs}
+                    className="pr-cadence-fill"
+                    style={{ animationDuration: `${coach.speakWindowMs}ms` }}
+                  />
                 </div>
               </>
+            ) : (
+              <span>🎧 Listen closely to rhythm, linking &amp; stress…</span>
             )}
           </div>
-        )}
+        </div>
 
         <div
           className={cn(

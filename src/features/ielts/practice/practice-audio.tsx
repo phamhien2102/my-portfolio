@@ -16,27 +16,30 @@ export type ShadowLoopPhase = "idle" | "listening" | "speaking";
 export function useSpeechCoach(rate = 0.92) {
   const [speakingTurn, setSpeakingTurn] = useState<number | null>(null);
   const [phase, setPhase] = useState<ShadowLoopPhase>("idle");
-  const [countdownLeftMs, setCountdownLeftMs] = useState(0);
-  const [countdownTotalMs, setCountdownTotalMs] = useState(0);
+  /** True only during Listen+Shadow / Auto-Shadow drills (not plain Speak Line). */
+  const [shadowDrill, setShadowDrill] = useState(false);
+  /** Shadow-window length in ms; drives a one-shot CSS bar animation (no per-frame React updates). */
+  const [speakWindowMs, setSpeakWindowMs] = useState(0);
   const timerRef = useRef<number | null>(null);
-  const tickRef = useRef<number | null>(null);
   const cancelledRef = useRef(false);
   const rateRef = useRef(rate);
   rateRef.current = rate;
 
+  const clearTimers = () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+  };
+
   const stopSpeech = useCallback(() => {
     cancelledRef.current = true;
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    if (tickRef.current !== null) window.clearInterval(tickRef.current);
-    timerRef.current = null;
-    tickRef.current = null;
+    clearTimers();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     setSpeakingTurn(null);
     setPhase("idle");
-    setCountdownLeftMs(0);
-    setCountdownTotalMs(0);
+    setShadowDrill(false);
+    setSpeakWindowMs(0);
   }, []);
 
   useEffect(() => () => stopSpeech(), [stopSpeech]);
@@ -63,7 +66,11 @@ export function useSpeechCoach(rate = 0.92) {
       opts?: { shadowPause?: boolean; onFinishedCycle?: () => void; rate?: number },
     ) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      stopSpeech();
+
+      // Soft-restart: cancel audio/timers without flashing phase back to idle first (avoids layout jank).
+      cancelledRef.current = true;
+      clearTimers();
+      window.speechSynthesis.cancel();
       cancelledRef.current = false;
 
       const utter = new SpeechSynthesisUtterance(text);
@@ -71,59 +78,57 @@ export function useSpeechCoach(rate = 0.92) {
       if (voice) utter.voice = voice;
       utter.lang = voice?.lang ?? "en-GB";
       utter.rate = opts?.rate ?? rateRef.current;
+      const isDrill = Boolean(opts?.shadowPause);
 
       setSpeakingTurn(turnIndex);
+      setShadowDrill(isDrill);
+      setSpeakWindowMs(0);
       setPhase("listening");
 
       utter.onend = () => {
         if (cancelledRef.current) return;
-        if (!opts?.shadowPause) {
+        if (!isDrill) {
           setSpeakingTurn(null);
           setPhase("idle");
+          setShadowDrill(false);
           opts?.onFinishedCycle?.();
           return;
         }
 
         const words = text.trim().split(/\s+/).length;
-        const speakWindowMs = Math.max(3200, Math.min(18000, Math.round((words / 2.1) * 1000)));
-        const endsAt = Date.now() + speakWindowMs;
+        const windowMs = Math.max(3200, Math.min(18000, Math.round((words / 2.1) * 1000)));
         setPhase("speaking");
-        setCountdownTotalMs(speakWindowMs);
-        setCountdownLeftMs(speakWindowMs);
-
-        tickRef.current = window.setInterval(() => {
-          const rem = Math.max(0, endsAt - Date.now());
-          setCountdownLeftMs(rem);
-        }, 80);
+        setSpeakWindowMs(windowMs);
 
         timerRef.current = window.setTimeout(() => {
-          if (tickRef.current !== null) window.clearInterval(tickRef.current);
-          tickRef.current = null;
           timerRef.current = null;
           if (cancelledRef.current) return;
           setSpeakingTurn(null);
           setPhase("idle");
-          setCountdownLeftMs(0);
+          setShadowDrill(false);
+          setSpeakWindowMs(0);
           opts?.onFinishedCycle?.();
-        }, speakWindowMs);
+        }, windowMs);
       };
 
       utter.onerror = () => {
         if (cancelledRef.current) return;
         setSpeakingTurn(null);
         setPhase("idle");
+        setShadowDrill(false);
+        setSpeakWindowMs(0);
       };
 
       window.speechSynthesis.speak(utter);
     },
-    [stopSpeech],
+    [],
   );
 
   return {
     speakingTurn,
     phase,
-    countdownLeftMs,
-    countdownTotalMs,
+    shadowDrill,
+    speakWindowMs,
     rate,
     speakTurn,
     stopSpeech,
