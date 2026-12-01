@@ -6,3 +6,4 @@ export {
   OfficialExam,
   OfficialHub,
 } from "./official/official-book";
+export { PracticeStudio } from "./practice/practice-book";

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Countdown, ExamTools, ReviewDialog, SIZES, Stat, useUi } from "../mock/exam-parts";
@@ -393,7 +394,15 @@ export function OfficialListeningTest({
           </div>
 
           <div className="of-transcript">
-            <h3>Audioscript{sections.length > 1 ? "s" : ""}</h3>
+            <div className="of-result-head">
+              <h3>Audioscript{sections.length > 1 ? "s" : ""}</h3>
+              <Link
+                href={`/ielts/practice?paper=${encodeURIComponent(slug)}&part=${sections[0]?.part ?? 1}`}
+                className="mx-btn"
+              >
+                🎙️ Shadow &amp; Dictate Transcript →
+              </Link>
+            </div>
             {sections.map((p) => (
               <details key={p.part} open={sections.length === 1}>
                 <summary>Part {p.part}</summary>

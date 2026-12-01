@@ -26,6 +26,8 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [notice, setNotice] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
   // The how-to for Import is a tooltip: where it sits is worked out when "?" is pressed.
   const [help, setHelp] = useState<TipPlace | null>(null);
   const helpBtnRef = useRef<HTMLButtonElement>(null);
@@ -42,17 +44,45 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
     setFlipped(false);
   };
 
+  const startEdit = (id: string, meaning: string) => {
+    setMode("list");
+    setEditingId(id);
+    setDraft(meaning);
+    setHelp(null);
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setDraft("");
+  };
+
+  const saveEdit = (id: string) => {
+    const meaning = draft.trim().slice(0, MAX_MEANING);
+    if (!meaning) return;
+    if (!update((all) => all.map((c) => (c.id === id ? { ...c, meaning } : c)))) {
+      setNotice("Could not save the meaning: the browser storage is full or blocked.");
+      return;
+    }
+    cancelEdit();
+    setNotice("Meaning updated.");
+  };
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      // Escape folds the import help away first, and only then closes the panel.
+      // Escape leaves an edit / help tip first, and only then closes the panel.
       if (event.key === "Escape") {
-        if (help) setHelp(null);
+        if (editingId) cancelEdit();
+        else if (help) setHelp(null);
         else onClose();
+        return;
       }
-      if (mode !== "review") return;
+      if (mode !== "review" || editingId) return;
       if (event.key === "ArrowRight") go(1);
       else if (event.key === "ArrowLeft") go(-1);
-      else if (event.key === " " && !(event.target as HTMLElement).closest("button")) {
+      else if (
+        event.key === " " &&
+        !(event.target as HTMLElement).closest("button, textarea, input")
+      ) {
         event.preventDefault();
         setFlipped((f) => !f);
       }
@@ -150,7 +180,10 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
     };
   }, [help]);
 
-  const remove = (id: string) => update((all) => all.filter((c) => c.id !== id));
+  const remove = (id: string) => {
+    update((all) => all.filter((c) => c.id !== id));
+    if (editingId === id) cancelEdit();
+  };
 
   return (
     <ModalBackdrop onClose={onClose} closeOnBackdrop>
@@ -170,7 +203,10 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
                 role="tab"
                 aria-selected={mode === m}
                 className={cn(mode === m && "is-on")}
-                onClick={() => setMode(m)}
+                onClick={() => {
+                  if (m !== "list") cancelEdit();
+                  setMode(m);
+                }}
               >
                 {m === "review" ? "Review" : "List"}
               </button>
@@ -211,6 +247,14 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
               <span className="muted">
                 {at + 1} / {items.length}
               </span>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => startEdit(card.id, card.meaning)}
+                title="Edit this card's meaning in List"
+              >
+                Edit meaning
+              </button>
               <button type="button" className="btn primary" onClick={() => go(1)}>
                 Next →
               </button>
@@ -219,17 +263,60 @@ export function FlashcardsPanel({ onClose }: { onClose: () => void }) {
         ) : (
           <ul className="fc-list">
             {items.map((c) => (
-              <li key={c.id}>
+              <li key={c.id} className={cn(editingId === c.id && "is-editing")}>
                 <div>
                   <strong>{c.word}</strong>
-                  <span>{c.meaning}</span>
+                  {editingId === c.id ? (
+                    <>
+                      <textarea
+                        autoFocus
+                        rows={3}
+                        value={draft}
+                        maxLength={MAX_MEANING}
+                        aria-label={`Meaning for ${c.word}`}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                            e.preventDefault();
+                            saveEdit(c.id);
+                          }
+                        }}
+                      />
+                      <small className="fc-draft-count">
+                        {draft.length} / {MAX_MEANING}
+                      </small>
+                    </>
+                  ) : (
+                    <span>{c.meaning}</span>
+                  )}
                 </div>
-                <a href={`#${c.chapterId}`} onClick={onClose}>
-                  Open
-                </a>
-                <button type="button" aria-label={`Delete ${c.word}`} onClick={() => remove(c.id)}>
-                  Delete
-                </button>
+                {editingId === c.id ? (
+                  <div className="fc-list-actions">
+                    <button type="button" disabled={!draft.trim()} onClick={() => saveEdit(c.id)}>
+                      Save
+                    </button>
+                    <button type="button" onClick={cancelEdit}>
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <div className="fc-list-actions">
+                    <a href={`#${c.chapterId}`} onClick={onClose}>
+                      Open
+                    </a>
+                    <button type="button" onClick={() => startEdit(c.id, c.meaning)}>
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="is-danger"
+                      aria-label={`Delete ${c.word}`}
+                      onClick={() => remove(c.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

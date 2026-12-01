@@ -119,10 +119,12 @@ function TopbarActions({
   onOpenNotes,
   onOpenCards,
   onOpenHistory,
+  paperSlug,
 }: {
   onOpenNotes: () => void;
   onOpenCards: () => void;
   onOpenHistory: (host: Element) => void;
+  paperSlug?: string;
 }) {
   const notes = useNotes();
   const flashcards = useFlashcards();
@@ -130,8 +132,15 @@ function TopbarActions({
   const noteCount = notes.items.length;
   const cardCount = flashcards.items.length;
   const historyCount = items.length;
+  const practiceHref = paperSlug
+    ? `/ielts/practice?paper=${encodeURIComponent(paperSlug)}`
+    : "/ielts/practice";
   return (
     <div className="topbar-right of-topbar-actions">
+      <Link className="cards-btn of-top-btn is-mint" href={practiceHref}>
+        <SkillSketchIcon skill="speaking" size={17} />
+        <span>Shadow &amp; Dictate</span>
+      </Link>
       <button
         type="button"
         className="cards-btn of-top-btn is-yellow"
@@ -778,6 +787,7 @@ export function OfficialExamApp({
             </Link>
           </div>
           <TopbarActions
+            paperSlug={paper.slug}
             onOpenNotes={() => setNotesOpen(true)}
             onOpenCards={() => setCardsOpen(true)}
             onOpenHistory={(host) => setHistoryHost(host)}
