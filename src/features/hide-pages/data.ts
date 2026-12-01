@@ -114,7 +114,16 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       { label: "Practice Lab", href: "/ielts-hub/practice" },
       { label: "Official Tests", href: "/ielts-hub/official" },
       { label: "Study Course", href: "/ielts-hub/study" },
+      { label: "Destination B1", href: "/ielts-hub/destination-1" },
     ],
+  },
+  {
+    path: "/ielts-hub/destination-1",
+    title: "Destination B1",
+    blurb: "Grammar & vocabulary course reader: full Destination B1 path (Units 1–42 + reviews).",
+    group: "Learning",
+    access: "Hub card on /ielts-hub or direct URL (password gate)",
+    noindex: true,
   },
   {
     path: "/ielts-hub/study",

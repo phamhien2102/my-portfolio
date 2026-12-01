@@ -1,0 +1,662 @@
+{
+  "R1": [
+    {
+      "letter": "A",
+      "instruction": "Form a word from the capitalised prompt for each gap.",
+      "items": [
+        {
+          "prompt": "These days, most of us have a CD {}. Before the CD, {} made LPs, or long-playing records. Although many {} have never seen an LP, they were once very popular. To play these records, you needed a record {} with a needle that ran along the record and produced the sound. Some {} say the sound of LPs was better than CDs, and many {} agree! LPs are no longer very popular as a form of {}, but many people buy and sell them. Some of them remember the LP from their {} and listening to records reminds them of the past.",
+          "answers": [
+            ["collection"],
+            ["singers"],
+            ["children"],
+            ["player"],
+            ["musicians"],
+            ["collectors"],
+            ["entertainment"],
+            ["childhood"]
+          ]
+        }
+      ],
+      "passage": true,
+      "passageTitle": "Collecting records",
+      "bank": "1 COLLECT · 2 SING · 3 CHILD · 4 PLAY · 5 MUSIC · 6 COLLECT · 7 ENTERTAIN · 8 CHILD"
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the verbs in the box. Use one verb twice.",
+      "items": [
+        {
+          "prompt": "Now, everyone knows this song, so I want you all to {} in with me!",
+          "answers": [["join"]]
+        },
+        {
+          "prompt": "It’s so noisy in this restaurant. Could you ask them to {} the music down?",
+          "answers": [["turn"]]
+        },
+        {
+          "prompt": "There was a fight during the match and the referee {} two players off.",
+          "answers": [["sent"]]
+        },
+        {
+          "prompt": "We {} out about once a week and we cook at home the rest of the time.",
+          "answers": [["eat"]]
+        },
+        {
+          "prompt": "I love this song! {} it up!",
+          "answers": [["Turn"]]
+        },
+        {
+          "prompt": "I used to play the trumpet, but I {} up last year because I didn’t have time.",
+          "answers": [["gave"]]
+        },
+        {
+          "prompt": "We stopped playing because of the rain, but when it stopped we {} on.",
+          "answers": [["carried"]]
+        },
+        {
+          "prompt": "A good way of getting more exercise is to {} up a sport, like basketball.",
+          "answers": [["take"]]
+        }
+      ],
+      "start": 9,
+      "bank": "carry · eat · give · join · send · take · turn"
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence with two to five words, including the given word.",
+      "items": [
+        {
+          "prompt": "Jack really likes football and never misses a match. (**CRAZY**)\nJack {} football and never misses a match.",
+          "answers": [["is crazy about"]]
+        },
+        {
+          "prompt": "My uncle worked on a sailing boat until he was thirty. (**WAS**)\nMy uncle {} until he was thirty.",
+          "answers": [["was a sailor"]]
+        },
+        {
+          "prompt": "Do you want to watch TV? (**FEEL**)\nDo you {} TV?",
+          "answers": [["feel like watching"]]
+        },
+        {
+          "prompt": "John participated in a swimming competition last week. (**PART**)\nJohn {} in a swimming competition last week.",
+          "answers": [["took part"]]
+        },
+        {
+          "prompt": "June and I had a game of tennis. (**AGAINST**)\nI had {} June.",
+          "answers": [["a game of tennis against"]]
+        },
+        {
+          "prompt": "I played chess almost every day when I was young. (**USED**)\nI {} chess almost every day when I was young.",
+          "answers": [["used to play"]]
+        },
+        {
+          "prompt": "Volleyball doesn’t really interest me. (**IN**)\nI’m not {} volleyball.",
+          "answers": [["really interested in"]]
+        },
+        {
+          "prompt": "I enjoyed myself at your birthday party. (**FUN**)\nI {} at your birthday party.",
+          "answers": [["had fun"]]
+        },
+        {
+          "prompt": "Young children like Disneyland. (**POPULAR**)\nDisneyland {} young children.",
+          "answers": [["is popular with"]]
+        },
+        {
+          "prompt": "Karen doesn’t like watching sport on TV. (**KEEN**)\nKaren {} watching sport on TV.",
+          "answers": [["isn’t keen on", "is not keen on"]]
+        }
+      ],
+      "start": 17,
+      "marks": 2
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "When you rang, I {} my bike.",
+          "options": ["cleaned", "was cleaning", "used to clean", "clean"],
+          "correct": 1
+        },
+        {
+          "prompt": "At my last basketball club, we {} every Saturday for three hours.",
+          "options": ["were training", "training", "train", "used to train"],
+          "correct": 3
+        },
+        {
+          "prompt": "I really {} the meal we had at your house last Tuesday.",
+          "options": ["was liking", "liked", "like", "am liking"],
+          "correct": 1
+        },
+        {
+          "prompt": "We {} to the beach every day when we were on holiday.",
+          "options": ["went", "were going", "go", "used to going"],
+          "correct": 0
+        },
+        {
+          "prompt": "I broke my leg when Tony and I {} for the school sports day.",
+          "options": ["practised", "used to practise", "were practising", "are practising"],
+          "correct": 2
+        },
+        {
+          "prompt": "Leon never {} about it, but he was once a world champion skier.",
+          "options": ["talks", "is talking", "was talking", "talk"],
+          "correct": 0
+        },
+        {
+          "prompt": "I {} like golf, but now I really like it.",
+          "options": ["don’t use to", "don’t used to", "didn’t used to", "didn’t use to"],
+          "correct": 3
+        },
+        {
+          "prompt": "Denise {} at the stadium until she finds a better job.",
+          "options": ["works", "is working", "used to work", "was working"],
+          "correct": 1
+        }
+      ],
+      "start": 27
+    },
+    {
+      "letter": "E",
+      "instruction": "Match the two halves of the sentences.",
+      "items": [
+        {
+          "prompt": "I waited outside the tennis club for {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "When you rang, I was in {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "We finally got to the stadium just in {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "I just play football for {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "I loved that film and when it comes out {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "It’s great to appear on {}",
+          "options": [
+            "fun, and I don’t want to do it as a job.",
+            "stage, with all the audience clapping.",
+            "time to see the match start.",
+            "a long time, but George didn’t appear.",
+            "on DVD, I’ll definitely get it.",
+            "the middle of cleaning my football boots."
+          ],
+          "correct": 1
+        }
+      ],
+      "select": true,
+      "start": 35
+    }
+  ],
+  "R2": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the words in the box.",
+      "items": [
+        {
+          "prompt": "My German teacher says I’ve made a lot of {} this term!",
+          "answers": [["progress"]]
+        },
+        {
+          "prompt": "What time are you taking the French {} tomorrow?",
+          "answers": [["exam"]]
+        },
+        {
+          "prompt": "I’m not in {} of giving students lots of homework each night.",
+          "answers": [["favour", "favor"]]
+        },
+        {
+          "prompt": "Being able to drive a car is a very useful {}",
+          "answers": [["skill"]]
+        },
+        {
+          "prompt": "Have we got to learn all these irregular verbs by {}?",
+          "answers": [["heart"]]
+        },
+        {
+          "prompt": "Some languages, like Russian for {}, don’t have words for ‘a’, ‘an’ and ‘the’.",
+          "answers": [["instance"]]
+        },
+        {
+          "prompt": "I got a very good {} in my geography test.",
+          "answers": [["mark"]]
+        },
+        {
+          "prompt": "Many people hate learning phrasal verbs, but in {} they’re not that difficult.",
+          "answers": [["fact"]]
+        }
+      ],
+      "bank": "exam · fact · favour · heart · instance · mark · progress · skill"
+    },
+    {
+      "letter": "B",
+      "instruction": "Use a phrasal verb to replace the bold words. The first letter of the verb is given.",
+      "items": [
+        {
+          "prompt": "Simon {} the wrong answer and wrote the right one. (r… / **removed with a rubber**)",
+          "answers": [["rubbed out"]]
+        },
+        {
+          "prompt": "Why did you {} that piece of paper? (r… / **tear into pieces**)",
+          "answers": [["rip up"]]
+        },
+        {
+          "prompt": "If you make a mistake, just {} it {}. (c… / **draw a line through**)",
+          "answers": [["cross"], ["out"]]
+        },
+        {
+          "prompt": "You should {} words you don’t know in a dictionary. (l… / **find information about**)",
+          "answers": [["look up"]]
+        },
+        {
+          "prompt": "Carol, will you {} your poem to the class, please? (r… / **say out loud**)",
+          "answers": [["read out"]]
+        },
+        {
+          "prompt": "Our teacher {} that we only had five minutes left. (p… / **said**)",
+          "answers": [["pointed out"]]
+        },
+        {
+          "prompt": "Have you all {} what the homework is? (w… / **made a note of**)",
+          "answers": [["written down"]]
+        }
+      ],
+      "start": 9,
+      "marks": 2
+    },
+    {
+      "letter": "C",
+      "instruction": "Form a word from the word in capitals.",
+      "items": [
+        {
+          "prompt": "What’s the name of Dave's driving {}? INSTRUCT",
+          "answers": [["instructor"]]
+        },
+        {
+          "prompt": "Dictionaries and encyclopaedias are examples of {} books. REFER",
+          "answers": [["reference"]]
+        },
+        {
+          "prompt": "I’ve only been learning Arabic for a few months, so I’m still a {} BEGIN",
+          "answers": [["beginner"]]
+        },
+        {
+          "prompt": "In maths, you have to learn to do addition, subtraction, multiplication and {} DIVIDE",
+          "answers": [["division"]]
+        },
+        {
+          "prompt": "Three of your answers were {}, so you got 17 out of 20. CORRECT",
+          "answers": [["incorrect"]]
+        },
+        {
+          "prompt": "Are you really going to take part in the singing competition? I admire your {} BRAVE",
+          "answers": [["bravery"]]
+        },
+        {
+          "prompt": "I think every child should get a good {} EDUCATE",
+          "answers": [["education"]]
+        },
+        {
+          "prompt": "There’s a {} to Albert Einstein in the town square. MEMORY",
+          "answers": [["memorial"]]
+        },
+        {
+          "prompt": "I want complete {}, so no talking at all! SILENT",
+          "answers": [["silence"]]
+        },
+        {
+          "prompt": "This maths problem is too difficult for you, so I'll {} it a little. SIMPLE",
+          "answers": [["simplify"]]
+        }
+      ],
+      "start": 16
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "It’s the first time {} all the answers right in a test!",
+          "options": ["I’ve got", "I’d got", "I’ve been getting", "I’d been getting"],
+          "correct": 0
+        },
+        {
+          "prompt": "The exam {} when Jimmy finally found the right room.",
+          "options": [
+            "has already started",
+            "already started",
+            "had already started",
+            "already starts"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "{} that crossword for over an hour and you still haven’t finished it!",
+          "options": ["You’ve done", "You’d done", "You’ve been doing", "You’d been doing"],
+          "correct": 2
+        },
+        {
+          "prompt": "When they let us go in, we {} outside the exam room for over half an hour.",
+          "options": ["have stood", "had been standing", "have been standing", "are standing"],
+          "correct": 1
+        },
+        {
+          "prompt": "Clare hasn’t finished her homework {}.",
+          "options": ["already", "yet", "just", "ever"],
+          "correct": 1
+        },
+        {
+          "prompt": "Have you {} been on a school trip?",
+          "options": ["yet", "for", "before", "ever"],
+          "correct": 3
+        },
+        {
+          "prompt": "Lizzie has been having dance classes {} she was four years old.",
+          "options": ["for", "from", "since", "when"],
+          "correct": 2
+        },
+        {
+          "prompt": "Had you been learning French {} several years before you took your first exam?",
+          "options": ["for", "from", "since", "when"],
+          "correct": 0
+        }
+      ],
+      "start": 26
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "You’re doing a history test. Your friend, who’s sitting next to you, really wants to succeed {} the test. There’s a question {} the First World War, which you’ve been learning {} recently. You know a lot {} it, but your friend isn’t really capable {} answering the question properly. Your friend whispers “Help me!” to you. What should you do? Should you help your friend {} the question, or just continue {} your own test? Every student has to cope {} this difficult situation at some point. What’s your opinion {} cheating? Should you help your friend cheat {} the test or not?",
+          "answers": [
+            ["in"],
+            ["about"],
+            ["about"],
+            ["about"],
+            ["of"],
+            ["with"],
+            ["with"],
+            ["with"],
+            ["of", "about"],
+            ["in"]
+          ]
+        }
+      ],
+      "start": 34,
+      "passage": true
+    }
+  ],
+  "R3": [
+    {
+      "letter": "A",
+      "instruction": "Write the extra word in each line. Enter a tick (✓) if the line is correct.",
+      "items": [
+        {
+          "prompt": "Of course, London is famous for that its attractions like Big Ben {}",
+          "answers": [["that"]]
+        },
+        {
+          "prompt": "and the Tower of London. Millions of tourists look at these {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "buildings every year – but not far distance from these places, {}",
+          "answers": [["distance"]]
+        },
+        {
+          "prompt": "there are other interesting sights. Next time you set off to visit {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "London, why not plan to go to some of the places close in to the {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "centre of the city that tourists rarely go to? Get into of a taxi and {}",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "ask the driver to take you to Billingsgate fish market, for {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "example. When you arrive there at the market, you’ll be amazed {}",
+          "answers": [["there"]]
+        },
+        {
+          "prompt": "at the sights and sounds of real London. You can ask to the fish {}",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "sellers about their work – and you don’t have to wait on for hours to get a ticket! {}",
+          "answers": [["on"]]
+        }
+      ],
+      "passageTitle": "Unseen London"
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete the second sentence with two to five words, including the given word.",
+      "items": [
+        {
+          "prompt": "Did they give you a map of the area? (**PROVIDE**)\nDid they {} a map of the area?",
+          "answers": [["provide you with"]]
+        },
+        {
+          "prompt": "My intention is to travel to Malta by ferry. (**GOING**)\nI {} travel to Malta by ferry.",
+          "answers": [["am going to", "’m going to"]]
+        },
+        {
+          "prompt": "I like staying by the sea when I'm on holiday. (**COAST**)\nI like staying {} when I’m on holiday.",
+          "answers": [["on the coast"]]
+        },
+        {
+          "prompt": "Be careful when you leave the bus. (**OFF**)\nBe careful when you {} the bus.",
+          "answers": [["get off"]]
+        },
+        {
+          "prompt": "The beach is close to the hotel, so we can walk there. (**FOOT**)\nWe can {} from the hotel to the beach because it’s close.",
+          "answers": [["go on foot"]]
+        },
+        {
+          "prompt": "Why don’t you drive to Brighton this weekend? (**CAR**)\nWhy don’t you go to Brighton {} this weekend?",
+          "answers": [["by car"]]
+        },
+        {
+          "prompt": "We’re going to return to Bali again this summer. (**BACK**)\nWe’re going to {} Bali again this summer.",
+          "answers": [["go back to"]]
+        },
+        {
+          "prompt": "I like to watch the planes leaving the ground when I’m at the airport. (**OFF**)\nI like to watch the planes {} when I’m at the airport.",
+          "answers": [["taking off"]]
+        }
+      ],
+      "start": 11,
+      "marks": 2
+    },
+    {
+      "letter": "C",
+      "instruction": "Form a word from the word in capitals.",
+      "items": [
+        {
+          "prompt": "We thought of driving to Berlin, but in the end we {} FLY",
+          "answers": [["flew"]]
+        },
+        {
+          "prompt": "Could you ask the {} to slow down a bit, please? DRIVE",
+          "answers": [["driver"]]
+        },
+        {
+          "prompt": "Experienced {} will enjoy our hotel’s comfortable double rooms. TRAVEL",
+          "answers": [["travellers", "travelers"]]
+        },
+        {
+          "prompt": "Paris is really {} in the spring. Shall we go? ATTRACT",
+          "answers": [["attractive"]]
+        },
+        {
+          "prompt": "Let's fly in business class - it’s much more {} than the cheap seats! COMFORT",
+          "answers": [["comfortable"]]
+        },
+        {
+          "prompt": "Please check the {} time on your ticket carefully. DEPART",
+          "answers": [["departure"]]
+        },
+        {
+          "prompt": "We looked at all the hotels and in the end we {} the Majestic. CHOOSE",
+          "answers": [["chose"]]
+        },
+        {
+          "prompt": "I think we went in the wrong {} at the last turning and now we’re lost. DIRECT",
+          "answers": [["direction"]]
+        }
+      ],
+      "start": 19
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "I {} around the world one day.",
+          "options": ["travel", "am going to travel", "am travelling", "travelled"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you think Curtis {} the car race tomorrow?",
+          "options": ["will win", "wins", "is winning", "won"],
+          "correct": 0
+        },
+        {
+          "prompt": "What’s the weather like {} Russia at the moment?",
+          "options": ["on", "at", "in", "to"],
+          "correct": 2
+        },
+        {
+          "prompt": "I can’t come to your party because I {} my cousin that week.",
+          "options": ["visit", "will visit", "visited", "am visiting"],
+          "correct": 3
+        },
+        {
+          "prompt": "I think there’s a picture of the hotel {} the first page.",
+          "options": ["on", "at", "in", "to"],
+          "correct": 0
+        },
+        {
+          "prompt": "We usually go away somewhere on holiday {} New Year.",
+          "options": ["on", "at", "in", "to"],
+          "correct": 1
+        },
+        {
+          "prompt": "Watch out, or you {} off the boat!",
+          "options": ["fall", "are going to fall", "are falling", "fell"],
+          "correct": 1
+        },
+        {
+          "prompt": "It’s my birthday {} Friday, so we’re spending the weekend in London.",
+          "options": ["on", "at", "in", "to"],
+          "correct": 0
+        }
+      ],
+      "start": 27
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "I got {} the car, turned the key and realised I didn’t have any petrol!",
+          "options": ["into", "off", "onto", "on"],
+          "correct": 0
+        },
+        {
+          "prompt": "I hope our plane leaves on {}.",
+          "options": ["timetable", "plan", "schedule", "hour"],
+          "correct": 2
+        },
+        {
+          "prompt": "My mum {} the bus to work every morning, but Dad drives.",
+          "options": ["catches", "does", "runs", "goes"],
+          "correct": 0
+        },
+        {
+          "prompt": "We had a long way to go, so we {} off very early.",
+          "options": ["made", "set", "put", "had"],
+          "correct": 1
+        },
+        {
+          "prompt": "I prepared {} my trip very carefully, and I still forgot my toothbrush!",
+          "options": ["with", "on", "about", "for"],
+          "correct": 3
+        },
+        {
+          "prompt": "Public {} in this city is quite good, and it’s not expensive.",
+          "options": ["travel", "journey", "vehicle", "transport"],
+          "correct": 3
+        },
+        {
+          "prompt": "Mum {} away on business quite often.",
+          "options": ["sets", "takes", "does", "goes"],
+          "correct": 3
+        },
+        {
+          "prompt": "It’s easier to travel abroad when you can speak {} language like English.",
+          "options": ["a strange", "a foreign", "an unknown", "an outside"],
+          "correct": 1
+        }
+      ],
+      "start": 35
+    }
+  ]
+}

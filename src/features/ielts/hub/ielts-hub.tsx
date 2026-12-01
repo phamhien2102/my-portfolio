@@ -25,7 +25,7 @@ const sketch = Shantell_Sans({
 });
 
 /**
- * /ielts-hub: one sketchnote hall with three doors — Practice Lab, Official Tests, Study Course.
+ * /ielts-hub: sketchnote hall into Practice, Official, Study, and Destination B1.
  * Legacy `/ielts` redirects here; `#chapter` hashes are forwarded to `/ielts-hub/study`.
  */
 export function IeltsHub() {
@@ -38,10 +38,7 @@ export function IeltsHub() {
   }, [router]);
 
   return (
-    <div
-      data-page-theme="light"
-      className={cn("ih-app", "mx-app", mono.variable, sketch.variable)}
-    >
+    <div data-page-theme="light" className={cn("ih-app", "mx-app", mono.variable, sketch.variable)}>
       <div className="ih-shell">
         <header className="ih-topbar">
           <span className="ih-brand">
@@ -55,12 +52,12 @@ export function IeltsHub() {
 
         <section className="ih-hero" aria-label="ielts-hub">
           <div className="ih-hero-copy">
-            <p className="ih-eyebrow">Practice · Official · Study</p>
+            <p className="ih-eyebrow">Practice · Official · Study · Destination</p>
             <p className="ih-brand-hero">ielts-hub</p>
-            <h1 className="ih-headline">Three rooms. One study loop.</h1>
+            <h1 className="ih-headline">Four rooms. One study loop.</h1>
             <p className="ih-support">
-              Drill listening with shadowing and dictation, sit full Academic papers, or work
-              through the four-week course — notes and flashcards travel with you.
+              Drill listening, sit Academic papers, work the four-week course, or open Destination
+              B1 grammar — notes and flashcards travel with the IELTS rooms.
             </p>
           </div>
           <div className="ih-mascot">

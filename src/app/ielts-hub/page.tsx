@@ -10,9 +10,9 @@ import {
 } from "@/lib/ielts-hub-auth";
 
 export const metadata: Metadata = {
-  title: "ielts-hub · Practice, Official & Study",
+  title: "ielts-hub · Practice, Official, Study & Destination",
   description:
-    "Choose a room: Practice Lab for shadowing and dictation, Official Academic papers, or the four-week Study course.",
+    "Choose a room: Practice Lab, Official Academic papers, the four-week Study course, or Destination B1 grammar.",
   // Unlisted: not in SITE.nav / products / sitemap, and out of search indexes.
   robots: { index: false, follow: false },
 };

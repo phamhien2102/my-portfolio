@@ -1,0 +1,2356 @@
+{
+  "2": [
+    {
+      "letter": "A",
+      "instruction": "Complete the sentences using the past simple.",
+      "items": [
+        {
+          "prompt": "I got to the post office just before it closed and {} the letter.",
+          "answers": [["sent"]]
+        },
+        {
+          "prompt": "We invited Stephanie to the party, but she {}.",
+          "answers": [["didn’t come", "did not come"]]
+        },
+        {
+          "prompt": "Jack lost his job because he {} too many mistakes.",
+          "answers": [["made"]]
+        },
+        {
+          "prompt": "Everyone {} that it was Bill's fault, but nobody said anything.",
+          "answers": [["knew"]]
+        },
+        {
+          "prompt": "Karen {} the keys from the kitchen table and ran out the door.",
+          "answers": [["took"]]
+        },
+        {
+          "prompt": "I was bored, so Mum {} me some money to go shopping.",
+          "answers": [["gave"]]
+        },
+        {
+          "prompt": "Do you remember the time we {} to India on holiday?",
+          "answers": [["went"]]
+        },
+        {
+          "prompt": "It started raining, but luckily I {} an umbrella in my bag.",
+          "answers": [["had"]]
+        }
+      ],
+      "bank": "come · give · go · have · know · make · send · take"
+    },
+    {
+      "letter": "B",
+      "instruction": "Look at the pictures and complete the sentences in the past simple.",
+      "items": [
+        {
+          "prompt": "I don’t need a football because {}.",
+          "answers": [["I bought one yesterday"]]
+        },
+        {
+          "prompt": "I know a lot about Paris because {}.",
+          "answers": [["I was there two years ago", "I went there two years ago"]]
+        },
+        {
+          "prompt": "I don’t need to worry about my homework because {}.",
+          "answers": [["I did it last night", "I finished it last night"]]
+        },
+        {
+          "prompt": "I haven’t got a PlayStation any more because {}.",
+          "answers": [["I sold it in June"]]
+        },
+        {
+          "prompt": "Mum is angry with me because {}.",
+          "answers": [["I broke a window a week ago", "I broke the window a week ago"]]
+        }
+      ],
+      "start": 2,
+      "example": "1. I don’t want to go and see the film because I saw it last week.",
+      "image": "past-events",
+      "imageDescription": "Six scenes labelled last week, yesterday, two years ago, last night, in June, and a week ago.",
+      "imageWidth": 786,
+      "imageHeight": 269,
+      "long": true
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the sentences using the past continuous.",
+      "items": [
+        {
+          "prompt": "Ted {} (play) his guitar at half past seven.",
+          "answers": [["was playing"]]
+        },
+        {
+          "prompt": "At midnight, I {} (sleep), but Jane {} (listen) to music.",
+          "answers": [["was sleeping"], ["was listening"]]
+        },
+        {
+          "prompt": "Luke {} (stand) outside the bank when suddenly two robbers ran past him.",
+          "answers": [["was standing"]]
+        },
+        {
+          "prompt": "I know Doug {} (work) late at the office because I saw him when I {} (leave).",
+          "answers": [["was working"], ["was leaving"]]
+        },
+        {
+          "prompt": "{} you {} (have) a shower when the earthquake happened?",
+          "answers": [["Were"], ["having"]]
+        },
+        {
+          "prompt": "Penny {} (run) to catch the bus when she slipped and fell.",
+          "answers": [["was running"]]
+        },
+        {
+          "prompt": "When you saw Eugene, {} he {} (go) home?",
+          "answers": [["was"], ["going"]]
+        },
+        {
+          "prompt": "At midnight? Erm … we {} (watch) a DVD, I think.",
+          "answers": [["were watching"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "When we were in Canada, we {} skiing almost every day.",
+          "options": ["went", "were going"],
+          "correct": 0
+        },
+        {
+          "prompt": "About four years ago, I {} to become a chef.",
+          "options": ["decided", "was deciding"],
+          "correct": 0
+        },
+        {
+          "prompt": "Georgia {} a shower when someone knocked at the door.",
+          "options": ["had", "was having"],
+          "correct": 1
+        },
+        {
+          "prompt": "Holly and I ran from the house to the taxi because it {} heavily.",
+          "options": ["rained", "was raining"],
+          "correct": 1
+        },
+        {
+          "prompt": "Two men {} outside, so I went to see what was happening.",
+          "options": ["argued", "were arguing"],
+          "correct": 1
+        },
+        {
+          "prompt": "Daniel {} you at one o’clock yesterday, but you were here with me.",
+          "options": ["called", "was calling"],
+          "correct": 0
+        },
+        {
+          "prompt": "We {} breakfast when a letter came through the letter box.",
+          "options": ["ate", "were eating"],
+          "correct": 1
+        },
+        {
+          "prompt": "As I walked past the window, I saw that Paula {} a cake.",
+          "options": ["made", "was making"],
+          "correct": 1
+        },
+        {
+          "prompt": "I {} about my favourite band when the alarm clock went off.",
+          "options": ["dreamt", "was dreaming"],
+          "correct": 1
+        },
+        {
+          "prompt": "While I {} the trumpet late last night, a neighbour came to complain.",
+          "options": ["practised", "was practising"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete Amber’s Big Match using the past simple or past continuous.",
+      "items": [
+        {
+          "prompt": "One morning, Amber {} up early. The sun {} and the birds {} Amber {} very excited because it was the day of the big tennis match. Amber {} downstairs and into the kitchen, where her father {} breakfast. 'Morning, Amber. Today's the day!' he {} Amber smiled nervously. 'Don't worry!' he {} ‘You'll be fine.' Amber {} some toast into the toaster and {} the fridge. Just as she {} the butter out, the phone {} Her father {} it. After a few minutes, he put the phone down. ‘Bad news, I'm afraid. The other player {} yesterday when she had an accident. The match is off.' Amber ate her toast slowly. She was surprised she didn't feel disappointed.",
+          "answers": [
+            ["woke"],
+            ["was shining"],
+            ["were singing"],
+            ["was"],
+            ["went"],
+            ["was having"],
+            ["said"],
+            ["continued"],
+            ["put"],
+            ["opened"],
+            ["was getting"],
+            ["rang"],
+            ["answered"],
+            ["was practising"]
+          ]
+        }
+      ],
+      "passage": true,
+      "bank": "answer · be · continue · get · go · have · open · practise · put · ring · say · shine · sing · wake"
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete the sentences with the correct form of used to.",
+      "items": [
+        {
+          "prompt": "When I was younger, I {} eat pizza almost every day!",
+          "answers": [["used to"]]
+        },
+        {
+          "prompt": "{} there {} be a supermarket on the corner?",
+          "answers": [["Did"], ["use to"]]
+        },
+        {
+          "prompt": "Bradley is a teacher, but he {} want to be a train driver.",
+          "answers": [["used to"]]
+        },
+        {
+          "prompt": "I {} like eating cabbage, but now I love it!",
+          "answers": [["didn’t use to", "never used to", "did not use to"]]
+        },
+        {
+          "prompt": "{} Rick {} have blond hair when he was a little boy?",
+          "answers": [["Did"], ["use to"]]
+        },
+        {
+          "prompt": "I know Lily {} cook much, but now I think she makes dinner every day.",
+          "answers": [["didn’t use to", "never used to", "did not use to"]]
+        }
+      ]
+    }
+  ],
+  "3": [
+    {
+      "letter": "A",
+      "instruction": "Complete the crossword clues.",
+      "items": [
+        {
+          "prompt": "If he wins this match, he’ll be the world {}! (8)",
+          "answers": [["champion"]],
+          "number": "1 Across"
+        },
+        {
+          "prompt": "I’m thinking of joining a {} to get more exercise. (3)",
+          "answers": [["gym"]],
+          "number": "4 Across"
+        },
+        {
+          "prompt": "Our basketball {} said that I can play on Saturday! (5)",
+          "answers": [["coach"]],
+          "number": "5 Across"
+        },
+        {
+          "prompt": "The {} blew his whistle and the game started. (7)",
+          "answers": [["referee"]],
+          "number": "8 Across"
+        },
+        {
+          "prompt": "Which team do you {}? (7)",
+          "answers": [["support"]],
+          "number": "9 Across"
+        },
+        {
+          "prompt": "Mark’s band play traditional {} music. They often perform at country fairs and festivals. (4)",
+          "answers": [["folk"]],
+          "number": "11 Across"
+        },
+        {
+          "prompt": "I’m sorry, but you have to be a {} of the golf club to play here. (6)",
+          "answers": [["member"]],
+          "number": "2 Down"
+        },
+        {
+          "prompt": "My {} was a brilliant player and I didn’t manage to win the match. (8)",
+          "answers": [["opponent"]],
+          "number": "3 Down"
+        },
+        {
+          "prompt": "Tom is really good at cards. He would never {}! (5)",
+          "answers": [["cheat"]],
+          "number": "6 Down"
+        },
+        {
+          "prompt": "Lisa’s {} has just reached number one with their new song! (5)",
+          "answers": [["group"]],
+          "number": "7 Down"
+        },
+        {
+          "prompt": "I took a big {} by doing the parachute jump, but I loved every second of it! (4)",
+          "answers": [["risk"]],
+          "number": "10 Down"
+        }
+      ],
+      "image": "crossword",
+      "imageDescription": "Numbered crossword grid for the Across and Down clues.",
+      "imageWidth": 357,
+      "imageHeight": 385
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete Start Your Own Sports Club with words from the box.",
+      "items": [
+        {
+          "prompt": "Do you dream of {} the winning goal in a football match, or {} a top tennis player? Sport {} most young people, and it's a great way to stay healthy and {} at the same time. That’s why the local council has decided to help young people who want to {} their own sports club. We know it's a big {} and that's why we'll give you the money you need to get started. We'll help you find a place to {} and give you money to find good players in your area. Contact the Town Hall for details.",
+          "answers": [
+            ["scoring"],
+            ["beating"],
+            ["interests"],
+            ["have fun"],
+            ["organise", "organize"],
+            ["challenge"],
+            ["train"]
+          ]
+        }
+      ],
+      "passage": true,
+      "bank": "beat · challenge · have fun · interest · organise · score · train"
+    },
+    {
+      "letter": "C",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "I really like playing {} games like Monopoly and Cluedo.",
+          "options": ["board", "video"],
+          "correct": 0
+        },
+        {
+          "prompt": "Roy was the best player, so he wasn't surprised when he became {} of the team.",
+          "options": ["captain", "club"],
+          "correct": 0
+        },
+        {
+          "prompt": "Lots of people get {} from just watching sport from their armchairs.",
+          "options": ["defeat", "pleasure"],
+          "correct": 1
+        },
+        {
+          "prompt": "I thought the music at the {} we went to last night was great.",
+          "options": ["concert", "rhythm"],
+          "correct": 0
+        },
+        {
+          "prompt": "Everyone in my family supports the same {}.",
+          "options": ["competition", "team"],
+          "correct": 1
+        },
+        {
+          "prompt": "I find {} music really boring, and I prefer pop.",
+          "options": ["classical", "entertaining"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "You should take {} a sport and then you would get more exercise.",
+          "options": ["off", "up", "down"],
+          "correct": 1
+        },
+        {
+          "prompt": "I’m trying to work! Could you please turn your music {}?",
+          "options": ["down", "in", "out"],
+          "correct": 0
+        },
+        {
+          "prompt": "Just ask and I’m sure the other children will let you join {}",
+          "options": ["out", "up", "in"],
+          "correct": 2
+        },
+        {
+          "prompt": "The referee sent David {} for arguing with him.",
+          "options": ["off", "down", "up"],
+          "correct": 0
+        },
+        {
+          "prompt": "This is my favourite song! Turn it {}!",
+          "options": ["off", "out", "up"],
+          "correct": 2
+        },
+        {
+          "prompt": "A mobile phone rang, but the musician just carried {} playing.",
+          "options": ["on", "up", "in"],
+          "correct": 0
+        },
+        {
+          "prompt": "We can’t afford to eat {} very often.",
+          "options": ["off", "up", "out"],
+          "correct": 2
+        },
+        {
+          "prompt": "I’ve decided to become a vegetarian and give {} meat.",
+          "options": ["up", "off", "out"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "We were waiting outside the stadium {} a long time before they finally let us in.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "I’ve got that concert {} DVD - it’s fantastic!",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "I ran all the way home and I was just {} time for my favourite programme.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Everyone clapped when the singer came {} stage.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "At the cinema, Mum sat on the right, Dad sat on the left and I sat {} the middle.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Ed doesn't want to become a professional footballer. He just does it {} fun.",
+          "answers": [["for"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Form a word from the word in capitals.",
+      "items": [
+        {
+          "prompt": "What's the name of that {} you were singing earlier? SING",
+          "answers": [["song"]]
+        },
+        {
+          "prompt": "I started to learn the piano, but I don’t think I’ve got much {} talent, to be honest. MUSIC",
+          "answers": [["musical"]]
+        },
+        {
+          "prompt": "My dad used to be really fit and was on his college {} team. ATHLETE",
+          "answers": [["athletics"]]
+        },
+        {
+          "prompt": "When you were young, did you ever play in the street with other local {}? CHILD",
+          "answers": [["children"]]
+        },
+        {
+          "prompt": "Alan is studying to be an {}, but I don’t think he’s enjoying it. ACT",
+          "answers": [["actor"]]
+        },
+        {
+          "prompt": "They have a wonderful {} of old toys at the museum in town. COLLECT",
+          "answers": [["collection"]]
+        },
+        {
+          "prompt": "My grandad loves to {} and we often go out on his boat. SAIL",
+          "answers": [["sail"]]
+        },
+        {
+          "prompt": "You have to practise a lot if you want to work as a {} MUSIC",
+          "answers": [["musician"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Complete The Need to Play with words formed from the prompts.",
+      "items": [
+        {
+          "prompt": "Why are kittens such {} animals? They love chasing a ball or a piece of wool, and they always play in a very {} way. But why? All of a kitten’s {} when playing are, in fact, important for the future. It might look like {}, but the kitten is practising its hunting skills. That {} jump onto a toy teaches the kitten a lot. Think about your own {} and you’ll see that you learnt a lot through play.",
+          "answers": [
+            ["playful"],
+            ["athletic"],
+            ["actions"],
+            ["entertainment"],
+            ["heroic"],
+            ["childhood"]
+          ]
+        }
+      ],
+      "passage": true,
+      "bank": "1 PLAY · 2 ATHLETE · 3 ACT · 4 ENTERTAIN · 5 HERO · 6 CHILD"
+    },
+    {
+      "letter": "H",
+      "instruction": "Replace the incorrect preposition.",
+      "items": [
+        {
+          "prompt": "I’m completely crazy **with** skateboarding! I love it! {}",
+          "answers": [["about"]]
+        },
+        {
+          "prompt": "In my free time I listen **on** music on CD or on the radio. {}",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "Elsa isn’t very keen **for** this group, but they’re one of my favourites. {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Next week we’ve got a game **to** a team from Hungary. {}",
+          "answers": [["against"]]
+        },
+        {
+          "prompt": "Is that Kylie? Oh, I’m a really big fan **from** hers. {}",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "I was really scared when I took part **to** the singing competition last year {}",
+          "answers": [["in"]]
+        }
+      ]
+    },
+    {
+      "letter": "I",
+      "instruction": "Complete the conversation with one word in each gap.",
+      "items": [
+        {
+          "prompt": "Diana: Hello, is that Jenny? I’m bored {} watching TV and I felt {} a chat. What are you doing? Jenny: Hi, Diana. Well, I’m reading a book {} a Russian writer. It’s {} how to become a great actor. Diana: Really? Oh, I’m really interested {} acting. Tell me about it. Jenny: He says it takes a long time to get good {} acting. To become popular {} the public, you need to really understand people. Diana: That sounds just like me! Tell me more. What else does he say?",
+          "answers": [["with"], ["like"], ["by"], ["about"], ["in"], ["at"], ["with"]]
+        }
+      ],
+      "passage": true
+    }
+  ],
+  "4": [
+    {
+      "letter": "A",
+      "instruction": "Complete the sentences in the present perfect simple.",
+      "items": [
+        {
+          "prompt": "I {} (see) this film already.",
+          "answers": [["have seen", "’ve seen"]]
+        },
+        {
+          "prompt": "John and Julie {} (have) their car for about a year.",
+          "answers": [["have had"]]
+        },
+        {
+          "prompt": "She {} (not / take) her driving test yet.",
+          "answers": [["hasn’t taken", "has not taken"]]
+        },
+        {
+          "prompt": "Sue {} (be) a tour guide since she left university.",
+          "answers": [["has been"]]
+        },
+        {
+          "prompt": "{} (you / ride) into town on your new bike yet?",
+          "answers": [["Have you ridden"]]
+        },
+        {
+          "prompt": "This new computer {} (make) my life a lot easier.",
+          "answers": [["has made"]]
+        },
+        {
+          "prompt": "We {} (not / decide) what to get Mark for his birthday yet.",
+          "answers": [["haven’t decided", "have not decided"]]
+        },
+        {
+          "prompt": "{} (Paul / ever / meet) a famous person?",
+          "answers": [["Has Paul ever met"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "{} never played this game before.",
+          "options": ["I’ve", "I"],
+          "correct": 0
+        },
+        {
+          "prompt": "Adam {} his room last night.",
+          "options": ["has tidied", "tidied"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} here since 2005?",
+          "options": ["Have you lived", "Did you live"],
+          "correct": 0
+        },
+        {
+          "prompt": "Carol and I {} to the cinema three nights ago.",
+          "options": ["have been", "went"],
+          "correct": 1
+        },
+        {
+          "prompt": "It's the first time {} our flat, isn't it?",
+          "options": ["you've visited", "you visited"],
+          "correct": 0
+        },
+        {
+          "prompt": "They {} the baby a name yet.",
+          "options": ["haven't given", "didn't give"],
+          "correct": 0
+        },
+        {
+          "prompt": "{} to New York when you went to the States last summer?",
+          "options": ["Have you been", "Did you go"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} an email before?",
+          "options": ["Have you ever sent", "Did you ever send"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Use the classroom picture and prompts to write sentences in the present perfect simple.",
+      "items": [
+        {
+          "prompt": "lesson / not / start / yet {}",
+          "answers": [["The lesson hasn’t started yet", "The lesson has not started yet"]]
+        },
+        {
+          "prompt": "teacher / already / write / on the board {}",
+          "answers": [["The teacher has already written on the board"]]
+        },
+        {
+          "prompt": "Joe and Tim / just / come / into the classroom {}",
+          "answers": [["Joe and Tim have just come into the classroom"]]
+        },
+        {
+          "prompt": "Tony / not / finish / getting / books ready {}",
+          "answers": [
+            [
+              "Tony hasn’t finished getting his books ready",
+              "Tony has not finished getting his books ready"
+            ]
+          ]
+        },
+        {
+          "prompt": "Christine / already / open / book {}",
+          "answers": [["Christine has already opened her book"]]
+        },
+        {
+          "prompt": "Dave / drop / pen / on the floor {}",
+          "answers": [["Dave has dropped his pen on the floor"]]
+        },
+        {
+          "prompt": "he / not / pick it up / yet {}",
+          "answers": [["He hasn’t picked it up yet", "He has not picked it up yet"]]
+        }
+      ],
+      "image": "classroom",
+      "imageDescription": "The students and teacher get ready for a lesson. Dave’s pen is on the floor.",
+      "imageWidth": 433,
+      "imageHeight": 283,
+      "long": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the conversation in the present perfect continuous.",
+      "items": [
+        {
+          "prompt": "Mandy: Hi Matt. How are you? What {} (you / do) recently? Matt: Oh, hi Mandy! Well, {} (I / study) for my exams. Mandy: That sounds boring! {} (you / work) hard? Matt: Very! Basically, {} (I / just / sit) at my desk in my bedroom for the past three weeks and {} (I / not / go) out at all. {} (I / work) with Michael, my best friend, some of the time, though, so at least I've had some company. How about you? Mandy: Well, my mum and {} (I / paint) my bedroom for the last few days. That has been fun! And {} (we / also / plan) our summer holiday. Matt: Great! Where are you going? Mandy: Well, we haven’t decided yet. {} (We / look) at different places to see which we like best. Matt: I'm sure you'll have a great time, wherever you go. Oh, by the way, {} (I / think) of having a party when I finish my exams. Would you like to come? Mandy: Sure! That would be great!",
+          "answers": [
+            ["have you been doing"],
+            ["I’ve been studying", "I have been studying"],
+            ["Have you been working"],
+            ["I’ve just been sitting", "I have just been sitting"],
+            ["I haven’t been going", "I have not been going"],
+            ["I’ve been working", "I have been working"],
+            ["I’ve been painting", "I have been painting"],
+            ["we’ve also been planning", "we have also been planning"],
+            ["We’ve been looking", "We have been looking"],
+            ["I’ve been thinking", "I have been thinking"]
+          ]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "I think I've {} that song before.",
+          "options": ["heard", "been hearing"],
+          "correct": 0
+        },
+        {
+          "prompt": "They haven't {} yet, but they should be here soon.",
+          "options": ["arrived", "been arriving"],
+          "correct": 0
+        },
+        {
+          "prompt": "You've {} that e-mail for over an hour. How long is it going to take you?",
+          "options": ["written", "been writing"],
+          "correct": 1
+        },
+        {
+          "prompt": "Have you {} on the phone since eight o'clock?",
+          "options": ["talked", "been talking"],
+          "correct": 1
+        },
+        {
+          "prompt": "Jo has already {} Shirley to dinner.",
+          "options": ["invited", "been inviting"],
+          "correct": 0
+        },
+        {
+          "prompt": "I've {} an interview with Brad Pitt, but I haven’t finished it yet.",
+          "options": ["read", "been reading"],
+          "correct": 1
+        },
+        {
+          "prompt": "Have the boys {} computer games since this morning?",
+          "options": ["played", "been playing"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete using the words in the box.",
+      "items": [
+        {
+          "prompt": "I haven’t listened to their new CD {}. Is it any good?",
+          "answers": [["yet"]]
+        },
+        {
+          "prompt": "We've been waiting for you {} over an hour. Where have you been?",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "Have you {} been to the UK before?",
+          "answers": [["ever"]]
+        },
+        {
+          "prompt": "I'm afraid we've {} made plans for this weekend, so we won't be free.",
+          "answers": [["already"]]
+        },
+        {
+          "prompt": "Pedro has been having English lessons {} he was five years old.",
+          "answers": [["since"]]
+        },
+        {
+          "prompt": "It's strange that you mention the film Crash. I've {} been reading about it in the paper.",
+          "answers": [["just"]]
+        },
+        {
+          "prompt": "I've {} heard of a ‘sudoku’. What is it?",
+          "answers": [["never"]]
+        }
+      ],
+      "bank": "already · ever · for · just · never · since · yet"
+    }
+  ],
+  "5": [
+    {
+      "letter": "A",
+      "instruction": "Complete the sentences in the past perfect simple.",
+      "items": [
+        {
+          "prompt": "By the time I arrived, everyone {} (leave)!",
+          "answers": [["had left"]]
+        },
+        {
+          "prompt": "Steve {} (already / see) the film, so he didn't come with us to the cinema.",
+          "answers": [["had already seen"]]
+        },
+        {
+          "prompt": "Tina {} (not / finish) doing the housework by seven o'clock, so she called Andrea to tell her she would be late.",
+          "answers": [["hadn’t finished", "had not finished"]]
+        },
+        {
+          "prompt": "{} (you / just / speak) to Billy when I rang?",
+          "answers": [["Had you just spoken"]]
+        },
+        {
+          "prompt": "The car broke down just after {} (we / set off).",
+          "answers": [["we’d set off", "we had set off"]]
+        },
+        {
+          "prompt": "I didn't eat anything at the party because {} (I / already / eat) at home.",
+          "answers": [["I’d already eaten", "I had already eaten"]]
+        },
+        {
+          "prompt": "{} (you / hear) about the accident before you saw it on TV?",
+          "answers": [["Had you heard"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Choose the sentence that means the same as the first sentence.",
+      "items": [
+        {
+          "prompt": "We'd had dinner when Wendy arrived.",
+          "options": [
+            "Wendy arrived and then we had dinner.",
+            "We had dinner and then Wendy arrived."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "I read the book after I'd seen the film.",
+          "options": [
+            "I saw the film and then I read the book.",
+            "I read the book and then I saw the film."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "By the time Dad came home, I'd gone to bed.",
+          "options": ["I went to bed before Dad came home.", "I went to bed after Dad came home."],
+          "correct": 0
+        },
+        {
+          "prompt": "She didn't go to bed until her mum had come home.",
+          "options": [
+            "She went to bed and then her mum came home.",
+            "Her mum came home and then she went to bed."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Mr Banks hadn't arrived at the office by the time I got there.",
+          "options": ["I arrived before Mr Banks.", "Mr Banks arrived before me."],
+          "correct": 0
+        },
+        {
+          "prompt": "They'd bought the plane tickets before they heard about the cheaper flight.",
+          "options": [
+            "They bought the plane tickets and later they heard about the cheaper flight.",
+            "They heard about the cheaper flight and then they bought the plane tickets."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "The girls had tidied the house when the visitors arrived.",
+          "options": [
+            "The visitors arrived and later the girls tidied the house.",
+            "The girls tidied the house and then the visitors arrived."
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Use the prompts to write sentences with one verb in the past perfect simple.",
+      "items": [
+        {
+          "prompt": "we / just / hear / the news / when / you / ring {}",
+          "answers": [
+            ["We’d just heard the news when you rang", "We had just heard the news when you rang"]
+          ]
+        },
+        {
+          "prompt": "I / already / think of / that / before / you / suggest / it {}",
+          "answers": [
+            [
+              "I’d already thought of that before you suggested it",
+              "I had already thought of that before you suggested it"
+            ]
+          ]
+        },
+        {
+          "prompt": "when / I / turn on / the TV / the programme / already / start {}",
+          "answers": [["When I turned on the TV, the programme had already started"]]
+        },
+        {
+          "prompt": "she / be / hungry / because / she / not / eat / anything / all day {}",
+          "answers": [
+            [
+              "She was hungry because she hadn’t eaten anything all day",
+              "She was hungry because she had not eaten anything all day"
+            ]
+          ]
+        },
+        {
+          "prompt": "by the time / I / leave / school / I / decide / to become / a musician {}",
+          "answers": [
+            [
+              "By the time I left school, I’d decided to become a musician",
+              "By the time I left school, I had decided to become a musician"
+            ]
+          ]
+        }
+      ],
+      "long": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Look at the pictures and complete in the past perfect continuous.",
+      "items": [
+        {
+          "prompt": "She was tired because {} (run).",
+          "answers": [["she’d been running", "she had been running"]]
+        },
+        {
+          "prompt": "They were hot because {} (dance).",
+          "answers": [["they’d been dancing", "they had been dancing"]]
+        },
+        {
+          "prompt": "The garden was flooded because {} (it / rain / all night).",
+          "answers": [["it had been raining all night", "it’d been raining all night"]]
+        },
+        {
+          "prompt": "Did they crash because {} (drive / too fast)?",
+          "answers": [["they’d been driving too fast", "they had been driving too fast"]]
+        },
+        {
+          "prompt": "When I arrived, {} (they / wait / for over half an hour).",
+          "answers": [
+            [
+              "they’d been waiting for over half an hour",
+              "they had been waiting for over half an hour"
+            ]
+          ]
+        },
+        {
+          "prompt": "When I got there, {} (they / not / wait / long).",
+          "answers": [["they hadn’t been waiting long", "they had not been waiting long"]]
+        }
+      ],
+      "image": "past-scenes",
+      "imageDescription": "Six pictures illustrate running, dancing, flooding, a crash, and two meetings.",
+      "imageWidth": 430,
+      "imageHeight": 385
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "I'd only {} the washing-up for a few minutes when Clare came home, so she offered to finish it.",
+          "options": ["done", "been doing"],
+          "correct": 1
+        },
+        {
+          "prompt": "Had you already {} James his birthday present when we gave him ours?",
+          "options": ["given", "been giving"],
+          "correct": 0
+        },
+        {
+          "prompt": "Gail hadn't {} me that she would help me, so I wasn’t angry when she didn't.",
+          "options": ["told", "been telling"],
+          "correct": 0
+        },
+        {
+          "prompt": "Mum had {} her cup of tea for several minutes before she realised it had salt in it!",
+          "options": ["drunk", "been drinking"],
+          "correct": 1
+        },
+        {
+          "prompt": "We'd {} ready all day when they called to say the party had been cancelled.",
+          "options": ["got", "been getting"],
+          "correct": 1
+        },
+        {
+          "prompt": "It was a fantastic experience because I'd never {} in a plane before.",
+          "options": ["flown", "been flying"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Type the extra word in each line, or type a tick (✓) if the line is correct.",
+      "items": [
+        {
+          "prompt": "them for the last week. I knew I’d been done quite well, but I was {}",
+          "answers": [["been"]]
+        },
+        {
+          "prompt": "still nervous as I had opened the envelope. Before I’d had a chance to {}",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "look at them, my sister ran up and pulled them out of my hand! She {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "had read them out one by one. “English A, maths A, biology A, {}",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "French A …” This was the news I’d been waiting for. I’d got As in {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "French A …” This was the news I’d been waiting for. I’d got As in {}",
+          "answers": [["making"]]
+        },
+        {
+          "prompt": "about! When Mum and Dad heard the news, they immediately started {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "been shouting with joy. By the time I’d had breakfast, Mum had {}",
+          "answers": [["been"]]
+        },
+        {
+          "prompt": "already called Grandma and Grandpa and had yet told the neighbours! {}",
+          "answers": [["yet"]]
+        }
+      ],
+      "start": 2,
+      "example": "1. This morning my exam results finally had came. I’d been expecting … → had"
+    }
+  ],
+  "6": [
+    {
+      "letter": "A",
+      "instruction": "Complete the sentences using the words and phrases in the boxes.",
+      "items": [
+        {
+          "prompt": "We had our English exam this morning. I hope I've {}.",
+          "answers": [["passed"]]
+        },
+        {
+          "prompt": "Pete couldn't answer any questions, so he thinks he has {}.",
+          "answers": [["failed"]]
+        },
+        {
+          "prompt": "Our teacher said that we’ve all {} a lot this year.",
+          "answers": [["achieved"]]
+        },
+        {
+          "prompt": "I've left you a list of {} on the kitchen table. Make sure you follow them!",
+          "answers": [["instructions"]]
+        },
+        {
+          "prompt": "Meeting Brad Pitt was an amazing {}!",
+          "answers": [["experience"]]
+        },
+        {
+          "prompt": "My sister left Warwick University after she got her {}.",
+          "answers": [["degree"]]
+        },
+        {
+          "prompt": "Being able to use a computer is a very useful {}.",
+          "answers": [["skill"]]
+        },
+        {
+          "prompt": "I'm thinking of going on a computer {}.",
+          "answers": [["course"]]
+        },
+        {
+          "prompt": "You can only apply for this job if you’ve got a {} in website design.",
+          "answers": [["qualification"]]
+        },
+        {
+          "prompt": "You've all {} a lot of {} this year. Well done!",
+          "answers": [["made"], ["progress"]]
+        },
+        {
+          "prompt": "I always get nervous before I {}.",
+          "answers": [["take an exam"]]
+        },
+        {
+          "prompt": "I {} that I'd answered all the questions and then I handed in my test paper.",
+          "answers": [["made sure"]]
+        }
+      ],
+      "bank": "1–3: achieve · fail · pass / 4–6: degree · experience · instruction / 7–9: course · qualification · skill / 10–12: make progress · make sure · take an exam"
+    },
+    {
+      "letter": "B",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "I {} how difficult the maths test tomorrow will be.",
+          "options": ["search", "wonder"],
+          "correct": 1
+        },
+        {
+          "prompt": "It's nearly the end of {}, so it will be the holidays soon!",
+          "options": ["term", "mark"],
+          "correct": 0
+        },
+        {
+          "prompt": "Could you {} me to take this book back to the library?",
+          "options": ["revise", "remind"],
+          "correct": 1
+        },
+        {
+          "prompt": "Carl is a computer {}. Why don't you ask him to fix your computer?",
+          "options": ["brain", "expert"],
+          "correct": 1
+        },
+        {
+          "prompt": "Rosalind is a really {} musician, but she doesn't practise enough.",
+          "options": ["smart", "talented"],
+          "correct": 1
+        },
+        {
+          "prompt": "Rebecca is really {}. She always knows the answer!",
+          "options": ["clever", "mental"],
+          "correct": 0
+        },
+        {
+          "prompt": "I wasn't sure of the answer so I {} and I was right!",
+          "options": ["guessed", "hesitated"],
+          "correct": 0
+        },
+        {
+          "prompt": "Have you ever {} becoming a professional singer?",
+          "options": ["concentrated", "considered"],
+          "correct": 1
+        },
+        {
+          "prompt": "After every experiment in chemistry, we have to write a {} on what happened.",
+          "options": ["subject", "report"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the crossword clues.",
+      "items": [
+        {
+          "prompt": "I want you to {} Unit 6 this weekend because you’ve got a test on Monday. (6)",
+          "answers": [["revise"]],
+          "number": "2 Across"
+        },
+        {
+          "prompt": "Another word for “clever” is “{}”. (5)",
+          "answers": [["smart"]],
+          "number": "4 Across"
+        },
+        {
+          "prompt": "What’s your favourite {} at school? (7)",
+          "answers": [["subject"]],
+          "number": "6 Across"
+        },
+        {
+          "prompt": "The other students were talking and laughing, but Jamie {} on his work. (12)",
+          "answers": [["concentrated"]],
+          "number": "8 Across"
+        },
+        {
+          "prompt": "If you can do maths problems in your head, you’re good at {} arithmetic. (6)",
+          "answers": [["mental"]],
+          "number": "1 Down"
+        },
+        {
+          "prompt": "I got a {} of nineteen out of twenty in the test. (4)",
+          "answers": [["mark"]],
+          "number": "3 Down"
+        },
+        {
+          "prompt": "I’ll have to {} for that book. I’ve no idea where it is. (6)",
+          "answers": [["search"]],
+          "number": "4 Down"
+        },
+        {
+          "prompt": "Kelly didn’t know what to say, so she {} before she answered. (9)",
+          "answers": [["hesitated"]],
+          "number": "5 Down"
+        },
+        {
+          "prompt": "Everyone uses their {} when they think. (5)",
+          "answers": [["brain"]],
+          "number": "7 Down"
+        }
+      ],
+      "image": "crossword",
+      "imageDescription": "Numbered crossword grid for the Across and Down clues.",
+      "imageWidth": 408,
+      "imageHeight": 405
+    },
+    {
+      "letter": "D",
+      "instruction": "Write one word in each gap in the diary entry.",
+      "items": [
+        {
+          "prompt": "We had our English exam today. It was a disaster! We all sat there nervously, waiting for Mrs Jennings to say we could start. Finally, she told us to turn our exam papers {}. Then she read {} the instructions to make sure we all understood. We had to write three essays in two hours! We weren’t allowed to look {} any words in the dictionary, and we had to write in pen. That meant we couldn’t rub anything {} if we made a mistake. We had to cross it {} neatly or just rip {} the whole piece of paper and start again. So, I read through the three questions very carefully and thought about what I was going to write. I’d just written my name {} at the top of the first piece of paper, and was about to start writing the first essay, when Mrs Jennings pointed {} that there were only five minutes left. Oh dear!",
+          "answers": [["over"], ["out"], ["up"], ["out"], ["out"], ["up"], ["down"], ["out"]]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Replace the word in the wrong sentence with the correct one.",
+      "items": [
+        {
+          "prompt": "We learnt that poem by **conclusion** but I've forgotten it now {}",
+          "answers": [["heart"]]
+        },
+        {
+          "prompt": "Are you in **general** of teenagers leaving school at the age of sixteen? {}",
+          "answers": [["favour", "favor"]]
+        },
+        {
+          "prompt": "I thought the exam would be difficult but, in **instance**, it was really easy {}",
+          "answers": [["fact"]]
+        },
+        {
+          "prompt": "Many people, for **heart** my brother, prefer to do something active rather than do homework. {}",
+          "answers": [["instance"]]
+        },
+        {
+          "prompt": "In **fact**, the teachers at this school are really nice, but some are nicer than others! {}",
+          "answers": [["general"]]
+        },
+        {
+          "prompt": "It’s a good idea to start the final paragraph of your composition with the phrase “In **favour**”. {}",
+          "answers": [["conclusion"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Form a word from the word in capitals.",
+      "items": [
+        {
+          "prompt": "Do you think you get a good {} at your school? EDUCATE",
+          "answers": [["education"]]
+        },
+        {
+          "prompt": "I’m not an expert. I’m only a {}! BEGIN",
+          "answers": [["beginner"]]
+        },
+        {
+          "prompt": "The police are going to give Tracy an award for {} BRAVE",
+          "answers": [["bravery"]]
+        },
+        {
+          "prompt": "I’m writing in {} to your advertisement for a guitar teacher. REFER",
+          "answers": [["reference"]]
+        },
+        {
+          "prompt": "I want {} at all times during the exam. SILENT",
+          "answers": [["silence"]]
+        },
+        {
+          "prompt": "Rupert is an {} at a local extreme sports centre. INSTRUCT",
+          "answers": [["instructor"]]
+        },
+        {
+          "prompt": "I’m afraid that answer is {} so you haven’t won today’s top prize. What a shame! CORRECT",
+          "answers": [["incorrect"]]
+        },
+        {
+          "prompt": "You don’t understand {}? Look! Twelve divided by four is three. It’s easy! DIVIDE",
+          "answers": [["division"]]
+        },
+        {
+          "prompt": "This is really difficult to understand. Why don’t we {} it a little? SIMPLE",
+          "answers": [["simplify"]]
+        },
+        {
+          "prompt": "Actors have to {} a lot of words when they are in a play. MEMORY",
+          "answers": [["memorise", "memorize"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "You didn’t cheat {} the exam, did you?",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "We’re learning {} dinosaurs at the moment at school.",
+          "answers": [["about"]]
+        },
+        {
+          "prompt": "What’s your opinion {} children going to school at a very young age?",
+          "answers": [["about", "of"]]
+        },
+        {
+          "prompt": "I think you’ve confused astronomy {} astrology - they’re not the same!",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "I hope Mr Aziz doesn’t ask me a question {} the book because I haven’t read it!",
+          "answers": [["about"]]
+        },
+        {
+          "prompt": "I can’t cope {} all this homework I’ve got to do!",
+          "answers": [["with"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete the second sentence using two to five words, including the given word.",
+      "items": [
+        {
+          "prompt": "Sasha is a really good tango dancer, talented Sasha is really {} tango dancing.",
+          "answers": [["talented at"]]
+        },
+        {
+          "prompt": "Our teacher wasn’t feeling well but she didn’t stop the lesson, continued Our teacher wasn’t feeling well but she {} the lesson.",
+          "answers": [["continued", "continued with"]]
+        },
+        {
+          "prompt": "I’ve got no experience at designing clothes, know I {} designing clothes at all!",
+          "answers": [["don’t know anything about", "know nothing about"]]
+        },
+        {
+          "prompt": "Dan couldn’t do his homework on his own so I’ve been helping him. helping I’ve been {} his homework because he couldn’t do it on his own.",
+          "answers": [["helping Dan with", "helping Dan to do"]]
+        },
+        {
+          "prompt": "No one can learn all that in one day! capable No one {} all that in one day!",
+          "answers": [["is capable of learning"]]
+        },
+        {
+          "prompt": "I really hope you find a solution to the problem. (SUCCEED) I really hope you {} a solution to the problem.",
+          "answers": [["succeed in finding"]]
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "letter": "A",
+      "instruction": "Use Shelley’s diary to write sentences in the present continuous.",
+      "items": [
+        {
+          "prompt": "On Monday, she {}.",
+          "answers": [["is meeting Alison at Friends Cafe", "is meeting Alison at Friends Café"]]
+        },
+        {
+          "prompt": "On Tuesday, she {}.",
+          "answers": [["is going shopping with her mum"]]
+        },
+        {
+          "prompt": "On Wednesday, she {}.",
+          "answers": [["is catching the train to Brighton"]]
+        },
+        {
+          "prompt": "On Thursday, she {}.",
+          "answers": [["is spending the day with Charlie in Brighton"]]
+        },
+        {
+          "prompt": "On Friday, she {}.",
+          "answers": [
+            ["is catching the train home at 10 am", "is catching the train home at 10 a.m."]
+          ]
+        },
+        {
+          "prompt": "On Saturday, she {}.",
+          "answers": [["is working in her dad’s shop all morning"]]
+        }
+      ],
+      "image": "diary",
+      "imageDescription": "Shelley’s plans: meet Alison at Friends Cafe, go shopping with Mum, catch the train to Brighton, spend the day with Charlie, catch the train home at 10 am, and work in Dad’s shop all morning.",
+      "imageWidth": 371,
+      "imageHeight": 402
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using will or shall and the verbs in the box.",
+      "items": [
+        {
+          "prompt": "This year, more than a million tourists {} our local area.",
+          "answers": [["will visit"]]
+        },
+        {
+          "prompt": "I’m sure we {} your bag soon. Where did you last see it?",
+          "answers": [["will find"]]
+        },
+        {
+          "prompt": "{} you {} me some money until Saturday?",
+          "answers": [["Will"], ["lend"]]
+        },
+        {
+          "prompt": "Everything on the menu looks delicious! Erm... I {} Chicken Kiev, please.",
+          "answers": [["will have"]]
+        },
+        {
+          "prompt": "I {} you to the bus station, if you like.",
+          "answers": [["will take"]]
+        },
+        {
+          "prompt": "One day, people {} on Mars in special buildings.",
+          "answers": [["will live"]]
+        },
+        {
+          "prompt": "No, there {} any problems with delivering your new furniture next week.",
+          "answers": [["won’t be", "will not be"]]
+        },
+        {
+          "prompt": "{} we {} at six to help you get things ready for dinner?",
+          "answers": [["Shall"], ["come"]]
+        }
+      ],
+      "bank": "be · come · find · have · lend · live · take · visit"
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using be going to and the verbs in brackets.",
+      "items": [
+        {
+          "prompt": "When I grow up, I {} (play) guitar in a rock group!",
+          "answers": [["am going to play", "’m going to play"]]
+        },
+        {
+          "prompt": "Rick and Mark {} (start) going to the gym twice a week.",
+          "answers": [["are going to start", "’re going to start"]]
+        },
+        {
+          "prompt": "{} Lauren {} (tell) her mum about what happened?",
+          "answers": [["Is"], ["going to tell"]]
+        },
+        {
+          "prompt": "I {} (look) on the Internet for information about snowboarding.",
+          "answers": [["am going to look", "’m going to look"]]
+        },
+        {
+          "prompt": "No, Nadine {} (invite) everyone from class - just her close friends",
+          "answers": [["isn’t going to invite", "is not going to invite"]]
+        },
+        {
+          "prompt": "{} Harry {} (be) ready on time or not?",
+          "answers": [["Is"], ["going to be"]]
+        },
+        {
+          "prompt": "Careful! You {} (break) something with that ball! Go outside!",
+          "answers": [["are going to break", "’re going to break"]]
+        },
+        {
+          "prompt": "I {} (lie down) for half an hour. Call me at six o'clock.",
+          "answers": [["am going to lie down", "’m going to lie down"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the travel schedule in the present simple.",
+      "items": [
+        {
+          "prompt": "“I’m so excited about my holiday! My plane {} the airport here at nine o’clock and we {} in Paris two hours later. We then {} the train from the airport to the city. We'll have a great week, and then we {} back on the 17th. I can’t wait!”",
+          "answers": [["leaves"], ["arrive"], ["take"], ["come"]]
+        }
+      ],
+      "passage": true,
+      "bank": "arrive · come · leave · take"
+    },
+    {
+      "letter": "E",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "Oscar says he {} the washing-up after dinner.",
+          "options": ["is doing", "will do"],
+          "correct": 1
+        },
+        {
+          "prompt": "I'm a bit scared because I {} the dentist this afternoon.",
+          "options": ["am seeing", "will see"],
+          "correct": 0
+        },
+        {
+          "prompt": "What {} this evening?",
+          "options": ["are you going to do", "do you do"],
+          "correct": 0
+        },
+        {
+          "prompt": "{} Rupert I'm sorry about yesterday?",
+          "options": ["Shall you tell", "Will you tell"],
+          "correct": 1
+        },
+        {
+          "prompt": "My dad {} a beard, but my mum doesn't like the idea.",
+          "options": ["will grow", "is going to grow"],
+          "correct": 1
+        },
+        {
+          "prompt": "I have to revise tonight because we {} an exam tomorrow.",
+          "options": ["are having", "will have"],
+          "correct": 0
+        },
+        {
+          "prompt": "I {} this day for the rest of my life!",
+          "options": ["am remembering", "will remember"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} to Australia next Christmas?",
+          "options": ["Do you go", "Are you going"],
+          "correct": 1
+        },
+        {
+          "prompt": "I'm sure you {} your driving test. Don't worry.",
+          "options": ["are passing", "will pass"],
+          "correct": 1
+        },
+        {
+          "prompt": "If you want me to, I {} to the manager about it.",
+          "options": ["will complain", "am going to complain"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "‘Have you made plans for the summer?' ‘Yes {} to Spain.'",
+          "options": ["We'll go", "We're going", "We go"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘We’re moving house tomorrow.' ‘Really? {} you with the furniture.'",
+          "options": ["I help", "I'm helping", "I'll help"],
+          "correct": 2
+        },
+        {
+          "prompt": "‘Do you need this paintbrush?' ‘Ah, yes {} it to me, please?'",
+          "options": ["Do you pass", "Will you pass", "Are you passing"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘What do you want to be when you grow up, Stevie?' ‘ {} a scientist. That's what I want to do, anyway.'",
+          "options": ["I be", "I'm going to be", "I'm being"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘John is a better player than Martin, isn't he?' ‘Oh, yes {} the match tomorrow, I expect.'",
+          "options": ["He'll win", "He wins", "He's winning"],
+          "correct": 0
+        },
+        {
+          "prompt": "‘The weather has been terrible, hasn't it?' ‘Yes, I think {} again later.'",
+          "options": ["it's going to rain", "it's raining", "it rains"],
+          "correct": 0
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "letter": "A",
+      "instruction": "Correct the preposition, or enter a tick (✓) if it is already correct.",
+      "items": [
+        {
+          "prompt": "We first visited China **on** 2006. {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "My birthday is **at** the second of July. {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Let's meet **on** five o’clock, shall we? {}",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "School starts again **in** September. {}",
+          "answers": [["✓", "✔", "/", "correct"]]
+        },
+        {
+          "prompt": "There’s a party at Emily’s **at** Saturday. {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "What do you want to do **on** the morning? {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Let’s go and see Grandma **on** Easter. {}",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "Where do you usually go **in** Christmas Day? {}",
+          "answers": [["on"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using on, in or at.",
+      "items": [
+        {
+          "prompt": "There are lots of people {} the restaurant.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "The people who live {} number 44 are away on holiday.",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "You should go to the Louvre when you're {} Paris.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Gorillas live {} forests in Africa and eat fruit.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "What does that sign {} the wall say?",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "What did Ethan say {} his letter?",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Have you heard of the strange statues {} Easter Island?",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Do you really want to spend the whole day {} the beach?",
+          "answers": [["on"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Look at the pictures and complete the sentences.",
+      "items": [
+        {
+          "prompt": "This photo was taken {} winter.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "We’re {} a concert.",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "She’s {} the sea.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "It’s {} page 62.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "It’s {} the middle.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "He’s {} an island.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "It’s {} the mountain.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "They’re {} a wedding.",
+          "answers": [["at"]]
+        }
+      ],
+      "image": "time-place",
+      "imageDescription": "Eight pictures show winter, a concert, a swimmer, a page, the middle seat, an island, a mountain, and a wedding.",
+      "imageWidth": 854,
+      "imageHeight": 387
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete with at, in, on or to.",
+      "items": [
+        {
+          "prompt": "My aunt and uncle have decided to move {} New Zealand.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "Do you want to go {} the theatre tomorrow?",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "We stayed {} a great hotel in Dubai.",
+          "answers": [["at", "in"]]
+        },
+        {
+          "prompt": "Wait {} the end of the street and I’ll come and meet you.",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "You can come {} my house for dinner, if you like",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "Connor was walking {} the corner shop when he realised he’d lost his wallet.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "We drove all night and finally arrived {} Lisbon at eight o'clock.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Did you leave your book {} the teacher’s desk, so she can see it?",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Look at those sheep {} that field over there.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "It takes about six hours to fly {} Asia from here.",
+          "answers": [["to"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "I'm meeting Andy {} the cinema in an hour.",
+          "options": ["at", "on"],
+          "correct": 0
+        },
+        {
+          "prompt": "Have you seen the new building {} front of the school?",
+          "options": ["at", "in"],
+          "correct": 1
+        },
+        {
+          "prompt": "My new job starts {} the first day of August.",
+          "options": ["in", "on"],
+          "correct": 1
+        },
+        {
+          "prompt": "We're going to Martin's to see their new baby {} Wednesday evening.",
+          "options": ["in", "on"],
+          "correct": 1
+        },
+        {
+          "prompt": "See if there are any tomatoes {} the fridge, will you?",
+          "options": ["at", "in"],
+          "correct": 1
+        },
+        {
+          "prompt": "We'll all have computers connected to our brains {} the future.",
+          "options": ["at", "in"],
+          "correct": 1
+        },
+        {
+          "prompt": "I don't feel like playing chess {} the moment.",
+          "options": ["at", "on"],
+          "correct": 0
+        },
+        {
+          "prompt": "I think there’s someone {} the door. I’ll go and check.",
+          "options": ["at", "in"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write one word in each gap in the passage on jet lag.",
+      "items": [
+        {
+          "prompt": "When you travel {} the other side of the world, jetlag is a real problem. You find yourself awake {} the middle of the night and you feel like going to bed {} the morning, just when everyone around you is getting up. Jetlag happens when you go {} a country where the time is very different. For example, you might leave London {} midday and fly {} Los Angeles. The flight takes about eleven hours, so when you arrive {} Los Angeles airport, your body thinks you're there {} 11 pm. But Los Angeles is eight hours behind London, so you actually get there {} 3 pm local time. So, {} midnight Los Angeles time, your body (which still thinks it's {} London) says it's 8 am. It takes a few days for your body clock to change.",
+          "answers": [
+            ["to"],
+            ["in"],
+            ["in"],
+            ["to"],
+            ["at"],
+            ["to"],
+            ["at"],
+            ["at"],
+            ["at"],
+            ["at"],
+            ["in"]
+          ]
+        }
+      ],
+      "passage": true
+    }
+  ],
+  "9": [
+    {
+      "letter": "A",
+      "instruction": "Complete using a word formed from the letters given.",
+      "items": [
+        {
+          "prompt": "The airline say my {} is too heavy and I have to pay extra. E G U L G A G",
+          "answers": [["luggage"]]
+        },
+        {
+          "prompt": "This model of Big Ben will be a lovely {} of our holiday. E U N S V O R I",
+          "answers": [["souvenir"]]
+        },
+        {
+          "prompt": "Do you know which {} our train is on? M L F R A P O T",
+          "answers": [["platform"]]
+        },
+        {
+          "prompt": "We’ve had a terrible {} and now I’m just happy to be home. Y U N O R J E",
+          "answers": [["journey"]]
+        },
+        {
+          "prompt": "Let’s walk around the {} and have a look at all the fishing boats. B U R O H A R",
+          "answers": [["harbour", "harbor"]]
+        },
+        {
+          "prompt": "You have to choose your {} and the ticket machine gives you your ticket. I N E T I D S O T A N",
+          "answers": [["destination"]]
+        },
+        {
+          "prompt": "This {} is suitable for city driving and for rough country roads. H E I C E V L",
+          "answers": [["vehicle"]]
+        },
+        {
+          "prompt": "The {} to Australia takes 24 hours! H I G L T F",
+          "answers": [["flight"]]
+        },
+        {
+          "prompt": "Look out! We’re going to {} if you’re not careful! H A C S R",
+          "answers": [["crash"]]
+        },
+        {
+          "prompt": "The cost of the holiday includes {} at a five-star hotel. C O N D I O M A C A O M T",
+          "answers": [["accommodation"]]
+        },
+        {
+          "prompt": "“Have you ever travelled {}?” “Yes, I went to Italy last year.” D A R A O B",
+          "answers": [["abroad"]]
+        },
+        {
+          "prompt": "Tina and Julie are going away on a weekend {} to Berlin. K E R A B",
+          "answers": [["break"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Choose the word or phrase that matches each picture.",
+      "items": [
+        {
+          "prompt": "{}",
+          "options": ["ferry", "traffic"],
+          "correct": 1,
+          "image": "travel-1",
+          "imageDescription": "Several cars and vans fill a city road.",
+          "imageWidth": 262,
+          "imageHeight": 179
+        },
+        {
+          "prompt": "{}",
+          "options": ["crowded", "nearby"],
+          "correct": 0,
+          "image": "travel-2",
+          "imageDescription": "Visitors stand close together throughout an outdoor attraction.",
+          "imageWidth": 266,
+          "imageHeight": 177
+        },
+        {
+          "prompt": "{}",
+          "options": ["cruise", "coach"],
+          "correct": 0,
+          "image": "travel-3",
+          "imageDescription": "A large ship with rows of passenger cabins sails on the water.",
+          "imageWidth": 265,
+          "imageHeight": 177
+        },
+        {
+          "prompt": "{}",
+          "options": ["convenient", "foreign"],
+          "correct": 1,
+          "image": "travel-4",
+          "imageDescription": "A traveller eats in a restaurant with unfamiliar writing on its signs.",
+          "imageWidth": 265,
+          "imageHeight": 179
+        },
+        {
+          "prompt": "{}",
+          "options": ["passport", "public transport"],
+          "correct": 0,
+          "image": "travel-5",
+          "imageDescription": "A small official booklet with a national emblem on its cover.",
+          "imageWidth": 266,
+          "imageHeight": 179
+        },
+        {
+          "prompt": "{}",
+          "options": ["resort", "trip"],
+          "correct": 0,
+          "image": "travel-6",
+          "imageDescription": "A holiday complex with pools surrounded by hotel buildings.",
+          "imageWidth": 268,
+          "imageHeight": 179
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the correct form of the verbs in the box.",
+      "items": [
+        {
+          "prompt": "They've {} all today’s trains. How are we going to get home?",
+          "answers": [["cancelled", "canceled"]]
+        },
+        {
+          "prompt": "What's the first thing you want to do when we {} New York?",
+          "answers": [["reach"]]
+        },
+        {
+          "prompt": "It’s cold in Moscow, so {} some warm clothes.",
+          "answers": [["pack"]]
+        },
+        {
+          "prompt": "You {} the hotel room and I’ll go and buy the train tickets.",
+          "answers": [["book"]]
+        },
+        {
+          "prompt": "Our plane has been {} by four hours.",
+          "answers": [["delayed"]]
+        },
+        {
+          "prompt": "If we’re quick, then maybe we can still {} the bus.",
+          "answers": [["catch"]]
+        }
+      ],
+      "bank": "book · cancel · catch · delay · pack · reach"
+    },
+    {
+      "letter": "D",
+      "instruction": "Match the two halves of the sentences.",
+      "items": [
+        {
+          "prompt": "As the plane took {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "The door is open, so you can get {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "We were in a hurry and when we got {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 7
+        },
+        {
+          "prompt": "The man selling the tickets told us to go {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "It was raining when we set {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "We loved the hotel so we went {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Ray fell as he was getting {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "The taxi driver asked us to get {}",
+          "options": [
+            "away and come back again later.",
+            "back there the following year.",
+            "off, I held my mum’s hand tightly.",
+            "off the bus and couldn’t walk properly.",
+            "off on our walk, but it soon stopped.",
+            "in the car, if you like.",
+            "out on the right because it was safer.",
+            "on the bus, I realised I didn’t have a ticket."
+          ],
+          "correct": 6
+        }
+      ],
+      "select": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using the phrasal verbs from exercise D.",
+      "items": [
+        {
+          "prompt": "Before Darren {} on his journey, he packed some boots and plenty of warm clothes.",
+          "answers": [["set off"]]
+        },
+        {
+          "prompt": "Why don’t you {} and think about what I’ve said to you?",
+          "answers": [["go away"]]
+        },
+        {
+          "prompt": "We should {} the train at the next station and then find a taxi.",
+          "answers": [["get off"]]
+        },
+        {
+          "prompt": "The helicopter {} and suddenly we were in the air!",
+          "answers": [["took off"]]
+        },
+        {
+          "prompt": "There was a fire alarm and we all had to {} of the hotel.",
+          "answers": [["get out"]]
+        },
+        {
+          "prompt": "Without saying anything, the man {} his car and drove up the road.",
+          "answers": [["got in", "got into"]]
+        },
+        {
+          "prompt": "We ran to the train and {} just before it started to move.",
+          "answers": [["got on"]]
+        },
+        {
+          "prompt": "My parents {} to the little Spanish town where they first met.",
+          "answers": [["are going back", "’re going back"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write the correct phrase using a word from the box.",
+      "items": [
+        {
+          "prompt": "When you go {}, it always takes a few days to completely relax.",
+          "answers": [["on holiday"]]
+        },
+        {
+          "prompt": "I hope our plane arrives {}. I’m bored just sitting here, waiting.",
+          "answers": [["on schedule"]]
+        },
+        {
+          "prompt": "If you come {}, don’t forget to get off at the stop outside the bank.",
+          "answers": [["by bus"]]
+        },
+        {
+          "prompt": "Living {} is great. I love walking on the beach every morning.",
+          "answers": [["on the coast"]]
+        },
+        {
+          "prompt": "The cowboys got off their horses and went the rest of the way {}.",
+          "answers": [["on foot"]]
+        },
+        {
+          "prompt": "Now we’re {} the ship let’s have a look around.",
+          "answers": [["on board"]]
+        }
+      ],
+      "bank": "board · bus · coast · foot · holiday · schedule"
+    },
+    {
+      "letter": "G",
+      "instruction": "Complete the passage using words formed from the prompts.",
+      "items": [
+        {
+          "prompt": "Up until the 1960s, not many British people had {} abroad for their holidays. Although the idea was {}, flying was still too expensive for most people. The only {} people had was to go to British resorts. Instead of flying, families {} to the British coast. Places like Blackpool and Brighton had millions of {} every year. During the 60s and 70s, prices dropped and {} began to visit places like Spain. At first, hotels were {}, but they slowly got better. These days, the {} lounges at airports are full and people travel {} and forwards across the world for work and on holiday. Every summer, tourists go in all {} in search of the perfect beach and the perfect resort.",
+          "answers": [
+            ["flown"],
+            ["attractive"],
+            ["choice"],
+            ["drove"],
+            ["visitors"],
+            ["travellers", "travelers"],
+            ["uncomfortable"],
+            ["departure"],
+            ["backwards", "backward"],
+            ["directions"]
+          ]
+        }
+      ],
+      "passage": true,
+      "bank": "1 FLY · 2 ATTRACT · 3 CHOOSE · 4 DRIVE · 5 VISIT · 6 TRAVEL · 7 COMFORT · 8 DEPART · 9 BACK · 10 DIRECT"
+    },
+    {
+      "letter": "H",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "Sydney is famous {} its harbour. You should also look {} the Opera House and the bridge while you’re there.",
+          "answers": [["for"], ["at"]]
+        },
+        {
+          "prompt": "We arrived {} the hotel and they provided us {} a map of the area.",
+          "answers": [["at"], ["with"]]
+        },
+        {
+          "prompt": "When you’re preparing {} a holiday, pack clothes that are suitable {} the place where you’re going.",
+          "answers": [["for"], ["for"]]
+        },
+        {
+          "prompt": "I prefer to be far {} other people when I’m on holiday. I don’t like being close {} crowds of tourists.",
+          "answers": [["from"], ["to"]]
+        },
+        {
+          "prompt": "While we were waiting {} our train, I asked someone {} the delay.",
+          "answers": [["for"], ["about"]]
+        },
+        {
+          "prompt": "Jill was late {} his appointment, so he asked me {} some money for a taxi.",
+          "answers": [["for"], ["for"]]
+        }
+      ]
+    }
+  ],
+  "10": [
+    {
+      "letter": "A",
+      "instruction": "Correct the passive verb form in each sentence.",
+      "items": [
+        {
+          "prompt": "Every year, several prizes are **giving** to the best students. {}",
+          "answers": [["given"]]
+        },
+        {
+          "prompt": "When the pizza was **delivering**, it was cold. {}",
+          "answers": [["delivered"]]
+        },
+        {
+          "prompt": "You will be **telling** when you can come in. {}",
+          "answers": [["told"]]
+        },
+        {
+          "prompt": "That song **doesn’t** played on the radio very often, is it? {}",
+          "answers": [["isn’t", "is not"]]
+        },
+        {
+          "prompt": "**Your money was stealing** out of your bag? {}",
+          "answers": [["Was your money stolen"]]
+        },
+        {
+          "prompt": "We **haven’t** allowed to use a dictionary in the exam yesterday {}",
+          "answers": [["weren’t", "were not"]]
+        },
+        {
+          "prompt": "That film won't **have** shown in our local cinema for a long time {}",
+          "answers": [["be"]]
+        },
+        {
+          "prompt": "**I will be** picked up from the station on Saturday? {}",
+          "answers": [["Will I be"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the correct passive form.",
+      "items": [
+        {
+          "prompt": "When people {} (arrest), they {} (take) to the police station.",
+          "answers": [["are arrested"], ["are taken"]]
+        },
+        {
+          "prompt": "Milk {} (usually / keep) in the fridge.",
+          "answers": [["is usually kept"]]
+        },
+        {
+          "prompt": "{} (we / tell) what’s in next week’s test?",
+          "answers": [["Will we be told"]]
+        },
+        {
+          "prompt": "How did people communicate over long distances before the phone {} (invent)?",
+          "answers": [["was invented"]]
+        },
+        {
+          "prompt": "{} (you / allow) to come to the party next Saturday?",
+          "answers": [["Will you be allowed"]]
+        },
+        {
+          "prompt": "You {} (give) your exam results next Monday.",
+          "answers": [["will be given"]]
+        },
+        {
+          "prompt": "{} (Aidan’s bike / find) yesterday?",
+          "answers": [["Was Aidan’s bike found"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Use the pictures and the verbs in the box to complete the story in the passive.",
+      "items": [
+        {
+          "prompt": "At ten o'clock yesterday morning, the local bank in the high street {}.",
+          "answers": [["was robbed"]]
+        },
+        {
+          "prompt": "At one minute past ten, the police {}.",
+          "answers": [["were called"]]
+        },
+        {
+          "prompt": "A few minutes later, the police arrived at the bank. The crime scene {}.",
+          "answers": [["was investigated"]]
+        },
+        {
+          "prompt": "At twenty past ten, the robbers' fingerprints {}.",
+          "answers": [["were found"]]
+        },
+        {
+          "prompt": "At half past eleven, the robbers {}.",
+          "answers": [["were caught"]]
+        },
+        {
+          "prompt": "Next week, they {}.",
+          "answers": [["will be sent to prison", "’ll be sent to prison"]]
+        }
+      ],
+      "bank": "call · catch · find · investigate · rob · send",
+      "image": "bank-robbery",
+      "imageDescription": "Six scenes show a bank robbery, a call to police, an investigation, fingerprints, the arrest, and the robbers in prison.",
+      "imageWidth": 757,
+      "imageHeight": 277
+    },
+    {
+      "letter": "D",
+      "instruction": "Answer the questions with your own ideas.",
+      "items": [
+        {
+          "prompt": "Where are cars usually fixed? They {}.",
+          "answers": [["are usually fixed at a garage"]]
+        },
+        {
+          "prompt": "Where will the next Olympic Games be held? They {}.",
+          "answers": [["will be held in a host city"]]
+        },
+        {
+          "prompt": "Who are Oscars usually awarded to? They {}.",
+          "answers": [["are usually awarded to film stars"]]
+        },
+        {
+          "prompt": "What are you not allowed to do at school? I {}.",
+          "answers": [["am not allowed to eat in class"]]
+        },
+        {
+          "prompt": "What were you given for your birthday last year? I {}.",
+          "answers": [["was given a new computer"]]
+        },
+        {
+          "prompt": "What will you be given for your next birthday? I’ll probably {}.",
+          "answers": [["be given some new clothes"]]
+        }
+      ],
+      "selfCheck": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete the second sentence using two to five words, including the given word.",
+      "items": [
+        {
+          "prompt": "Will they send the letters first class? sent Will {} first class?",
+          "answers": [["the letters be sent"]]
+        },
+        {
+          "prompt": "I'm not sure if they eat pizza in China, is I'm not sure if {} in China.",
+          "answers": [["pizza is eaten"]]
+        },
+        {
+          "prompt": "Someone told me that they don’t make cars in the UK anymore, made Someone told me that {} in the UK anymore.",
+          "answers": [["cars aren’t made", "cars are not made"]]
+        },
+        {
+          "prompt": "Do they usually feed the animals three times a day? fed Are {} three times a day?",
+          "answers": [["the animals usually fed"]]
+        },
+        {
+          "prompt": "Mr Jones is ill, so he won’t give us a geography test today! be Mr Jones is ill, so {} a geography test today!",
+          "answers": [["we won’t be given", "we will not be given"]]
+        },
+        {
+          "prompt": "Did they take her to hospital in an ambulance? she Was {} to hospital in an ambulance?",
+          "answers": [["she taken"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write one word in each gap in the passage about historic houses.",
+      "items": [
+        {
+          "prompt": "There are lots of beautiful, large houses in Britain. Many of them {} built hundreds of years ago. In the past, they {} owned by very rich families. Today, many of them {} owned by an organisation called The National Trust, which {} created to look after them. The houses {} kept in perfect condition, and visitors {} allowed to look round them. It’s interesting to learn how different life was in an old house. Milk was {} kept in the fridge, because they didn’t have fridges! Washing machines {} only invented very recently, so washing {} done by hand. In some cases, the house {} still lived in today. When this happens, visitors {} only shown part of the house. The private rooms {} kept closed to the public. These houses often have beautiful gardens, too. The gardens {} looked after by professional gardeners. You usually have to pay to look round National Trust houses. Members of the National Trust {} given a discount. This year, millions of people {} be given the chance to see what life in an old country house was like.",
+          "answers": [
+            ["were"],
+            ["were"],
+            ["are"],
+            ["was"],
+            ["are"],
+            ["are"],
+            ["not", "never"],
+            ["were"],
+            ["was"],
+            ["is"],
+            ["are"],
+            ["are"],
+            ["are"],
+            ["are"],
+            ["will"]
+          ]
+        }
+      ],
+      "passage": true
+    }
+  ]
+}

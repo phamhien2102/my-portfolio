@@ -8,7 +8,7 @@ export interface HubEntry {
   title: string;
   blurb: string;
   cta: string;
-  tone: "mint" | "yellow" | "sky";
+  tone: "mint" | "yellow" | "sky" | "lavender";
 }
 
 export const HUB_ENTRIES: readonly HubEntry[] = [
@@ -38,5 +38,14 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
       "A four-week Band 6–8 course: weekly units with answers, transcripts, notes, flashcards, and mock exams.",
     cta: "Open Study",
     tone: "sky",
+  },
+  {
+    path: "/ielts-hub/destination-1",
+    eyebrow: "Grammar book",
+    title: "Destination B1",
+    blurb:
+      "Destination B1 course reader: full book (Units 1–42 + reviews) with interactive drills.",
+    cta: "Open Destination",
+    tone: "lavender",
   },
 ];

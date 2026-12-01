@@ -75,7 +75,7 @@ export function IeltsHubGate({ nextPath }: Props) {
           <div className="ih-hero-copy">
             <p className="ih-eyebrow">Password required</p>
             <p className="ih-brand-hero">ielts-hub</p>
-            <h1 className="ih-headline">Enter to open the three rooms.</h1>
+            <h1 className="ih-headline">Enter to open the study rooms.</h1>
             <p className="ih-support">
               This hall stays off the public site. Unlock once and this browser remembers until you
               clear site data.
