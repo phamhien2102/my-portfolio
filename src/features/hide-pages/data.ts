@@ -52,8 +52,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
   {
     path: "/products",
     title: "Products",
-    blurb:
-      "The entry point of the pages that are live: Design System, Algo Lab, Custom Resume.",
+    blurb: "The entry point of the pages that are live: Design System, Algo Lab, Custom Resume.",
     group: "Learning",
     access: "Direct URL only",
     noindex: false,
@@ -109,7 +108,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     blurb:
       "Entry hall into Practice Lab, Official Academic papers, and the four-week Study course.",
     group: "Learning",
-    access: "Direct URL only",
+    access: "Direct URL + password (IELTS_HUB_PASSWORD); cookie remembers ~30 days",
     noindex: true,
     alsoOpen: [
       { label: "Practice Lab", href: "/ielts-hub/practice" },
