@@ -391,9 +391,15 @@ export type ClozeSegment =
 export type ClozeMaskCell = { ch: string; kind: "typed" | "slot" | "hint" };
 export type SentenceMaskCell = { ch: string; kind: "typed" | "slot" | "hint" | "fixed" };
 
+/** Pure number tokens (`120`, `1.5`, `1,000`) — first-letter hints would spoil the whole answer. */
+function isNumericClozeAnswer(answer: string): boolean {
+  return /^\d+(?:[.,]\d+)*$/.test(answer);
+}
+
 /**
  * Fill-as-you-type mask: empty slots are `_`; typed chars replace them left-to-right.
- * With first-letter hints, position 0 shows the answer's first letter until the user types over it.
+ * With first-letter hints, position 0 shows the answer's first letter until the user types over it
+ * (skipped for numeric answers so digits aren't spoiled).
  */
 export function buildClozeMask(
   typed: string,
@@ -401,10 +407,12 @@ export function buildClozeMask(
   firstLetterHints: boolean,
 ): ClozeMaskCell[] {
   const len = Math.max(1, answer.length);
+  const hintFirst =
+    firstLetterHints && Boolean(answer[0]) && !isNumericClozeAnswer(answer);
   const cells: ClozeMaskCell[] = [];
   for (let i = 0; i < len; i++) {
     if (i < typed.length) cells.push({ ch: typed[i]!, kind: "typed" });
-    else if (firstLetterHints && i === 0 && answer[0]) cells.push({ ch: answer[0], kind: "hint" });
+    else if (hintFirst && i === 0) cells.push({ ch: answer[0]!, kind: "hint" });
     else cells.push({ ch: "_", kind: "slot" });
   }
   return cells;
