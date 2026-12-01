@@ -223,6 +223,41 @@ const warnings = {
       <li>Some verbs have irregular past participle forms.</li>
     </ul>
   ),
+  "d1-u13-countable": (
+    <ul>
+      <li>
+        <em>Clothes</em> and <em>jeans</em> are plural and take a plural verb.
+        <Example>Your clean clothes are on the bed.</Example>
+        <Example>Your new jeans look great!</Example>
+      </li>
+      <li>
+        Some nouns are uncountable with one meaning and countable with another.
+        <Example>Get me some paper when you go to the shops. (= material for writing)</Example>
+        <Example>Get me a paper when you go to the shops. (= a newspaper)</Example>
+      </li>
+    </ul>
+  ),
+  "d1-u14-uses": (
+    <>
+      <p>
+        Whether we use <em>a</em> or <em>an</em> depends on the sound, not the spelling.
+      </p>
+      <ul>
+        <li>
+          <em>an honest person</em>
+        </li>
+        <li>
+          <em>an hour</em>
+        </li>
+        <li>
+          <em>a euro</em>
+        </li>
+        <li>
+          <em>a uniform</em>
+        </li>
+      </ul>
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function WatchOut({ chapter }: { chapter: string }) {

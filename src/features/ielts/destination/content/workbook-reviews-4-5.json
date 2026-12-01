@@ -1,0 +1,410 @@
+{
+  "R4": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the verbs in the box.",
+      "bank": "apologise · defend · introduce · recognise · rent · respect · trust",
+      "start": 1,
+      "items": [
+        {
+          "prompt": "That's Graham Western, the actor. Let me {} you.",
+          "answers": [["introduce"]]
+        },
+        {
+          "prompt": "I didn't {} you with your new hair style!",
+          "answers": [["recognise", "recognize"]]
+        },
+        {
+          "prompt": "I'm really sorry! There's no need to {}.",
+          "answers": [["apologise", "apologize"]]
+        },
+        {
+          "prompt": "Do you want to buy or {} a place?",
+          "answers": [["rent"]]
+        },
+        {
+          "prompt": "You can {} Rebecca. She won't tell anyone.",
+          "answers": [["trust"]]
+        },
+        {
+          "prompt": "I really {} Mr Parker. He does such a lot of charity work.",
+          "answers": [["respect"]]
+        },
+        {
+          "prompt": "Why do you always {} Billy? He's not perfect, you know!",
+          "answers": [["defend"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "start": 8,
+      "items": [
+        {
+          "prompt": "Could you look {} our rabbit while we're on holiday?",
+          "answers": [["after"]]
+        },
+        {
+          "prompt": "Tim was Sandy's boyfriend, but they split {} last month.",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "Kim and Katy have fallen {} with each other.",
+          "answers": [["out"]]
+        },
+        {
+          "prompt": "Phil was brought {} by his uncle and aunt.",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "Is Gareth really going {} with Liz?",
+          "answers": [["out"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete by changing the form of the word in capitals.",
+      "start": 13,
+      "items": [
+        {
+          "prompt": "I've got so much {} for Darren. (ADMIRE)",
+          "answers": [["admiration"]]
+        },
+        {
+          "prompt": "Susie is so {}. She's always breaking things! (CARE)",
+          "answers": [["careless"]]
+        },
+        {
+          "prompt": "Tony said his dad is a millionaire, but he's such a {}. (LIE)",
+          "answers": [["liar"]]
+        },
+        {
+          "prompt": "Lots of {} people live full and happy lives. (ABLE)",
+          "answers": [["disabled"]]
+        },
+        {
+          "prompt": "Karen apologised, so I {} her immediately. (FORGIVE)",
+          "answers": [["forgave"]]
+        },
+        {
+          "prompt": "Andrea has got a great {}. You'll really like her! (PERSON)",
+          "answers": [["personality"]]
+        },
+        {
+          "prompt": "I'm not sure I've got the {} to sing in public! (CONFIDENT)",
+          "answers": [["confidence"]]
+        },
+        {
+          "prompt": "I hate people who are {}. (HONEST)",
+          "answers": [["dishonest"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first. Write between two and five words.",
+      "start": 21,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "We gave my dad a surprise party on his fortieth birthday, was\nMy dad {} a surprise party on his fortieth birthday.",
+          "answers": [["was given"]]
+        },
+        {
+          "prompt": "After the play, they introduced us to all the actors, we\nAfter the play, {} to all the actors.",
+          "answers": [["we were introduced"]]
+        },
+        {
+          "prompt": "They've caught the person who stole your bike! has\nThe person who stole your bike {} caught!",
+          "answers": [["has been"]]
+        },
+        {
+          "prompt": "No one had told me that Jill was coming! been\nI {} that Jill was coming!",
+          "answers": [["hadn't been told", "had not been told"]]
+        },
+        {
+          "prompt": "Our English teacher and our German teacher are husband and wife, married\nOur English teacher {} our German teacher.",
+          "answers": [["is married to"]]
+        },
+        {
+          "prompt": "A neighbour is feeding our dog while we're away, being\nOur dog {} a neighbour while we're away.",
+          "answers": [["is being fed by"]]
+        },
+        {
+          "prompt": "Use a sharp knife to cut the cake, should\nThe cake {} a sharp knife.",
+          "answers": [["should be cut with", "should be cut using"]]
+        },
+        {
+          "prompt": "I'm not interested in what you think! care\nI {} what you think.",
+          "answers": [["don't care about", "do not care about"]]
+        },
+        {
+          "prompt": "My parents don't let me watch much TV at home, allowed\nI {} watch much TV at home.",
+          "answers": [["am not allowed to"]]
+        },
+        {
+          "prompt": "They're going to invite over a hundred people to the wedding reception, going\nOver a hundred people {} to the wedding reception.",
+          "answers": [["are going to be invited"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "start": 31,
+      "items": [
+        {
+          "prompt": "We can choose our friends, but we can't choose our {}.",
+          "options": ["couples", "guests", "strangers", "relations"],
+          "correct": 3
+        },
+        {
+          "prompt": "Many children have a good relationship {} their parents.",
+          "options": ["by", "for", "with", "from"],
+          "correct": 2
+        },
+        {
+          "prompt": "As a teenager, you'll have {} with your parents.",
+          "options": ["moods", "arguments", "lies", "dishonesty"],
+          "correct": 1
+        },
+        {
+          "prompt": "There are times when you don't {} on very well with them.",
+          "options": ["get", "take", "put", "set"],
+          "correct": 0
+        },
+        {
+          "prompt": "Sometimes you'll want to be {} and solve your problems by yourself.",
+          "options": ["divorced", "single", "grateful", "independent"],
+          "correct": 3
+        },
+        {
+          "prompt": "You'll want to solve your problems {} yourself.",
+          "options": ["on", "by", "for", "with"],
+          "correct": 1
+        },
+        {
+          "prompt": "You'll also {} your parents down sometimes.",
+          "options": ["let", "make", "take", "fall"],
+          "correct": 0
+        },
+        {
+          "prompt": "As you grow {} and become an adult ...",
+          "options": ["on", "over", "out", "up"],
+          "correct": 3
+        },
+        {
+          "prompt": "You'll realise you have lots of things in {} with your parents.",
+          "options": ["private", "common", "contact", "love"],
+          "correct": 1
+        },
+        {
+          "prompt": "You may become even {} to them.",
+          "options": ["fonder", "more proud", "closer", "more ordinary"],
+          "correct": 2
+        }
+      ]
+    }
+  ],
+  "R5": [
+    {
+      "letter": "A",
+      "instruction": "Write one word in each gap.",
+      "passageTitle": "eBay",
+      "passage": true,
+      "start": 1,
+      "items": [
+        {
+          "prompt": "One of the {} websites that has been very successful in recent years is eBay. On eBay, people take things that belong {} them and offer {} amount of money. {} person who offers the most money wins the item. They then pay {} the item {} cheque or credit card. It's {} simple idea, but it's become a very popular way of buying and selling. Even if you only have a {} of money, you can often find something you want on eBay. Most of the items are {} good condition, and eBay has a {} of happy users.",
+          "answers": [
+            ["most"],
+            ["to"],
+            ["an"],
+            ["the"],
+            ["for"],
+            ["by"],
+            ["a"],
+            ["bit"],
+            ["in"],
+            ["lot"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete by changing the form of the word in capitals when this is necessary.",
+      "start": 11,
+      "items": [
+        {
+          "prompt": "I've made my {}. I'm going to buy the blue one. (DECIDE)",
+          "answers": [["decision"]]
+        },
+        {
+          "prompt": "This dress is wonderful — but it's a little too {} for me. (EXPENSE)",
+          "answers": [["expensive"]]
+        },
+        {
+          "prompt": "I've broken my new CD player and now it's {}! (USE)",
+          "answers": [["useless"]]
+        },
+        {
+          "prompt": "In the past, rich people often had {} to do everything for them. (SERVE)",
+          "answers": [["servants"]]
+        },
+        {
+          "prompt": "We offer top quality products at {} prices! (AFFORD)",
+          "answers": [["affordable"]]
+        },
+        {
+          "prompt": "The advert was {}, so I complained to the manager. (TRUE)",
+          "answers": [["untrue"]]
+        },
+        {
+          "prompt": "Please be careful with that painting — it's extremely {}. (VALUE)",
+          "answers": [["valuable"]]
+        },
+        {
+          "prompt": "When you {} our prices with other stores, we're the cheapest! (COMPARE)",
+          "answers": [["compare"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first. Write between two and five words.",
+      "start": 19,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "Could you lend some money to me until the weekend? from\nCould I {} you until the weekend?",
+          "answers": [["borrow some money from"]]
+        },
+        {
+          "prompt": "I can't decide which shoes I like most, the blue ones or the green ones, choose\nI can't {} the blue shoes and the green shoes.",
+          "answers": [["choose between"]]
+        },
+        {
+          "prompt": "Why don't you return the sweater to the shop you got it from? back\nWhy don't you {} to the shop you got it from?",
+          "answers": [["take the sweater back"]]
+        },
+        {
+          "prompt": "It can be very worrying when you owe money to the bank, debt\nIt can be very worrying when you {} to the bank.",
+          "answers": [["are in debt"]]
+        },
+        {
+          "prompt": "We need to go quickly or the shops will be closed, up\nWe need to {} or the shops will be closed.",
+          "answers": [["hurry up"]]
+        },
+        {
+          "prompt": "I paid for the CD using notes and coins and then left the shop, cash\nI paid for the CD {} and then left the shop.",
+          "answers": [["in cash"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 27,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "I heard there's {} new sports shop in town.",
+          "options": ["a", "the", "an", "one"],
+          "correct": 0
+        },
+        {
+          "prompt": "I don't have {} money, so I'll have to wait to get a new coat.",
+          "options": ["a piece of", "a few", "much", "many"],
+          "correct": 2
+        },
+        {
+          "prompt": "It's going to be very expensive to send a person to {}.",
+          "options": ["a Mars", "one Mars", "the Mars", "Mars"],
+          "correct": 3
+        },
+        {
+          "prompt": "I don't know much about computers, so I asked the assistant for {} advice.",
+          "options": ["a lot", "many", "a few", "a little"],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "start": 31,
+      "items": [
+        {
+          "prompt": "In my experience, {} are very friendly.",
+          "options": ["Chinese", "a Chinese", "the Chinese", "this Chinese"],
+          "correct": 2
+        },
+        {
+          "prompt": "Dad has to go to {} early tomorrow to meet an important customer.",
+          "options": ["work", "the work", "a work", "that work"],
+          "correct": 0
+        },
+        {
+          "prompt": "Which is more important — money or {}?",
+          "options": ["environment", "the environment", "an environment", "one environment"],
+          "correct": 1
+        },
+        {
+          "prompt": "Apparently, it's the largest computer store in {}.",
+          "options": ["an Europe", "a Europe", "the Europe", "Europe"],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Choose the correct answer.",
+      "start": 35,
+      "items": [
+        {
+          "prompt": "Let me just add {} what I'm buying to see if I've got enough money.",
+          "options": ["on", "up", "over", "in"],
+          "correct": 1
+        },
+        {
+          "prompt": "Bob {} a lot of money in his brother's business and made a profit.",
+          "options": ["spent", "invested", "saved", "owed"],
+          "correct": 1
+        },
+        {
+          "prompt": "I'm saving all my pocket money {} buy a new PlayStation.",
+          "options": ["out", "down", "up", "away"],
+          "correct": 2
+        },
+        {
+          "prompt": "The old man took the book {} the shelf and looked at the price.",
+          "options": ["up", "down", "out", "back"],
+          "correct": 1
+        },
+        {
+          "prompt": "I couldn't sell my old magazines, so I gave them {}.",
+          "options": ["over", "off", "up", "away"],
+          "correct": 3
+        },
+        {
+          "prompt": "I gave the waiter a €50 note and waited for my {}.",
+          "options": ["change", "supply", "cash", "cost"],
+          "correct": 0
+        },
+        {
+          "prompt": "Home Lovers have got lots of {} in their sale this year.",
+          "options": ["debts", "fortunes", "bargains", "fees"],
+          "correct": 2
+        },
+        {
+          "prompt": "I usually spend any money I have {} sweets and video games.",
+          "options": ["in", "at", "for", "on"],
+          "correct": 3
+        }
+      ]
+    }
+  ]
+}

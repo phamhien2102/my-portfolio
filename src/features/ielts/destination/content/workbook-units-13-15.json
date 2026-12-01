@@ -1,0 +1,777 @@
+{
+  "13": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the plural form of the words in the box.",
+      "bank": "child · foot · man · person · puppy · tooth · watch · woman",
+      "items": [
+        {
+          "prompt": "Did you know that Jason's dog has had three beautiful {}?",
+          "answers": [["puppies"]]
+        },
+        {
+          "prompt": "The Spice Girls was an all-girl band, so there weren't any {}.",
+          "answers": [["men"]]
+        },
+        {
+          "prompt": "It's a bit strange that Victor wears two {} — one on each arm.",
+          "answers": [["watches"]]
+        },
+        {
+          "prompt": "If {} do the same jobs as their husbands, they should be paid the same.",
+          "answers": [["women"]]
+        },
+        {
+          "prompt": "The dentist says I have to have two {} taken out!",
+          "answers": [["teeth"]]
+        },
+        {
+          "prompt": "How many {} were there at the show?",
+          "answers": [["people"]]
+        },
+        {
+          "prompt": "We've walked miles! My {} are hurting!",
+          "answers": [["feet"]]
+        },
+        {
+          "prompt": "Mrs Jenkins has just had a baby, so she's got three {} now.",
+          "answers": [["children"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "Your money {} on the table in the dining room.",
+          "options": ["is", "are"],
+          "correct": 0
+        },
+        {
+          "prompt": "The advice you gave me {} really useful. Thanks!",
+          "options": ["was", "were"],
+          "correct": 0
+        },
+        {
+          "prompt": "The cakes in that shop {} absolutely delicious.",
+          "options": ["looks", "look"],
+          "correct": 1
+        },
+        {
+          "prompt": "There {} been a lot of bad news recently.",
+          "options": ["has", "have"],
+          "correct": 0
+        },
+        {
+          "prompt": "Your homework {} late. Please do it sooner next time.",
+          "options": ["was", "were"],
+          "correct": 0
+        },
+        {
+          "prompt": "{} the information about the museum include the opening times?",
+          "options": ["Does", "Do"],
+          "correct": 0
+        },
+        {
+          "prompt": "We need new furniture in the dining room. {} very old and scratched.",
+          "options": ["It's", "They're"],
+          "correct": 0
+        },
+        {
+          "prompt": "The fish in this tank all {} to be ill.",
+          "options": ["seems", "seem"],
+          "correct": 1
+        },
+        {
+          "prompt": "I love your hair. {} really soft.",
+          "options": ["It's", "They're"],
+          "correct": 0
+        },
+        {
+          "prompt": "Oh, no! The rice {} gone all over the floor!",
+          "options": ["has", "have"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the phrases in the box. You have to use some phrases more than once. Where there is more than one answer, write all the answers.",
+      "bank": "a few · a little · a piece of · some",
+      "items": [
+        {
+          "prompt": "{} sugar",
+          "answers": [["some"]],
+          "image": "sugar",
+          "imageDescription": "A bowl of sugar.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} bread",
+          "answers": [["a little", "a piece of", "some"]],
+          "image": "bread",
+          "imageDescription": "A slice of bread.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} bottles",
+          "answers": [["a few", "some"]],
+          "image": "bottles",
+          "imageDescription": "Three bottles of water.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} water",
+          "answers": [["a little", "some"]],
+          "image": "water",
+          "imageDescription": "Three bottles of water.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} fruit",
+          "answers": [["a little", "a piece of", "some"]],
+          "image": "fruit",
+          "imageDescription": "A slice of watermelon.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} toys",
+          "answers": [["a few", "some"]],
+          "image": "toys",
+          "imageDescription": "Several toys.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} butter",
+          "answers": [["a little", "some"]],
+          "image": "butter",
+          "imageDescription": "A piece of butter and a knife.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        },
+        {
+          "prompt": "{} music",
+          "answers": [["a little", "some"]],
+          "image": "music",
+          "imageDescription": "A radio playing music.",
+          "imageWidth": 263,
+          "imageHeight": 130
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write no more than three words.",
+      "items": [
+        {
+          "prompt": "We don't know anything about the problem, information\nWe don't {} about the problem.",
+          "answers": [["have any information"]]
+        },
+        {
+          "prompt": "Is it okay if I have some cheese? bit\nIs it okay if I have {} cheese?",
+          "answers": [["a bit of"]]
+        },
+        {
+          "prompt": "There's only a little coffee left in the jar. much\nThere {} coffee left in the jar.",
+          "answers": [["isn't much", "is not much"]]
+        },
+        {
+          "prompt": "I try not to drink too much Coca-Cola in a week, cans\nI try not to drink too {} of Coca-Cola in a week.",
+          "answers": [["many cans"]]
+        },
+        {
+          "prompt": "Would you like some more chocolate? piece\nWould you like {} chocolate?",
+          "answers": [["another piece of"]]
+        },
+        {
+          "prompt": "I don't want a lot of cream on my strawberries, cream\nI only want {} on my strawberries.",
+          "answers": [["a little cream"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "Be careful with that vase because it's made of {}!",
+          "options": ["glass", "a glass"],
+          "correct": 0
+        },
+        {
+          "prompt": "I started coughing because I had {} at the back of my throat.",
+          "options": ["hair", "a hair"],
+          "correct": 1
+        },
+        {
+          "prompt": "Don't put your hot cup on my new table! It's {} and I don't want you to burn it.",
+          "options": ["wood", "a wood"],
+          "correct": 0
+        },
+        {
+          "prompt": "We should all recycle {} so that it can be used again.",
+          "options": ["paper", "a paper"],
+          "correct": 0
+        },
+        {
+          "prompt": "My dad gets {} every day on his way to work.",
+          "options": ["paper", "a paper"],
+          "correct": 1
+        },
+        {
+          "prompt": "Of course you can have some milk. Get {} out of the cupboard.",
+          "options": ["glass", "a glass"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write one word in each gap.",
+      "passageTitle": "Open-air markets",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Even if you only have a {} money, you can still have a great time at your local open-air market. The clothes {} cheap, and the fruit {} cheap, too! Often, the food in your local supermarket {} travelled a long way, but at the market you know that you're buying food which has been produced locally. The vegetables {} fresh, even if you go late in the day when there are only a {} left. Support your local market and help local farmers. Contact your Town Hall to find out if there are {} open-air markets in your area.",
+          "answers": [["little"], ["are"], ["is"], ["has"], ["are"], ["few"], ["any", "some"]]
+        }
+      ]
+    }
+  ],
+  "14": [
+    {
+      "letter": "A",
+      "instruction": "Complete using a, an or the.",
+      "items": [
+        {
+          "prompt": "We had {} really good science lesson at school today.",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "I found {} unusual insect on the wall outside our house.",
+          "answers": [["an"]]
+        },
+        {
+          "prompt": "It's your birthday next week. Are you going to have {} party?",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "We waited for hours, but we finally saw {} Queen.",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Why don't we listen to {} radio?",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Have you got {} euro I could borrow?",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "Mum has gone to {} bank, but she'll be back soon.",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Where have you been? I've been waiting for over {} hour!",
+          "answers": [["an"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write an article in each gap where necessary. If an article is not necessary, put a dash (—).",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "I had {} really bad day on {} Tuesday. I bought {} new game on CD-ROM for my computer, but {} game didn't work properly. I took it back to {} shop on {} North Street, but {} manager blamed me! He pointed to {} scratch on {} CD-ROM and said I'd done it. I couldn't believe it! I had to buy {} new one.",
+          "answers": [
+            ["a"],
+            ["—", "-"],
+            ["a"],
+            ["the"],
+            ["the"],
+            ["—", ""],
+            ["the"],
+            ["a"],
+            ["the"],
+            ["a"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Circle the extra word in each sentence.",
+      "items": [
+        {
+          "prompt": "Do you think we will ever send a person to the Mars? {}",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "When you go to the London, don't forget to see the London Eye. {}",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "When we use the cars, we damage the environment. {}",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "I'm not telling a lies! It's the truth. {}",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "I'm looking for a teacher who can teach me the German. {}",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Ray needs a warm hat and a new coat for his visit to the Russia. {}",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Dad has gone to a work and forgotten the car keys. {}",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "Some people have an unusual pets, such as lions or tigers. {}",
+          "answers": [["an"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "In each sentence there is a word missing. Write the word.",
+      "items": [
+        {
+          "prompt": "English music was popular in America in {} 1960s.",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Would you prefer to read {} book or watch television?",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "We had maths at school yesterday and our teacher gave us {} surprise test!",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "Peter joined {} police and caught ten thieves in his first month!",
+          "answers": [["the"]]
+        },
+        {
+          "prompt": "Gordon wanted to be {} writer, so he studied English at university.",
+          "answers": [["a"]]
+        },
+        {
+          "prompt": "Suddenly, two UFOs appeared in {} sky over Washington.",
+          "answers": [["the"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Rewrite the sentences correctly, adding in articles where necessary.",
+      "items": [
+        {
+          "prompt": "We had great time in USA. {}",
+          "answers": [["We had a great time in the USA."]]
+        },
+        {
+          "prompt": "Let's go to Belgium for week this summer. {}",
+          "answers": [["Let's go to Belgium for a week this summer."]]
+        },
+        {
+          "prompt": "Where's money I gave you on fifteenth of last month? {}",
+          "answers": [["Where's the money I gave you on the fifteenth of last month?"]]
+        },
+        {
+          "prompt": "I'd like to join army and become soldier. {}",
+          "answers": [["I'd like to join the army and become a soldier."]]
+        },
+        {
+          "prompt": "For Christmas, I got book, DVD and latest CD by my favourite band. {}",
+          "answers": [
+            ["For Christmas, I got a book, a DVD and the latest CD by my favourite band."]
+          ]
+        },
+        {
+          "prompt": "They say that English drink lot of tea. {}",
+          "answers": [["They say that the English drink a lot of tea."]]
+        },
+        {
+          "prompt": "I heard song on radio that I really liked. {}",
+          "answers": [["I heard a song on the radio that I really liked."]]
+        },
+        {
+          "prompt": "Do Japanese and other people in Asia eat cheese? {}",
+          "answers": [["Do the Japanese and other people in Asia eat cheese?"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "F",
+      "instruction": "Underline ten mistakes in the dialogue and correct them.",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Gary: It's {} lovely day, isn't it? Let's walk down to {} shops and look around.\nHelen: That's {} good idea. I'll just have a look in {} kitchen and see what we need.\nGary: I got {} milk yesterday, so we don't need any more. We might need {} bread, though.\nHelen: Okay. Bread ... oh, and {} packet of sugar. After shopping, we could go to {} new market in {} town centre and see what they have.\nGary: Right, you get your coat and I'll get {} car keys.",
+          "answers": [
+            ["a"],
+            ["the"],
+            ["a"],
+            ["the"],
+            ["some"],
+            ["some"],
+            ["a"],
+            ["the"],
+            ["the"],
+            ["the"]
+          ]
+        }
+      ]
+    }
+  ],
+  "15": [
+    {
+      "letter": "A",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "You've seen {} for someone to work in business?",
+          "options": ["an advertisement", "a bargain"],
+          "correct": 0
+        },
+        {
+          "prompt": "Do you know how to keep the {} happy?",
+          "options": ["customers", "debts"],
+          "correct": 0
+        },
+        {
+          "prompt": "Can you make a {} again and again?",
+          "options": ["cost", "profit"],
+          "correct": 1
+        },
+        {
+          "prompt": "Learn how to make a {} in business!",
+          "options": ["catalogue", "fortune"],
+          "correct": 1
+        },
+        {
+          "prompt": "Being big in business {} a certain way of thinking.",
+          "options": ["exports", "requires"],
+          "correct": 1
+        },
+        {
+          "prompt": "You need to know what your customers will {}.",
+          "options": ["afford", "demand"],
+          "correct": 1
+        },
+        {
+          "prompt": "Find a way to {} them with it at the right price.",
+          "options": ["owe", "supply"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the correct form of the verbs in the box.",
+      "bank": "import · invest · obtain · own · purchase · save · select · waste",
+      "items": [
+        {
+          "prompt": "We've decided to {} money in Jake's new business. Hope it's successful!",
+          "answers": [["invest"]]
+        },
+        {
+          "prompt": "Let's stay in tonight and {} our money for the trip next week.",
+          "answers": [["save"]]
+        },
+        {
+          "prompt": "Don't {} all your pocket money on sweets and chocolate.",
+          "answers": [["waste"]]
+        },
+        {
+          "prompt": "The company has {} permission to start selling in China.",
+          "answers": [["obtained"]]
+        },
+        {
+          "prompt": "You usually have to pay tax when you {} things from other countries.",
+          "answers": [["import"]]
+        },
+        {
+          "prompt": "Colin is so rich that he {} four Rolls-Royces!",
+          "answers": [["owns"]]
+        },
+        {
+          "prompt": "Joan {} a few pairs of jeans and went to try them on.",
+          "answers": [["selected"]]
+        },
+        {
+          "prompt": "It says they give you a free glass with every pint of milk you {}.",
+          "answers": [["purchase"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Each bold word is in the wrong sentence. Write the correct word.",
+      "items": [
+        {
+          "prompt": "We don't usually get that **property** of washing powder. {}",
+          "answers": [["brand"]]
+        },
+        {
+          "prompt": "We can only take the item back if you've still got the **change**. {}",
+          "answers": [["receipt"]]
+        },
+        {
+          "prompt": "The best thing about the new shopping centre is that there's a lot of **fee**. {}",
+          "answers": [["variety"]]
+        },
+        {
+          "prompt": "What's the design on a French one euro **sale**? {}",
+          "answers": [["coin"]]
+        },
+        {
+          "prompt": "Carter and Sons have got some really good things in the **receipt**. {}",
+          "answers": [["sale"]]
+        },
+        {
+          "prompt": "My mum didn't like me selling my bike, but she said it was my **coin**, so it was my decision. {}",
+          "answers": [["property"]]
+        },
+        {
+          "prompt": "When we bought the house, we had to pay a huge **brand** to a lawyer. {}",
+          "answers": [["fee"]]
+        },
+        {
+          "prompt": "The taxi driver wasn't very happy when I told him I didn't have any **variety**. {}",
+          "answers": [["change"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "He's taking it {}.",
+          "answers": [["down"]],
+          "image": "take-down",
+          "imageDescription": "A boy takes a piggy bank down from a high shelf.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "She's {} up.",
+          "answers": [["saving"]],
+          "image": "save-up",
+          "imageDescription": "A hand puts a coin into a piggy bank.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "He's trying to {} up.",
+          "answers": [["hurry"]],
+          "image": "hurry-up",
+          "imageDescription": "A shopper rushes with a full shopping basket.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "They're {} them away.",
+          "answers": [["giving"]],
+          "image": "give-away",
+          "imageDescription": "A sports shop gives away free balls.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "He's {} it up.",
+          "answers": [["adding"]],
+          "image": "add-up",
+          "imageDescription": "Someone adds prices on a bill.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "She's paying him {}.",
+          "answers": [["back"]],
+          "image": "pay-back",
+          "imageDescription": "A woman pays back money to a friend.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "He's just {} back.",
+          "answers": [["come"]],
+          "image": "come-back",
+          "imageDescription": "A man returns home carrying shopping.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        },
+        {
+          "prompt": "She's {} it back.",
+          "answers": [["taking"]],
+          "image": "take-back",
+          "imageDescription": "A woman returns a sweater to a shop.",
+          "imageWidth": 334,
+          "imageHeight": 200
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using the words in the box. You have to use some words more than once.",
+      "bank": "by · for · in",
+      "items": [
+        {
+          "prompt": "It can be very worrying when you're {} a lot of debt.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Can I pay for this {} cheque?",
+          "answers": [["by"]]
+        },
+        {
+          "prompt": "Did you see that the house next door is {} sale?",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "They took ten per cent off because I paid {} cash.",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "We need to find an office {} rent in the centre of town.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "I got quite a lot of money for the car because it was {} such good condition.",
+          "answers": [["in"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "One of the words in each sentence is in the wrong form. Write the correct word.",
+      "items": [
+        {
+          "prompt": "The serve in this place is absolutely terrible and I want to see the manager. {}",
+          "answers": [["service"]]
+        },
+        {
+          "prompt": "Could you help me make a decide? I don't know which phone to get. {}",
+          "answers": [["decision"]]
+        },
+        {
+          "prompt": "Even very good quality clothes are quite afford in this shop. {}",
+          "answers": [["affordable"]]
+        },
+        {
+          "prompt": "Companies should always tell the true in advertisements. {}",
+          "answers": [["truth"]]
+        },
+        {
+          "prompt": "Credit cards are really use, but you have to be careful with them. {}",
+          "answers": [["useful"]]
+        },
+        {
+          "prompt": "I read a compare of all the supermarkets and Safeshop was the most expensive. {}",
+          "answers": [["comparison"]]
+        },
+        {
+          "prompt": "My grandma had no idea that her old vase was so value. {}",
+          "answers": [["valuable"]]
+        },
+        {
+          "prompt": "Pete never shops at Mayfield's because he says it's too expense. {}",
+          "answers": [["expensive"]]
+        },
+        {
+          "prompt": "Before you borrow from the bank, you have to make a judge about whether you can pay it back. {}",
+          "answers": [["judgement", "judgment"]]
+        },
+        {
+          "prompt": "Is the bill right? Could you just check your add, please? {}",
+          "answers": [["addition"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "Don't lend any money {} George because you'll never get it back.",
+          "options": ["on", "to"],
+          "correct": 1
+        },
+        {
+          "prompt": "Where did you buy your new shoes {}? They're great!",
+          "options": ["at", "from"],
+          "correct": 1
+        },
+        {
+          "prompt": "Let me just pay {} these things and then we can go home.",
+          "options": ["about", "for"],
+          "correct": 1
+        },
+        {
+          "prompt": "There's something wrong {} the CD player I've just bought.",
+          "options": ["in", "with"],
+          "correct": 1
+        },
+        {
+          "prompt": "Carol seems to spend all her pocket money {} going out.",
+          "options": ["for", "on"],
+          "correct": 1
+        },
+        {
+          "prompt": "Look inside the wallet and maybe we can find out who it belongs {}.",
+          "options": ["in", "to"],
+          "correct": 1
+        },
+        {
+          "prompt": "Have you decided {} a name for your new business?",
+          "options": ["in", "on"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete using the words in the box. Add any other words you need.",
+      "bank": "advertisement · borrowed · choose · compare · wrong",
+      "items": [
+        {
+          "prompt": "I need to get a new bag for school but I can't {} these two. What do you think?",
+          "answers": [["choose between"]]
+        },
+        {
+          "prompt": "This CD player seems expensive, but if you {} it {} the one in the other shop, it's actually not bad.",
+          "answers": [["compare"], ["with", "to"]]
+        },
+        {
+          "prompt": "Madeleine {} a really nice top {} me and she still hasn't given it back!",
+          "answers": [["borrowed"], ["from"]]
+        },
+        {
+          "prompt": "The {} on the website said you could sell your old things to people all over the country.",
+          "answers": [["advertisement"]]
+        },
+        {
+          "prompt": "The shop assistant was {} the price so I had to show her the label.",
+          "answers": [["wrong about"]]
+        }
+      ]
+    }
+  ]
+}

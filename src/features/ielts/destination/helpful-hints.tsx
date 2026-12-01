@@ -297,6 +297,31 @@ const hints = {
       </ul>
     </HintBox>
   ),
+  "d1-u13-countable": (
+    <HintBox>
+      <p>We use these words with countable nouns:</p>
+      <Phrases items={["a, an", "many", "a few", "one, two, etc."]} />
+      <p>We use these words with uncountable nouns:</p>
+      <Phrases items={["a little", "much", "a bit of", "a piece of"]} />
+      <p>We use these words with both uncountable nouns and plural countable nouns:</p>
+      <Phrases items={["a lot of", "some", "lots of", "the"]} />
+      <p>
+        We can use <em>any</em> in questions and negative statements with both groups.
+      </p>
+      <ul>
+        <li>
+          <em>
+            Have we got <strong>any</strong> homework today?
+          </em>
+        </li>
+        <li>
+          <em>
+            There aren’t <strong>any</strong> eggs left.
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function HelpfulHints({ chapter }: { chapter: string }) {

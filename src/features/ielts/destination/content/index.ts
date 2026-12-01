@@ -2,11 +2,12 @@ import { VOCABULARY_CHAPTERS } from "../vocabulary-outline";
 import type { DestChapterMeta, DestPart, UnitKind } from "../data";
 import type { UnitSpec } from "./types";
 import { UNITS_REST } from "./units-rest";
+import { UNITS_LATER } from "./units-later";
 
 const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"] as const;
 
-/** Units 7–12 and Reviews R1–R3 (data-driven lessons). */
-export const REST_SPECS: readonly UnitSpec[] = UNITS_REST;
+/** Units 7–15 and Reviews R1–R5 (data-driven lessons). */
+export const REST_SPECS: readonly UnitSpec[] = [...UNITS_REST, ...UNITS_LATER];
 
 export function chaptersFromSpec(spec: UnitSpec): readonly DestChapterMeta[] {
   if (spec.key === 9) return VOCABULARY_CHAPTERS[9];
