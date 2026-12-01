@@ -8,7 +8,14 @@ import { cn } from "@/lib/cn";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { NotesPanel } from "../components/notes-panel";
-import { newId, useFlashcards, useNotes, type Note } from "../lib/study-store";
+import {
+  MAX_MEANING,
+  newId,
+  useFlashcards,
+  useNotes,
+  type Flashcard,
+  type Note,
+} from "../lib/study-store";
 import { MarkableScope, MarkableText } from "../mock/highlights";
 import type { Highlight } from "../mock/run";
 import {
@@ -33,6 +40,8 @@ import { ShadowMicRecorder, useSpeechCoach } from "./practice-audio";
 import { usePracticePrefs, usePracticeProgress } from "./practice-store";
 import {
   PRACTICE_UNITS,
+  buildClozeMask,
+  buildSentenceMask,
   buildShadowTokens,
   buildTurnCloze,
   diffSentence,
@@ -46,6 +55,7 @@ import {
   type PracticeTurn,
   type PracticeUnit,
   type SentenceDiffResult,
+  type SentenceInputMode,
   type ShadowVisibility,
 } from "./practice-utils";
 
@@ -130,7 +140,7 @@ function resolveTtsRate(value: number | undefined): number {
 
 const VOCAB_PAGE_SIZE = 6;
 
-/** Sidebar word list with add/unsave Flashcard toggle and paging when the list grows. */
+/** Sidebar word list with add/unsave Flashcard toggle, inline meaning edit, and paging. */
 function VocabFlashcardList({
   words,
   savedWords,
@@ -142,35 +152,127 @@ function VocabFlashcardList({
   onAdd: (word: string) => void;
   onRemove: (word: string) => void;
 }) {
+  const flashcards = useFlashcards();
   const [page, setPage] = useState(0);
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
   const totalPages = Math.max(1, Math.ceil(words.length / VOCAB_PAGE_SIZE));
+
+  const cardsByWord = useMemo(() => {
+    const map = new Map<string, Flashcard>();
+    for (const card of flashcards.items) {
+      map.set(card.word.toLowerCase(), card);
+    }
+    return map;
+  }, [flashcards.items]);
 
   useEffect(() => {
     setPage((prev) => Math.min(prev, totalPages - 1));
   }, [totalPages, words.length]);
+
+  useEffect(() => {
+    if (editingKey && !savedWords.has(editingKey)) {
+      setEditingKey(null);
+      setDraft("");
+    }
+  }, [editingKey, savedWords]);
 
   if (words.length === 0) return null;
 
   const start = page * VOCAB_PAGE_SIZE;
   const visible = words.slice(start, start + VOCAB_PAGE_SIZE);
 
+  const startEdit = (word: string, meaning: string) => {
+    setEditingKey(word.toLowerCase());
+    setDraft(meaning);
+  };
+
+  const cancelEdit = () => {
+    setEditingKey(null);
+    setDraft("");
+  };
+
+  const saveEdit = (word: string) => {
+    const meaning = draft.trim().slice(0, MAX_MEANING);
+    if (!meaning) return;
+    const key = word.toLowerCase();
+    flashcards.update((all) =>
+      all.map((c) => (c.word.toLowerCase() === key ? { ...c, meaning } : c)),
+    );
+    cancelEdit();
+  };
+
   return (
     <div className="pr-vocab-list-wrap">
       <ul className="pr-key-vocab-list">
         {visible.map((word) => {
-          const saved = savedWords.has(word.toLowerCase());
+          const key = word.toLowerCase();
+          const saved = savedWords.has(key);
+          const card = cardsByWord.get(key);
+          const editing = editingKey === key;
           return (
-            <li key={word} className="pr-key-vocab-item">
-              <b>{word}</b>
-              <button
-                type="button"
-                className={cn("pr-card-add-btn", saved && "is-saved")}
-                aria-pressed={saved}
-                title={saved ? `Remove “${word}” from Flashcards` : `Save “${word}” to Flashcards`}
-                onClick={() => (saved ? onRemove(word) : onAdd(word))}
-              >
-                {saved ? "✓ Saved" : "+ Flashcard"}
-              </button>
+            <li key={word} className={cn("pr-key-vocab-item", saved && card && "has-meaning")}>
+              <div className="pr-key-vocab-row">
+                <b>{word}</b>
+                <button
+                  type="button"
+                  className={cn("pr-card-add-btn", saved && "is-saved")}
+                  aria-pressed={saved}
+                  title={saved ? `Remove “${word}” from Flashcards` : `Save “${word}” to Flashcards`}
+                  onClick={() => (saved ? onRemove(word) : onAdd(word))}
+                >
+                  {saved ? "✓ Saved" : "+ Flashcard"}
+                </button>
+              </div>
+              {saved && card && (
+                editing ? (
+                  <div className="pr-vocab-meaning-edit">
+                    <textarea
+                      autoFocus
+                      rows={2}
+                      value={draft}
+                      maxLength={MAX_MEANING}
+                      aria-label={`Meaning for ${word}`}
+                      onChange={(e) => setDraft(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          e.preventDefault();
+                          cancelEdit();
+                        } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                          e.preventDefault();
+                          saveEdit(word);
+                        }
+                      }}
+                    />
+                    <div className="pr-vocab-meaning-actions">
+                      <button
+                        type="button"
+                        className="pr-mini-btn"
+                        disabled={!draft.trim()}
+                        onClick={() => saveEdit(word)}
+                      >
+                        Save
+                      </button>
+                      <button type="button" className="pr-mini-btn" onClick={cancelEdit}>
+                        Cancel
+                      </button>
+                      <small>
+                        {draft.length}/{MAX_MEANING}
+                      </small>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="pr-vocab-meaning"
+                    title="Edit meaning"
+                    onClick={() => startEdit(word, card.meaning)}
+                  >
+                    <span>{card.meaning}</span>
+                    <small>Edit</small>
+                  </button>
+                )
+              )}
             </li>
           );
         })}
@@ -704,6 +806,8 @@ function DictationWorkspace({
   onChangeDifficulty,
   firstLetterHints,
   onToggleHints,
+  sentenceInputMode,
+  onChangeSentenceInputMode,
   dictatedTurns,
   onMarkDictated,
   clozeBestPct,
@@ -722,6 +826,8 @@ function DictationWorkspace({
   onChangeDifficulty: (d: ClozeDifficulty) => void;
   firstLetterHints: boolean;
   onToggleHints: () => void;
+  sentenceInputMode: SentenceInputMode;
+  onChangeSentenceInputMode: (mode: SentenceInputMode) => void;
   dictatedTurns: number[];
   onMarkDictated: (idx: number, done?: boolean) => void;
   clozeBestPct: number | null;
@@ -917,6 +1023,25 @@ function DictationWorkspace({
           </div>
         ) : (
           <div className="pr-toolbar-group">
+            <div className="pr-seg" role="tablist" aria-label="Sentence input mode">
+              {(
+                [
+                  ["plain", "Plain"],
+                  ["underscore", "Underscore _"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={sentenceInputMode === id}
+                  className={cn("pr-seg-pill", sentenceInputMode === id && "is-active")}
+                  onClick={() => onChangeSentenceInputMode(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               className={cn("pr-toggle-chip", showInitialsSkeleton && "is-on")}
@@ -930,9 +1055,11 @@ function DictationWorkspace({
           </div>
         )}
 
-        <div className="pr-toolbar-group">
-          <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
-        </div>
+        {submode === "cloze" && (
+          <div className="pr-toolbar-group">
+            <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
+          </div>
+        )}
       </div>
 
       {submode === "cloze" ? (
@@ -1019,13 +1146,14 @@ function DictationWorkspace({
                               return <span key={sIdx}>{seg.value}</span>;
                             }
                             const val = clozeTyped[seg.blankId] ?? "";
+                            const slotLen = Math.max(1, seg.answer.length);
                             const matched = isWordMatch(val, seg.answer);
                             const revealed = Boolean(clozeRevealed[seg.blankId]);
-                            const wrong = clozeChecked && !matched && !revealed;
-                            const placeholder = firstLetterHints
-                              ? `${seg.answer[0]}${"_".repeat(Math.max(1, seg.answer.length - 1))}`
-                              : `${"_".repeat(Math.min(8, Math.max(3, seg.answer.length)))}`;
-                            const widthCh = Math.max(5, Math.min(18, seg.answer.length + 2.5));
+                            // Live red once the blank is fully filled (or after Check)
+                            const filled = val.trim().length >= slotLen;
+                            const wrong = !matched && !revealed && (clozeChecked || filled);
+                            const mask = buildClozeMask(val, seg.answer, firstLetterHints);
+                            const entryCh = Math.max(5, Math.min(18, slotLen + 2.5));
 
                             return (
                               <span key={seg.blankId} className="pr-blank-cluster">
@@ -1053,54 +1181,79 @@ function DictationWorkspace({
                                         ★
                                       </span>
                                     )}
-                                    <input
-                                      ref={(el) => {
-                                        if (el) blankRefs.current.set(seg.blankId, el);
-                                        else blankRefs.current.delete(seg.blankId);
-                                      }}
-                                      type="text"
-                                      value={val}
-                                      placeholder={placeholder}
-                                      style={{ width: `${widthCh}ch` }}
-                                      aria-label={`Blank for ${seg.isExamKey ? "exam key " : ""}word (${seg.answer.length} letters)`}
+                                    <span
                                       className={cn(
-                                        "pr-cloze-input",
+                                        "pr-blank-slot",
                                         matched && "is-correct",
                                         wrong && "is-wrong",
                                         seg.isExamKey && "is-exam",
                                       )}
-                                      onFocus={() => onSelectTurn(line.index)}
-                                      onChange={(e) => {
-                                        const nextVal = e.target.value;
-                                        setClozeTyped((prev) => ({
-                                          ...prev,
-                                          [seg.blankId]: nextVal,
-                                        }));
-                                        if (isWordMatch(nextVal, seg.answer)) {
-                                          // Smooth auto-advance when user finishes typing exact length or presses space
-                                          if (nextVal.endsWith(" ")) {
+                                      style={{ width: `${entryCh}ch` }}
+                                    >
+                                      <span className="pr-blank-entry">
+                                        <span className="pr-blank-mask" aria-hidden="true">
+                                          {mask.map((cell, i) => (
+                                            <span
+                                              key={i}
+                                              className={cn(
+                                                "pr-blank-cell",
+                                                cell.kind === "typed" && "is-typed",
+                                                cell.kind === "slot" && "is-slot",
+                                                cell.kind === "hint" && "is-hint",
+                                              )}
+                                            >
+                                              {cell.ch}
+                                            </span>
+                                          ))}
+                                        </span>
+                                        <input
+                                          ref={(el) => {
+                                            if (el) blankRefs.current.set(seg.blankId, el);
+                                            else blankRefs.current.delete(seg.blankId);
+                                          }}
+                                          type="text"
+                                          value={val}
+                                          maxLength={slotLen + 1}
+                                          aria-label={`Blank for ${seg.isExamKey ? "exam key " : ""}word (${seg.answer.length} letters)`}
+                                          className="pr-cloze-input"
+                                          spellCheck={false}
+                                          autoComplete="off"
+                                          autoCorrect="off"
+                                          autoCapitalize="off"
+                                          onFocus={() => onSelectTurn(line.index)}
+                                          onChange={(e) => {
+                                            const nextVal = e.target.value.slice(0, slotLen + 1);
                                             setClozeTyped((prev) => ({
                                               ...prev,
-                                              [seg.blankId]: nextVal.trim(),
+                                              [seg.blankId]: nextVal,
                                             }));
-                                            focusNextBlank(seg.blankId);
-                                          }
-                                        }
-                                      }}
-                                      onKeyDown={(e) => {
-                                        if (e.key === "Enter") {
-                                          e.preventDefault();
-                                          focusNextBlank(seg.blankId);
-                                        } else if (e.key === "?" && e.shiftKey) {
-                                          e.preventDefault();
-                                          setClozeRevealed((prev) => ({
-                                            ...prev,
-                                            [seg.blankId]: true,
-                                          }));
-                                          focusNextBlank(seg.blankId);
-                                        }
-                                      }}
-                                    />
+                                            if (isWordMatch(nextVal, seg.answer)) {
+                                              // Smooth auto-advance when user finishes typing exact length or presses space
+                                              if (nextVal.endsWith(" ")) {
+                                                setClozeTyped((prev) => ({
+                                                  ...prev,
+                                                  [seg.blankId]: nextVal.trim(),
+                                                }));
+                                                focusNextBlank(seg.blankId);
+                                              }
+                                            }
+                                          }}
+                                          onKeyDown={(e) => {
+                                            if (e.key === "Enter") {
+                                              e.preventDefault();
+                                              focusNextBlank(seg.blankId);
+                                            } else if (e.key === "?" && e.shiftKey) {
+                                              e.preventDefault();
+                                              setClozeRevealed((prev) => ({
+                                                ...prev,
+                                                [seg.blankId]: true,
+                                              }));
+                                              focusNextBlank(seg.blankId);
+                                            }
+                                          }}
+                                        />
+                                      </span>
+                                    </span>
                                     {!matched && (
                                       <button
                                         type="button"
@@ -1254,16 +1407,9 @@ function DictationWorkspace({
                 className="pr-action-btn is-sky"
                 onClick={() => coach.speakTurn(turn.index, turn.text)}
               >
-                🔊 Play Line ({ttsRate}×)
+                🔊 Play Line
               </button>
-              <button
-                type="button"
-                className="pr-action-btn is-yellow"
-                onClick={() => coach.speakTurn(turn.index, turn.text, { rate: 0.75 })}
-                title="One-shot slow replay at 0.75× without changing your saved Speed"
-              >
-                🐢 Once Slow (0.75×)
-              </button>
+              <PracticeSpeedControl value={ttsRate} onChange={onChangeTtsRate} />
               <button
                 type="button"
                 className="pr-mini-btn"
@@ -1273,7 +1419,7 @@ function DictationWorkspace({
               </button>
             </div>
 
-            {showInitialsSkeleton && (
+            {showInitialsSkeleton && sentenceInputMode === "plain" && (
               <div className="pr-skeleton-box">
                 <span className="pr-skeleton-tag">Initials hint:</span>
                 <p>{toInitialsHint(turn.text)}</p>
@@ -1287,24 +1433,71 @@ function DictationWorkspace({
               </div>
             )}
 
-            <label className="pr-dictation-box-wrap">
-              <span className="of-sr-only">Type what you hear for line {turn.index + 1}</span>
-              <textarea
-                rows={3}
-                className="pr-dictation-textarea"
-                placeholder="Listen and type the full sentence here… (Press Enter to check word-by-word)"
-                value={currentTyped}
-                onChange={(e) =>
-                  setSentenceInputs((prev) => ({ ...prev, [turn.index]: e.target.value }))
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    checkCurrentSentence();
+            {sentenceInputMode === "underscore" ? (
+              <label className="pr-dictation-box-wrap">
+                <span className="of-sr-only">Type what you hear for line {turn.index + 1}</span>
+                <span className="pr-sentence-mask-slot">
+                  <span className="pr-sentence-mask" aria-hidden="true">
+                    {buildSentenceMask(turn.text, currentTyped, showInitialsSkeleton).map(
+                      (cell, i) => (
+                        <span
+                          key={i}
+                          className={cn(
+                            "pr-sentence-mask-cell",
+                            cell.kind === "typed" && "is-typed",
+                            cell.kind === "slot" && "is-slot",
+                            cell.kind === "hint" && "is-hint",
+                            cell.kind === "fixed" && "is-fixed",
+                          )}
+                        >
+                          {cell.ch}
+                        </span>
+                      ),
+                    )}
+                  </span>
+                  <textarea
+                    rows={3}
+                    className="pr-dictation-textarea pr-sentence-mask-input"
+                    spellCheck={false}
+                    autoComplete="off"
+                    autoCorrect="off"
+                    autoCapitalize="off"
+                    value={currentTyped}
+                    onChange={(e) =>
+                      setSentenceInputs((prev) => ({
+                        ...prev,
+                        [turn.index]: e.target.value,
+                      }))
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        checkCurrentSentence();
+                      }
+                    }}
+                  />
+                </span>
+              </label>
+            ) : (
+              <label className="pr-dictation-box-wrap">
+                <span className="of-sr-only">Type what you hear for line {turn.index + 1}</span>
+                <textarea
+                  rows={3}
+                  className="pr-dictation-textarea"
+                  placeholder="Listen and type the full sentence here… (Press Enter to check word-by-word)"
+                  value={currentTyped}
+                  onChange={(e) =>
+                    setSentenceInputs((prev) => ({ ...prev, [turn.index]: e.target.value }))
                   }
-                }}
-              />
-            </label>
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      checkCurrentSentence();
+                    }
+                  }}
+                />
+              </label>
+            )}
 
             <div className="pr-stage-actions">
               <div className="pr-stage-left-btns">
@@ -1937,6 +2130,10 @@ export function PracticeStudioApp({ fontClassName }: { fontClassName: string }) 
             firstLetterHints={prefs.firstLetterHints}
             onToggleHints={() =>
               setPrefs((prev) => ({ ...prev, firstLetterHints: !prev.firstLetterHints }))
+            }
+            sentenceInputMode={prefs.sentenceInputMode ?? "plain"}
+            onChangeSentenceInputMode={(sentenceInputMode) =>
+              setPrefs((prev) => ({ ...prev, sentenceInputMode }))
             }
             dictatedTurns={unitProg.dictatedTurns}
             onMarkDictated={(idx, done) => markDictatedTurn(unit.id, idx, done)}

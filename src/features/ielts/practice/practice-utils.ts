@@ -3,6 +3,7 @@ import type { ListeningPart, OfficialGroup, OfficialPaper } from "../official/ty
 
 export type PracticeMode = "shadowing" | "dictation";
 export type DictationSubmode = "cloze" | "sentence";
+export type SentenceInputMode = "plain" | "underscore";
 export type ClozeDifficulty = "exam" | "standard" | "hard";
 export type ShadowVisibility = "full" | "keywords" | "initials" | "blind";
 
@@ -386,6 +387,76 @@ export type ClozeSegment =
       suffix: string;
       isExamKey: boolean;
     };
+
+export type ClozeMaskCell = { ch: string; kind: "typed" | "slot" | "hint" };
+export type SentenceMaskCell = { ch: string; kind: "typed" | "slot" | "hint" | "fixed" };
+
+/**
+ * Fill-as-you-type mask: empty slots are `_`; typed chars replace them left-to-right.
+ * With first-letter hints, position 0 shows the answer's first letter until the user types over it.
+ */
+export function buildClozeMask(
+  typed: string,
+  answer: string,
+  firstLetterHints: boolean,
+): ClozeMaskCell[] {
+  const len = Math.max(1, answer.length);
+  const cells: ClozeMaskCell[] = [];
+  for (let i = 0; i < len; i++) {
+    if (i < typed.length) cells.push({ ch: typed[i]!, kind: "typed" });
+    else if (firstLetterHints && i === 0 && answer[0]) cells.push({ ch: answer[0], kind: "hint" });
+    else cells.push({ ch: "_", kind: "slot" });
+  }
+  return cells;
+}
+
+/**
+ * Full-sentence underscore mask: spaces/punct stay visible; letters/digits are `_`
+ * (optional first-letter hints). Typed chars replace template cells left-to-right.
+ */
+export function buildSentenceMask(
+  expected: string,
+  typed: string,
+  withInitials: boolean,
+): SentenceMaskCell[] {
+  const template: Array<{ ch: string; kind: "slot" | "hint" | "fixed" }> = [];
+  for (const chunk of expected.split(/(\s+)/)) {
+    if (!chunk) continue;
+    if (/^\s+$/.test(chunk)) {
+      for (const ch of chunk) template.push({ ch, kind: "fixed" });
+      continue;
+    }
+    const { prefix, core, suffix } = splitPunctuation(chunk);
+    for (const ch of prefix) template.push({ ch, kind: "fixed" });
+    let sawLetter = false;
+    for (const ch of core) {
+      if (/[a-zA-Z0-9]/.test(ch)) {
+        if (withInitials && !sawLetter) {
+          template.push({ ch, kind: "hint" });
+          sawLetter = true;
+        } else {
+          template.push({ ch: "_", kind: "slot" });
+          sawLetter = true;
+        }
+      } else {
+        template.push({ ch, kind: "fixed" });
+      }
+    }
+    for (const ch of suffix) template.push({ ch, kind: "fixed" });
+  }
+
+  const cells: SentenceMaskCell[] = [];
+  const len = Math.max(template.length, typed.length);
+  for (let i = 0; i < len; i++) {
+    if (i < typed.length) {
+      cells.push({ ch: typed[i]!, kind: "typed" });
+    } else {
+      const t = template[i]!;
+      cells.push({ ch: t.ch, kind: t.kind });
+    }
+  }
+  return cells;
+}
 
 function splitPunctuation(rawToken: string): { prefix: string; core: string; suffix: string } {
   // Keep currency symbols (£, $, €) in prefix so learners only type the number/word itself
