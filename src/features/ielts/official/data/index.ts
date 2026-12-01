@@ -26,6 +26,15 @@ import { ap2Test4Speaking, ap2Test4Writing } from "./ap2-test4-writing-speaking"
 import { ap3Test1Listening } from "./ap3-test1-listening";
 import { ap3Test1Reading } from "./ap3-test1-reading";
 import { ap3Test1Speaking, ap3Test1Writing } from "./ap3-test1-writing-speaking";
+import { ap3Test2Listening } from "./ap3-test2-listening";
+import { ap3Test2Reading } from "./ap3-test2-reading";
+import { ap3Test2Speaking, ap3Test2Writing } from "./ap3-test2-writing-speaking";
+import { ap3Test3Listening } from "./ap3-test3-listening";
+import { ap3Test3Reading } from "./ap3-test3-reading";
+import { ap3Test3Speaking, ap3Test3Writing } from "./ap3-test3-writing-speaking";
+import { ap3Test4Listening } from "./ap3-test4-listening";
+import { ap3Test4Reading } from "./ap3-test4-reading";
+import { ap3Test4Speaking, ap3Test4Writing } from "./ap3-test4-writing-speaking";
 
 export const practiceTest1: OfficialPaper = {
   slug: "test-1",
@@ -135,6 +144,42 @@ export const ap3PracticeTest1: OfficialPaper = {
   speaking: ap3Test1Speaking,
 };
 
+export const ap3PracticeTest2: OfficialPaper = {
+  slug: "ap3-test-2",
+  book: "Academic Practice 3",
+  testNumber: 2,
+  title: "Academic Practice 3 · Test 2",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap3Test2Listening,
+  reading: ap3Test2Reading,
+  writing: ap3Test2Writing,
+  speaking: ap3Test2Speaking,
+};
+
+export const ap3PracticeTest3: OfficialPaper = {
+  slug: "ap3-test-3",
+  book: "Academic Practice 3",
+  testNumber: 3,
+  title: "Academic Practice 3 · Test 3",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap3Test3Listening,
+  reading: ap3Test3Reading,
+  writing: ap3Test3Writing,
+  speaking: ap3Test3Speaking,
+};
+
+export const ap3PracticeTest4: OfficialPaper = {
+  slug: "ap3-test-4",
+  book: "Academic Practice 3",
+  testNumber: 4,
+  title: "Academic Practice 3 · Test 4",
+  subtitle: "4 Listening parts · 3 Academic Reading passages · 2 Writing tasks · 3 Speaking parts",
+  listening: ap3Test4Listening,
+  reading: ap3Test4Reading,
+  writing: ap3Test4Writing,
+  speaking: ap3Test4Speaking,
+};
+
 export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
   practiceTest1,
   practiceTest2,
@@ -145,6 +190,9 @@ export const OFFICIAL_PAPERS: readonly OfficialPaper[] = [
   ap2PracticeTest3,
   ap2PracticeTest4,
   ap3PracticeTest1,
+  ap3PracticeTest2,
+  ap3PracticeTest3,
+  ap3PracticeTest4,
 ];
 
 export const UPCOMING_PAPERS: readonly {

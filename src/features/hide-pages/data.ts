@@ -130,6 +130,9 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       { label: "Academic Practice 2 · Test 3", href: "/ielts/official/ap2-test-3" },
       { label: "Academic Practice 2 · Test 4", href: "/ielts/official/ap2-test-4" },
       { label: "Academic Practice 3 · Test 1", href: "/ielts/official/ap3-test-1" },
+      { label: "Academic Practice 3 · Test 2", href: "/ielts/official/ap3-test-2" },
+      { label: "Academic Practice 3 · Test 3", href: "/ielts/official/ap3-test-3" },
+      { label: "Academic Practice 3 · Test 4", href: "/ielts/official/ap3-test-4" },
     ],
   },
   {
