@@ -1,7 +1,7 @@
 import type { UnitSpec } from "./types";
 
 /**
- * Original Destination B1 lessons for Units 7–10 and Reviews R1–R3.
+ * Original Destination B1 lessons for Units 7–12 and Reviews R1–R3.
  * Teaching notes only — not a reproduction of Macmillan exercises.
  */
 export const UNITS_REST: readonly UnitSpec[] = [
@@ -802,6 +802,244 @@ export const UNITS_REST: readonly UnitSpec[] = [
             ],
           },
         ],
+      },
+    ],
+  },
+  {
+    key: 11,
+    kind: "Grammar",
+    name: "The passive 2",
+    chapters: [
+      {
+        id: "d1-u11-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 11 · The passive 2",
+        blocks: [
+          {
+            type: "lead",
+            text: "Form passive sentences with continuous and perfect tenses, going to, and modal verbs.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Build each passive form with the right form of be and a past participle.",
+              "Use by for the agent and with for the instrument.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u11-forms",
+        label: "Passive forms",
+        minutes: 8,
+        title: "The passive 2 · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Active and passive forms",
+            headers: ["Form", "Active", "Passive"],
+            rows: [
+              [
+                "Present continuous",
+                "My aunt is doing the washing-up.",
+                "The washing-up is being done by my aunt.",
+              ],
+              [
+                "Present perfect simple",
+                "My cousin has sent the invitations.",
+                "The invitations have been sent by my cousin.",
+              ],
+              [
+                "Past continuous",
+                "My uncle was cleaning the car.",
+                "The car was being cleaned by my uncle.",
+              ],
+              [
+                "Past perfect simple",
+                "Our neighbours had taken the twins to the zoo.",
+                "The twins had been taken to the zoo by our neighbours.",
+              ],
+              [
+                "Be going to",
+                "They're going to invite Phil to the party.",
+                "Phil is going to be invited to the party.",
+              ],
+              [
+                "Modal verbs",
+                "We should tell Jenny about the party.",
+                "Jenny should be told about the party.",
+              ],
+              [
+                "Modal verbs",
+                "We can hold the party at Jack's house.",
+                "The party can be held at Jack's house.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use by to emphasise who does something: My sister's bedroom was painted by my parents. Use with to emphasise what someone uses: Soup is usually eaten with a spoon. Omit by or with when the information is unknown or unnecessary.",
+          },
+          {
+            type: "callout",
+            text: "Passive pattern: the right form of be + past participle. For present simple, past simple and will, review Unit 10 and Unit 1C.",
+          },
+        ],
+      },
+      {
+        id: "d1-u11-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 11 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 12,
+    kind: "Vocabulary",
+    name: "Friends and relations",
+    chapters: [
+      {
+        id: "d1-u12-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 12 · Friends and relations",
+        blocks: [
+          {
+            type: "lead",
+            text: "Build vocabulary for describing relationships, personality, and the ways people treat one another.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Learn the topic words, phrasal verbs and prepositional phrases.",
+              "Form related words and use the patterns that follow adjectives, verbs and nouns.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u12-topic-vocabulary",
+        label: "Topic vocabulary",
+        minutes: 10,
+        title: "Friends and relations · Topic vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Topic vocabulary",
+            headers: ["Words", "Words", "Words"],
+            rows: [
+              ["apologise (v)", "generous (adj)", "ordinary (adj)"],
+              ["boyfriend (n)", "girlfriend (n)", "patient (adj)"],
+              ["close (adj)", "grateful (adj)", "private (adj)"],
+              ["confident (adj)", "guest (n)", "recognise (v)"],
+              ["cool (adj)", "independent (adj)", "relation (n)"],
+              ["couple (n)", "introduce (v)", "rent (v, n)"],
+              ["decorate (v)", "loving (adj)", "respect (v, n)"],
+              ["defend (v)", "loyal (adj)", "single (adj)"],
+              ["divorced (adj)", "mood (n)", "stranger (n)"],
+              ["flat (n)", "neighbourhood (n)", "trust (v, n)"],
+            ],
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u12-phrasal-verbs",
+        label: "Phrasal verbs",
+        minutes: 7,
+        title: "Friends and relations · Phrasal verbs",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrasal verbs",
+            headers: ["Phrasal verb", "Meaning"],
+            rows: [
+              ["bring up", "take care of a child until he or she becomes an adult"],
+              ["fall out (with)", "have an argument with someone and stop being friends"],
+              ["get on (with)", "have a good relationship with"],
+              ["go out with", "be the boyfriend or girlfriend of"],
+              ["grow up", "become older (for children)"],
+              ["let down", "disappoint"],
+              ["look after", "take care of"],
+              ["split up", "end a relationship"],
+            ],
+          },
+        ],
+        workbookLetters: "DE",
+      },
+      {
+        id: "d1-u12-prepositional-phrases",
+        label: "Prepositional phrases",
+        minutes: 5,
+        title: "Friends and relations · Prepositional phrases",
+        blocks: [
+          {
+            type: "table",
+            caption: "Prepositional phrases",
+            headers: ["Phrases"],
+            rows: [
+              ["by yourself"],
+              ["in common (with)"],
+              ["in contact (with)"],
+              ["in love (with)"],
+              ["on purpose"],
+              ["on your own"],
+            ],
+          },
+        ],
+        workbookLetters: "F",
+      },
+      {
+        id: "d1-u12-word-formation",
+        label: "Word formation",
+        minutes: 8,
+        title: "Friends and relations · Word formation",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word families",
+            headers: ["Base word", "Related forms"],
+            rows: [
+              ["able", "ability, disabled, unable"],
+              ["admire", "admiration"],
+              ["care", "careful, careless"],
+              ["confident", "confidence"],
+              ["forgive", "forgave, forgiven, forgiveness"],
+              ["honest", "dishonest, honesty"],
+              ["introduce", "introduction"],
+              ["lie", "liar, lying"],
+              ["person", "personality, personal"],
+              ["relate", "relative, relation, relationship"],
+            ],
+          },
+        ],
+        workbookLetters: "GH",
+      },
+      {
+        id: "d1-u12-word-patterns",
+        label: "Word patterns",
+        minutes: 8,
+        title: "Friends and relations · Word patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              ["Adjectives", "fond of · jealous of · kind to · married to · proud of"],
+              [
+                "Verbs",
+                "admire someone for · apologise (to someone) for · argue (with someone) about · care about · chat (to someone) about",
+              ],
+              ["Nouns", "an argument (with someone) about · a relationship with"],
+            ],
+          },
+        ],
+        workbookLetters: "I",
       },
     ],
   },

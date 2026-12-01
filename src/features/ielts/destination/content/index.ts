@@ -5,16 +5,19 @@ import { UNITS_REST } from "./units-rest";
 
 const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"] as const;
 
-/** Units 7–10 and Reviews R1–R3 (data-driven lessons). */
+/** Units 7–12 and Reviews R1–R3 (data-driven lessons). */
 export const REST_SPECS: readonly UnitSpec[] = UNITS_REST;
 
 export function chaptersFromSpec(spec: UnitSpec): readonly DestChapterMeta[] {
   if (spec.key === 9) return VOCABULARY_CHAPTERS[9];
   return spec.chapters.map((chapter) => {
-    const workbook = /^d1-(?:u(?:7|8|10)|r[123])-mixed$/.test(chapter.id);
+    const workbook =
+      Boolean(chapter.workbookLetters) || /^d1-(?:u(?:7|8|10)|r[123])-mixed$/.test(chapter.id);
     return {
       id: chapter.id,
-      label: workbook ? "Workbook practice" : chapter.label,
+      label: /^d1-(?:u(?:7|8|10)|r[123])-mixed$/.test(chapter.id)
+        ? "Workbook practice"
+        : chapter.label,
       minutes: chapter.minutes,
       locked: false,
       hasExercises:

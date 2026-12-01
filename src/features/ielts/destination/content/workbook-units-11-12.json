@@ -1,0 +1,554 @@
+{
+  "11": [
+    {
+      "letter": "A",
+      "instruction": "Look at the picture and match to make sentences.",
+      "items": [
+        {
+          "prompt": "The carnival lorry is {}.",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "The lorry has {}.",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "The gorilla has {}.",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Everyone watching is {}.",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "The best song might {}.",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Have the costumes {}",
+          "options": [
+            "been given a banana by the pirate.",
+            "going to be given a balloon by the astronaut.",
+            "be sung by the cowboy.",
+            "being driven by a clown.",
+            "been bought from a fancy-dress shop?",
+            "been decorated with lots of flowers."
+          ],
+          "correct": 4
+        }
+      ],
+      "image": "carnival",
+      "imageDescription": "A carnival lorry decorated with flowers, with a clown driving and people in fancy dress riding on it.",
+      "imageWidth": 1045,
+      "imageHeight": 370,
+      "select": true,
+      "endingBank": true,
+      "lettered": true
+    },
+    {
+      "letter": "B",
+      "instruction": "Look at the picture again and circle the correct word.",
+      "items": [
+        {
+          "prompt": "The balloons had all been {} up before the carnival started.",
+          "options": ["blowing", "blown"],
+          "correct": 1
+        },
+        {
+          "prompt": "The bananas {} all been eaten yet.",
+          "options": ["haven't", "aren't"],
+          "correct": 0
+        },
+        {
+          "prompt": "The lorry isn't {} driven by the gorilla.",
+          "options": ["been", "being"],
+          "correct": 1
+        },
+        {
+          "prompt": "A young boy {} just taken a balloon from the astronaut.",
+          "options": ["was", "has"],
+          "correct": 1
+        },
+        {
+          "prompt": "A prize is going to {} given to the person in the best fancy dress.",
+          "options": ["have", "be"],
+          "correct": 1
+        },
+        {
+          "prompt": "The prize might not be {} to the clown.",
+          "options": ["awarding", "awarded"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} the lorry been decorated well?",
+          "options": ["Has", "Is"],
+          "correct": 0
+        },
+        {
+          "prompt": "Can songs be sung {} people in the crowd, too?",
+          "options": ["by", "with"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using by or with.",
+      "items": [
+        {
+          "prompt": "That book was written {} my uncle!",
+          "answers": [["by"]]
+        },
+        {
+          "prompt": "Are the best photos usually taken {} digital cameras?",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "That song has been sung {} lots of famous singers.",
+          "answers": [["by"]]
+        },
+        {
+          "prompt": "Is your hair cut {} a professional hairdresser?",
+          "answers": [["by"]]
+        },
+        {
+          "prompt": "Should the paper be cut {} a pair of scissors?",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "All the candles had been lit {} the same match.",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "The film isn't going to be directed {} Steven Spielberg after all.",
+          "answers": [["by"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first. Write no more than four words.",
+      "items": [
+        {
+          "prompt": "I think John has taken my jacket.\nI think my jacket {} John.",
+          "answers": [["has been taken by"]]
+        },
+        {
+          "prompt": "You should cook the chicken for at least an hour.\nThe chicken {} for at least an hour.",
+          "answers": [["should be cooked"]]
+        },
+        {
+          "prompt": "They're showing that film at the cinema in town.\nThat film {} at the cinema in town.",
+          "answers": [["is being shown"]]
+        },
+        {
+          "prompt": "They hadn't invented digital cameras when we took that photo.\nDigital cameras {} when that photo was taken.",
+          "answers": [["hadn't been invented", "had not been invented"]]
+        },
+        {
+          "prompt": "When I got there, Carly was doing the ironing.\nWhen I got there, the ironing {} Carly.",
+          "answers": [["was being done by"]]
+        },
+        {
+          "prompt": "They were using hot soapy water to wash all the cars.\nAll the cars {} hot soapy water.",
+          "answers": [["were being washed with"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Read the text and answer the questions. Use the correct form of the passive.",
+      "passageTitle": "Doing the housework · Lisa Porter, Class 4b",
+      "items": [
+        {
+          "prompt": "At home, we all share the housework. My dad loves cooking, so he cooks all the food. Sometimes we help him. Next weekend we're having a party so I'm going to help him. In the past, my mum did all the shopping. She started a new job last year, so I've done most of the shopping since then. I shop online: I order everything on the Internet and someone from the supermarket delivers it to our house. My brother, Andy, cleans the bathroom nearly every day. He didn't do it yesterday, so he might do it later today. My sister Angelina sweeps the floors with a really old brush. I think she should use a vacuum cleaner.\n\nDoes only one person do the housework in Lisa's house? No, the housework {}\nWho cooks the food? The food {}\nWho is going to help Lisa's dad next weekend? Lisa's dad {}\nWho did all the shopping until about a year ago? The shopping {}\nWho has done most of the shopping since then? Since then, most of the shopping {}\nDoes Lisa take the shopping home from the supermarket? No, it {}\nHow often does someone clean the bathroom? It {}\nWhen might someone next clean the bathroom? It {}\nHow does Angelina sweep the floors? The floors {}\nWhat does Lisa think Angelina should use? Lisa thinks a vacuum cleaner {}",
+          "answers": [
+            ["is shared", "is shared by everyone"],
+            ["is cooked by Lisa's dad"],
+            ["is going to be helped by Lisa"],
+            ["was done by Lisa's mum"],
+            ["has been done by Lisa"],
+            ["is delivered", "is delivered by someone from the supermarket"],
+            ["is cleaned nearly every day"],
+            ["might be cleaned later today", "might next be cleaned later today"],
+            ["are swept with a really old brush"],
+            ["should be used"]
+          ]
+        }
+      ],
+      "passage": true,
+      "long": true
+    }
+  ],
+  "12": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the words in the box.",
+      "bank": "close · confident · cool · divorced · generous · grateful · independent · loving · loyal · ordinary · patient · private · single",
+      "items": [
+        {
+          "prompt": "Thanks for looking after my dog for the weekend. I'm really {}.",
+          "answers": [["grateful"]]
+        },
+        {
+          "prompt": "Judy is one of the most {} people I know. She's always giving me presents!",
+          "answers": [["generous"]]
+        },
+        {
+          "prompt": "I don't want a girlfriend. I like being {}.",
+          "answers": [["single"]]
+        },
+        {
+          "prompt": "It will take a while for Simon to forgive you. You'll just have to be {}.",
+          "answers": [["patient"]]
+        },
+        {
+          "prompt": "Adam's parents are {}, so he only sees his dad at the weekend.",
+          "answers": [["divorced"]]
+        },
+        {
+          "prompt": "Cats are more {} than dogs. They live their own lives and don't need human company.",
+          "answers": [["independent"]]
+        },
+        {
+          "prompt": "I'm very {} to my best friend. I'd never talk about her behind her back.",
+          "answers": [["loyal"]]
+        },
+        {
+          "prompt": "Sandy's such a {} dog. He's always so happy to see us when we come home!",
+          "answers": [["loving"]]
+        },
+        {
+          "prompt": "I'm not a very {} person. I get nervous when I have to speak in public.",
+          "answers": [["confident"]]
+        },
+        {
+          "prompt": "My diary is {}. No one is allowed to read it apart from me.",
+          "answers": [["private"]]
+        },
+        {
+          "prompt": "I tell my sister all my problems and secrets. We have a very {} relationship.",
+          "answers": [["close"]]
+        },
+        {
+          "prompt": "My uncle's really {}! He's in a rock band!",
+          "answers": [["cool"]]
+        },
+        {
+          "prompt": "I'm just an {} person with a normal life — but I'm quite happy!",
+          "answers": [["ordinary"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using a word formed from the letters given.",
+      "items": [
+        {
+          "prompt": "Don't you think Ben and Angie make a lovely {}? (L E O P U C)",
+          "answers": [["couple"]]
+        },
+        {
+          "prompt": "How many {} are staying at the hotel at the moment? (S E G U T S)",
+          "answers": [["guests"]]
+        },
+        {
+          "prompt": "All our {} are coming to the wedding. (S N O R E A L I T)",
+          "answers": [["relations"]]
+        },
+        {
+          "prompt": "A {} is just a friend you haven't met yet! (G R A N T E R S)",
+          "answers": [["stranger"]]
+        },
+        {
+          "prompt": "How long have you been going out with your {}? (D R I N F E Y O B)",
+          "answers": [["boyfriend"]]
+        },
+        {
+          "prompt": "Why are you in such a bad {}? (O D O M)",
+          "answers": [["mood"]]
+        },
+        {
+          "prompt": "My grandparents live in a really quiet {}. (O H I D R O U G H B O N E)",
+          "answers": [["neighbourhood"]]
+        },
+        {
+          "prompt": "My cousin has just moved into a {} in the city centre. (A T L F)",
+          "answers": [["flat"]]
+        },
+        {
+          "prompt": "I'm going to the cinema with my {} tonight. (R E D G I N F L I R)",
+          "answers": [["girlfriend"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Each bold word is in the wrong sentence. Write the correct word.",
+      "items": [
+        {
+          "prompt": "I was first **respected** to Jake at a party. {}",
+          "answers": [["introduced"]]
+        },
+        {
+          "prompt": "I shouldn't have **rented** you. Now I know you can't keep a secret! {}",
+          "answers": [["trusted"]]
+        },
+        {
+          "prompt": "Our house is being **recognised** so we're staying with my grandparents. {}",
+          "answers": [["decorated"]]
+        },
+        {
+          "prompt": "Everyone **apologised** Mr Turner because he was strict but fair. {}",
+          "answers": [["respected"]]
+        },
+        {
+          "prompt": "Have you **introduced** to Kelly for losing her CD? {}",
+          "answers": [["apologised", "apologized"]]
+        },
+        {
+          "prompt": "Sarah said I was a liar but Carol **trusted** me and said I wasn't. {}",
+          "answers": [["defended"]]
+        },
+        {
+          "prompt": "We **decorated** a small house in the countryside for the summer. {}",
+          "answers": [["rented"]]
+        },
+        {
+          "prompt": "No one **defended** Phil when he came to the party dressed as an old man. {}",
+          "answers": [["recognised", "recognized"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "I thought I could trust you! You've really let me {}.",
+          "options": ["off", "down"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you get {} well with your older sister?",
+          "options": ["on", "in"],
+          "correct": 0
+        },
+        {
+          "prompt": "As children grow {} they want more independence.",
+          "options": ["off", "up"],
+          "correct": 1
+        },
+        {
+          "prompt": "Dave has fallen {} with Jason and they're not talking.",
+          "options": ["off", "out"],
+          "correct": 1
+        },
+        {
+          "prompt": "Ed was brought {} by his aunt because his parents lived abroad.",
+          "options": ["in", "up"],
+          "correct": 1
+        },
+        {
+          "prompt": "I used to go {} with Tony but we split {} about a year ago.",
+          "answers": [["out"], ["up"]]
+        },
+        {
+          "prompt": "I hate looking {} my baby brother!",
+          "options": ["after", "over"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word in each gap.",
+      "passageTitle": "Advice for parents of teenagers",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "You've always {} up your children to come to you when they're in trouble. You feel it's your job to {} after them when they're having problems. But now, as your children are {} up, they often don't want to share their problems. That's perfectly normal! Of course, you want to {} on well with your children. Maybe they've {} out with their best friend. Maybe they've just {} up with the boyfriend or girlfriend they've been {} out with. Maybe they've been {} down by a friend they trusted.",
+          "answers": [
+            ["brought"],
+            ["look"],
+            ["growing"],
+            ["get"],
+            ["fallen"],
+            ["split"],
+            ["going"],
+            ["let"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Each bold word is wrong. Write the correct word.",
+      "items": [
+        {
+          "prompt": "Are you still **on** contact with any friends from university? {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "We've got nothing **from** common. {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "I don't think I'd like to live **on** myself. {}",
+          "answers": [["by"]]
+        },
+        {
+          "prompt": "Would you like to live **by** your own? {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Fiona didn't break your MP3 player **with** purpose. It was an accident! {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Mike and Julie are **at** love with each other. {}",
+          "answers": [["in"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Complete by changing the form of the word in capitals.",
+      "items": [
+        {
+          "prompt": "I'm asking for your {}! (FORGIVE)",
+          "answers": [["forgiveness"]]
+        },
+        {
+          "prompt": "Doug is such a {}! (LIE)",
+          "answers": [["liar"]]
+        },
+        {
+          "prompt": "Be {}! (CARE)",
+          "answers": [["careful"]]
+        },
+        {
+          "prompt": "Lying like that was really {}. (HONEST)",
+          "answers": [["dishonest"]]
+        },
+        {
+          "prompt": "My brother is {}, but still does lots of sport. (ABLE)",
+          "answers": [["disabled"]]
+        },
+        {
+          "prompt": "I haven't got the {} to introduce myself. (CONFIDENT)",
+          "answers": [["confidence"]]
+        },
+        {
+          "prompt": "Help with my {} problems. (PERSON)",
+          "answers": [["personal"]]
+        },
+        {
+          "prompt": "My {} with Chris lasted three years. (RELATION)",
+          "answers": [["relationship"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete the words.",
+      "items": [
+        {
+          "prompt": "Liz has got a lively person{}.",
+          "answers": [["ality"]]
+        },
+        {
+          "prompt": "Roger is so care{}!",
+          "answers": [["less"]]
+        },
+        {
+          "prompt": "I admire your honest{}.",
+          "answers": [["y"]]
+        },
+        {
+          "prompt": "I have a lot of admir{} for Linda.",
+          "answers": [["ation"]]
+        },
+        {
+          "prompt": "An amazing mental ab{}.",
+          "answers": [["ility"]]
+        },
+        {
+          "prompt": "The introduc{} says moving house is stressful.",
+          "answers": [["tion"]]
+        },
+        {
+          "prompt": "Most of my relat{} live in Canada.",
+          "answers": [["ions", "ives"]]
+        }
+      ]
+    },
+    {
+      "letter": "I",
+      "instruction": "Write one word in each gap.",
+      "passageTitle": "A loving relationship",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "I'm very fond {} my husband, William. I've been married {} him for over sixty years. I know he cares {} me now just as much as when we first met. He was so kind {} me. My relationship {} him has always been wonderful. William is proud {} my success and he's never been jealous {} my fame. I admire him {} supporting me. Every evening, we chat {} each other {} the day's events. We sometimes argue {} things. When I have an argument {} him, we soon laugh and apologise {} each other {} getting angry.",
+          "answers": [
+            ["of"],
+            ["to"],
+            ["about"],
+            ["to"],
+            ["with"],
+            ["of"],
+            ["of"],
+            ["for"],
+            ["to"],
+            ["about"],
+            ["about"],
+            ["with"],
+            ["to"],
+            ["for"]
+          ]
+        }
+      ]
+    }
+  ]
+}

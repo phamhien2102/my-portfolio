@@ -23,6 +23,7 @@ export interface ChapterSpec {
   minutes: number;
   title: string;
   blocks: readonly LessonBlock[];
+  workbookLetters?: string;
 }
 
 export interface UnitSpec {

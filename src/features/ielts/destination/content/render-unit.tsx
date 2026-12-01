@@ -68,18 +68,21 @@ function Block({ block }: { block: LessonBlock }) {
 function Chapter({
   chapter,
   workbookSection,
+  workbookLetters,
 }: {
   chapter: ChapterSpec;
   workbookSection?: number | string;
+  workbookLetters?: string;
 }) {
-  const title = workbookSection
-    ? `${typeof workbookSection === "number" ? `Unit ${workbookSection}` : `Review ${workbookSection.slice(1)}`} · Workbook practice`
-    : chapter.title;
+  const title =
+    workbookSection && !workbookLetters
+      ? `${typeof workbookSection === "number" ? `Unit ${workbookSection}` : `Review ${workbookSection.slice(1)}`} · Workbook practice`
+      : chapter.title;
   return (
     <section id={chapter.id} className="chapter d1-chapter">
       <h1>{title}</h1>
       {workbookSection ? (
-        <WorkbookPractice unit={workbookSection} />
+        <WorkbookPractice unit={workbookSection} letters={workbookLetters} />
       ) : (
         chapter.blocks.map((block, i) => (
           <Fragment key={`${chapter.id}-${i}`}>
@@ -107,10 +110,12 @@ export function UnitFromSpec({ spec }: { spec: UnitSpec }) {
           key={chapter.id}
           chapter={chapter}
           workbookSection={
-            chapter.id === `d1-${prefix}-mixed` && hasWorkbookPractice(spec.key)
+            (chapter.workbookLetters || chapter.id === `d1-${prefix}-mixed`) &&
+            hasWorkbookPractice(spec.key)
               ? spec.key
               : undefined
           }
+          workbookLetters={chapter.workbookLetters}
         />
       ))}
     </>

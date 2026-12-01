@@ -2,23 +2,28 @@
 
 ## Scope
 
-`/ielts-hub/destination-1` publishes Units 1–10 and Reviews 1–3. The sidebar lists published lessons in book order and counts progress from those lessons. Show one **Coming soon** notice for Units 11–42 and Reviews 4–14.
+`/ielts-hub/destination-1` publishes Units 1–12 and Reviews 1–3. The sidebar lists published lessons in book order and counts progress from those lessons. Show one **Coming soon** notice for Units 13–42 and Reviews 4–14.
 
 ## Limit AI context
 
-- Read the requested section, its local data, and the shared component it uses. Search with `rg` and read matching ranges.
+- For routine one-unit work, use an efficient coding model; use a stronger model only for broad architecture changes or unresolved debugging.
+- Read this plan, the requested section, its local data, and only the shared component it uses. Search with `rg` and read matching ranges; don't dump whole files or unrelated units.
 - Use `/Users/hienpt-dev/Downloads/Destination-B1.pdf` as the authoring reference. Open only the relevant PDF pages and answer-key entries. Verify OCR, emphasis, and exercise letters against the visible page.
-- Use PDF page numbers below. Look for the answer key on pages 232–237.
+- Use PDF page numbers below. Look for the answer key on pages 232–238.
   - U1 5–7 · U2 8–10 · U3 11–14 · R1 15–16
   - U4 17–19 · U5 20–22 · U6 23–26 · R2 27–28
   - U7 29–31 · U8 32–34 · U9 35–38 · R3 39–40 · U10 41–43
-- Run focused checks first. Report the outcome and any verification limits briefly.
+  - U11 44–46 · U12 47–50
+  - U11–12 answer keys: 237–238
+- Reuse existing UI and storage behavior. Make the smallest scoped change; avoid unrelated refactors and repeated content.
+- Format and lint changed files, then run TypeScript. Skip full builds and tests unless requested or needed to diagnose a specific failure. Report results briefly.
 
 ## Content and navigation
 
-- Work in `src/features/ielts/destination/`. Start with `destination-book.tsx` for wiring, `data.ts` and `vocabulary-outline.ts` for navigation, and `content/workbook-*.json` for exercises in Units 2–10 and Reviews 1–3. Unit 1 has dedicated practice files.
+- Work in `src/features/ielts/destination/`. Start with `destination-book.tsx` for wiring, `data.ts` and `content/index.ts` for navigation, and `content/workbook-*.json` for exercises. Unit 1 has dedicated practice files.
 - Use native HTML for explanations, tables, and interactive exercises, with individual image assets. The deployed lesson works independently of the PDF.
-- Match book section names and order. Place every exercise under its source section. Preserve letters, numbering, instructions, examples, illustrations, answer options, and emphasis. Keep saved answers and existing chapter links when reorganizing.
+- Read each exercise prompt and instruction carefully before implementing it. Choose the matching UI: text input for written answers, one input per blank, selectable options for choice tasks, and visible answer areas for correction tasks. Never store an answer without rendering a place for the learner to enter it.
+- Compare the rendered exercise with its source page. Preserve section names and order, letters, numbering, instructions, examples, illustrations, answer options, bold/italics, and punctuation. Place every exercise under its source section. Keep saved answers and existing chapter links when reorganizing.
 - Reuse `HelpfulHints` and `WatchOut`. Preserve bold, italics, and example order. Use bordered hint boxes and shaded warnings with a round badge. Preserve ✓ and struck-through examples with screen-reader cues. Omit printed-page callouts such as “See page 182.”
 - Keep full sidebar labels visible and the Course header pinned. Allow tables and options to wrap, keep each image with its prompt, and make inputs keyboard-accessible. Keep worked examples visible and inline word choices circled when selected.
 
