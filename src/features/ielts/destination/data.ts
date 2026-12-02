@@ -10,6 +10,7 @@ export interface DestChapterMeta {
   minutes: number;
   locked: boolean;
   hasExercises?: boolean;
+  isPractice?: boolean;
 }
 
 export interface DestPart {
@@ -28,7 +29,6 @@ export const DESTINATION_LAST_REVIEW = 14;
 export const DESTINATION_COMING_SOON = "";
 
 const UNIT_1_CHAPTERS: readonly DestChapterMeta[] = [
-  { id: "d1-u1-overview", label: "Overview", minutes: 3, locked: false },
   { id: "d1-u1-present-simple", label: "Present simple", minutes: 8, locked: false },
   { id: "d1-u1-present-continuous", label: "Present continuous", minutes: 8, locked: false },
   { id: "d1-u1-stative", label: "Stative verbs", minutes: 7, locked: false },
@@ -36,16 +36,15 @@ const UNIT_1_CHAPTERS: readonly DestChapterMeta[] = [
 ];
 
 const UNIT_2_CHAPTERS: readonly DestChapterMeta[] = [
-  { id: "d1-u2-overview", label: "Overview", minutes: 3, locked: false },
-  { id: "d1-u2-past-simple", label: "Past simple", minutes: 8, locked: false, hasExercises: true },
+  { id: "d1-u2-past-simple", label: "Past simple", minutes: 8, locked: false },
   {
     id: "d1-u2-past-continuous",
     label: "Past continuous",
     minutes: 7,
     locked: false,
-    hasExercises: true,
+    hasExercises: false,
   },
-  { id: "d1-u2-used-to", label: "used to", minutes: 6, locked: false, hasExercises: true },
+  { id: "d1-u2-used-to", label: "used to", minutes: 6, locked: false },
   { id: "d1-u2-mixed", label: "Workbook practice", minutes: 8, locked: false, hasExercises: true },
 ];
 
@@ -62,39 +61,37 @@ export const DESTINATION_CHAPTER_ALIASES: Readonly<Record<string, string>> = {
 };
 
 const UNIT_4_CHAPTERS: readonly DestChapterMeta[] = [
-  { id: "d1-u4-overview", label: "Overview", minutes: 3, locked: false },
   {
     id: "d1-u4-pp-simple",
     label: "Present perfect simple",
     minutes: 8,
     locked: false,
-    hasExercises: true,
+    hasExercises: false,
   },
   {
     id: "d1-u4-pp-continuous",
     label: "Present perfect continuous",
     minutes: 7,
     locked: false,
-    hasExercises: true,
+    hasExercises: false,
   },
   { id: "d1-u4-mixed", label: "Workbook practice", minutes: 8, locked: false, hasExercises: true },
 ];
 
 const UNIT_5_CHAPTERS: readonly DestChapterMeta[] = [
-  { id: "d1-u5-overview", label: "Overview", minutes: 3, locked: false },
   {
     id: "d1-u5-past-perf-simple",
     label: "Past perfect simple",
     minutes: 8,
     locked: false,
-    hasExercises: true,
+    hasExercises: false,
   },
   {
     id: "d1-u5-past-perf-continuous",
     label: "Past perfect continuous",
     minutes: 7,
     locked: false,
-    hasExercises: true,
+    hasExercises: false,
   },
   { id: "d1-u5-mixed", label: "Workbook practice", minutes: 8, locked: false, hasExercises: true },
 ];

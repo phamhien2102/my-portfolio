@@ -38,6 +38,44 @@ interface Props {
 }
 
 type FlatChapter = DestChapterMeta & { part: DestPart };
+type CourseMenuChapter = DestChapterMeta & {
+  part: DestPart;
+  sectionIds: readonly string[];
+};
+
+function isPracticeChapter(chapter: DestChapterMeta) {
+  if (chapter.isPractice !== undefined) return chapter.isPractice;
+  return /(?:practice|mixed)$/i.test(chapter.id) || /practice/i.test(chapter.label);
+}
+
+function courseMenuChapters(part: DestPart): CourseMenuChapter[] {
+  if (part.kind !== "Grammar") {
+    return part.chapters.map((chapter) => ({ ...chapter, part, sectionIds: [chapter.id] }));
+  }
+
+  const overview = part.chapters.filter((chapter) => !isPracticeChapter(chapter));
+  const practice = part.chapters.filter(isPracticeChapter);
+  if (!overview.length || !practice.length) {
+    return part.chapters.map((chapter) => ({ ...chapter, part, sectionIds: [chapter.id] }));
+  }
+
+  return [
+    {
+      ...overview[0],
+      label: "Overview",
+      hasExercises: false,
+      part,
+      sectionIds: overview.map(({ id }) => id),
+    },
+    {
+      ...practice[0],
+      label: "Practice",
+      hasExercises: true,
+      part,
+      sectionIds: practice.map(({ id }) => id),
+    },
+  ];
+}
 
 function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -64,7 +102,12 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
     () => outline.flatMap((part) => part.chapters.map((chapter) => ({ ...chapter, part }))),
     [outline],
   );
+  const courseMenu = useMemo<CourseMenuChapter[]>(
+    () => outline.flatMap((part) => courseMenuChapters(part)),
+    [outline],
+  );
   const unlocked = useMemo(() => flat.filter((c) => !c.locked), [flat]);
+  const unlockedMenu = useMemo(() => courseMenu.filter((chapter) => !chapter.locked), [courseMenu]);
 
   const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
   const raw = safeDecode(hash.slice(1));
@@ -86,12 +129,14 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
       : { active: unlocked[0] ?? flat[0], anchor: null };
   }, [flat, outline, raw, unlocked]);
 
-  const unlockedIndex = unlocked.findIndex((c) => c.id === active.id);
-  const prevChapter = unlockedIndex > 0 ? unlocked[unlockedIndex - 1] : undefined;
+  const activeMenu =
+    courseMenu.find(
+      (chapter) => chapter.part.id === active.part.id && chapter.sectionIds.includes(active.id),
+    ) ?? courseMenu[0];
+  const menuIndex = unlockedMenu.findIndex((chapter) => chapter === activeMenu);
+  const prevChapter = menuIndex > 0 ? unlockedMenu[menuIndex - 1] : undefined;
   const nextChapter =
-    unlockedIndex >= 0 && unlockedIndex < unlocked.length - 1
-      ? unlocked[unlockedIndex + 1]
-      : undefined;
+    menuIndex >= 0 && menuIndex < unlockedMenu.length - 1 ? unlockedMenu[menuIndex + 1] : undefined;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -107,15 +152,28 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
   useLayoutEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
+    const partPrefix =
+      active.part.kind === "Review"
+        ? `d1-r${active.part.number.slice(1)}-`
+        : `d1-u${active.part.number}-`;
     for (const el of stage.querySelectorAll<HTMLElement>(":scope > section.chapter")) {
-      el.hidden = el.id !== active.id;
+      const belongsToActivePart = el.id.startsWith(partPrefix);
+      const showGrammarSection =
+        belongsToActivePart &&
+        active.part.kind === "Grammar" &&
+        (activeMenu.label === "Practice"
+          ? el.classList.contains("d1-practice-chapter")
+          : el.classList.contains("d1-grammar-chapter"));
+      el.hidden = el.id !== active.id && !showGrammarSection;
     }
-  }, [active.id, unitResets]);
+  }, [active.id, active.part.kind, active.part.number, activeMenu.label, unitResets]);
 
   useEffect(() => {
     if (anchor) document.getElementById(anchor)?.scrollIntoView({ block: "start" });
-    else window.scrollTo({ top: 0 });
-  }, [active.id, anchor, hash]);
+    else if (active.part.kind === "Grammar") {
+      document.getElementById(active.id)?.scrollIntoView({ block: "start" });
+    } else window.scrollTo({ top: 0 });
+  }, [active.id, active.part.kind, anchor, hash]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -143,9 +201,11 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const lessonIds = useMemo(() => unlocked.map((c) => c.id), [unlocked]);
-  const doneTotal = progress.countOf(lessonIds);
-  const isDone = !active.locked && progress.isDone(active.id);
+  const lessonIds = useMemo(() => unlockedMenu.map((chapter) => chapter.id), [unlockedMenu]);
+  const doneTotal = unlockedMenu.filter((chapter) =>
+    chapter.sectionIds.every(progress.isDone),
+  ).length;
+  const isDone = !active.locked && activeMenu.sectionIds.every(progress.isDone);
 
   function resetAnswers(unit: number) {
     if (!window.confirm(`Reset all answers in Unit ${unit}?`)) return;
@@ -214,8 +274,10 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
           <ul className="parts">
             {outline.map((part) => {
               const open = expanded[part.id] ?? part.id === active.part.id;
-              const partUnlocked = part.chapters.filter((c) => !c.locked);
-              const done = progress.countOf(partUnlocked.map((c) => c.id));
+              const partChapters = courseMenuChapters(part).filter((chapter) => !chapter.locked);
+              const done = partChapters.filter((chapter) =>
+                chapter.sectionIds.every(progress.isDone),
+              ).length;
               return (
                 <li key={part.id}>
                   <button
@@ -235,12 +297,12 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
                       <span>{part.name}</span>
                     </span>
                     <span className="count">
-                      {done}/{partUnlocked.length}
+                      {done}/{partChapters.length}
                     </span>
                   </button>
                   {open && (
                     <ul className="tree">
-                      {part.chapters.map((chapter) =>
+                      {partChapters.map((chapter) =>
                         chapter.locked ? (
                           <li key={chapter.id}>
                             <span
@@ -256,13 +318,18 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
                           <li key={chapter.id}>
                             <a
                               href={`#${chapter.id}`}
-                              aria-current={chapter.id === active.id ? "page" : undefined}
-                              className={cn("leaf", chapter.id === active.id && "is-active")}
+                              aria-current={
+                                chapter.sectionIds.includes(active.id) ? "page" : undefined
+                              }
+                              className={cn(
+                                "leaf",
+                                chapter.sectionIds.includes(active.id) && "is-active",
+                              )}
                               onClick={() => setMenuOpen(false)}
                             >
                               <FileIcon />
                               <span className="d1-leaf-label">{chapter.label}</span>
-                              {progress.isDone(chapter.id) && (
+                              {chapter.sectionIds.every(progress.isDone) && (
                                 <span className="tick" aria-label="read">
                                   ✓
                                 </span>
@@ -338,7 +405,7 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
               className={cn("btn", isDone && "is-on")}
               aria-pressed={isDone}
               disabled={active.locked}
-              onClick={() => progress.toggle(active.id)}
+              onClick={() => progress.setMany(activeMenu.sectionIds, !isDone)}
             >
               {isDone ? "✓ Read" : "Mark as read"}
             </button>

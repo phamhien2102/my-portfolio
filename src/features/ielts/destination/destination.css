@@ -112,6 +112,29 @@
   letter-spacing: -0.02em;
 }
 
+.d1-grammar-chapter h1 {
+  display: table;
+  max-width: 100%;
+  margin-block: 0 1rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--tile);
+  color: var(--ink);
+  font-size: 1.12rem;
+  letter-spacing: 0;
+}
+
+.d1-grammar-chapter {
+  scroll-margin-block-start: 1rem;
+}
+
+.d1-grammar-chapter + .d1-grammar-chapter {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 2px solid var(--line-strong);
+}
+
 .d1-chapter h2 {
   margin: 1.5rem 0 0.55rem;
   font-size: 1.02rem;
@@ -543,7 +566,17 @@
 }
 
 .d1-app .d1-grammar-table thead {
-  background: var(--green-tile);
+  background: #e8e8e8;
+}
+
+.d1-app .d1-grammar-table caption {
+  padding: 0.3rem 0.45rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.d1-app .d1-grammar-table tbody th {
+  font-weight: 600;
 }
 
 .d1-app .d1-workbook-exercise {

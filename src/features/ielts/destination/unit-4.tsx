@@ -10,21 +10,7 @@ import { ChoiceDrill, GapDrill } from "./drills";
 export function Unit4Chapters() {
   return (
     <>
-      <section id="d1-u4-overview" className="chapter d1-chapter">
-        <h1>Unit 4 · Overview</h1>
-        <p className="lead">
-          Link past and present with the present perfect: life experience, unfinished time, and
-          recent results — plus the continuous for ongoing activities.
-        </p>
-        <h2>Learning goals</h2>
-        <ul>
-          <li>Form have/has + past participle and have/has been + -ing.</li>
-          <li>Choose perfect simple for completed results and experiences.</li>
-          <li>Choose perfect continuous for duration and temporary ongoing actions.</li>
-        </ul>
-      </section>
-
-      <section id="d1-u4-pp-simple" className="chapter d1-chapter">
+      <section id="d1-u4-pp-simple" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Present perfect simple</h1>
         <p>
           <em>have / has</em> + past participle. Negatives: <em>haven&apos;t / hasn&apos;t</em>.
@@ -43,8 +29,30 @@ export function Unit4Chapters() {
         </ul>
         <HelpfulHints chapter="d1-u4-pp-simple" />
         <WatchOut chapter="d1-u4-pp-simple" />
+      </section>
+
+      <section id="d1-u4-pp-continuous" className="chapter d1-chapter d1-grammar-chapter">
+        <h1>Present perfect continuous</h1>
+        <p>
+          <em>have / has been</em> + -ing. Focus on the activity lasting up to now, often with{" "}
+          <em>for / since / all day</em>.
+        </p>
+        <ul>
+          <li>
+            I <em>have been waiting</em> for an hour.
+          </li>
+          <li>
+            It <em>has been raining</em> since lunchtime.
+          </li>
+        </ul>
+        <HelpfulHints chapter="d1-u4-pp-continuous" />
+        <WatchOut chapter="d1-u4-pp-continuous" />
+      </section>
+
+      <section id="d1-u4-mixed" className="chapter d1-chapter d1-practice-chapter">
+        <h1>Unit 4 · Workbook practice</h1>
         <ChoiceDrill
-          title="A · Perfect or past simple?"
+          title="Practice · Perfect or past simple?"
           items={[
             {
               id: "u4ps1",
@@ -78,8 +86,9 @@ export function Unit4Chapters() {
             },
           ]}
         />
+
         <GapDrill
-          title="B · have/has + participle"
+          title="Practice · have/has + participle"
           items={[
             {
               id: "u4psg1",
@@ -101,26 +110,9 @@ export function Unit4Chapters() {
             },
           ]}
         />
-      </section>
 
-      <section id="d1-u4-pp-continuous" className="chapter d1-chapter">
-        <h1>Present perfect continuous</h1>
-        <p>
-          <em>have / has been</em> + -ing. Focus on the activity lasting up to now, often with{" "}
-          <em>for / since / all day</em>.
-        </p>
-        <ul>
-          <li>
-            I <em>have been waiting</em> for an hour.
-          </li>
-          <li>
-            It <em>has been raining</em> since lunchtime.
-          </li>
-        </ul>
-        <HelpfulHints chapter="d1-u4-pp-continuous" />
-        <WatchOut chapter="d1-u4-pp-continuous" />
         <ChoiceDrill
-          title="A · Simple or continuous perfect?"
+          title="Practice · Simple or continuous perfect?"
           items={[
             {
               id: "u4pc1",
@@ -154,10 +146,7 @@ export function Unit4Chapters() {
             },
           ]}
         />
-      </section>
 
-      <section id="d1-u4-mixed" className="chapter d1-chapter">
-        <h1>Unit 4 · Workbook practice</h1>
         <WorkbookPractice unit={4} />
       </section>
     </>

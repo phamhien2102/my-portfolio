@@ -50,6 +50,8 @@ export function createChecklist(key: string) {
       countOf: (ids: readonly string[]) => ids.filter((id) => done.includes(id)).length,
       toggle: (id: string) =>
         write(done.includes(id) ? done.filter((item) => item !== id) : [...done, id]),
+      setMany: (ids: readonly string[], isDone: boolean) =>
+        write(isDone ? [...new Set([...done, ...ids])] : done.filter((id) => !ids.includes(id))),
       clear: () => write([]),
     };
   };

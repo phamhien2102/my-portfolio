@@ -39,39 +39,23 @@ function GrammarTable({
 export function Unit1Chapters() {
   return (
     <>
-      <section id="d1-u1-overview" className="chapter d1-chapter">
-        <h1>Unit 1 · Present simple, present continuous, stative verbs</h1>
-        <p className="lead">
-          Learn when to use each present tense, then apply it in exercises A–F.
-        </p>
-        <ul>
-          <li>
-            <a href="#d1-u1-present-simple">Present simple</a> for routines, states, and general
-            truths.
-          </li>
-          <li>
-            <a href="#d1-u1-present-continuous">Present continuous</a> for actions in progress and
-            temporary situations.
-          </li>
-          <li>
-            <a href="#d1-u1-stative">Stative verbs</a> for feelings, thoughts, and other states.
-          </li>
-          <li>
-            <a href="#d1-u1-mixed">Practice A–F</a>
-          </li>
-        </ul>
-      </section>
-
-      <section id="d1-u1-present-simple" className="chapter d1-chapter">
+      <section id="d1-u1-present-simple" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Present simple</h1>
         <h2>Form</h2>
         <GrammarTable
           label="Present simple forms"
-          headings={["Form", "I / you / we / they", "He / she / it"]}
+          headings={["statement", "negative", "question"]}
           rows={[
-            ["Statement", "They play", "She plays"],
-            ["Negative", "They do not (don’t) play", "She does not (doesn’t) play"],
-            ["Question", "Do they play?", "Does she play?"],
+            [
+              "I / you / we / they play …",
+              "I / you / we / they do not (don’t) play …",
+              "Do I / you / we / they play …?",
+            ],
+            [
+              "He / she / it plays …",
+              "He / she / it does not (doesn’t) play …",
+              "Does he / she / it play …?",
+            ],
           ]}
         />
         <h2>Use</h2>
@@ -89,16 +73,24 @@ export function Unit1Chapters() {
         <WatchOut chapter="d1-u1-present-simple" />
       </section>
 
-      <section id="d1-u1-present-continuous" className="chapter d1-chapter">
+      <section id="d1-u1-present-continuous" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Present continuous</h1>
         <h2>Form</h2>
         <GrammarTable
           label="Present continuous forms"
-          headings={["Form", "I", "He / she / it", "You / we / they"]}
+          headings={["statement", "negative", "question"]}
           rows={[
-            ["Statement", "I am playing", "She is playing", "They are playing"],
-            ["Negative", "I’m not playing", "She isn’t playing", "They aren’t playing"],
-            ["Question", "Am I playing?", "Is she playing?", "Are they playing?"],
+            ["I am (’m) playing …", "I am not (’m not) playing …", "Am I playing …?"],
+            [
+              "He / she / it is (’s) playing …",
+              "He / she / it is not (isn’t / ’s not) playing …",
+              "Is he / she / it playing …?",
+            ],
+            [
+              "You / we / they are (’re) playing …",
+              "You / we / they are not (aren’t / ’re not) playing …",
+              "Are you / we / they playing …?",
+            ],
           ]}
         />
         <h2>Use</h2>
@@ -117,14 +109,15 @@ export function Unit1Chapters() {
         <HelpfulHints chapter="d1-u1-present-continuous" />
       </section>
 
-      <section id="d1-u1-stative" className="chapter d1-chapter">
+      <section id="d1-u1-stative" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Stative verbs</h1>
         <p>
-          Use the present simple for verbs that express feelings, thoughts, possession, or other
-          states.
+          Stative verbs do not usually describe actions. They describe states (feelings, thoughts,
+          etc.). They are not normally used in continuous tenses.
         </p>
+        <p>✓ I like reading books in my free time.</p>
         <p>
-          For example, <em>I like reading books in my free time.</em>
+          <s>✗ I am liking reading books in my free time.</s>
         </p>
         <h2>Common stative verbs</h2>
         <p>
@@ -134,7 +127,7 @@ export function Unit1Chapters() {
         <WatchOut chapter="d1-u1-stative" />
       </section>
 
-      <section id="d1-u1-mixed" className="chapter d1-chapter">
+      <section id="d1-u1-mixed" className="chapter d1-chapter d1-practice-chapter">
         <h1>Unit 1 · Practice A–F</h1>
         <Unit1Practice />
       </section>

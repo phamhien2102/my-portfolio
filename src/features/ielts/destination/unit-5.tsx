@@ -10,21 +10,7 @@ import { ChoiceDrill, GapDrill } from "./drills";
 export function Unit5Chapters() {
   return (
     <>
-      <section id="d1-u5-overview" className="chapter d1-chapter">
-        <h1>Unit 5 · Overview</h1>
-        <p className="lead">
-          Look further back: the past perfect places one past action before another past action —
-          simple for completed earlier events, continuous for earlier duration.
-        </p>
-        <h2>Learning goals</h2>
-        <ul>
-          <li>Form had + past participle and had been + -ing.</li>
-          <li>Order two past events clearly (earlier → later).</li>
-          <li>Choose continuous when the earlier action was in progress for a stretch of time.</li>
-        </ul>
-      </section>
-
-      <section id="d1-u5-past-perf-simple" className="chapter d1-chapter">
+      <section id="d1-u5-past-perf-simple" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Past perfect simple</h1>
         <p>
           <em>had</em> + past participle (same for all persons). Negative: <em>hadn&apos;t</em>.
@@ -40,8 +26,29 @@ export function Unit5Chapters() {
         </ul>
         <HelpfulHints chapter="d1-u5-past-perf-simple" />
         <WatchOut chapter="d1-u5-past-perf-simple" />
+      </section>
+
+      <section id="d1-u5-past-perf-continuous" className="chapter d1-chapter d1-grammar-chapter">
+        <h1>Past perfect continuous</h1>
+        <p>
+          <em>had been</em> + -ing — an earlier activity lasting up to a past point.
+        </p>
+        <ul>
+          <li>
+            Her eyes were red because she <em>had been crying</em>.
+          </li>
+          <li>
+            We <em>had been walking</em> for an hour when we found a café.
+          </li>
+        </ul>
+        <HelpfulHints chapter="d1-u5-past-perf-continuous" />
+        <WatchOut chapter="d1-u5-past-perf-continuous" />
+      </section>
+
+      <section id="d1-u5-mixed" className="chapter d1-chapter d1-practice-chapter">
+        <h1>Unit 5 · Workbook practice</h1>
         <ChoiceDrill
-          title="A · Which action is earlier?"
+          title="Practice · Which action is earlier?"
           items={[
             {
               id: "u5ps1",
@@ -75,8 +82,9 @@ export function Unit5Chapters() {
             },
           ]}
         />
+
         <GapDrill
-          title="B · had + participle"
+          title="Practice · had + participle"
           items={[
             {
               id: "u5psg1",
@@ -92,25 +100,9 @@ export function Unit5Chapters() {
             },
           ]}
         />
-      </section>
 
-      <section id="d1-u5-past-perf-continuous" className="chapter d1-chapter">
-        <h1>Past perfect continuous</h1>
-        <p>
-          <em>had been</em> + -ing — an earlier activity lasting up to a past point.
-        </p>
-        <ul>
-          <li>
-            Her eyes were red because she <em>had been crying</em>.
-          </li>
-          <li>
-            We <em>had been walking</em> for an hour when we found a café.
-          </li>
-        </ul>
-        <HelpfulHints chapter="d1-u5-past-perf-continuous" />
-        <WatchOut chapter="d1-u5-past-perf-continuous" />
         <ChoiceDrill
-          title="A · Simple or continuous past perfect?"
+          title="Practice · Simple or continuous past perfect?"
           items={[
             {
               id: "u5pc1",
@@ -134,10 +126,7 @@ export function Unit5Chapters() {
             },
           ]}
         />
-      </section>
 
-      <section id="d1-u5-mixed" className="chapter d1-chapter">
-        <h1>Unit 5 · Workbook practice</h1>
         <WorkbookPractice unit={5} />
       </section>
     </>
