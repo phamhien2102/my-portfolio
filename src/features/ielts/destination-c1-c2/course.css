@@ -1,0 +1,367 @@
+.c1-unit {
+  max-width: 54rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #c8d2e1;
+  border-radius: 1rem;
+  line-height: 1.7;
+}
+.c1-unit h2 {
+  font-size: 1.8rem;
+  margin: 1.5rem 0;
+}
+.c1-unit h3 {
+  font-size: 1.2rem;
+  margin: 2rem 0 0.5rem;
+}
+.c1-unit li {
+  margin: 0.5rem 0;
+}
+.c1-unit aside {
+  background: #fff4d6;
+  border-left: 5px solid #e4a62b;
+  padding: 1rem;
+  margin: 1.5rem 0;
+}
+.c1-tabs,
+.c1-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.c1-tabs button,
+.c1-actions button {
+  border: 2px solid #1b2333;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+.c1-tabs button[aria-pressed="true"] {
+  background: #e9d5ff;
+}
+.c1-prompt {
+  white-space: pre-wrap;
+  line-height: 2.5;
+  overflow-wrap: anywhere;
+}
+.c1-key {
+  color: #166534;
+  margin: 0 0.35rem;
+}
+.c1-app .c1-unit {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.c1-app .c1-unit > article {
+  padding: 0 0 1rem;
+}
+.c1-app .c1-unit h2 {
+  margin-top: 0.5rem;
+}
+.c1-app .c1-unit aside {
+  border-radius: 0.65rem;
+}
+@media (min-width: 768px) {
+  .c1-app .menu-btn {
+    display: none;
+  }
+}
+.c1-overview .c1-rule {
+  margin: 1.5rem 0;
+}
+.c1-overview .c1-rule h3 {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: #328c3b;
+  color: white;
+  font-size: 1.1rem;
+}
+.c1-overview table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #8bc58c;
+  background: #fff;
+}
+.c1-overview th,
+.c1-overview td {
+  padding: 0.38rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid #cce6cc;
+}
+.c1-overview th {
+  width: 36%;
+  font-weight: 500;
+  border-right: 1px solid #cce6cc;
+}
+.c1-overview .c1-phrases,
+.c1-overview .c1-us-uk {
+  padding: 0.55rem 0.7rem;
+  margin: 1rem 0;
+  border: 1px solid #bdd7bb;
+  background: #fff;
+}
+.c1-overview .c1-phrases p {
+  margin: 0;
+}
+.c1-overview .c1-us-uk h3 {
+  margin: 0;
+  color: #287d34;
+}
+.c1-overview .c1-watch {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.7rem;
+  background: #e9f7e9;
+  border: 1px solid #55a962;
+  border-left: 5px solid #159521;
+}
+.c1-overview .c1-watch h3 {
+  grid-row: 1 / span 3;
+  margin: 0;
+  color: #167a20;
+  font-size: 1rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: center;
+}
+.c1-overview .c1-watch ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.c1-overview .c1-watch p {
+  margin: 0.25rem 0;
+}
+@media (max-width: 600px) {
+  .c1-overview .c1-watch {
+    grid-template-columns: 1fr;
+  }
+  .c1-overview .c1-watch h3 {
+    writing-mode: initial;
+    transform: none;
+    grid-row: auto;
+  }
+}
+.c1-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.35rem 0 1rem;
+}
+.c1-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.c1-choice button {
+  border: 1px solid #8bb890;
+  border-radius: 99px;
+  background: white;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+  font-size: 14px;
+}
+.c1-choice button[aria-pressed="true"] {
+  background: #dcfce7;
+  box-shadow: inset 0 0 0 2px #168037;
+}
+.c1-choice button.incorrect {
+  background: #fee2e2;
+  border-color: #b91c1c;
+}
+.c1-choice button.correct {
+  background: #dcfce7;
+  border-color: #15803d;
+}
+.c1-choice.unanswered {
+  outline: 1px solid #b91c1c;
+  outline-offset: 2px;
+  border-radius: 99px;
+}
+.c1-inline-choice {
+  margin: 0.7rem 0;
+  line-height: 2;
+}
+.c1-inline-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem;
+  vertical-align: middle;
+}
+.c1-inline-options .d1-word-choice + .d1-word-choice::before {
+  content: "/";
+  margin-inline: 0.2rem;
+}
+.c1-inline-options[data-result="unanswered"] {
+  outline: 1px solid #a42122;
+  outline-offset: 2px;
+  border-radius: 1em;
+}
+.c1-exercise {
+  margin: 1.75rem 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line-strong);
+}
+.c1-exercise h3 {
+  color: #218034;
+}
+.c1-exercise-c .c1-prompt {
+  padding: 0;
+}
+.c1-app .c1-verb-bank {
+  margin: 0.75rem 0 1rem;
+  text-align: center;
+  line-height: 2;
+}
+.c1-mail {
+  overflow: hidden;
+  border: 1px solid #a8b9b5;
+  border-radius: 0.7rem;
+  background: #fff;
+}
+.c1-mail-toolbar,
+.c1-mail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid #cbd6d3;
+}
+.c1-mail-toolbar {
+  background: #edf2f2;
+}
+.c1-mail-head {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.c1-mail-body {
+  padding: 0.75rem 0.85rem;
+}
+.c1-mail-line {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.45rem;
+  margin: 0.45rem 0;
+  line-height: 2;
+}
+.c1-mail-line > span {
+  min-width: 0;
+}
+.c1-pairs {
+  padding-left: 2rem;
+}
+.c1-pairs li {
+  padding-left: 0.2rem;
+  margin: 0.8rem 0;
+}
+.c1-pairs li > div {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.3rem;
+  margin: 0.2rem 0;
+}
+.c1-pairs li > div > span {
+  min-width: 0;
+}
+.c1-corrections {
+  padding-left: 2rem;
+}
+.c1-corrections li {
+  padding-left: 0.25rem;
+  margin: 0.75rem 0;
+}
+.c1-perfect-choices,
+.c1-perfect-form {
+  padding-left: 2rem;
+}
+.c1-perfect-choices li,
+.c1-perfect-form li {
+  padding-left: 0.25rem;
+  margin: 0.75rem 0;
+  line-height: 2;
+}
+.c1-inline-answer {
+  display: inline;
+}
+@media (max-width: 600px) {
+  .c1-mail-line {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+.c1-exercise-c .d1-workbook-actions {
+  margin-top: 1rem;
+}
+/* Use the same inline workbook fields and feedback as Destination B1. */
+.c1-app .c1-prompt {
+  white-space: normal;
+  line-height: 2.2;
+}
+.c1-app .c1-prompt .d1-workbook-field {
+  box-sizing: border-box;
+  width: min(10rem, calc(100vw - 5rem));
+  min-height: 2rem;
+  margin: 0.2rem 0.35rem;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  border-radius: 0;
+  background: var(--tile);
+  color: var(--ink);
+  padding: 0.15rem 0.25rem;
+  font-size: 16px;
+  line-height: 1.5;
+  vertical-align: baseline;
+}
+.c1-app .c1-prompt .d1-workbook-field:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.c1-app .c1-prompt .d1-workbook-field[data-result="correct"] {
+  background: #e5f5e8;
+  color: #176338;
+}
+.c1-app .c1-prompt .d1-workbook-field[data-result="incorrect"],
+.c1-app .c1-prompt .d1-workbook-field[data-result="unanswered"] {
+  background: #fbe8e8;
+  color: #a42122;
+}
+.c1-app .c1-prompt .d1-workbook-feedback {
+  display: inline;
+  margin: 0;
+}
+.c1-app .c1-exercise > h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+.c1-app .c1-exercise .d1-exercise-letter {
+  color: #23862f;
+}
+.c1-app .c1-question {
+  margin: 0.85rem 0;
+  padding: 0.15rem 0.25rem;
+  white-space: pre-line;
+}
+.c1-app .c1-passage {
+  white-space: pre-wrap;
+  line-height: 2;
+}
+.c1-app .c1-prompt .d1-workbook-bank {
+  white-space: pre-wrap;
+  margin: 0 0 0.8rem;
+}
+.c1-app .c1-prompt .d1-workbook-feedback:has(.d1-workbook-solution) {
+  display: block;
+  margin: 0.15rem 0 0.35rem 1rem;
+}

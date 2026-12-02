@@ -1,0 +1,65 @@
+export const perfectFormItems = [
+  ["____________", "(I / send off)", " over 18 press releases this morning so far."],
+  ["Is it the first time ", "____________", "(you / ever / eat)", " squid?"],
+  [
+    "____________",
+    "(we / wait)",
+    " for you for the past two hours. Where ",
+    "____________",
+    "(you / be)",
+    "?",
+  ],
+  ["____________", "(you / just / receive)", " an e-mail from Ruth?"],
+  [
+    "I’m afraid ",
+    "____________",
+    "(we / get)",
+    " any milk. ",
+    "____________",
+    "(we / expect)",
+    " a delivery for the past four hours but ",
+    "____________",
+    "(they / show up)",
+    " yet.",
+  ],
+  [
+    "____________",
+    "(I / draw up)",
+    " a list of people to invite to the wedding but ",
+    "____________",
+    "(I / get)",
+    " very far so far. ",
+    "____________",
+    "(you / have)",
+    " any thoughts about it?",
+  ],
+  [
+    "Oh, Clair, my ",
+    "____________",
+    "(mum / mean)",
+    " to ask you for a while. Would you like to come with us to Wimbledon?",
+  ],
+] as const;
+
+export const perfectWordBank =
+  "already • before • ever • for • just • recently • since • so • still • until • yet";
+
+export const perfectWordItems = [
+  "I’ve ____________ realised what’s different! You’ve changed your hair.",
+  "My grandmother’s been quite ill ____________, so she’s coming to stay with us for a week or two.",
+  "We’ve had broadband at home ____________ about 2005.",
+  "Have you really finished your homework ____________? Okay, you can watch TV, then.",
+  "We’ve won every match we’ve played ____________ far this season.",
+  "I’ve always lived in a big house ____________ now, so it’s taking some time to get used to being in a small flat.",
+  "We can’t cancel the party now – I’ve ____________ invited everyone!",
+  "How long has Sue gone abroad ____________?",
+  "Don’t get Matthew that game; I’m pretty sure he’s got it ____________.",
+  "Have you ____________ thought of going into business on your own?",
+  "We haven’t started ____________ so you can join in if you like.",
+  "We’ve never been to New York ____________, so we’re both really looking forward to it.",
+  "Have they been living in the neighbourhood ____________ you moved in?",
+  "I ____________ haven’t found my sunglasses.",
+  "I’ve been looking for a website like this ____________ ages!",
+  "It’s strange you should ring now. We’ve ____________ been talking about you.",
+  "Michael, haven’t you done your homework ____________? I think it’s time you started, isn’t it?",
+] as const;

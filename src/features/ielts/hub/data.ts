@@ -40,6 +40,14 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     tone: "sky",
   },
   {
+    path: "/ielts-hub/destination-c1-c2",
+    eyebrow: "Advanced grammar",
+    title: "Destination C1 & C2",
+    blurb: "Advanced grammar and vocabulary, beginning with Unit 1: Present time.",
+    cta: "Open Destination",
+    tone: "sky",
+  },
+  {
     path: "/ielts-hub/destination-1",
     eyebrow: "Grammar book",
     title: "Destination B1",
