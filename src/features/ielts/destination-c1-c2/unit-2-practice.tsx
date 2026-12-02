@@ -1068,10 +1068,10 @@ export function Unit2Practice({ onResetReady }: { onResetReady?: (reset: () => v
                   }))
                 }
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12c2.2-3.5 5.6-6 10-6s7.8 2.5 10 6c-2.2 3.5-5.6 6-10 6s-7.8-2.5-10-6Z" />
                   <circle cx="12" cy="12" r="2.5" />
-                  {revealed[exercise.letter] && <path d="m3 3 18 18" />}
+                  {revealed[exercise.letter] && <path d="M3 3 21 21" />}
                 </svg>
                 <span>{revealed[exercise.letter] ? "Hide answers" : "Show answers"}</span>
               </button>

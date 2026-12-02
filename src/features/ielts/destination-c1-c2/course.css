@@ -450,6 +450,33 @@
 .c1-exercise-c .d1-workbook-actions {
   margin-top: 1rem;
 }
+.c1-app .d1-workbook-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.c1-app .d1-workbook-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.c1-app .d1-workbook-action svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 /* Use the same inline workbook fields and feedback as Destination B1. */
 .c1-app .c1-prompt {
   white-space: normal;

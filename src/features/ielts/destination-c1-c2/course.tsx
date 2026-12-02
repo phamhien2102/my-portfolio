@@ -24,6 +24,13 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
+type CourseSection = { unit: 1 | 2; view: View; label: string };
+const courseSections: CourseSection[] = [
+  { unit: 1, view: "overview", label: "Overview" },
+  { unit: 1, view: "practice", label: "Practice" },
+  { unit: 2, view: "overview", label: "Unit 2 Overview" },
+  { unit: 2, view: "practice", label: "Practice" },
+];
 const useProgress = createChecklist("destination-c1-c2-read");
 const lessonIds = ["c1-u1-overview", "c1-u1-practice", "c1-u2-overview", "c1-u2-practice"] as const;
 
@@ -50,6 +57,11 @@ export function DestinationC1C2Course() {
   const notes = useNotes();
   const activeId = `c1-u${unit}-${view}`;
   const isRead = progress.isDone(activeId);
+  const activeSectionIndex = courseSections.findIndex(
+    (section) => section.unit === unit && section.view === view,
+  );
+  const previousSection = courseSections[activeSectionIndex - 1];
+  const nextSection = courseSections[activeSectionIndex + 1];
   const estimatedMinutes =
     unit === 1 ? (view === "overview" ? 12 : 25) : view === "overview" ? 10 : 30;
 
@@ -83,6 +95,12 @@ export function DestinationC1C2Course() {
     setView("practice");
     setMenuOpen(false);
     window.history.replaceState(null, "", "#c1-u2-practice");
+  }
+
+  function openSection(section: CourseSection) {
+    if (section.unit === 1) open(section.view);
+    else if (section.view === "overview") openUnit2Overview();
+    else openUnit2Practice();
   }
 
   function openNote(note: Note) {
@@ -339,14 +357,22 @@ export function DestinationC1C2Course() {
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />
           <nav className="lesson-foot" aria-label="Lessons">
-            <button
-              type="button"
-              className="btn"
-              disabled={view === "overview"}
-              onClick={() => (unit === 1 ? open("overview") : openUnit2Overview())}
-            >
-              ← Overview
-            </button>
+            {previousSection ? (
+              <a
+                className="btn"
+                href={`#c1-u${previousSection.unit}-${previousSection.view}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection(previousSection);
+                }}
+              >
+                ← Back
+              </a>
+            ) : (
+              <span className="btn is-disabled" aria-disabled="true">
+                ← Back
+              </span>
+            )}
             <button
               type="button"
               className={`btn ${isRead ? "is-on" : ""}`}
@@ -355,14 +381,22 @@ export function DestinationC1C2Course() {
             >
               {isRead ? "✓ Read" : "Mark as read"}
             </button>
-            <button
-              type="button"
-              className="btn primary"
-              disabled={view === "practice"}
-              onClick={() => (unit === 1 ? open("practice") : openUnit2Practice())}
-            >
-              {unit === 2 ? "Next: Unit 2 Practice →" : "Practice →"}
-            </button>
+            {nextSection ? (
+              <a
+                className="btn primary"
+                href={`#c1-u${nextSection.unit}-${nextSection.view}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection(nextSection);
+                }}
+              >
+                Next: {nextSection.label} →
+              </a>
+            ) : (
+              <span className="btn primary is-disabled" aria-disabled="true">
+                End of available lessons
+              </span>
+            )}
           </nav>
         </main>
       </div>
