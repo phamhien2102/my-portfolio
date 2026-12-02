@@ -1,0 +1,394 @@
+{
+  "25": [
+    {
+      "letter": "A",
+      "instruction": "Complete using so or such.",
+      "items": [
+        { "prompt": "The pan was {} hot that I nearly dropped it!", "answers": [["so"]] },
+        {
+          "prompt": "Mr Jones was {} a kind man that I was sad when he moved to another town.",
+          "answers": [["such"]]
+        },
+        { "prompt": "We have {} many pets that sometimes it's really noisy!", "answers": [["so"]] },
+        {
+          "prompt": "Alicia is {} good at basketball that I think she could be a professional.",
+          "answers": [["so"]]
+        },
+        { "prompt": "There was {} a lot of smoke that I couldn't see.", "answers": [["such"]] },
+        {
+          "prompt": "Tyrone ran {} fast that no one had a chance in the race.",
+          "answers": [["so"]]
+        },
+        {
+          "prompt": "Cherie is {} popular that everyone wants to be friends with her.",
+          "answers": [["so"]]
+        },
+        {
+          "prompt": "Would you like to have {} long hair that you can sit on it?",
+          "answers": [["such"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "If the phrase in bold is correct, put a tick (✓). If it is wrong, write the correct phrase.",
+      "items": [
+        {
+          "prompt": "Paris Hilton is **such famous that** she gets recognised wherever she goes. {}",
+          "answers": [["so famous", "such a famous"]]
+        },
+        {
+          "prompt": "There were **so many customers in the shop that** I couldn't move! {}",
+          "answers": [["✓", "✔", "tick"]]
+        },
+        {
+          "prompt": "The man spoke **such quickly that** I couldn't understand a word he said. {}",
+          "answers": [["so quickly that"]]
+        },
+        {
+          "prompt": "I had **so good marks that** my dad bought me a new computer! {}",
+          "answers": [["such good marks that"]]
+        },
+        {
+          "prompt": "Victoria is **so old that** she can remember seeing a car for the first time. {}",
+          "answers": [["✓", "✔", "tick"]]
+        },
+        {
+          "prompt": "There was **so a long queue that** we decided to go home. {}",
+          "answers": [["such a long queue that"]]
+        },
+        {
+          "prompt": "I've got **so a lot of friends that** I don't have time to see them all. {}",
+          "answers": [["such a lot of friends that", "so many friends that"]]
+        },
+        {
+          "prompt": "Big Brother was **such successful that** they're making another series. {}",
+          "answers": [["so successful that"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "I have a lot of money and I don't know what to do with it. (such)\nI have {} that I don't know what to do with it.",
+          "answers": [["such a lot of money"]]
+        },
+        {
+          "prompt": "Adrian fell asleep during the film because he was very tired. (so)\nAdrian {} he fell asleep during the film.",
+          "answers": [["was so tired that"]]
+        },
+        {
+          "prompt": "Today was so hot that I didn't want to do anything. (such)\nToday was {} that I didn't want to do anything.",
+          "answers": [["such a hot day"]]
+        },
+        {
+          "prompt": "I didn't have time to open all my Christmas presents because I got so many! (such)\nI got {} Christmas presents that I didn't have time to open them all!",
+          "answers": [["such a lot of"]]
+        },
+        {
+          "prompt": "They closed the funfair because it was very dangerous. (that)\nThe funfair {} they closed it.",
+          "answers": [["was so dangerous that"]]
+        },
+        {
+          "prompt": "The food was so spicy that I couldn't eat it. (such)\nWe had {} that I couldn't eat it.",
+          "answers": [["such spicy food"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "This soup is {} to eat.",
+          "options": ["very salty", "too salty"],
+          "correct": 1
+        },
+        {
+          "prompt": "If you run {} , you might win the race.",
+          "options": ["too fast", "fast enough"],
+          "correct": 1
+        },
+        {
+          "prompt": "Don't drive {} or you might have an accident.",
+          "options": ["too fast", "fast enough"],
+          "correct": 0
+        },
+        {
+          "prompt": "Have we got {} time or do we need more?",
+          "options": ["too much", "enough"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you think you're {} to lift this heavy chair?",
+          "options": ["too strong", "strong enough"],
+          "correct": 1
+        },
+        {
+          "prompt": "There are {} questions here! I can't do all of them in five minutes!",
+          "options": ["too many", "enough"],
+          "correct": 0
+        },
+        {
+          "prompt": "Are you {}? Shall I put the heating on?",
+          "options": ["enough warm", "warm enough"],
+          "correct": 1
+        },
+        {
+          "prompt": "This tea is {} hot to drink. I'll wait for it to cool down.",
+          "options": ["too", "enough"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using a word from box A and a word or phrase from box B. You have to use the words in box A more than once.",
+      "bank": "A: enough · so · such · too\nB: a long time · a lot of fun · beautiful · early · hard · hot · many things · sweets",
+      "items": [
+        {
+          "prompt": "We were having {} at the party that I didn't want to come home.",
+          "answers": [["such a lot of fun"]]
+        },
+        { "prompt": "I put {} in the plastic bag and it broke.", "answers": [["too many things"]] },
+        { "prompt": "We didn't have {} for everyone to have one.", "answers": [["enough sweets"]] },
+        {
+          "prompt": "Nancy is {} that I think I'm falling in love with her.",
+          "answers": [["so beautiful"]]
+        },
+        {
+          "prompt": "It's raining {} to go out. Let's stay in and watch TV.",
+          "answers": [["too hard"]]
+        },
+        {
+          "prompt": "When the milk is {}, pour it into the cup and stir with a spoon.",
+          "answers": [["hot enough"]]
+        },
+        {
+          "prompt": "We waited for {} that I thought the bus was never going to come!",
+          "answers": [["such a long time"]]
+        },
+        {
+          "prompt": "Stacy got to the theatre {} that there was no one there.",
+          "answers": [["so early"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write so, such, too or enough in each gap.",
+      "passageTitle": "My first—and last!—day at work",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "I'll never forget my first day at work. It was {} a disaster that I lost my job! The boss explained what I had to do, but she did it {} quickly that I didn't understand. I wasn't brave {} to ask her to repeat it, so I pretended I knew what to do. It wasn't difficult at first—just putting numbers into a computer. Soon, though, I was {} busy that I started making more and more mistakes. I made {} a lot of mistakes that the other workers noticed. They tried to help me, but it was {} late. In the end, I just had {} much to do that I gave up. I sat there and stared at my computer for two hours! The boss came back and she was {} shocked that she fired me immediately! My first day was also my last!",
+          "answers": [["such"], ["so"], ["enough"], ["so"], ["such"], ["too"], ["too"], ["so"]]
+        }
+      ]
+    }
+  ],
+  "26": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the comparative form of the words in brackets.",
+      "items": [
+        { "prompt": "Wait! Your bicycle is {} than mine! (fast)", "answers": [["faster"]] },
+        {
+          "prompt": "Phew! It's much {} than it was yesterday, isn't it? (hot)",
+          "answers": [["hotter"]]
+        },
+        {
+          "prompt": "I think you look {} when you wear your hair up. (pretty)",
+          "answers": [["prettier"]]
+        },
+        {
+          "prompt": "The price of batteries has gone up. They're a lot {} than last time. (expensive)",
+          "answers": [["more expensive"]]
+        },
+        {
+          "prompt": "Angus hasn't been practising the piano and he's got a lot {}. (bad)",
+          "answers": [["worse"]]
+        },
+        {
+          "prompt": "His new film is much {} than his last one. I loved that one! (entertaining)",
+          "answers": [["less entertaining"]]
+        },
+        {
+          "prompt": "Tell us another joke—but a {} one this time! That one took forever! (short)",
+          "answers": [["shorter"]]
+        },
+        {
+          "prompt": "I didn't win the lottery. Maybe I'll be {} next time. (lucky)",
+          "answers": [["luckier"]]
+        },
+        {
+          "prompt": "The Russian athlete threw the discus {} than all the others and won gold. (far)",
+          "answers": [["farther", "further"]]
+        },
+        {
+          "prompt": "I think these biscuits are even {} than the last ones you made! (nice)",
+          "answers": [["nicer"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "The words in bold in each sentence are wrong. Write the correct word.",
+      "items": [
+        {
+          "prompt": "We lost the match because we played **badly** than the other team did. {}",
+          "answers": [["worse"]]
+        },
+        {
+          "prompt": "It rains a lot in England, so the countryside is a lot **green** than in Greece. {}",
+          "answers": [["greener"]]
+        },
+        {
+          "prompt": "You gave Sarah a really small piece of cake—and you've given me even **little**! {}",
+          "answers": [["less"]]
+        },
+        {
+          "prompt": "I must have lost weight. These jeans seem **large** than they were before. {}",
+          "answers": [["larger"]]
+        },
+        {
+          "prompt": "I got to the party **early** than everyone else, so I had to wait. {}",
+          "answers": [["earlier"]]
+        },
+        {
+          "prompt": "I hear her new CD is **good** than her last one. What do you think? {}",
+          "answers": [["better"]]
+        },
+        {
+          "prompt": "Our cat seems to be getting **fat** every day—maybe she should go on a diet! {}",
+          "answers": [["fatter"]]
+        },
+        {
+          "prompt": "I'm disappointed. I think you could have done a lot **well** on this test. {}",
+          "answers": [["better"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Rewrite the sentences using the correct comparative form of the words in the box.",
+      "bank": "bad · beautiful · confident · fat · happy · near (to) · short · young",
+      "items": [
+        {
+          "prompt": "Joshua is much taller than Alex. Alex is {}.",
+          "answers": [["much shorter than Joshua"]]
+        },
+        {
+          "prompt": "Theresa is more confident than Amy. Amy is a lot {}.",
+          "answers": [["less confident than Theresa"]]
+        },
+        {
+          "prompt": "Your house is further from the school than mine. My house is {}.",
+          "answers": [["nearer to the school than yours", "nearer the school than yours"]]
+        },
+        {
+          "prompt": "Jude is less happy than Andy about the decision. Andy is {}.",
+          "answers": [["happier than Jude about the decision"]]
+        },
+        { "prompt": "Bill is thinner than Simon. Simon is {}.", "answers": [["fatter than Bill"]] },
+        {
+          "prompt": "Terry is older than Sarah-Jane. Sarah-Jane is {}.",
+          "answers": [["younger than Terry"]]
+        },
+        {
+          "prompt": "Patricia is better than her sister on the clarinet. Patricia's sister is {}.",
+          "answers": [["worse than Patricia on the clarinet", "worse than her on the clarinet"]]
+        },
+        {
+          "prompt": "The houses here are uglier than in my grandparents' village. The houses in my grandparents' village {}.",
+          "answers": [["are more beautiful than the houses here"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete using the correct form of the words in the box.",
+      "bank": "bad · big · far · funny · hard · kind · scary · tasty",
+      "items": [
+        {
+          "prompt": "This really is the {} song I've ever heard! It's terrible!",
+          "answers": [["worst"]]
+        },
+        {
+          "prompt": "Ivy is the {} woman I know. She'll do anything for anybody.",
+          "answers": [["kindest"]]
+        },
+        {
+          "prompt": "Listen! I promise you, this is the {} joke ever! Well, a man goes into a shop ...",
+          "answers": [["funniest"]]
+        },
+        { "prompt": "Mmm! This is the {} soup you've made so far.", "answers": [["tastiest"]] },
+        {
+          "prompt": "What's the {} thing about English grammar for you?",
+          "answers": [["hardest"]]
+        },
+        {
+          "prompt": "Ben appeared and he was carrying the {} present I'd ever seen. It was huge!",
+          "answers": [["biggest"]]
+        },
+        {
+          "prompt": "We had a competition to see who could swim the {}.",
+          "answers": [["farthest", "furthest"]]
+        },
+        {
+          "prompt": "Sandra told us the {} ghost story she could, and it was really frightening!",
+          "answers": [["scariest"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using the correct form of the words in brackets.",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "I think this is the {} (bad) job I've ever had. My last job was much {} (good) than this one. I had a lot {} (little) work there and my boss was really nice. My boss here is the {} (strict) in the whole firm, and the working day is {} (long) than in my last job, too. The {} (good) thing about it is that the office is {} (close) to my house than the old one. At least now I get home {} (early) than I used to.",
+          "answers": [
+            ["worst"],
+            ["better"],
+            ["less"],
+            ["strictest"],
+            ["longer"],
+            ["best"],
+            ["closer"],
+            ["earlier"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete using the correct form of the words in the box.",
+      "bank": "clean · dirty · fast · old · slowly · young",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "‘I walk {} than him.’\n‘I walk the {} of all.’\n‘I'm the {} pigeon.’\n‘I'm {} than they are.’\n‘I'm the {} pigeon.’\n‘I ran {} of all.’\n‘I ran {} than everyone except him.’\n‘They both ran {} than me.’\n‘I'm the {} in the family.’\n‘And I'm the {}.’",
+          "answers": [
+            ["more slowly"],
+            ["most slowly"],
+            ["dirtiest"],
+            ["dirtier"],
+            ["cleanest"],
+            ["fastest"],
+            ["faster"],
+            ["faster"],
+            ["oldest"],
+            ["youngest"]
+          ]
+        }
+      ]
+    }
+  ]
+}

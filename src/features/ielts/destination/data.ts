@@ -23,9 +23,9 @@ export interface DestPart {
 
 const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"] as const;
 
-export const DESTINATION_OPEN_THROUGH = 24;
+export const DESTINATION_OPEN_THROUGH = 26;
 export const DESTINATION_LAST_REVIEW = 8;
-export const DESTINATION_COMING_SOON = "Units 25–42 and Reviews 9–14";
+export const DESTINATION_COMING_SOON = "Units 27–42 and Reviews 9–14";
 
 const UNIT_1_CHAPTERS: readonly DestChapterMeta[] = [
   { id: "d1-u1-overview", label: "Overview", minutes: 3, locked: false },

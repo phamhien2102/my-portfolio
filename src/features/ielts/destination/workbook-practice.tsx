@@ -8,6 +8,7 @@ import newUnitData from "./content/workbook-units-11-12.json";
 import laterUnitData from "./content/workbook-units-13-15.json";
 import latestUnitData from "./content/workbook-units-16-19.json";
 import nextUnitData from "./content/workbook-units-20-24.json";
+import newNextUnitData from "./content/workbook-units-25-26.json";
 import reviewData from "./content/workbook-reviews-1-3.json";
 import laterReviewData from "./content/workbook-reviews-4-5.json";
 import latestReviewData from "./content/workbook-reviews-6.json";
@@ -60,6 +61,7 @@ const exercises: Record<number, ExerciseSpec[]> = {
   ...laterUnitData,
   ...latestUnitData,
   ...nextUnitData,
+  ...newNextUnitData,
 };
 const reviews: Record<string, ExerciseSpec[]> = {
   ...reviewData,

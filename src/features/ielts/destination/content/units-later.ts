@@ -1470,4 +1470,179 @@ export const UNITS_LATER: readonly UnitSpec[] = [
       },
     ],
   },
+  {
+    key: 25,
+    kind: "Grammar",
+    name: "So and such, too and enough",
+    chapters: [
+      {
+        id: "d1-u25-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 25 · So and such, too and enough",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use so and such to describe results, and too and enough to describe amount or degree.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Choose the correct form before adjectives, adverbs and nouns.",
+              "Use too for more than necessary and enough for the right amount.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u25-forms",
+        label: "So, such, too and enough",
+        minutes: 8,
+        title: "So and such, too and enough",
+        blocks: [
+          {
+            type: "table",
+            caption: "So and such show a result",
+            headers: ["Pattern", "Example"],
+            rows: [
+              [
+                "so + adjective/adverb + that",
+                "Al is so good that he was made manager. · Al works so well that he was made manager.",
+              ],
+              ["so + many/much + noun + that", "Al sells so many cars that he was made manager."],
+              [
+                "such + a/an + adjective + singular noun + that",
+                "Al is such a good worker that he was made manager.",
+              ],
+              [
+                "such + adjective + plural noun + that",
+                "Al gets such good results that he was made manager.",
+              ],
+              [
+                "such + a lot of + noun + that",
+                "Al makes such a lot of money that he was made manager.",
+              ],
+            ],
+          },
+          {
+            type: "table",
+            caption: "Too and enough describe degree or amount",
+            headers: ["Pattern", "Example"],
+            rows: [
+              ["too + adjective/adverb (+ infinitive)", "It's too cold to work in the garden."],
+              [
+                "adjective/adverb + enough (+ infinitive)",
+                "Carol isn't patient enough to work as a teacher.",
+              ],
+              ["too many/much + noun", "Jonty works too many hours to have any hobbies."],
+              ["enough + noun", "We don't have enough money to pay our bills."],
+            ],
+          },
+          {
+            type: "p",
+            text: "Too describes a negative excess; it does not mean very. Enough comes after an adjective but before a noun. Both too and enough can be followed by for.",
+          },
+        ],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 26,
+    kind: "Grammar",
+    name: "Comparatives and superlatives",
+    chapters: [
+      {
+        id: "d1-u26-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 26 · Comparatives and superlatives",
+        blocks: [
+          {
+            type: "lead",
+            text: "Compare people, things and actions using comparative and superlative adjectives and adverbs.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Form regular and irregular comparisons.",
+              "Use than with comparatives and usually the with superlatives.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u26-comparatives",
+        label: "Comparatives",
+        minutes: 8,
+        title: "Comparatives",
+        blocks: [
+          {
+            type: "table",
+            caption: "Forming comparatives",
+            headers: ["Word", "Rule", "Example"],
+            rows: [
+              ["One-syllable adjective", "+ -er", "hard → harder"],
+              ["Ending in -e", "+ -r", "late → later"],
+              ["Vowel + consonant ending", "Double final letter + -er", "big → bigger"],
+              ["Two syllables ending in -y", "-y → -ier", "pretty → prettier"],
+              ["Longer adjective", "more/less + adjective", "more/less interesting"],
+              [
+                "Irregular adjective",
+                "good → better · bad → worse · little → less · far → farther/further",
+                "many/much → more",
+              ],
+              ["Adverbs", "Usually more/less + adverb", "carefully → more/less carefully"],
+              [
+                "Irregular adverbs",
+                "well → better · badly → worse · early → earlier · fast → faster",
+                "near → nearer · far → farther/further",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Comparatives are often followed by than: My working day is longer than it used to be.",
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u26-superlatives",
+        label: "Superlatives",
+        minutes: 8,
+        title: "Superlatives",
+        blocks: [
+          {
+            type: "table",
+            caption: "Forming superlatives",
+            headers: ["Word", "Rule", "Example"],
+            rows: [
+              ["One-syllable adjective", "+ -est", "hard → hardest"],
+              ["Ending in -e", "+ -st", "late → latest"],
+              ["Vowel + consonant ending", "Double final letter + -est", "big → biggest"],
+              ["Two syllables ending in -y", "-y → -iest", "pretty → prettiest"],
+              ["Longer adjective", "most/least + adjective", "most/least interesting"],
+              [
+                "Irregular adjective",
+                "good → best · bad → worst · little → least · far → farthest/furthest",
+                "many/much → most",
+              ],
+              ["Adverbs", "Usually most/least + adverb", "carefully → most/least carefully"],
+              [
+                "Irregular adverbs",
+                "well → best · badly → worst · early → earliest · near → nearest",
+                "fast → fastest · far → farthest/furthest",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "We usually use the before a superlative: Today was the worst day since I started working there.",
+          },
+        ],
+        workbookLetters: "DEF",
+      },
+    ],
+  },
 ];
