@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { cn } from "@/lib/cn";
+
 export function fmtClock(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
   const s = Math.floor(sec);
@@ -21,7 +23,8 @@ export function useSpeechCoach(rate = 0.92) {
   /** Shadow-window length in ms; drives a one-shot CSS bar animation (no per-frame React updates). */
   const [speakWindowMs, setSpeakWindowMs] = useState(0);
   const timerRef = useRef<number | null>(null);
-  const cancelledRef = useRef(false);
+  /** Bumps on every stop/restart so stale utterance + timer callbacks cannot mark progress. */
+  const cycleGenRef = useRef(0);
   const rateRef = useRef(rate);
   rateRef.current = rate;
 
@@ -31,7 +34,7 @@ export function useSpeechCoach(rate = 0.92) {
   };
 
   const stopSpeech = useCallback(() => {
-    cancelledRef.current = true;
+    cycleGenRef.current += 1;
     clearTimers();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
@@ -68,10 +71,9 @@ export function useSpeechCoach(rate = 0.92) {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
 
       // Soft-restart: cancel audio/timers without flashing phase back to idle first (avoids layout jank).
-      cancelledRef.current = true;
+      const cycleGen = ++cycleGenRef.current;
       clearTimers();
       window.speechSynthesis.cancel();
-      cancelledRef.current = false;
 
       const utter = new SpeechSynthesisUtterance(text);
       const voice = pickEnglishVoice();
@@ -79,6 +81,7 @@ export function useSpeechCoach(rate = 0.92) {
       utter.lang = voice?.lang ?? "en-GB";
       utter.rate = opts?.rate ?? rateRef.current;
       const isDrill = Boolean(opts?.shadowPause);
+      const isCurrent = () => cycleGen === cycleGenRef.current;
 
       setSpeakingTurn(turnIndex);
       setShadowDrill(isDrill);
@@ -86,7 +89,7 @@ export function useSpeechCoach(rate = 0.92) {
       setPhase("listening");
 
       utter.onend = () => {
-        if (cancelledRef.current) return;
+        if (!isCurrent()) return;
         if (!isDrill) {
           setSpeakingTurn(null);
           setPhase("idle");
@@ -102,7 +105,7 @@ export function useSpeechCoach(rate = 0.92) {
 
         timerRef.current = window.setTimeout(() => {
           timerRef.current = null;
-          if (cancelledRef.current) return;
+          if (!isCurrent()) return;
           setSpeakingTurn(null);
           setPhase("idle");
           setShadowDrill(false);
@@ -112,7 +115,7 @@ export function useSpeechCoach(rate = 0.92) {
       };
 
       utter.onerror = () => {
-        if (cancelledRef.current) return;
+        if (!isCurrent()) return;
         setSpeakingTurn(null);
         setPhase("idle");
         setShadowDrill(false);
@@ -197,40 +200,93 @@ export function ShadowMicRecorder({ label }: { label: string }) {
     }
   };
 
+  const deleteRecording = () => {
+    setUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return "";
+    });
+    setElapsedSec(0);
+    setState("idle");
+  };
+
   return (
-    <div className="pr-mic-box">
-      {state !== "recording" ? (
-        <button type="button" className="pr-mic-btn" onClick={startRecording}>
+    <div className={cn("pr-mic-bar", state === "recording" && "is-recording")}>
+      {state === "idle" || state === "blocked" ? (
+        <button type="button" className="pr-mic-main" onClick={startRecording}>
           <span className="pr-mic-dot" aria-hidden="true" />
-          <span>{state === "ready" ? "Re-record My Voice" : "🎙 Record My Shadowing"}</span>
+          Record
         </button>
-      ) : (
-        <button type="button" className="pr-mic-btn is-recording" onClick={stopRecording}>
+      ) : null}
+
+      {state === "recording" ? (
+        <button type="button" className="pr-mic-main is-stop" onClick={stopRecording}>
           <span className="pr-wave-bars" aria-hidden="true">
             <i />
             <i />
             <i />
             <i />
           </span>
-          <span>Stop Recording ({fmtClock(elapsedSec)})</span>
+          Stop · {fmtClock(elapsedSec)}
         </button>
-      )}
+      ) : null}
 
-      {state === "blocked" && (
-        <span className="pr-mic-note">
-          Microphone access is blocked in this browser — enable mic permission to self-record.
-        </span>
-      )}
-
-      {state === "ready" && url && (
-        <div className="pr-mic-playback">
-          <span className="pr-mic-tag">Your take:</span>
+      {state === "ready" && url ? (
+        <>
           <audio controls src={url} className="pr-mini-audio" />
-          <a href={url} download={`${label}.webm`} className="pr-download-link">
-            Save .webm
-          </a>
-        </div>
-      )}
+          <div className="pr-mic-actions">
+            <button
+              type="button"
+              className="pr-mic-icon-btn"
+              aria-label="Re-record"
+              title="Re-record"
+              onClick={startRecording}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="3.2" fill="currentColor" />
+                <circle cx="8" cy="8" r="5.4" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </button>
+            <a
+              href={url}
+              download={`${label}.webm`}
+              className="pr-mic-icon-btn"
+              aria-label="Download recording"
+              title="Download"
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path
+                  d="M8 2.5v7.2M5.2 7.2 8 10l2.8-2.8M3.2 13h9.6"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+            <button
+              type="button"
+              className="pr-mic-icon-btn is-danger"
+              aria-label="Delete recording"
+              title="Delete"
+              onClick={deleteRecording}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path
+                  d="M3.2 4.2h9.6M6.1 4.2V3.1c0-.4.3-.7.7-.7h2.4c.4 0 .7.3.7.7v1.1M5.1 6.1l.4 6.2c0 .4.4.7.8.7h3.4c.4 0 .7-.3.8-.7l.4-6.2M6.8 7.4v4.1M9.2 7.4v4.1"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </>
+      ) : null}
+
+      {state === "blocked" ? (
+        <span className="pr-mic-note">Mic blocked — allow microphone access to record.</span>
+      ) : null}
     </div>
   );
 }

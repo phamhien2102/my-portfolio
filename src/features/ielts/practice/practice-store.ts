@@ -84,15 +84,17 @@ export function usePracticeProgress() {
 
   const toggleShadowedTurn = useCallback(
     (unitId: string, turnIndex: number, forceDone?: boolean) => {
+      const idx = Number(turnIndex);
       setMap((prev) => {
         const cur = prev[unitId] ?? EMPTY_UNIT_PROGRESS;
-        const exists = cur.shadowedTurns.includes(turnIndex);
+        const shadowed = cur.shadowedTurns.map(Number);
+        const exists = shadowed.includes(idx);
         const shouldAdd = forceDone !== undefined ? forceDone : !exists;
         const shadowedTurns = shouldAdd
           ? exists
-            ? cur.shadowedTurns
-            : [...cur.shadowedTurns, turnIndex].sort((a, b) => a - b)
-          : cur.shadowedTurns.filter((x) => x !== turnIndex);
+            ? shadowed
+            : [...shadowed, idx].sort((a, b) => a - b)
+          : shadowed.filter((x) => x !== idx);
         return {
           ...prev,
           [unitId]: {
