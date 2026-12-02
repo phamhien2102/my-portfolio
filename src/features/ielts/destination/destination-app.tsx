@@ -14,9 +14,13 @@ import {
 import { cn } from "@/lib/cn";
 import { createChecklist } from "@/lib/checklist";
 
-import { CourseBookIcon } from "../official/official-icons";
+import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
 import { ChevronsIcon, SideFloat } from "../components/side-float";
+import { FlashcardsPanel } from "../components/flashcards-panel";
+import { NotesPanel } from "../components/notes-panel";
+import { StudyTools } from "../components/study-tools";
 import { useSideCollapsed } from "../lib/layout-store";
+import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import {
   DESTINATION_CHAPTER_ALIASES,
   DESTINATION_COMING_SOON,
@@ -141,6 +145,8 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
   const stageRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cardsOpen, setCardsOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
   const [unitResets, setUnitResets] = useState<Record<number, number>>({});
   const resettableUnit =
     active.hasExercises && !active.locked && active.part.kind !== "Review"
@@ -148,6 +154,19 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
       : null;
   const { collapsed, toggle: toggleSide } = useSideCollapsed();
   const progress = useProgress();
+  const flashcards = useFlashcards();
+  const notes = useNotes();
+  const chapterLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        flat.map((chapter) => [
+          chapter.id,
+          `${chapter.part.kind === "Review" ? `Review ${chapter.part.number.slice(1)}` : `Unit ${chapter.part.number}`} · ${chapter.label}`,
+        ]),
+      ),
+    [flat],
+  );
+  const chapterOrder = useMemo(() => flat.map(({ id }) => id), [flat]);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -213,6 +232,18 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
     setUnitResets((previous) => ({ ...previous, [unit]: (previous[unit] ?? 0) + 1 }));
   }
 
+  function openNote(note: Note) {
+    setNotesOpen(false);
+    if (window.location.hash !== `#${note.chapterId}`) window.location.hash = note.chapterId;
+    window.setTimeout(() => {
+      const target = document.querySelector<HTMLElement>(`[data-note-id="${CSS.escape(note.id)}"]`);
+      if (!target) return;
+      target.scrollIntoView({ block: "center" });
+      target.classList.add("note-flash");
+      window.setTimeout(() => target.classList.remove("note-flash"), 1800);
+    }, 250);
+  }
+
   return (
     <div data-page-theme="light" className={cn("ielts-app", "d1-app", fontClassName)}>
       <header className="topbar">
@@ -235,6 +266,28 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
           </a>
         </div>
         <div className="topbar-right">
+          <button
+            type="button"
+            className="cards-btn notes-btn"
+            aria-label={notes.items.length ? `Notes, ${notes.items.length}` : "Notes"}
+            onClick={() => setNotesOpen(true)}
+          >
+            <DestinationNotesIcon />
+            <b className="btn-label">Notes</b>
+            {notes.items.length > 0 && <span>{notes.items.length}</span>}
+          </button>
+          <button
+            type="button"
+            className="cards-btn"
+            aria-label={
+              flashcards.items.length ? `Flashcards, ${flashcards.items.length}` : "Flashcards"
+            }
+            onClick={() => setCardsOpen(true)}
+          >
+            <FlashcardsStackIcon />
+            <span>Flashcards</span>
+            {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
+          </button>
           <span className="d1-top-hint">
             Units 1–{DESTINATION_OPEN_THROUGH} · Reviews 1–{DESTINATION_LAST_REVIEW}
           </span>
@@ -389,6 +442,7 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
               </Fragment>
             ))}
           </div>
+          <StudyTools key={activeMenu.id} stageRef={stageRef} chapterIds={activeMenu.sectionIds} />
 
           <nav className="lesson-foot" aria-label="Chapters">
             {prevChapter ? (
@@ -422,11 +476,37 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
         </main>
       </div>
 
+      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+      {notesOpen && (
+        <NotesPanel
+          labels={chapterLabels}
+          order={chapterOrder}
+          canOpen={(note) => chapterOrder.includes(note.chapterId)}
+          onOpen={openNote}
+          onClose={() => setNotesOpen(false)}
+        />
+      )}
+
       <p className="colophon">
         Exercises in Units 1–42 and Reviews 1–14 are based on Destination B1 Grammar &amp;
         Vocabulary by Malcolm Mann and Steve Taylore-Knowles (Macmillan).
       </p>
     </div>
+  );
+}
+
+function DestinationNotesIcon() {
+  return (
+    <svg className="notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

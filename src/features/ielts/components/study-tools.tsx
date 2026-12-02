@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 
 import { paintHighlights, selectionOffsets } from "../lib/highlight-dom";
 import {
@@ -22,10 +30,12 @@ import { NoteCount } from "./note-count";
 
 interface Props {
   stageRef: RefObject<HTMLDivElement | null>;
-  chapterId: string;
+  chapterId?: string;
+  chapterIds?: readonly string[];
 }
 
 interface Pending {
+  chapterId: string;
   text: string;
   start: number;
   end: number;
@@ -37,7 +47,8 @@ interface Pending {
 
 /** Which note the dialog is about: a new one on the selected passage, or one that already exists. */
 type NoteTarget =
-  { kind: "new"; quote: string; start: number; end: number } | { kind: "edit"; id: string };
+  | { kind: "new"; chapterId: string; quote: string; start: number; end: number }
+  | { kind: "edit"; id: string };
 
 /**
  * Select text in a chapter and a small tooltip offers three tools: highlight it, save it as a
@@ -46,36 +57,54 @@ type NoteTarget =
  * touches React's own markup. A passage that has a note is underlined, and a click on it reopens
  * the note.
  */
-export function StudyTools({ stageRef, chapterId }: Props) {
+export function StudyTools({ stageRef, chapterId, chapterIds }: Props) {
   const highlights = useHighlights();
   const flashcards = useFlashcards();
   const notes = useNotes();
+  const scopeIds = useMemo(
+    () => chapterIds ?? (chapterId ? [chapterId] : []),
+    [chapterId, chapterIds],
+  );
+  const scopeKey = scopeIds.join("|");
   const [pending, setPending] = useState<Pending | null>(null);
   const tipRef = useRef<HTMLDivElement>(null);
-  const [dialog, setDialog] = useState<{ word: string } | null>(null);
+  const [dialog, setDialog] = useState<{ word: string; chapterId: string } | null>(null);
   const [noteDialog, setNoteDialog] = useState<NoteTarget | null>(null);
 
-  const chapterHighlights = highlights.items.filter((h) => h.chapterId === chapterId);
-  // A stable key so repainting only happens when this chapter's highlights really change.
-  const chapterNotes = notes.items.filter((n) => n.chapterId === chapterId);
-  const paintKey =
-    chapterHighlights.map((h) => `${h.id}:${h.start}:${h.end}:${h.color ?? ""}`).join("|") +
-    "#" +
-    chapterNotes.map((n) => `${n.id}:${n.start}:${n.end}`).join("|");
+  const scopedHighlights = highlights.items.filter((item) => scopeIds.includes(item.chapterId));
+  const scopedNotes = notes.items.filter((item) => scopeIds.includes(item.chapterId));
+  const paintKey = `${scopedHighlights
+    .map((h) => `${h.id}:${h.start}:${h.end}:${h.color ?? ""}`)
+    .join("|")}#${scopedNotes.map((n) => `${n.id}:${n.start}:${n.end}`).join("|")}`;
 
   useLayoutEffect(() => {
-    const section = stageRef.current?.querySelector<HTMLElement>(`#${CSS.escape(chapterId)}`);
-    if (section) paintHighlights(section, chapterHighlights, chapterNotes);
-    // chapterHighlights and chapterNotes are derived from paintKey.
+    for (const id of scopeIds) {
+      const section = stageRef.current?.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+      if (!section) continue;
+      paintHighlights(
+        section,
+        scopedHighlights.filter((item) => item.chapterId === id),
+        scopedNotes.filter((item) => item.chapterId === id),
+      );
+    }
+    // Scoped highlights and notes are derived from paintKey.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chapterId, paintKey, stageRef]);
+  }, [scopeKey, paintKey, stageRef]);
 
   const readSelection = useCallback((): Pending | null => {
-    const section = stageRef.current?.querySelector<HTMLElement>(`#${CSS.escape(chapterId)}`);
     const selection = window.getSelection();
-    if (!section || !selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return null;
 
     const range = selection.getRangeAt(0);
+    const section = scopeIds
+      .map((id) => stageRef.current?.querySelector<HTMLElement>(`#${CSS.escape(id)}`))
+      .find(
+        (candidate) =>
+          candidate &&
+          candidate.contains(range.startContainer) &&
+          candidate.contains(range.endContainer),
+      );
+    if (!section) return null;
     const offsets = selectionOffsets(section, range);
     if (!offsets) return null;
 
@@ -86,6 +115,7 @@ export function StudyTools({ stageRef, chapterId }: Props) {
     if (rect.width === 0 && rect.height === 0) return null;
     const below = rect.top < 64;
     return {
+      chapterId: section.id,
       text,
       ...offsets,
       // Only the centre of the selection; the toolbar is kept on screen once it is measured.
@@ -93,7 +123,7 @@ export function StudyTools({ stageRef, chapterId }: Props) {
       y: below ? rect.bottom : rect.top,
       below,
     };
-  }, [chapterId, stageRef]);
+  }, [scopeIds, stageRef]);
 
   // The toolbar is centred on the selection, but a word at the edge of the screen would push half
   // of it off. Its width is only known once it is on the page, so pull it back in before paint.
@@ -146,16 +176,24 @@ export function StudyTools({ stageRef, chapterId }: Props) {
     setPending(null);
   };
 
+  const selectedHighlights = pending
+    ? highlights.items.filter((item) => item.chapterId === pending.chapterId)
+    : [];
+  const selectedOverlaps = pending
+    ? selectedHighlights.filter((item) => item.start < pending.end && item.end > pending.start)
+    : [];
   // The same colour on an already highlighted span removes it; another colour replaces it.
   const applyHighlight = (color: HighlightColor) => {
     if (!pending) return;
     const { start, end } = pending;
-    const overlapping = chapterHighlights.filter((h) => h.start < end && h.end > start);
+    const overlapping = selectedHighlights.filter((h) => h.start < end && h.end > start);
     const remove =
       overlapping.length > 0 && overlapping.every((h) => (h.color ?? "yellow") === color);
     highlights.update((items) => {
       const kept = items.filter((h) => !overlapping.some((o) => o.id === h.id));
-      return remove ? kept : [...kept, { id: newId(), chapterId, start, end, color }];
+      return remove
+        ? kept
+        : [...kept, { id: newId(), chapterId: pending.chapterId, start, end, color }];
     });
     dismiss();
   };
@@ -164,31 +202,39 @@ export function StudyTools({ stageRef, chapterId }: Props) {
     if (!pending) return;
     const { start, end } = pending;
     highlights.update((items) =>
-      items.filter((h) => h.chapterId !== chapterId || h.start >= end || h.end <= start),
+      items.filter((h) => h.chapterId !== pending.chapterId || h.start >= end || h.end <= start),
     );
     dismiss();
   };
 
   const openFlashcard = () => {
     if (!pending) return;
-    setDialog({ word: pending.text });
+    setDialog({ word: pending.text, chapterId: pending.chapterId });
     setPending(null);
   };
 
   const openNote = () => {
     if (!pending) return;
-    const { text: quote, start, end } = pending;
-    setNoteDialog({ kind: "new", quote, start, end });
+    const { chapterId: selectedChapterId, text: quote, start, end } = pending;
+    setNoteDialog({ kind: "new", chapterId: selectedChapterId, quote, start, end });
     setPending(null);
   };
 
   const saveNote = (text: string) => {
     if (!noteDialog) return;
     if (noteDialog.kind === "new") {
-      const { quote, start, end } = noteDialog;
+      const { chapterId: selectedChapterId, quote, start, end } = noteDialog;
       notes.update((items) => [
         ...items,
-        { id: newId(), chapterId, start, end, quote, text, createdAt: Date.now() },
+        {
+          id: newId(),
+          chapterId: selectedChapterId,
+          start,
+          end,
+          quote,
+          text,
+          createdAt: Date.now(),
+        },
       ]);
     } else {
       notes.update((items) => items.map((n) => (n.id === noteDialog.id ? withText(n, text) : n)));
@@ -207,13 +253,16 @@ export function StudyTools({ stageRef, chapterId }: Props) {
   const editing = noteDialog?.kind === "edit" ? noteDialog : null;
   const editedNote = editing ? notes.items.find((n) => n.id === editing.id) : undefined;
 
-  const saveCard = (word: string, meaning: string) => {
+  const saveCard = (word: string, meaning: string, selectedChapterId: string) => {
     const key = word.toLowerCase();
     flashcards.update((items) => {
       const existing = items.find((c) => c.word.toLowerCase() === key);
       return existing
         ? items.map((c) => (c.id === existing.id ? { ...c, meaning } : c))
-        : [...items, { id: newId(), word, meaning, chapterId, createdAt: Date.now() }];
+        : [
+            ...items,
+            { id: newId(), word, meaning, chapterId: selectedChapterId, createdAt: Date.now() },
+          ];
     });
     window.getSelection()?.removeAllRanges();
     setDialog(null);
@@ -243,17 +292,16 @@ export function StudyTools({ stageRef, chapterId }: Props) {
               onClick={() => applyHighlight(color)}
             />
           ))}
-          {pending &&
-            chapterHighlights.some((h) => h.start < pending.end && h.end > pending.start) && (
-              <button
-                type="button"
-                title="Remove highlight"
-                aria-label="Remove highlight"
-                onClick={removeHighlight}
-              >
-                <EraserIcon />
-              </button>
-            )}
+          {selectedOverlaps.length > 0 && (
+            <button
+              type="button"
+              title="Remove highlight"
+              aria-label="Remove highlight"
+              onClick={removeHighlight}
+            >
+              <EraserIcon />
+            </button>
+          )}
           <span className="sel-sep" aria-hidden="true" />
           <button
             type="button"
@@ -275,7 +323,7 @@ export function StudyTools({ stageRef, chapterId }: Props) {
           existing={flashcards.items.find(
             (c) => c.word.toLowerCase() === dialog.word.toLowerCase(),
           )}
-          onSave={saveCard}
+          onSave={(word, meaning) => saveCard(word, meaning, dialog.chapterId)}
           onClose={() => setDialog(null)}
         />
       )}
