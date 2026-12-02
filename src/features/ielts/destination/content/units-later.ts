@@ -1,5 +1,597 @@
 import type { UnitSpec } from "./types";
 
+const FINAL_UNITS: readonly UnitSpec[] = [
+  {
+    key: 34,
+    kind: "Grammar",
+    name: "Direct and indirect objects",
+    chapters: [
+      {
+        id: "d1-u34-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 34 · Direct and indirect objects",
+        blocks: [
+          {
+            type: "lead",
+            text: "Some verbs take no object, some take one object, and some take a direct object and an indirect object.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Recognise direct and indirect objects.",
+              "Place the indirect object before the direct object or use to/for.",
+              "Use the correct preposition and passive form.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u34-objects",
+        label: "Object patterns",
+        minutes: 8,
+        title: "Direct and indirect objects · Patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Verb patterns",
+            headers: ["Pattern", "Example"],
+            rows: [
+              ["subject + verb", "The flowers grew."],
+              ["subject + verb + object", "We picked up the rubbish."],
+              ["verb + indirect object + direct object", "Simon gave Jill some flowers."],
+              [
+                "verb + direct object + to/for + indirect object",
+                "Simon gave some flowers to Jill. · I bought an umbrella for George.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use to with give, send, show, tell and similar verbs. Use for with buy, make and get. Do not use a preposition before the indirect object when it comes before the direct object: Simon gave Jill flowers. Some patterns can be made passive: Jill was given flowers.",
+          },
+        ],
+      },
+      {
+        id: "d1-u34-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 34 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 35,
+    kind: "Grammar",
+    name: "wish",
+    chapters: [
+      {
+        id: "d1-u35-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 35 · wish",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use wish to talk about situations that are unreal or different from what you want.",
+          },
+        ],
+      },
+      {
+        id: "d1-u35-forms",
+        label: "wish forms",
+        minutes: 8,
+        title: "wish · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "wish patterns",
+            headers: ["Meaning", "Form", "Example"],
+            rows: [
+              ["Now or generally", "wish + past simple", "I wish I had a telescope."],
+              ["Past regret", "wish + past perfect", "I wish I’d seen the programme."],
+              [
+                "Complaint or criticism",
+                "wish + would + infinitive",
+                "I wish people would recycle.",
+              ],
+              [
+                "Ability or permission",
+                "wish + could + infinitive",
+                "I wish I could travel through time.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "If only can be used in the same way as wish. Was and were are both possible after wish, with were more formal. Do not use would for wishes about yourself. Use hope for possible future events.",
+          },
+        ],
+      },
+      {
+        id: "d1-u35-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 35 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 36,
+    kind: "Vocabulary",
+    name: "Nature and the universe",
+    chapters: [
+      {
+        id: "d1-u36-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 36 · Nature and the universe",
+        blocks: [
+          {
+            type: "lead",
+            text: "Build vocabulary for weather, wildlife, the environment and space.",
+          },
+        ],
+      },
+      {
+        id: "d1-u36-vocabulary",
+        label: "Vocabulary and patterns",
+        minutes: 10,
+        title: "Nature and the universe · Vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrases and word families",
+            headers: ["Type", "Examples"],
+            rows: [
+              [
+                "Phrasal verbs",
+                "blow up · build up · clear up · go out · keep out · put down · put out · put up",
+              ],
+              [
+                "Prepositional phrases",
+                "at most · at the top/bottom of · in the beginning · in the distance · in total · on top of",
+              ],
+              [
+                "Word formation",
+                "centre → central · danger → dangerous · pollute → pollution · nature → natural · invade → invasion",
+              ],
+              [
+                "Word patterns",
+                "afraid of · aware of · enthusiastic about · prevent from · save from · damage to · escape from",
+              ],
+            ],
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u36-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 36 · Workbook practice",
+        blocks: [],
+        workbookLetters: "DEFG",
+      },
+    ],
+  },
+  {
+    key: "R12",
+    kind: "Review",
+    name: "Review 12",
+    chapters: [
+      {
+        id: "d1-r12-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 12",
+        blocks: [
+          {
+            type: "lead",
+            text: "Review direct and indirect objects, wish, and nature and environment vocabulary from Units 34–36.",
+          },
+        ],
+      },
+      {
+        id: "d1-r12-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 12 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 37,
+    kind: "Grammar",
+    name: "-ing and infinitive",
+    chapters: [
+      {
+        id: "d1-u37-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 37 · -ing and infinitive",
+        blocks: [
+          {
+            type: "lead",
+            text: "Different verbs take an -ing form, a full infinitive, or an object followed by an infinitive.",
+          },
+        ],
+      },
+      {
+        id: "d1-u37-forms",
+        label: "Verb patterns",
+        minutes: 9,
+        title: "-ing and infinitive · Verb patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Common patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              ["verb + -ing", "enjoy · avoid · finish · suggest · give up"],
+              ["verb + to-infinitive", "decide · hope · manage · promise · refuse"],
+              ["verb + object + infinitive", "want me to tell · let him go · make them laugh"],
+              [
+                "Both forms; meaning changes",
+                "remember doing/to do · stop doing/to do · try doing/to do",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use -ing after a preposition, including phrases ending in to: look forward to hearing from you. Use -ing as the subject of a sentence. Make is followed by a bare infinitive in the active, but by a full infinitive in the passive.",
+          },
+        ],
+      },
+      {
+        id: "d1-u37-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 37 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 38,
+    kind: "Grammar",
+    name: "Both, either, neither, so, nor",
+    chapters: [
+      {
+        id: "d1-u38-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 38 · Both, either, neither, so, nor",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use paired conjunctions and short agreement responses to connect ideas.",
+          },
+        ],
+      },
+      {
+        id: "d1-u38-forms",
+        label: "Paired forms",
+        minutes: 8,
+        title: "Both, either, neither, so, nor · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Paired structures",
+            headers: ["Use", "Pattern", "Example"],
+            rows: [
+              ["Two positive things", "both … and", "Both Adam and Vicky were kind."],
+              ["A choice", "either … or", "You can either call or write."],
+              [
+                "Two negative things",
+                "neither … nor",
+                "Neither the time nor the energy is available.",
+              ],
+              ["Agree with a positive", "so + auxiliary + subject", "‘I like it.’ ‘So do I.’"],
+              [
+                "Agree with a negative",
+                "nor + auxiliary + subject",
+                "‘I don't like it.’ ‘Nor do I.’",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use of before a pronoun: both of them, either of us, neither of you. Match the auxiliary in so/nor responses to the original statement.",
+          },
+        ],
+      },
+      {
+        id: "d1-u38-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 38 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 39,
+    kind: "Vocabulary",
+    name: "Laughing and crying",
+    chapters: [
+      {
+        id: "d1-u39-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 39 · Laughing and crying",
+        blocks: [
+          {
+            type: "lead",
+            text: "Describe feelings, reactions, personality and the way people behave.",
+          },
+        ],
+      },
+      {
+        id: "d1-u39-vocabulary",
+        label: "Vocabulary and patterns",
+        minutes: 10,
+        title: "Laughing and crying · Vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrases and word families",
+            headers: ["Type", "Examples"],
+            rows: [
+              [
+                "Phrasal verbs",
+                "calm down · cheer up · come on · go on · hang on · run away · shut up · speak up",
+              ],
+              [
+                "Prepositional phrases",
+                "at first · at least · at times · in secret · in spite of · in tears",
+              ],
+              [
+                "Word formation",
+                "bore → boring/bored · emotion → emotional · happy → unhappy · noise → noisy · sympathy → sympathetic",
+              ],
+              [
+                "Word patterns",
+                "ashamed of · embarrassed about · frightened of · congratulate on · laugh at · a joke about",
+              ],
+            ],
+          },
+        ],
+        workbookLetters: "A",
+      },
+      {
+        id: "d1-u39-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 39 · Workbook practice",
+        blocks: [],
+        workbookLetters: "BCDEFGH",
+      },
+    ],
+  },
+  {
+    key: "R13",
+    kind: "Review",
+    name: "Review 13",
+    chapters: [
+      {
+        id: "d1-r13-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 13",
+        blocks: [{ type: "lead", text: "Review grammar and vocabulary from Units 37–39." }],
+      },
+      {
+        id: "d1-r13-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 13 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 40,
+    kind: "Grammar",
+    name: "Connectives",
+    chapters: [
+      {
+        id: "d1-u40-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 40 · Connectives",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use time clauses, contrast linkers and unless to connect ideas clearly.",
+          },
+        ],
+      },
+      {
+        id: "d1-u40-forms",
+        label: "Time and contrast",
+        minutes: 8,
+        title: "Connectives · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Connectives",
+            headers: ["Meaning", "Form", "Example"],
+            rows: [
+              [
+                "Future time clause",
+                "present simple after when, until, before, after, while, as soon as",
+                "I'll call when I get home.",
+              ],
+              ["Contrast", "although + clause", "Although it rained, we went out."],
+              [
+                "Contrast",
+                "despite / in spite of + noun or -ing",
+                "Despite the rain, we went out.",
+              ],
+              ["Contrast", "however + clause", "It was raining. However, we went out."],
+              ["Condition", "unless = if … not", "Unless you hurry, we'll be late."],
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u40-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 40 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
+      },
+    ],
+  },
+  {
+    key: 41,
+    kind: "Grammar",
+    name: "The causative",
+    chapters: [
+      {
+        id: "d1-u41-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 41 · The causative",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use have or get something done when you arrange for someone else to do a service for you.",
+          },
+        ],
+      },
+      {
+        id: "d1-u41-forms",
+        label: "Causative forms",
+        minutes: 8,
+        title: "The causative · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Have something done",
+            headers: ["Tense", "Example"],
+            rows: [
+              ["Present simple", "She has her car cleaned."],
+              ["Present continuous", "She's having the tyres checked."],
+              ["Present perfect", "She's had the windscreen replaced."],
+              ["Past simple", "She had the car filled up."],
+              ["Modal", "She will have an alarm fitted."],
+              ["Infinitive / -ing", "to have a radio installed · having the car cleaned"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Form: subject + have/get in the correct form + object + past participle. Get is more informal. The object comes before the past participle, including in questions.",
+          },
+        ],
+        workbookLetters: "A",
+      },
+      {
+        id: "d1-u41-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 41 · Workbook practice",
+        blocks: [],
+        workbookLetters: "BCDE",
+      },
+    ],
+  },
+  {
+    key: 42,
+    kind: "Vocabulary",
+    name: "Problems and solutions",
+    chapters: [
+      {
+        id: "d1-u42-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 42 · Problems and solutions",
+        blocks: [
+          { type: "lead", text: "Talk about problems, opinions, solutions and everyday actions." },
+        ],
+      },
+      {
+        id: "d1-u42-vocabulary",
+        label: "Vocabulary and patterns",
+        minutes: 10,
+        title: "Problems and solutions · Vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrases and word families",
+            headers: ["Type", "Examples"],
+            rows: [
+              [
+                "Phrasal verbs",
+                "hang up · pick up · put back · run out of · share out · sort out · watch out · work out",
+              ],
+              [
+                "Prepositional phrases",
+                "by accident · in a mess · in danger of · in my view · in trouble · under pressure",
+              ],
+              [
+                "Word formation",
+                "advise → advice/adviser · confuse → confused/confusion · solve → solution · recommend → recommendation",
+              ],
+              [
+                "Word patterns",
+                "sure about · happen to · agree with · approve of · deal with · insist on · a solution to",
+              ],
+            ],
+          },
+        ],
+        workbookLetters: "A",
+      },
+      {
+        id: "d1-u42-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 42 · Workbook practice",
+        blocks: [],
+        workbookLetters: "BCDEFGH",
+      },
+    ],
+  },
+  {
+    key: "R14",
+    kind: "Review",
+    name: "Review 14",
+    chapters: [
+      {
+        id: "d1-r14-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 14",
+        blocks: [
+          {
+            type: "lead",
+            text: "Review connectives, the causative and problems and solutions vocabulary from Units 40–42.",
+          },
+        ],
+      },
+      {
+        id: "d1-r14-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 14 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+];
+
 /** Destination B1 content beyond the generated Units 7–10 and Reviews 1–3 data. */
 export const UNITS_LATER: readonly UnitSpec[] = [
   {
@@ -1645,4 +2237,716 @@ export const UNITS_LATER: readonly UnitSpec[] = [
       },
     ],
   },
+  {
+    key: 27,
+    kind: "Vocabulary",
+    name: "Working and earning",
+    chapters: [
+      {
+        id: "d1-u27-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 27 · Working and earning",
+        blocks: [
+          { type: "lead", text: "Learn vocabulary for jobs, careers, money and the workplace." },
+          {
+            type: "goals",
+            items: [
+              "Use topic words, phrasal verbs and prepositional phrases about work.",
+              "Form related words and use common word patterns.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u27-topic-vocabulary",
+        label: "Topic vocabulary",
+        minutes: 8,
+        title: "Working and earning · Topic vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Working and earning",
+            headers: ["Words", "Words", "Words"],
+            rows: [
+              ["ambition (n)", "earn (v)", "poverty (n)"],
+              ["application (n)", "fame (n)", "pressure (n)"],
+              ["bank account (n phr)", "goal (n)", "previous (adj)"],
+              ["boss (n)", "impress (v)", "profession (n)"],
+              ["career (n)", "income (n)", "retire (v)"],
+              ["colleague (n)", "industry (n)", "salary (n)"],
+              ["company (n)", "interview (v, n)", "staff (n)"],
+              ["contract (n)", "leader (n)", "strike (n)"],
+              ["department (n)", "manager (n)", "tax (v, n)"],
+              ["deserve (v)", "pension (n)", "wealthy (adj)"],
+            ],
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u27-phrasal-verbs",
+        label: "Phrasal verbs",
+        minutes: 6,
+        title: "Working and earning · Phrasal verbs",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrasal verbs",
+            headers: ["Phrasal verb", "Meaning"],
+            rows: [
+              ["call off", "cancel"],
+              ["give back", "return something you have taken or borrowed"],
+              ["go on", "happen"],
+              ["put off", "delay until a later time"],
+              ["set up", "start a business, organisation, etc."],
+              ["stay up", "go to bed late"],
+              ["take away", "remove"],
+              ["take over", "take control of a business, etc."],
+            ],
+          },
+        ],
+        workbookLetters: "D",
+      },
+      {
+        id: "d1-u27-prepositional-phrases",
+        label: "Prepositional phrases",
+        minutes: 5,
+        title: "Working and earning · Prepositional phrases",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "at the moment",
+              "in charge (of)",
+              "on business",
+              "on strike",
+              "on time",
+              "on/off duty",
+            ],
+          },
+        ],
+        workbookLetters: "E",
+      },
+      {
+        id: "d1-u27-word-formation",
+        label: "Word formation",
+        minutes: 6,
+        title: "Working and earning · Word formation",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word families",
+            headers: ["Base word", "Related forms"],
+            rows: [
+              ["assist", "assistant · assistance"],
+              ["beg", "beggar"],
+              ["boss", "bossy"],
+              ["employ", "employment · employer · employee · unemployed"],
+              ["fame", "famous"],
+              ["retire", "retired · retirement"],
+              ["safe", "save · unsafe · safety"],
+              ["succeed", "success · successful · unsuccessful"],
+            ],
+          },
+        ],
+        workbookLetters: "FG",
+      },
+      {
+        id: "d1-u27-word-patterns",
+        label: "Word patterns",
+        minutes: 6,
+        title: "Working and earning · Word patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              [
+                "Adjectives",
+                "careful with · difficult for · fed up with · ready for · responsible for",
+              ],
+              [
+                "Verbs",
+                "apply for · depend on · inform someone about · refer to · work as · work for",
+              ],
+              ["Nouns", "a kind of"],
+            ],
+          },
+        ],
+        workbookLetters: "HI",
+      },
+    ],
+  },
+  {
+    key: "R9",
+    kind: "Review",
+    name: "Units 25–27",
+    chapters: [
+      {
+        id: "d1-r9-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 9 · Units 25–27",
+        blocks: [
+          {
+            type: "lead",
+            text: "Review so and such, too and enough, comparisons, and vocabulary for working and earning.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Recall and combine language from Units 25–27.",
+              "Complete the mixed review and check your score out of 50.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-r9-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 9 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 28,
+    kind: "Grammar",
+    name: "Conditionals 1: (zero, first, second)",
+    chapters: [
+      {
+        id: "d1-u28-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 28 · Conditionals 1",
+        blocks: [
+          {
+            type: "lead",
+            text: "Conditional sentences describe a situation and the result of that situation. The situation starts with if.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Recognise zero, first and second conditional forms.",
+              "Choose a conditional to match facts, likely events and unlikely or imaginary situations.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u28-zero-first",
+        label: "Zero and first conditional",
+        minutes: 8,
+        title: "Zero and first conditional",
+        blocks: [
+          {
+            type: "table",
+            caption: "Zero and first conditional forms",
+            headers: ["Conditional", "Form", "Use and example"],
+            rows: [
+              [
+                "Zero",
+                "if + present simple, present simple",
+                "General or scientific facts: If people eat too much, they often get fat.",
+              ],
+              [
+                "First",
+                "if + present simple, will + bare infinitive",
+                "Real or likely situations now or in the future: If you take these pills, you'll start to feel better.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "With if at the start, put a comma between the situation and result. If the result comes first, do not use a comma.",
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u28-second",
+        label: "Second conditional",
+        minutes: 8,
+        title: "Second conditional",
+        blocks: [
+          {
+            type: "table",
+            caption: "Second conditional",
+            headers: ["Form", "Use", "Example"],
+            rows: [
+              [
+                "if + past simple, would + bare infinitive",
+                "Impossible or unlikely situations now or in the future and their results",
+                "If my legs were longer, I would be a much faster runner!",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use If I were you ... or If I was you ... to give advice. If I were you is more formal.",
+          },
+        ],
+        workbookLetters: "DEF",
+      },
+    ],
+  },
+  {
+    key: 29,
+    kind: "Grammar",
+    name: "Conditionals 2: (third)",
+    chapters: [
+      {
+        id: "d1-u29-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 29 · Conditionals 2",
+        blocks: [
+          {
+            type: "lead",
+            text: "Use the third conditional to talk about unreal situations in the past and their imagined past results.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Build third conditional clauses with the past perfect and would have + past participle.",
+              "Use could and might when the result describes ability or possibility.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u29-third-conditional",
+        label: "Third conditional",
+        minutes: 9,
+        title: "Third conditional",
+        blocks: [
+          {
+            type: "table",
+            caption: "Third conditional form and meaning",
+            headers: ["Form", "Meaning", "Example"],
+            rows: [
+              [
+                "if + past perfect simple, would + have + past participle",
+                "Unreal past situation and unreal past result",
+                "If the chemist had been open, I would have bought some aspirin. (= The chemist wasn't open, so I didn't buy any aspirin.)",
+              ],
+              [
+                "if + past perfect simple, could/might + have + past participle",
+                "Past ability or possible result",
+                "If Mary had told me she was coming, I could have cooked a nice meal.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "The third conditional refers to the past. The past simple in a second conditional does not refer to the past.",
+          },
+        ],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 30,
+    kind: "Vocabulary",
+    name: "Body and lifestyle",
+    chapters: [
+      {
+        id: "d1-u30-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 30 · Body and lifestyle",
+        blocks: [
+          { type: "lead", text: "Build vocabulary for health, food, exercise and lifestyle." },
+          {
+            type: "goals",
+            items: [
+              "Learn the topic words and phrasal verbs.",
+              "Use prepositional phrases, word families and word patterns accurately.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u30-topic-vocabulary",
+        label: "Topic vocabulary",
+        minutes: 8,
+        title: "Body and lifestyle · Topic vocabulary",
+        blocks: [
+          {
+            type: "table",
+            caption: "Body and lifestyle",
+            headers: ["Words", "Words", "Words"],
+            rows: [
+              ["affect (v)", "flu (n)", "recover (v)"],
+              ["balance (v, n)", "have an operation (v phr)", "salty (adj)"],
+              ["benefit (v, n)", "healthy (adj)", "slice (v, n)"],
+              ["breathe (v)", "ignore (v)", "sour (adj)"],
+              ["chew (v)", "infection (n)", "spicy (adj)"],
+              ["chop (v)", "ingredient (n)", "stir (v)"],
+              ["contain (v)", "injury (n)", "suffer (v)"],
+              ["cough (v, n)", "limit (v, n)", "taste (v, n)"],
+              ["cure (v, n)", "meal (n)", "treatment (n)"],
+              ["exercise (v, n)", "pill (n)", "vitamin (n)"],
+            ],
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u30-health-verbs",
+        label: "Health verbs",
+        minutes: 5,
+        title: "Body and lifestyle · Health verbs",
+        blocks: [{ type: "ul", items: ["breathe", "cough", "exercise", "recover", "suffer"] }],
+        workbookLetters: "D",
+      },
+      {
+        id: "d1-u30-phrasal-verbs",
+        label: "Phrasal verbs",
+        minutes: 6,
+        title: "Body and lifestyle · Phrasal verbs",
+        blocks: [
+          {
+            type: "table",
+            caption: "Phrasal verbs",
+            headers: ["Phrasal verb", "Meaning"],
+            rows: [
+              ["cut down (on)", "do less of something, such as smoking"],
+              ["fall down", "trip and fall"],
+              ["get over", "recover from an illness, etc."],
+              ["go off", "no longer be fresh"],
+              ["lie down", "start lying on a bed, etc."],
+              ["put on", "gain weight"],
+              ["sit down", "start to sit"],
+              ["stand up", "start to stand"],
+            ],
+          },
+        ],
+        workbookLetters: "EF",
+      },
+      {
+        id: "d1-u30-prepositional-phrases",
+        label: "Prepositional phrases",
+        minutes: 5,
+        title: "Body and lifestyle · Prepositional phrases",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "at night",
+              "at risk",
+              "in addition (to)",
+              "in comparison to/with",
+              "in shape",
+              "on a diet",
+            ],
+          },
+        ],
+        workbookLetters: "G",
+      },
+      {
+        id: "d1-u30-word-formation",
+        label: "Word formation",
+        minutes: 7,
+        title: "Body and lifestyle · Word formation",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word families",
+            headers: ["Base word", "Related forms"],
+            rows: [
+              ["bake", "baker · bakery"],
+              ["bend", "bent"],
+              ["cook", "cooker · cookery"],
+              ["intend", "intention · intentional"],
+              ["jog", "jogging · jogger"],
+              ["medicine", "medical"],
+              ["pain", "painful · painless"],
+              ["reduce", "reduction"],
+              ["sense", "sensible · sensitive"],
+              ["weigh", "weight"],
+            ],
+          },
+        ],
+        workbookLetters: "H",
+      },
+      {
+        id: "d1-u30-word-patterns",
+        label: "Word patterns",
+        minutes: 6,
+        title: "Body and lifestyle · Word patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              [
+                "Adjectives",
+                "addicted to · allergic to · covered in/with · pleased with · smell of",
+              ],
+              [
+                "Verbs",
+                "combine something with · complain to someone about · die from/of · fight against · recover from",
+              ],
+              ["Nouns", "a cure for · a recipe for"],
+            ],
+          },
+        ],
+        workbookLetters: "I",
+      },
+    ],
+  },
+  {
+    key: "R10",
+    kind: "Review",
+    name: "Review 10",
+    chapters: [
+      {
+        id: "d1-r10-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 10",
+        blocks: [{ type: "lead", text: "Review vocabulary and grammar from Units 28–30." }],
+      },
+      {
+        id: "d1-r10-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 10 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  {
+    key: 31,
+    kind: "Grammar",
+    name: "Reported speech",
+    chapters: [
+      {
+        id: "d1-u31-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 31 · Reported speech",
+        blocks: [
+          {
+            type: "lead",
+            text: "Report what someone said, changing pronouns, verb tenses and time expressions when needed.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Use backshift after a past reporting verb.",
+              "Change pronouns and time and place expressions to fit the new context.",
+              "Report statements with say and tell.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u31-forms",
+        label: "Reported statements",
+        minutes: 8,
+        title: "Reported speech · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Common changes in reported speech",
+            headers: ["Direct speech", "Reported speech"],
+            rows: [
+              ["present simple", "past simple"],
+              ["present continuous", "past continuous"],
+              ["past simple", "past perfect simple"],
+              ["present perfect", "past perfect simple"],
+              ["will / can", "would / could"],
+              ["here / this / now", "there / that / then"],
+              ["tomorrow / yesterday", "the next day / the day before"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Use said (that) + clause. Use told + object + (that) clause. Change pronouns to match the speaker and listener. When the reporting verb is in the past, move the tense back where appropriate. Past perfect and would, should, could and might do not change.",
+          },
+        ],
+        workbookLetters: "A",
+      },
+      {
+        id: "d1-u31-practice",
+        label: "Workbook practice",
+        minutes: 20,
+        title: "Unit 31 · Workbook practice",
+        blocks: [],
+        workbookLetters: "BCDE",
+      },
+    ],
+  },
+  {
+    key: 32,
+    kind: "Grammar",
+    name: "Reported questions, orders and requests",
+    chapters: [
+      {
+        id: "d1-u32-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 32 · Reported questions, orders and requests",
+        blocks: [
+          {
+            type: "lead",
+            text: "Report questions, instructions and requests using statement word order and an infinitive.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Report wh- questions and yes/no questions.",
+              "Report orders and requests with tell or ask + object + to-infinitive.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u32-forms",
+        label: "Questions and commands",
+        minutes: 8,
+        title: "Reported questions, orders and requests · Forms",
+        blocks: [
+          {
+            type: "table",
+            caption: "Reported forms",
+            headers: ["Direct speech", "Reported form"],
+            rows: [
+              ["‘Where do you live?’", "She asked me where I lived."],
+              ["‘Are you ready?’", "He asked if/whether I was ready."],
+              ["‘Open the door.’", "She told me to open the door."],
+              ["‘Please help me.’", "He asked me to help him."],
+              ["‘Don't move.’", "They told us not to move."],
+            ],
+          },
+          {
+            type: "p",
+            text: "In reported questions, use a subject before the verb and remove do, does or did. Use if or whether for yes/no questions. Report orders and requests with tell/ask + object + (not) to-infinitive.",
+          },
+        ],
+        workbookLetters: "A",
+      },
+      {
+        id: "d1-u32-practice",
+        label: "Workbook practice",
+        minutes: 22,
+        title: "Unit 32 · Workbook practice",
+        blocks: [],
+        workbookLetters: "BCDEF",
+      },
+    ],
+  },
+  {
+    key: 33,
+    kind: "Vocabulary",
+    name: "Creating and building",
+    chapters: [
+      {
+        id: "d1-u33-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Unit 33 · Creating and building",
+        blocks: [
+          {
+            type: "lead",
+            text: "Learn vocabulary for clothes, materials, design, art and making things.",
+          },
+          {
+            type: "goals",
+            items: [
+              "Describe clothes, materials and patterns.",
+              "Use topic phrasal verbs and prepositional phrases.",
+              "Build word families and learn common word patterns.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "d1-u33-topic-vocabulary",
+        label: "Topic vocabulary",
+        minutes: 8,
+        title: "Creating and building · Topic vocabulary",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Clothes and appearance: loose, tight, striped, checked, smooth, rough",
+              "Materials and making: cotton, silk, material, tools",
+              "Art and design: gallery, design, create, fix, fold, match, stretch, tear",
+            ],
+          },
+        ],
+        workbookLetters: "ABC",
+      },
+      {
+        id: "d1-u33-phrasal-prepositional",
+        label: "Phrases",
+        minutes: 8,
+        title: "Creating and building · Phrases",
+        blocks: [
+          {
+            type: "p",
+            text: "Learn phrasal verbs such as try on, take away, take up, try out, fill up, cut down and do up. Common prepositional phrases include at the back of, in the corner of, in front of, at the end of, in fashion and out of style.",
+          },
+        ],
+        workbookLetters: "DE",
+      },
+      {
+        id: "d1-u33-word-patterns",
+        label: "Word patterns",
+        minutes: 8,
+        title: "Creating and building · Word patterns",
+        blocks: [
+          {
+            type: "table",
+            caption: "Word patterns",
+            headers: ["Pattern", "Examples"],
+            rows: [
+              [
+                "Adjectives + preposition",
+                "keen on · familiar with · good at · interested in · similar to",
+              ],
+              [
+                "Verb patterns",
+                "remove something from · explain something to someone · describe something as · remind someone of · change something into",
+              ],
+            ],
+          },
+        ],
+        workbookLetters: "FGH",
+      },
+    ],
+  },
+  {
+    key: "R11",
+    kind: "Review",
+    name: "Review 11",
+    chapters: [
+      {
+        id: "d1-r11-overview",
+        label: "Overview",
+        minutes: 2,
+        title: "Review 11",
+        blocks: [{ type: "lead", text: "Review vocabulary and grammar from Units 31–33." }],
+      },
+      {
+        id: "d1-r11-mixed",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Review 11 · Workbook practice",
+        blocks: [],
+        workbookLetters: "ABCDE",
+      },
+    ],
+  },
+  ...FINAL_UNITS,
 ];

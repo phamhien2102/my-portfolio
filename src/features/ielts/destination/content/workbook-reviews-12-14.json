@@ -1,0 +1,612 @@
+{
+  "R12": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the words in the box.",
+      "start": 1,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Britain generally has very ___ winters {}",
+          "answers": [["mild"]]
+        },
+        {
+          "prompt": "It's ___! It might snow tonight {}",
+          "answers": [["freezing"]]
+        },
+        {
+          "prompt": "Save polar bears before they become ___ {}",
+          "answers": [["extinct"]]
+        },
+        {
+          "prompt": "A ___ problem affects the whole world {}",
+          "answers": [["global"]]
+        },
+        {
+          "prompt": "What kind of ___ animals live here {}",
+          "answers": [["wild"]]
+        },
+        {
+          "prompt": "Forests in the ___ area {}",
+          "answers": [["local"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Change the form of the word in capitals.",
+      "start": 7,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "It was so ___ (FOG) {}",
+          "answers": [["foggy"]]
+        },
+        {
+          "prompt": "High winds can be very ___ (DESTROY) {}",
+          "answers": [["destructive"]]
+        },
+        {
+          "prompt": "Lots of ___ things are poisonous (NATURE) {}",
+          "answers": [["natural"]]
+        },
+        {
+          "prompt": "Air ___ is a problem (POLLUTE) {}",
+          "answers": [["pollution"]]
+        },
+        {
+          "prompt": "Is ___ a boring hobby (GARDEN) {}",
+          "answers": [["gardening"]]
+        },
+        {
+          "prompt": "A ___ of 200 metres (DEEP) {}",
+          "answers": [["depth"]]
+        },
+        {
+          "prompt": "The island is ___ (CIRCLE) {}",
+          "answers": [["circular"]]
+        },
+        {
+          "prompt": "Is it ___ to swim there (DANGER) {}",
+          "answers": [["dangerous"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence using the word given.",
+      "start": 15,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "Not more than a thousand people live there. (most) A thousand people ___ live there {}",
+          "answers": [["at most"]]
+        },
+        {
+          "prompt": "The car explodes. (up) The car ___ {}",
+          "answers": [["blows up"]]
+        },
+        {
+          "prompt": "Fish live on the sea bed. (bottom) Fish live ___ the sea {}",
+          "answers": [["at the bottom of"]]
+        },
+        {
+          "prompt": "The fire stopped burning. (out) The fire ___ {}",
+          "answers": [["went out"]]
+        },
+        {
+          "prompt": "Hang this sign. (up) Help me ___ this sign {}",
+          "answers": [["hang up"]]
+        },
+        {
+          "prompt": "Increase awareness. (build) ___ awareness {}",
+          "answers": [["build up"]]
+        },
+        {
+          "prompt": "Stop people entering. (keep) ___ of the wood {}",
+          "answers": [["keep people out"]]
+        },
+        {
+          "prompt": "Extinguish the cigarette. (out) Please ___ {}",
+          "answers": [["put out"]]
+        },
+        {
+          "prompt": "Stop carrying the box. (down) Do you want to ___ {}",
+          "answers": [["put it down"]]
+        },
+        {
+          "prompt": "Tidy these clothes. (clear) Let us ___ {}",
+          "answers": [["clear up these clothes"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Correct the bold phrase or tick if correct.",
+      "start": 25,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Could you show **to me** your book? {}",
+          "answers": [["me"]]
+        },
+        {
+          "prompt": "Do you wish you **have** a bigger boat? {}",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "I wish people didn't cause damage. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "He wishes he **has studied** astrophysics. {}",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "I wish you **wouldn't throw** rubbish. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "Laura wishes she **can** breathe underwater. {}",
+          "answers": [["could"]]
+        },
+        {
+          "prompt": "I bought a telescope **for my dad**. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "I **wish** it snows tonight! {}",
+          "answers": [["hope"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Enter the extra word, or tick if the line is correct.",
+      "start": 33,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Saving the rainforests is important. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "This does damage to the climate. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "How can we save **up** the rainforests? {}",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "Make people aware **that** of the damage. {}",
+          "answers": [["that"]]
+        },
+        {
+          "prompt": "The damage **to** they're doing. {}",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "Prevent people from cutting down trees. {}",
+          "answers": [["✓"]]
+        },
+        {
+          "prompt": "They are more afraid **for** of getting caught. {}",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "It's a serious **about** problem. {}",
+          "answers": [["about"]]
+        }
+      ]
+    }
+  ],
+  "R13": [
+    {
+      "letter": "A",
+      "instruction": "Form a word from capitals.",
+      "start": 1,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Show your true ___ (FEEL) {}",
+          "answers": [["feelings"]]
+        },
+        {
+          "prompt": "They may actually be ___ (HAPPY) {}",
+          "answers": [["unhappy"]]
+        },
+        {
+          "prompt": "Our ___ life is private (EMOTION) {}",
+          "answers": [["emotional"]]
+        },
+        {
+          "prompt": "Not everyone is ___ to our problems (SYMPATHY) {}",
+          "answers": [["sympathetic"]]
+        },
+        {
+          "prompt": "Teenagers appear ___ (BORE) {}",
+          "answers": [["bored"]]
+        },
+        {
+          "prompt": "They find things ___ (EXCITE) {}",
+          "answers": [["exciting"]]
+        },
+        {
+          "prompt": "They do not want to be ___ (EXCITE) {}",
+          "answers": [["excited"]]
+        },
+        {
+          "prompt": "Some are too ___ (ENERGY) {}",
+          "answers": [["energetic"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "start": 9,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Come ___ or we will be late {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Hang ___ one second {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Shut ___! {}",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "He went ___ talking {}",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Calm ___ and tell us what happened {}",
+          "answers": [["down"]]
+        },
+        {
+          "prompt": "Speak ___ because I cannot hear {}",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "She ran ___ from home {}",
+          "answers": [["away"]]
+        },
+        {
+          "prompt": "They cheered me ___ {}",
+          "answers": [["up"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence using the word given.",
+      "start": 17,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "I don't have enough money to buy jeans. (afford) I can't ___ jeans {}",
+          "answers": [["afford to buy"]]
+        },
+        {
+          "prompt": "Pam looked happy but was sad. (pretended) Pam ___ happy {}",
+          "answers": [["pretended to be"]]
+        },
+        {
+          "prompt": "Toby made me feel bad. (made) I ___ bad by Toby {}",
+          "answers": [["was made to feel"]]
+        },
+        {
+          "prompt": "I made up my mind to apologise. (decided) I ___ {}",
+          "answers": [["decided to apologise"]]
+        },
+        {
+          "prompt": "We succeeded in cheering him up. (managed) We ___ Michael up {}",
+          "answers": [["managed to cheer"]]
+        },
+        {
+          "prompt": "I do not argue if I can avoid it. (avoid) I ___ {}",
+          "answers": [["avoid arguing"]]
+        },
+        {
+          "prompt": "I don't care what people think now. (stopped) I've ___ {}",
+          "answers": [["stopped caring about"]]
+        },
+        {
+          "prompt": "Claudia dislikes arguments and so do I. (both) ___ dislike arguments {}",
+          "answers": [["both Claudia and I"]]
+        },
+        {
+          "prompt": "Martha is not kind and neither is Vicky. (nor) Neither Martha ___ kind {}",
+          "answers": [["nor Vicky is"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 26,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Lisa wants ___ what is wrong {}",
+          "answers": [["A"]]
+        },
+        {
+          "prompt": "Matt hates liars and ___ I {}",
+          "answers": [["B"]]
+        },
+        {
+          "prompt": "I feel like ___ out tonight {}",
+          "answers": [["B"]]
+        },
+        {
+          "prompt": "Neither of us believed him {}",
+          "answers": [["D"]]
+        },
+        {
+          "prompt": "Do you remember ___ excited? {}",
+          "answers": [["D"]]
+        },
+        {
+          "prompt": "Either ask Neil to apologise ___ forget it {}",
+          "answers": [["A"]]
+        },
+        {
+          "prompt": "Let me ___ you how I feel {}",
+          "answers": [["C"]]
+        },
+        {
+          "prompt": "I look forward ___ you next week {}",
+          "answers": [["B"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "start": 34,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Nervous ___ starting at a new school {}",
+          "answers": [["B"]]
+        },
+        {
+          "prompt": "Congratulated the writer ___ producing a show {}",
+          "answers": [["C"]]
+        },
+        {
+          "prompt": "They met ___ secret {}",
+          "answers": [["A"]]
+        },
+        {
+          "prompt": "Scared ___ snakes {}",
+          "answers": [["D"]]
+        },
+        {
+          "prompt": "He ___ us a funny joke {}",
+          "answers": [["B"]]
+        },
+        {
+          "prompt": "Ashamed ___ yourself {}",
+          "answers": [["C"]]
+        },
+        {
+          "prompt": "A sense of ___ {}",
+          "answers": [["D"]]
+        },
+        {
+          "prompt": "She was ___ tears {}",
+          "answers": [["D"]]
+        }
+      ]
+    }
+  ],
+  "R14": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the correct form of the verbs.",
+      "start": 1,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "It took time to ___ Lee {}",
+          "answers": [["convince"]]
+        },
+        {
+          "prompt": "Dad has ___ to increase my pocket money {}",
+          "answers": [["refused"]]
+        },
+        {
+          "prompt": "Stop ___ about your work {}",
+          "answers": [["complaining"]]
+        },
+        {
+          "prompt": "I ___ it will be warm {}",
+          "answers": [["doubt"]]
+        },
+        {
+          "prompt": "We ___ you not to trust Jerry {}",
+          "answers": [["warned"]]
+        },
+        {
+          "prompt": "Do you ___ stealing the money? {}",
+          "answers": [["deny"]]
+        },
+        {
+          "prompt": "Always ___ a puppy for good behaviour {}",
+          "answers": [["praise"]]
+        },
+        {
+          "prompt": "I wish Alex wouldn't ___ me {}",
+          "answers": [["criticise"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "start": 9,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "___ my view, every problem has a solution {}",
+          "answers": [["In"]]
+        },
+        {
+          "prompt": "Your room is ___ a mess {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "Mum is ___ a lot of pressure {}",
+          "answers": [["under"]]
+        },
+        {
+          "prompt": "Are you ___ trouble again {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "We were not ___ danger {}",
+          "answers": [["in"]]
+        },
+        {
+          "prompt": "I got on the wrong train ___ mistake {}",
+          "answers": [["by"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence using the word given.",
+      "start": 15,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "Throw the old clothes away. (rid) Let us ___ these clothes {}",
+          "answers": [["get rid of"]]
+        },
+        {
+          "prompt": "People should not drive fast. (approve) I do not ___ fast {}",
+          "answers": [["approve of people driving"]]
+        },
+        {
+          "prompt": "Do ghosts exist? (believe) Do you ___ ghosts {}",
+          "answers": [["believe in"]]
+        },
+        {
+          "prompt": "Solve the problem quickly. (sort) You should ___ quickly {}",
+          "answers": [["sort out that problem"]]
+        },
+        {
+          "prompt": "We have no sandwiches left. (run) We ___ sandwiches {}",
+          "answers": [["have run out of"]]
+        },
+        {
+          "prompt": "How should teachers handle students? (deal) How should teachers ___ them {}",
+          "answers": [["deal with"]]
+        },
+        {
+          "prompt": "If you're not careful, you'll fall. (watch) If you don't ___, you'll fall {}",
+          "answers": [["watch out"]]
+        },
+        {
+          "prompt": "I would not buy it. (advise) I would ___ it {}",
+          "answers": [["advise against buying"]]
+        },
+        {
+          "prompt": "Find the answer. (work) I cannot ___ {}",
+          "answers": [["work out"]]
+        },
+        {
+          "prompt": "You can trust Souli. (rely) You can always ___ Souli {}",
+          "answers": [["rely on"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 25,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "I will buy a ticket as soon as I ___ my money {}",
+          "answers": [["get"]]
+        },
+        {
+          "prompt": "The food was great, ___ it was expensive {}",
+          "answers": [["although"]]
+        },
+        {
+          "prompt": "I'll buy a book ___ I find something better {}",
+          "answers": [["unless"]]
+        },
+        {
+          "prompt": "I'll text you ___ I'm on the bus {}",
+          "answers": [["while"]]
+        },
+        {
+          "prompt": "We are going to have ___ down {}",
+          "answers": [["that wall knocked"]]
+        },
+        {
+          "prompt": "We walked ___ the rain {}",
+          "answers": [["despite"]]
+        },
+        {
+          "prompt": "I ___ the windows cleaned twice a year {}",
+          "answers": [["get"]]
+        },
+        {
+          "prompt": "Most did well. ___, a few did badly {}",
+          "answers": [["however"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Form a word from capitals.",
+      "start": 33,
+      "marks": 1,
+      "items": [
+        {
+          "prompt": "Were you ___ enough to be invited? (LUCK) {}",
+          "answers": [["lucky"]]
+        },
+        {
+          "prompt": "Thinking about jobs can cause ___ (CONFUSE) {}",
+          "answers": [["confusion"]]
+        },
+        {
+          "prompt": "Careers ___ advise students (ADVISE) {}",
+          "answers": [["advisers"]]
+        },
+        {
+          "prompt": "Ask about your ___ (PREFER) {}",
+          "answers": [["preferences"]]
+        },
+        {
+          "prompt": "They make ___ (SUGGEST) {}",
+          "answers": [["suggestions"]]
+        },
+        {
+          "prompt": "They make ___ about information (RECOMMEND) {}",
+          "answers": [["recommendations"]]
+        },
+        {
+          "prompt": "They are there to be ___ (HELP) {}",
+          "answers": [["helpful"]]
+        },
+        {
+          "prompt": "Search for the ___ (SOLVE) {}",
+          "answers": [["solution"]]
+        }
+      ]
+    }
+  ]
+}

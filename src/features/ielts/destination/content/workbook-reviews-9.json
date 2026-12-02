@@ -1,0 +1,286 @@
+{
+  "R9": [
+    {
+      "letter": "A",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+      "passageTitle": "My grandfather's career",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "My grandad had a long career. He started work as an {} (ASSIST) and worked his way to the top. He was very {} (SUCCESS) and he {} (SAVE) the company from disaster many times. When he was in charge he was never {} (BOSS). He understood people and all the {} (EMPLOY) admired him. He was an engineer, which is quite a difficult {} (OCCUPY), and for 40 years he worked on many projects. Finally, he reached 65, which was the {} (OFFICE) age of {} (RETIRE) in his company. He was very well known to other engineers—you might even say he was {} (FAME)! He was always very busy when he was working, but now he's {} (RETIRE), he's got a lot more time to spend with his grandchildren!",
+          "answers": [
+            ["assistant"],
+            ["successful"],
+            ["saved"],
+            ["bossy"],
+            ["employees"],
+            ["occupation"],
+            ["official"],
+            ["retirement"],
+            ["famous"],
+            ["retired"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Match to make sentences.",
+      "start": 11,
+      "items": [
+        {
+          "prompt": "Mr Robinson is responsible {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "We need to inform everyone {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Trisha seems to be fed up {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 7
+        },
+        {
+          "prompt": "Your salary depends {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "I would love to work {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 6
+        },
+        {
+          "prompt": "During the meeting, the manager referred {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "I'm a swimming instructor, which is a kind {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "It's important when you apply {}",
+          "options": [
+            "on how long you've been working here.",
+            "about the new time of the meeting.",
+            "to last year as ‘a disaster’. ",
+            "of teacher, I suppose.",
+            "for a job to make a good impression.",
+            "for interviewing people applying for jobs.",
+            "as a racing driver, or maybe a car mechanic.",
+            "with her job and is thinking of finding a new one."
+          ],
+          "correct": 4
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "start": 19,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "It's so hot today that I can't work! (too)\nIt's {} me to work today!",
+          "answers": [["too hot for"]]
+        },
+        {
+          "prompt": "I can't go to bed late because I've got to work in the morning. (up)\nI can't {} late because I've got to work in the morning.",
+          "answers": [["stay up"]]
+        },
+        {
+          "prompt": "You're too young to join the army. (old)\nYou're {} to join the army.",
+          "answers": [["not old enough"]]
+        },
+        {
+          "prompt": "Why did the boss cancel the meeting? (off)\nWhy did the boss {} the meeting?",
+          "answers": [["call off"]]
+        },
+        {
+          "prompt": "Let's start our own business! (set)\nLet's {} our own business!",
+          "answers": [["set up"]]
+        },
+        {
+          "prompt": "I have so much work at the moment that I have to work on Sundays. (such)\nI have {} work at the moment that I have to work on Sundays.",
+          "answers": [["such a lot of"]]
+        },
+        {
+          "prompt": "The manager wanted to know what was happening in the other office. (on)\nThe manager wanted to know what was {} in the other office.",
+          "answers": [["going on"]]
+        },
+        {
+          "prompt": "I didn't call early enough to speak to the manager. (too)\nI {} to speak to the manager.",
+          "answers": [["called too late"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 27,
+      "items": [
+        {
+          "prompt": "This job is much {} than the last one!",
+          "options": ["hard", "hardest", "harder", "more hard"],
+          "correct": 2
+        },
+        {
+          "prompt": "Charlotte earns {} much money that she can't spend it all!",
+          "options": ["such", "enough", "too", "so"],
+          "correct": 3
+        },
+        {
+          "prompt": "We have to work much longer each day {} in my old job.",
+          "options": ["from", "that", "with", "than"],
+          "correct": 3
+        },
+        {
+          "prompt": "I called as soon as I saw the job advert, but it was {} late.",
+          "options": ["enough", "such", "too", "so"],
+          "correct": 2
+        },
+        {
+          "prompt": "What's the {} job you've ever had?",
+          "options": ["most good", "best", "better", "good"],
+          "correct": 1
+        },
+        {
+          "prompt": "The office is {} a long way that I have to catch two buses.",
+          "options": ["too", "such", "enough", "so"],
+          "correct": 3
+        },
+        {
+          "prompt": "Ray works as an artist and doesn't earn {} to pay his bills each month.",
+          "options": ["too", "enough", "so", "such"],
+          "correct": 1
+        },
+        {
+          "prompt": "Our company is moving into a {} building next week.",
+          "options": ["larger", "largest", "more large", "most large"],
+          "correct": 0
+        }
+      ],
+      "lettered": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "start": 35,
+      "items": [
+        {
+          "prompt": "Anita works really hard and {} to be paid more.",
+          "options": ["worth", "values", "deserves", "requires"],
+          "correct": 2
+        },
+        {
+          "prompt": "It takes me about half an hour to get ready {} work each morning.",
+          "options": ["for", "on", "about", "with"],
+          "correct": 0
+        },
+        {
+          "prompt": "I'm going to stay at university and try to {} off getting a job for a few years!",
+          "options": ["stay", "put", "move", "set"],
+          "correct": 1
+        },
+        {
+          "prompt": "May I introduce you to my {}?",
+          "options": ["worker", "staff", "relation", "colleague"],
+          "correct": 3
+        },
+        {
+          "prompt": "My main {} is to become a lawyer.",
+          "options": ["purpose", "emotion", "ambition", "want"],
+          "correct": 2
+        },
+        {
+          "prompt": "During the job {}, they asked me lots of really difficult questions.",
+          "options": ["chat", "talk", "conversation", "interview"],
+          "correct": 3
+        },
+        {
+          "prompt": "World Industries is planning to {} over our business.",
+          "options": ["get", "take", "move", "set"],
+          "correct": 1
+        },
+        {
+          "prompt": "Our teachers are {} strike, so we don't have to go to school today!",
+          "options": ["for", "in", "out", "on"],
+          "correct": 3
+        }
+      ],
+      "lettered": true
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "R10": [
+    {
+      "letter": "A",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "You don't need to go on a {}. You're not fat!",
+          "options": ["diet", "cure"],
+          "correct": 0
+        },
+        {
+          "prompt": "{} the meat into small pieces with a sharp knife.",
+          "options": ["Chew", "Chop"],
+          "correct": 1
+        },
+        {
+          "prompt": "What {} do we need for this recipe?",
+          "options": ["infections", "ingredients"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} the soup with a wooden spoon.",
+          "options": ["Stir", "Slice"],
+          "correct": 0
+        },
+        {
+          "prompt": "If the grapefruit is too {}, add some sugar.",
+          "options": ["sour", "spicy"],
+          "correct": 0
+        },
+        {
+          "prompt": "In {} to me, you get lots of exercise!",
+          "options": ["benefit", "comparison"],
+          "correct": 1
+        },
+        {
+          "prompt": "Does this drink {} any sugar?",
+          "options": ["limit", "contain"],
+          "correct": 1
+        },
+        {
+          "prompt": "Sam's in bed with {}, so he's not going to school today.",
+          "options": ["flu", "cough"],
+          "correct": 0
+        },
+        {
+          "prompt": "Have you {} from bad headaches for a long time?",
+          "options": ["suffered", "recovered"],
+          "correct": 0
+        },
+        {
+          "prompt": "You shouldn't {} the problem. See a doctor!",
+          "options": ["affect", "ignore"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete the sentences by changing the form of the word in capitals.",
+      "start": 11,
+      "items": [
+        {
+          "prompt": "My skin is very {} (SENSE), so I shouldn't stay out in the sun all day.",
+          "answers": [["sensitive"]]
+        },
+        { "prompt": "Do you want to come {} (JOG) with me?", "answers": [["jogging"]] },
+        {
+          "prompt": "When I broke my arm, it was very {} (PAIN), but now it doesn't hurt at all.",
+          "answers": [["painful"]]
+        },
+        {
+          "prompt": "There are lots of {} (MEDICINE) encyclopaedias on the Internet.",
+          "answers": [["medical"]]
+        },
+        { "prompt": "What's the best way to lose {} (WEIGH)?", "answers": [["weight"]] },
+        {
+          "prompt": "I put salt in the coffee by mistake! It wasn't {} (INTEND)!",
+          "answers": [["intentional"]]
+        },
+        {
+          "prompt": "All the knives and forks are {} (BEND). We'll have to buy some new ones.",
+          "answers": [["bent"]]
+        },
+        { "prompt": "My mum prefers cooking on a gas {} (COOK).", "answers": [["cooker"]] }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "start": 19,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "I think I've gained a few kilos over the last few months! (on)\nI think I've {} a few kilos over the last few months!",
+          "answers": [["put on"]]
+        },
+        {
+          "prompt": "You should reduce the amount of fast food you eat. (down)\nYou should {} the amount of fast food you eat.",
+          "answers": [["cut down on", "cut down"]]
+        },
+        {
+          "prompt": "This milk isn't fresh, so I'll throw it away. (gone)\nThis milk {} so I'll throw it away.",
+          "answers": [["has gone off"]]
+        },
+        {
+          "prompt": "If I eat tomatoes, I get bad stomach problems. (allergic)\nI {} tomatoes; if I eat them, I get bad stomach problems.",
+          "answers": [["am allergic to"]]
+        },
+        {
+          "prompt": "I hope your mum recovers from her illness soon. (over)\nI hope your mum {} her illness soon.",
+          "answers": [["gets over"]]
+        },
+        {
+          "prompt": "There are red spots all over her body. (covered)\nHer body {} red spots.",
+          "answers": [["is covered in", "is covered with"]]
+        },
+        {
+          "prompt": "I like the new gym I'm going to. (pleased)\nI {} the new gym I'm going to.",
+          "answers": [["am pleased with"]]
+        },
+        {
+          "prompt": "Could you tell me how to make a really good curry? (recipe)\nCould you give me {} a really good curry?",
+          "answers": [["a recipe for", "the recipe for"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete using the correct form of the verbs in brackets.",
+      "start": 27,
+      "items": [
+        {
+          "prompt": "If I'm still ill tomorrow, I {} the chemistry test! (miss)",
+          "answers": [["will miss", "'ll miss"]]
+        },
+        {
+          "prompt": "If I was your doctor, I {} you to stop worrying! (tell)",
+          "answers": [["would tell", "'d tell"]]
+        },
+        {
+          "prompt": "It {} awful if any of us had become ill on holiday. (be)",
+          "answers": [["would have been", "'d have been"]]
+        },
+        {
+          "prompt": "If you {} to the chemist's, can you get me some vitamin pills? (go)",
+          "answers": [["go"]]
+        },
+        {
+          "prompt": "If you {} a healthy diet, you get tired easily. (not / have)",
+          "answers": [["don't have", "do not have"]]
+        },
+        {
+          "prompt": "If he {} some research on the Internet, he wouldn't have found out what was wrong with him. (not / do)",
+          "answers": [["hadn't done", "had not done"]]
+        },
+        {
+          "prompt": "It would be great if everyone in the world {} enough to eat. (have)",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "If you see the doctor, {} her when you can go back to school! (ask)",
+          "answers": [["ask"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using the words in the box.",
+      "bank": "addition · balance · exercise · fight · injury · operation · shape · treatment",
+      "passage": true,
+      "passageTitle": "Help yourself to stay healthy",
+      "start": 35,
+      "items": [
+        {
+          "prompt": "Doctors are useful. If you've had an {} while doing sport, they can fix it. If you're ill, they can tell you what the best {} is. If you're very ill, you might have to have an {} in hospital. We need doctors for all of these things. But in {} to what doctors do, there are things that you can do yourself in the {} against ill health. Getting regular {} at school or at a gym will help you to stay in {}. Having a healthy diet will also keep you strong. A healthy diet is all about {}. It doesn't mean never eating chocolate. It means not eating too much. And eating vegetables, too! The more we can look after ourselves, the less we'll need doctors to look after us. And that must be good!",
+          "answers": [
+            ["injury"],
+            ["treatment"],
+            ["operation"],
+            ["addition"],
+            ["fight"],
+            ["exercise"],
+            ["shape"],
+            ["balance"]
+          ]
+        }
+      ]
+    }
+  ],
+  "R11": [
+    {
+      "letter": "A",
+      "instruction": "Write one word in each gap.",
+      "passage": true,
+      "passageTitle": "A letter to Gemma",
+      "items": [
+        {
+          "prompt": "Dear Gemma,\nHi! How are you? I finally persuaded my mum to take me shopping yesterday. It was great! I tried {} lots of clothes and I was amazed {} the choice in all the shops. It reminded me {} the time we went shopping when you came to stay. We had a lot of fun, didn't we? Anyway, I found one of those jackets that are {} fashion at the moment—but I couldn't do it {}! I needed a bigger size, but they didn't have any. Oh well. Maybe I'll have another look {} the end of this week. I bought some shoes, though—they're similar {} the ones you've got, the pink ones. I have them {} at the moment and they look great! Oh, and you know that old blouse I had? Well, I've changed it {} a T-shirt! I cut the sleeves {} and now it'll be perfect for the summer.\nI have to go now. Write soon and tell me all your news.\nLots of love, Olivia",
+          "answers": [
+            ["on"],
+            ["at", "by"],
+            ["of"],
+            ["in"],
+            ["up"],
+            ["at"],
+            ["to"],
+            ["on"],
+            ["into"],
+            ["off"]
+          ]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Match to make sentences.",
+      "start": 11,
+      "items": [
+        {
+          "prompt": "She described the picture she was painting {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 6
+        },
+        {
+          "prompt": "My sister's an architect, so she's involved {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "I like Picasso's paintings, but I'm not familiar {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 7
+        },
+        {
+          "prompt": "I tried to explain how to use oil paints {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "They had to remove one of the paintings {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Vincent Van Gogh has had an influence {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "Darren drew a picture {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "Adding flowers to my picture changed it {}",
+          "options": [
+            "in designing buildings.",
+            "to Martin, but he didn't understand.",
+            "from the exhibition because it was damaged.",
+            "from a winter scene into a spring scene.",
+            "of a horse and it was brilliant.",
+            "on many other painters.",
+            "as modern, but it looked quite old-fashioned to me.",
+            "with his sculptures."
+          ],
+          "correct": 3
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "start": 19,
+      "marks": 2,
+      "items": [
+        {
+          "prompt": "‘I'm going to bake a cake,’ said Mum. (she)\nMum said {} to bake a cake.",
+          "answers": [["she was going"]]
+        },
+        {
+          "prompt": "‘Richard has passed his driving test,’ Andy said. (passed)\nAndy said {} his driving test.",
+          "answers": [["Richard had passed"]]
+        },
+        {
+          "prompt": "‘We're staying in tonight to watch TV,’ Jim said. (that)\nJim said they {} to watch TV.",
+          "answers": [["were staying in that night"]]
+        },
+        {
+          "prompt": "‘I'm thinking of going on a diet,’ said George. (he)\nGeorge said {} of going on a diet.",
+          "answers": [["he was thinking"]]
+        },
+        {
+          "prompt": "‘My sister lived in Russia for a year,’ Carol said. (lived)\nCarol said {} in Russia for a year.",
+          "answers": [["her sister had lived"]]
+        },
+        {
+          "prompt": "‘I went snowboarding last year,’ Jill said. (year)\nJill said she had been snowboarding {}.",
+          "answers": [["the year before", "the previous year"]]
+        },
+        {
+          "prompt": "‘I'll call you tomorrow,’ Karl said to me. (next)\nKarl said he {} day.",
+          "answers": [["would call me the next"]]
+        },
+        {
+          "prompt": "‘We're flying home next week,’ said Arthur. (the)\nArthur said they {} week.",
+          "answers": [["were flying home the following"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "start": 27,
+      "items": [
+        {
+          "prompt": "I asked her when {} her model.",
+          "options": [
+            "will she finish making",
+            "she finish making",
+            "would she finish making",
+            "she would finish making"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Don said he had an art lesson {} night.",
+          "options": ["that", "the", "this", "those"],
+          "correct": 0
+        },
+        {
+          "prompt": "My mum told {} my paints.",
+          "options": ["that I move", "me to move", "to move me", "to move to me"],
+          "correct": 1
+        },
+        {
+          "prompt": "Tom apologised {} ink on my picture.",
+          "options": ["for getting", "that he got", "to get", "for he gets"],
+          "correct": 0
+        },
+        {
+          "prompt": "Molly denied {} my camera.",
+          "options": ["to lose", "for losing", "losing", "on losing"],
+          "correct": 2
+        },
+        {
+          "prompt": "Gary promised {} outside of the house.",
+          "options": ["helping", "to help", "that he helps", "for helping"],
+          "correct": 1
+        },
+        {
+          "prompt": "My brother refused {} me use his digital camera.",
+          "options": ["to let", "that he let", "letting", "for letting"],
+          "correct": 0
+        },
+        {
+          "prompt": "I suggest {} a new architect who will understand what you want.",
+          "options": ["to find", "you to find", "for finding", "finding"],
+          "correct": 3
+        }
+      ],
+      "lettered": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "start": 35,
+      "items": [
+        {
+          "prompt": "Just put the statue {} the corner of the room for now.",
+          "options": ["on", "in", "at", "over"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do these shoes {} my new skirt?",
+          "options": ["suit", "go", "match", "look"],
+          "correct": 2
+        },
+        {
+          "prompt": "Don't get that colour—green went out {} fashion last year!",
+          "options": ["from", "of", "with", "on"],
+          "correct": 1
+        },
+        {
+          "prompt": "This shirt is too {} around the neck. I can't breathe!",
+          "options": ["tight", "smooth", "rough", "practical"],
+          "correct": 0
+        },
+        {
+          "prompt": "The gallery was too big to see it all in one day, so we {} out the modern paintings.",
+          "options": ["put", "left", "went", "made"],
+          "correct": 1
+        },
+        {
+          "prompt": "Why don't you {} your clothes in half before you put them in the drawer?",
+          "options": ["fix", "stretch", "create", "fold"],
+          "correct": 3
+        },
+        {
+          "prompt": "My new shirt has a {} like a Chinese dragon on the back.",
+          "options": ["tear", "pile", "design", "cotton"],
+          "correct": 2
+        },
+        {
+          "prompt": "I filled the bucket {} with water.",
+          "options": ["out", "on", "in", "up"],
+          "correct": 3
+        }
+      ],
+      "start": 35,
+      "lettered": true
+    }
+  ]
+}

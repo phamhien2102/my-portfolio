@@ -278,9 +278,11 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
             })}
           </ul>
 
-          <p className="d1-upcoming">
-            <strong>Coming soon</strong> · {DESTINATION_COMING_SOON}
-          </p>
+          {DESTINATION_COMING_SOON && (
+            <p className="d1-upcoming">
+              <strong>Coming soon</strong> · {DESTINATION_COMING_SOON}
+            </p>
+          )}
 
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -354,8 +356,8 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
       </div>
 
       <p className="colophon">
-        Exercises in Units 1–26 and Reviews 1–8 are based on Destination B1 Grammar &amp; Vocabulary
-        by Malcolm Mann and Steve Taylore-Knowles (Macmillan).
+        Exercises in Units 1–42 and Reviews 1–14 are based on Destination B1 Grammar &amp;
+        Vocabulary by Malcolm Mann and Steve Taylore-Knowles (Macmillan).
       </p>
     </div>
   );

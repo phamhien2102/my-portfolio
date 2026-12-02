@@ -432,6 +432,116 @@ const hints = {
       />
     </HintBox>
   ),
+  "d1-u28-overview": (
+    <HintBox>
+      <p>
+        When a sentence starts with <em>if</em>, put a comma between the situation and the result.
+      </p>
+      <ul>
+        <li>
+          <em>
+            <strong>If</strong> you join a gym, I’ll join too.
+          </em>
+        </li>
+        <li>
+          <em>
+            I’ll join too <strong>if</strong> you join a gym.
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u28-zero-first": (
+    <HintBox>
+      <p>
+        In the first conditional, other modal verbs can replace <strong>will</strong>, depending on
+        the meaning. An imperative can also give an instruction.
+      </p>
+      <ul>
+        <li>
+          <em>
+            If you get some rest, you <strong>might</strong> feel better tomorrow.
+          </em>
+        </li>
+        <li>
+          <em>
+            If you don’t feel well, <strong>go</strong> home!
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u28-second": (
+    <HintBox>
+      <p>
+        Use the second conditional to give advice with <em>If I were you</em> or{" "}
+        <em>If I was you</em>. <em>If I were you</em> is more formal.
+      </p>
+      <ul>
+        <li>
+          <em>
+            If I <strong>were</strong> you, I would eat less chocolate.
+          </em>
+        </li>
+        <li>
+          <em>
+            If I <strong>was</strong> you, I’d eat less chocolate!
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u29-third-conditional": (
+    <HintBox>
+      <p>
+        Use <strong>could have</strong> for past ability and <strong>might have</strong> for a
+        possible, uncertain result.
+      </p>
+      <ul>
+        <li>
+          <em>
+            If Mary had told me she was coming, I <strong>could have cooked</strong> a nice meal.
+          </em>
+        </li>
+        <li>
+          <em>
+            If you had eaten a giant pizza, you <strong>might have been</strong> sick!
+          </em>
+        </li>
+      </ul>
+      <p>
+        The third conditional refers to the past. The past simple in the second conditional refers
+        to now or generally, not the past.
+      </p>
+    </HintBox>
+  ),
+  "d1-u31-forms": (
+    <HintBox>
+      <p>
+        When the reporting verb is in the past, pronouns, verb tenses and time expressions may
+        change to match the new point of view.
+      </p>
+      <p>
+        <em>‘I’ll see you tomorrow,’ Ben said.</em> → Ben said he <strong>would</strong> see me{" "}
+        <strong>the next day</strong>.
+      </p>
+      <p>Do not change past perfect or the modals would, should, could and might.</p>
+    </HintBox>
+  ),
+  "d1-u32-forms": (
+    <HintBox>
+      <p>
+        For yes/no questions, use <strong>if</strong> or <strong>whether</strong>:{" "}
+        <em>She asked if/whether I was ready.</em>
+      </p>
+      <p>
+        For commands and requests, remember the object before the infinitive:{" "}
+        <em>
+          He asked <strong>me to wait</strong>.
+        </em>
+      </p>
+    </HintBox>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function HelpfulHints({ chapter }: { chapter: string }) {

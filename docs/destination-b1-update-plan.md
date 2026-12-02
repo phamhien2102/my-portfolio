@@ -2,14 +2,14 @@
 
 ## Scope
 
-`/ielts-hub/destination-1` publishes Units 1–26 and Reviews 1–8. The sidebar lists published lessons in book order and counts progress from those lessons. Show one **Coming soon** notice for Units 27–42 and Reviews 9–14.
+`/ielts-hub/destination-1` publishes Units 1–42 and Reviews 1–14. The sidebar lists published lessons in book order and counts progress from those lessons. All book sections are available; don't show a **Coming soon** notice.
 
 ## Limit AI context
 
 - Model: use **GPT-6-Luna, medium reasoning** by default for Destination B1 implementation. Use a stronger model only for broad architecture changes or debugging that remains unresolved after focused investigation.
 - Read this plan, the requested section, its local data, and only the shared component it uses. Search with `rg` and read matching ranges; don't dump whole files or unrelated units.
 - Use `/Users/hienpt-dev/Downloads/Destination-B1.pdf` as the authoring reference. Open only the relevant PDF pages and answer-key entries. Verify OCR, emphasis, and exercise letters against the visible page.
-- Use PDF page numbers below. Look for answer keys on pages 232–246.
+- Use PDF page numbers below. Look for answer keys on pages 232–254.
   - U1 5–7 · U2 8–10 · U3 11–14 · R1 15–16
   - U4 17–19 · U5 20–22 · U6 23–26 · R2 27–28
   - U7 29–31 · U8 32–34 · U9 35–38 · R3 39–40 · U10 41–43
@@ -23,6 +23,14 @@
   - U20–21 answer keys: 242–243 · R7: 243–244 · U22–24 and R8: 244–245
   - U25 105–107 · U26 108–110
   - U25 answer key: 245–246 · U26 answer key: 246
+  - U27 111–114 · R9 115–116 · U28 117–119 · U29 120–122 · U30 123–126
+  - U27 and R9 answer keys: 246–247 · U28 and U29: 247 · U30: 248
+  - R10 127–128 · U31 129–131 · U32 132–134 · U33 135–138 · R11 139–140
+  - R10 answer keys: 248–249 · U31–33: 249–250 · R11: 250
+  - U34 141–143 · U35 144–146 · U36 147–150 · R12 151–152
+  - U37 153–155 · U38 156–158 · U39 159–162 · R13 163–164
+  - U40 165–167 · U41 168–170 · U42 171–174 · R14 175–176
+  - U34–35 and R12 answer keys: 250–251 · U36–37: 251–252 · U38–39 and R13: 252–253 · U40–42 and R14: 253–254
 - Reuse existing UI and storage behavior. Make the smallest scoped change; avoid unrelated refactors and repeated content.
 - Format and lint changed files, then run TypeScript. Skip full builds and tests unless requested or needed to diagnose a specific failure. Report results briefly.
 

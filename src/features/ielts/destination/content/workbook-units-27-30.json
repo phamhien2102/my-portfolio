@@ -1,0 +1,1199 @@
+{
+  "27": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "Bob joined the {} about six years ago.",
+          "options": ["ambition", "fame", "pension", "company"],
+          "correct": 3
+        },
+        {
+          "prompt": "We lost £10 million last year because of the workers' {} over money.",
+          "options": ["strike", "department", "colleague", "tax"],
+          "correct": 0
+        },
+        {
+          "prompt": "I'm sure it's good to be well known, but {} isn't everything.",
+          "options": ["boss", "interview", "fame", "poverty"],
+          "correct": 2
+        },
+        {
+          "prompt": "Don't sign the {} until you've read every word of it!",
+          "options": ["industry", "contract", "staff", "profession"],
+          "correct": 1
+        },
+        {
+          "prompt": "My grandfather stopped working two years ago and now he gets a {}.",
+          "options": ["pressure", "leader", "pension", "department"],
+          "correct": 2
+        },
+        {
+          "prompt": "Charles worked in the same job for almost the whole of his {}.",
+          "options": ["colleague", "manager", "industry", "career"],
+          "correct": 3
+        },
+        {
+          "prompt": "You should be able to save a little money with an {} of €30,000 per year.",
+          "options": ["application", "income", "leader", "goal"],
+          "correct": 1
+        },
+        {
+          "prompt": "Can I introduce you to Isaac, a {} of mine from work?",
+          "options": ["profession", "department", "colleague", "salary"],
+          "correct": 2
+        }
+      ],
+      "lettered": true
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using a word formed from the letters given.",
+      "items": [
+        {
+          "prompt": "I had a lot more responsibility in my {} job. (I O R V U E P S)",
+          "answers": [["previous"]]
+        },
+        {
+          "prompt": "Why not open one of our new Supersaver bank {}? (C S N G A U C T)",
+          "answers": [["accounts"]]
+        },
+        {
+          "prompt": "It's always been my {} to work in advertising. (A B M I T I O N)",
+          "answers": [["ambition"]]
+        },
+        {
+          "prompt": "Frank left university and got a job in the computer {}. (D Y T U R S I N)",
+          "answers": [["industry"]]
+        },
+        {
+          "prompt": "The family lived in {} after Mr Bucket lost his job. (T O Y V E P R)",
+          "answers": [["poverty"]]
+        },
+        {
+          "prompt": "His parents left him a lot of money and now Neil is extremely {}. (A E H Y L T W)",
+          "answers": [["wealthy"]]
+        },
+        {
+          "prompt": "You usually need a degree and some training to join the teaching {}. (O R I O F S P N S E)",
+          "answers": [["profession"]]
+        },
+        {
+          "prompt": "All members of {} here get three weeks' holiday a year. (A T F S F)",
+          "answers": [["staff"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the correct form of the verbs in the box.",
+      "bank": "deserve · earn · impress · interview · retire · tax",
+      "items": [
+        {
+          "prompt": "Isabelle really {} her manager and soon she was given a better job.",
+          "answers": [["impressed"]]
+        },
+        {
+          "prompt": "My dad said that he wants to {} when he's sixty.",
+          "answers": [["retire"]]
+        },
+        {
+          "prompt": "We {} everyone who applies for a job before making our decision.",
+          "answers": [["interview"]]
+        },
+        {
+          "prompt": "The government {} everyone who works and then spends the money on roads, hospitals and things like that.",
+          "answers": [["taxes"]]
+        },
+        {
+          "prompt": "Wendy works hard for the company and I think she {} a more challenging job.",
+          "answers": [["deserves"]]
+        },
+        {
+          "prompt": "I read recently that women still {} less than men for the same job and I don't think it's fair.",
+          "answers": [["earn"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "A Japanese company has {} over the place where I work and I might lose my job.",
+          "answers": [["taken"]]
+        },
+        {
+          "prompt": "The boss came into the office when we were laughing and wanted to know what was {} on.",
+          "answers": [["going"]]
+        },
+        {
+          "prompt": "Do you think we could {} the meeting off until next Thursday?",
+          "answers": [["put"]]
+        },
+        {
+          "prompt": "The computer in my office broke down, so they {} it away to fix it.",
+          "answers": [["took"]]
+        },
+        {
+          "prompt": "Many of the staff were ill with flu that week, so the director decided to {} off the meeting.",
+          "answers": [["call"]]
+        },
+        {
+          "prompt": "I'm tired because I had to {} up last night to finish some work.",
+          "answers": [["stay"]]
+        },
+        {
+          "prompt": "My car belonged to the company, so when I lost my job I had to {} it back.",
+          "answers": [["give"]]
+        },
+        {
+          "prompt": "Janice is thinking of {} up her own restaurant.",
+          "answers": [["setting"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Match to make sentences.",
+      "items": [
+        {
+          "prompt": "I'm afraid we're not looking for new workers at {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, or I'll lose my job."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "They said on the news that bus drivers are {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, or I'll lose my job."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "In his new job, Paul is away travelling on {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, or I'll lose my job."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "I was quite nervous the first time I was in {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, or I'll lose my job."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "Anne works as a security guard and she's {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, or I'll lose my job."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "My boss said that if I wasn't {}",
+          "options": [
+            "the moment, but you could try again next month.",
+            "on strike, so you might need to take a taxi to work.",
+            "business a lot of the time, so he's never at home for long.",
+            "charge of the whole department.",
+            "on duty for about eight hours every night.",
+            "time for work more often, I would lose my job."
+          ],
+          "correct": 5
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete by changing the form of the word in capitals.",
+      "items": [
+        {
+          "prompt": "He's a {}. (BEG)",
+          "answers": [["beggar"]]
+        },
+        {
+          "prompt": "He's an {}. (ASSIST)",
+          "answers": [["assistant"]]
+        },
+        {
+          "prompt": "It's {}. (SAFE)",
+          "answers": [["unsafe"]]
+        },
+        {
+          "prompt": "They're {}. (EMPLOY)",
+          "answers": [["employees"]]
+        },
+        {
+          "prompt": "He's {}. (RETIRE)",
+          "answers": [["retired"]]
+        },
+        {
+          "prompt": "She's a police {}. (OFFICE)",
+          "answers": [["officer"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Each of the words in bold is wrong. Write the correct word.",
+      "items": [
+        {
+          "prompt": "The manager told me I was too **boss** and that I should discuss things with my colleagues rather than telling them what to do all the time. {}",
+          "answers": [["bossy"]]
+        },
+        {
+          "prompt": "Being a firefighter is a very stressful **occupy**. {}",
+          "answers": [["occupation"]]
+        },
+        {
+          "prompt": "It takes a lot of hard work to be **succeed** in this business. {}",
+          "answers": [["successful"]]
+        },
+        {
+          "prompt": "I wouldn't like to become so **fame** that I couldn't go out in public! {}",
+          "answers": [["famous"]]
+        },
+        {
+          "prompt": "Kate is 60 next week and she's leaving, so remember to wish her happy **retire**. {}",
+          "answers": [["retirement"]]
+        },
+        {
+          "prompt": "It took Ralph a long time to find a new job—he was **employ** for nearly two years. {}",
+          "answers": [["unemployed"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "I don't know why, but I've always wanted to work {} a farmer.",
+          "options": ["as", "of"],
+          "correct": 0
+        },
+        {
+          "prompt": "They want a computer programmer at the office down the road and Fiona has applied {} the job.",
+          "options": ["about", "for"],
+          "correct": 1
+        },
+        {
+          "prompt": "I'll look after the office while you're away—you can depend {} me.",
+          "options": ["on", "with"],
+          "correct": 0
+        },
+        {
+          "prompt": "My mum is a neurologist, which is a kind {} doctor.",
+          "options": ["from", "of"],
+          "correct": 1
+        },
+        {
+          "prompt": "I think it's time for a change. I'm fed up {} working here.",
+          "options": ["on", "with"],
+          "correct": 1
+        },
+        {
+          "prompt": "Tessa is responsible {} answering the phone and taking messages.",
+          "options": ["for", "with"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "I",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "I wanted to become a vet, but the course was too difficult {} me.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "Roberto got up late and only had ten minutes to get ready {} work.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "When they informed me {} the hours I had to work, I couldn't believe it.",
+          "answers": [["about"]]
+        },
+        {
+          "prompt": "Please be careful {} my laptop. I need it for work.",
+          "answers": [["with"]]
+        },
+        {
+          "prompt": "Is it a good idea in the interview to refer {} your previous job?",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "I like working {} a large company because there are lots of opportunities.",
+          "answers": [["for"]]
+        }
+      ]
+    }
+  ],
+  "28": [
+    {
+      "letter": "A",
+      "instruction": "Look at the pictures and complete the sentences. Use the zero conditional.",
+      "example": "1. If you heat water, it boils. (heat / water / it / boil)",
+      "image": "zero-conditional-scenes",
+      "imageDescription": "Six numbered drawings show boiling water, sending an email, wearing a seatbelt, getting an injection, watering plants and swimming in a calm sea.",
+      "imageWidth": 590,
+      "imageHeight": 560,
+      "start": 2,
+      "items": [
+        {
+          "prompt": "If you {}. (send / an e-mail / it / be)",
+          "answers": [
+            [
+              "send an e-mail, it is free",
+              "send an email, it is free",
+              "send an e-mail, it's free",
+              "send an email, it's free"
+            ]
+          ]
+        },
+        {
+          "prompt": "It {}. (be / dangerous / you / not / wear / a seatbelt)",
+          "answers": [
+            [
+              "is dangerous if you don't wear a seatbelt",
+              "is dangerous if you do not wear a seatbelt"
+            ]
+          ]
+        },
+        {
+          "prompt": "If you {}, it doesn't usually hurt. (have / an injection / it / not / usually hurt)",
+          "answers": [["have an injection"]]
+        },
+        {
+          "prompt": "If you {}, they die. (not / water / plants and flowers / they die)",
+          "answers": [["don't water plants and flowers", "do not water plants and flowers"]]
+        },
+        {
+          "prompt": "If the sea {}, it isn't safe to swim. (not / be / calm / not / be / safe / to swim)",
+          "answers": [["isn't calm", "is not calm"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "B",
+      "instruction": "The words and phrases in bold in each sentence are wrong. Write the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "If we **will go** shopping tomorrow, I'll probably buy a new top. {}",
+          "answers": [["go"]]
+        },
+        {
+          "prompt": "If Mum is tired tonight, **I cook** dinner. {}",
+          "answers": [["I'll cook", "I will cook"]]
+        },
+        {
+          "prompt": "John will tell us if there **will be** any news. {}",
+          "answers": [["is"]]
+        },
+        {
+          "prompt": "If I **won't** get a good mark in the geography test, I'll be very annoyed! {}",
+          "answers": [["don't", "do not"]]
+        },
+        {
+          "prompt": "You **are** tired in the morning if you don't go to bed soon. {}",
+          "answers": [["will be"]]
+        },
+        {
+          "prompt": "If you see Karen, **do** you ask her to call me? {}",
+          "answers": [["will"]]
+        },
+        {
+          "prompt": "**Does** Frank come with us if we go to the beach at the weekend? {}",
+          "answers": [["Will"]]
+        },
+        {
+          "prompt": "If you need help, **will tell** me! {}",
+          "answers": [["tell"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the correct form of the verbs in brackets.",
+      "items": [
+        {
+          "prompt": "If I {} well in the exam, my parents will buy me an MP3 player. (do)",
+          "answers": [["do"]]
+        },
+        {
+          "prompt": "If my sister borrows my clothes again, I {}! (scream)",
+          "answers": [["will scream", "'ll scream"]]
+        },
+        {
+          "prompt": "We'll leave at six o'clock if the weather {} bad. (be)",
+          "answers": [["is"]]
+        },
+        {
+          "prompt": "They {} if we're a bit late this afternoon. (not / mind)",
+          "answers": [["won't mind", "will not mind"]]
+        },
+        {
+          "prompt": "Sarah will be very annoyed if Dave {} her this evening. (not / call)",
+          "answers": [["doesn't call", "does not call"]]
+        },
+        {
+          "prompt": "Will you still go to the concert if the tickets {} 60 euros? (cost)",
+          "answers": [["cost"]]
+        },
+        {
+          "prompt": "If Rania doesn't come to the party, {} upset? (Greg / be)",
+          "answers": [["will Greg be"]]
+        },
+        {
+          "prompt": "I'll be surprised if Doug and Dana {} a new car soon. (not / get)",
+          "answers": [["don't get", "do not get"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "If I {} a million euros, I'd buy my mum and dad a new house.",
+          "options": ["win", "won"],
+          "correct": 1
+        },
+        {
+          "prompt": "If Steve paid more attention in class, he {} learn more.",
+          "options": ["will", "would"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} go on a cruise if they had enough money.",
+          "options": ["They'll", "They'd"],
+          "correct": 1
+        },
+        {
+          "prompt": "You'd feel a lot healthier if you {} eat so much fast food.",
+          "options": ["don't", "didn't"],
+          "correct": 1
+        },
+        {
+          "prompt": "If I {} a bike, it wouldn't take me so long to get to school.",
+          "options": ["have", "had"],
+          "correct": 1
+        },
+        {
+          "prompt": "If you met Tom Hanks, what {} you ask him?",
+          "options": ["will", "would"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} Bobby be upset if I didn't invite him?",
+          "options": ["Will", "Would"],
+          "correct": 1
+        },
+        {
+          "prompt": "If I {} you, I'd get a haircut!",
+          "options": ["am", "were"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first sentence. Write no more than three words.",
+      "items": [
+        {
+          "prompt": "Sylvia doesn't have enough money, so she can't buy a new computer.\nIf Sylvia {} enough money, she'd buy a new computer.",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "The twins don't see their friends often because they're very busy.\nIf the twins weren't so busy, they {} their friends more often.",
+          "answers": [["would see"]]
+        },
+        {
+          "prompt": "I don't live in a city, so there's not much to do in the evening.\nIf I {} in a city, there would be lots to do in the evening.",
+          "answers": [["lived"]]
+        },
+        {
+          "prompt": "Grandma won't get a dog because she lives in a small flat.\nIf Grandma {} in a small flat, she'd get a dog.",
+          "answers": [["didn't live", "did not live"]]
+        },
+        {
+          "prompt": "You use your mobile a lot, so you have large phone bills.\nIf you didn't use your mobile so much, you {} large phone bills.",
+          "answers": [["wouldn't have", "would not have"]]
+        },
+        {
+          "prompt": "I think you should tell your parents the truth.\nIf I {} you, I'd tell your parents the truth.",
+          "answers": [["were"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "F",
+      "instruction": "Choose the correct answer.",
+      "passageTitle": "Dear Marsha / Dear Yuri",
+      "items": [
+        {
+          "prompt": "Dear Marsha: They say that if I {} eating meat, my body won't get all the things it needs to stay healthy.",
+          "options": ["stop", "stopped"],
+          "correct": 0
+        },
+        {
+          "prompt": "Dear Yuri: If you {} up eating meat completely, and only ate chocolate and crisps, that would obviously be very bad for you!",
+          "options": ["give", "gave"],
+          "correct": 1
+        },
+        {
+          "prompt": "Dear Yuri: If you gave up eating meat completely and only {} chocolate and crisps, that would obviously be very bad for you!",
+          "options": ["will eat", "ate"],
+          "correct": 1
+        },
+        {
+          "prompt": "Dear Yuri: If people don't eat properly, they {} ill. It's that simple.",
+          "options": ["get", "would get"],
+          "correct": 0
+        },
+        {
+          "prompt": "Dear Yuri: If you eat lots of fruit and salad and beans, you {} get all the things you need to stay healthy.",
+          "options": ["will", "would"],
+          "correct": 0
+        },
+        {
+          "prompt": "Dear Yuri: If you {} at home with your parents—and you probably do—you'll have to ask them what they think too.",
+          "options": ["live", "will live"],
+          "correct": 0
+        },
+        {
+          "prompt": "Dear Yuri: If your mum cooks for you, it {} be difficult for her to make you special meals.",
+          "options": ["will", "would"],
+          "correct": 0
+        },
+        {
+          "prompt": "Dear Yuri: If I were you, I {} think about this carefully and maybe wait until you're a bit older.",
+          "options": ["will", "would"],
+          "correct": 1
+        }
+      ]
+    }
+  ],
+  "29": [
+    {
+      "letter": "A",
+      "instruction": "Circle the correct answer.",
+      "items": [
+        {
+          "prompt": "If Charles had had enough money, he'd have bought the CD. Did Charles have enough money?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "If Charles had had enough money, he'd have bought the CD. Did he buy the CD?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "Cilia would have called Andrea if she'd taken her mobile with her. Did Cilia call Andrea?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "Cilia would have called Andrea if she'd taken her mobile with her. Did she take her mobile with her?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "If we hadn't been late, we'd have seen the start of the film. Were they late?",
+          "options": ["Yes", "No"],
+          "correct": 0
+        },
+        {
+          "prompt": "If we hadn't been late, we'd have seen the start of the film. Did they see the start of the film?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "Paul wouldn't have made a mistake if he'd listened to Lee. Did Paul make a mistake?",
+          "options": ["Yes", "No"],
+          "correct": 0
+        },
+        {
+          "prompt": "Paul wouldn't have made a mistake if he'd listened to Lee. Did Paul listen to Lee?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "Jo wouldn't have gone to the party if she hadn't been invited. Did Jo go to the party?",
+          "options": ["Yes", "No"],
+          "correct": 0
+        },
+        {
+          "prompt": "Jo wouldn't have gone to the party if she hadn't been invited. Was Jo invited to the party?",
+          "options": ["Yes", "No"],
+          "correct": 0
+        },
+        {
+          "prompt": "Tom would have forgotten his keys if Lisa hadn't reminded him. Did Tom forget his keys?",
+          "options": ["Yes", "No"],
+          "correct": 1
+        },
+        {
+          "prompt": "Tom would have forgotten his keys if Lisa hadn't reminded him. Did Lisa remind him about his keys?",
+          "options": ["Yes", "No"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the correct form of the words in brackets.",
+      "items": [
+        {
+          "prompt": "If you {} me you were going to the beach, I'd have come with you. (tell)",
+          "answers": [["had told"]]
+        },
+        {
+          "prompt": "If Dan had missed the plane, he {} very annoyed. (be)",
+          "answers": [["would have been"]]
+        },
+        {
+          "prompt": "I'd have got you a present if I {} it was your birthday. (know)",
+          "answers": [["had known"]]
+        },
+        {
+          "prompt": "We {} lost if we'd taken a map with us. (not / get)",
+          "answers": [
+            [
+              "wouldn't have got",
+              "would not have got",
+              "wouldn't have gotten",
+              "would not have gotten"
+            ]
+          ]
+        },
+        {
+          "prompt": "If the car {} down, I wouldn't have been late. (not / break)",
+          "answers": [["hadn't broken", "had not broken"]]
+        },
+        {
+          "prompt": "If you {}, I wouldn't have finished in time. (not / help)",
+          "answers": [["hadn't helped", "had not helped"]]
+        },
+        {
+          "prompt": "If Baz {} you what to do, what {}? (not / show; you / do)",
+          "answers": [["hadn't shown", "had not shown"], ["would you have done"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "It wasn't cold, so we didn't light a fire.\nIf it {} cold, we'd have lit a fire.",
+          "answers": [["had been"]]
+        },
+        {
+          "prompt": "John didn't come, so we didn't do any painting.\nIf John {}, we'd have done some painting.",
+          "answers": [["had come"]]
+        },
+        {
+          "prompt": "Claire didn't buy any clothes because she didn't see anything she liked.\nClaire {} some clothes if she'd seen something she liked.",
+          "answers": [["would have bought"]]
+        },
+        {
+          "prompt": "The audience laughed because the joke was very funny.\nIf the joke {} very funny, the audience wouldn't have laughed.",
+          "answers": [["hadn't been", "had not been"]]
+        },
+        {
+          "prompt": "We decided to leave because it was really noisy.\nWe {} to leave if it hadn't been really noisy.",
+          "answers": [["wouldn't have decided", "would not have decided"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Look at the pictures and complete the sentences. Use the correct form of the verbs in the box. You may have to use some negative forms.",
+      "bank": "break · fall over · look · pick up · reply · see · stand",
+      "image": "third-conditional-scenes",
+      "imageDescription": "Three numbered drawings show Kevin looking at a text while walking, tripping over a banana skin, and sitting dazed beside his broken mobile phone.",
+      "imageWidth": 960,
+      "imageHeight": 245,
+      "items": [
+        {
+          "prompt": "If Kevin hadn't just got a text message, he {} at his mobile phone.",
+          "answers": [["wouldn't have looked", "would not have looked"]]
+        },
+        {
+          "prompt": "If he hadn't looked at his mobile, he {} the banana skin.",
+          "answers": [["would have seen"]]
+        },
+        {
+          "prompt": "If someone {} the banana skin earlier, it wouldn't have been there.",
+          "answers": [["had picked up"]]
+        },
+        {
+          "prompt": "If Kevin had seen the banana skin, he {} on it.",
+          "answers": [["wouldn't have stood", "would not have stood"]]
+        },
+        {
+          "prompt": "If he hadn't stood on it, he {}.",
+          "answers": [["wouldn't have fallen over", "would not have fallen over"]]
+        },
+        {
+          "prompt": "If he hadn't fallen over, he {} his mobile.",
+          "answers": [["wouldn't have broken", "would not have broken"]]
+        },
+        {
+          "prompt": "If he hadn't broken his mobile, he {} to the text message.",
+          "answers": [["would have replied"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Read the story and complete the sentences.",
+      "passageTitle": "Vida and the Fitmaster 5000",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "Vida loved to keep fit. Whenever she could, she went to the gym after work. But one evening, Vida got home late. ‘It's too late to go to the gym now,’ she said to herself. ‘I'll just watch TV instead.’ She made herself a nice, fresh, healthy salad and sat down in front of the TV. Suddenly, she saw something on TV that caught her attention. It was an advert for an exercise bike called the Fitmaster 5000. ‘That looks fantastic!’ thought Vida. ‘I think I'll buy that!’ She phoned the number and ordered the machine. It came the next day. It was much bigger than it looked on TV, and the only place Vida could put it was at the top of the stairs.\nShe loved the Fitmaster 5000 so much, though, that from that day on, she only exercised at home. She didn't go to the gym any more. She spent hours every evening on her exercise bike, and every evening she went faster and faster. One evening, she was going so fast that the exercise bike began to move forwards. Before she knew what had happened, she—and the bike—fell down the stairs. All sixteen of them. Right to the bottom. Ouch! The Fitmaster 5000 was broken, and so was Vida's leg. ‘I think that's enough exercise for a while,’ thought Vida, as she lay in her hospital bed. ‘And that's enough watching adverts on TV too.’\nIf Vida had got home earlier, {}.\nIf she'd gone to the gym that evening, {}.\nIf she hadn't watched TV, {}.\nShe wouldn't have bought the Fitmaster 5000 {}.\nShe wouldn't have put it at the top of the stairs {}.\nShe'd have continued going to the gym {}.\nIf she hadn't gone so fast, {}.\nIf she hadn't fallen down the stairs, {}.",
+          "answers": [
+            ["she'd have gone to the gym", "she would have gone to the gym"],
+            ["she wouldn't have watched TV", "she would not have watched TV"],
+            ["she wouldn't have seen the advert", "she would not have seen the advert"],
+            ["if it hadn't looked fantastic", "if it had not looked fantastic"],
+            ["if it had been smaller"],
+            [
+              "if she hadn't loved the Fitmaster 5000 so much",
+              "if she had not loved the Fitmaster 5000 so much"
+            ],
+            [
+              "she wouldn't have fallen down the stairs",
+              "she would not have fallen down the stairs"
+            ],
+            ["she wouldn't have broken her leg", "she would not have broken her leg"]
+          ]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    }
+  ],
+  "30": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "",
+          "image": "food-1",
+          "imageDescription": "A boy chewing his food.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["chopping his food", "chewing his food"],
+          "correct": 1
+        },
+        {
+          "prompt": "",
+          "image": "food-2",
+          "imageDescription": "Someone chopping meat with a knife.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["chopping meat", "chewing meat"],
+          "correct": 0
+        },
+        {
+          "prompt": "",
+          "image": "food-3",
+          "imageDescription": "Someone slicing bread.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["slicing the bread", "chopping the bread"],
+          "correct": 0
+        },
+        {
+          "prompt": "",
+          "image": "food-4",
+          "imageDescription": "A hand stirring soup in a saucepan.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["stirring the soup", "tasting the soup"],
+          "correct": 0
+        },
+        {
+          "prompt": "",
+          "image": "food-5",
+          "imageDescription": "A boy tasting soup from a spoon.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["stirring the soup", "tasting the soup"],
+          "correct": 1
+        },
+        {
+          "prompt": "",
+          "image": "food-6",
+          "imageDescription": "Fruit and other ingredients on a table.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["the meal", "the ingredients"],
+          "correct": 1
+        },
+        {
+          "prompt": "",
+          "image": "food-7",
+          "imageDescription": "A prepared meal on a plate.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["the meal", "the ingredients"],
+          "correct": 0
+        },
+        {
+          "prompt": "",
+          "image": "food-8",
+          "imageDescription": "A surprised man reacting to very spicy food.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["It's very sour!", "It's very spicy!"],
+          "correct": 1
+        },
+        {
+          "prompt": "",
+          "image": "food-9",
+          "imageDescription": "A girl tasting a sour lemon.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["It's very sour!", "It's very salty!"],
+          "correct": 0
+        },
+        {
+          "prompt": "",
+          "image": "food-10",
+          "imageDescription": "Someone adding salt to a meal.",
+          "imageWidth": 222,
+          "imageHeight": 150,
+          "options": ["I like it spicy!", "I like it salty!"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the verbs in the box.",
+      "bank": "affect · balance · benefit · contain · ignore · limit",
+      "items": [
+        {
+          "prompt": "If you {} the doctor's advice, you won't get well.",
+          "answers": [["ignore"]]
+        },
+        {
+          "prompt": "Drinking a lot of coffee can {} your mood and behaviour.",
+          "answers": [["affect"]]
+        },
+        {
+          "prompt": "It's difficult to {} a healthy diet with a busy lifestyle.",
+          "answers": [["balance"]]
+        },
+        {
+          "prompt": "I'd definitely {} from getting more exercise.",
+          "answers": [["benefit"]]
+        },
+        {
+          "prompt": "You should {} the amount of chocolate you eat to one bar a day. You're eating too much at the moment!",
+          "answers": [["limit"]]
+        },
+        {
+          "prompt": "Does this cookery book {} any recipes for vegetarians?",
+          "answers": [["contain"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using a word formed from the letters given.",
+      "items": [
+        {
+          "prompt": "Sandy hasn't been to school for a week because she's got {}. (L U F)",
+          "answers": [["flu"]]
+        },
+        {
+          "prompt": "Fruit contains lots of {}. (C M A T N I V I)",
+          "answers": [["vitamin C", "vitamin c"]]
+        },
+        {
+          "prompt": "If you had to go to hospital to have an {}, would you be scared? (N O T R O P E A I)",
+          "answers": [["operation"]]
+        },
+        {
+          "prompt": "Take one of these {} after every meal for three days. (S L I P L)",
+          "answers": [["pills"]]
+        },
+        {
+          "prompt": "Ben couldn't play football for two months because of an {}. (R U N J Y I)",
+          "answers": [["injury"]]
+        },
+        {
+          "prompt": "I got some dirt in the cut and now I've got an {}. (C O N F E T I I N)",
+          "answers": [["infection"]]
+        },
+        {
+          "prompt": "Becky always looks really {}. She must get lots of exercise. (L A Y E T H H)",
+          "answers": [["healthy"]]
+        },
+        {
+          "prompt": "What's the best {} for a bee sting? (T E N T R A T E M)",
+          "answers": [["treatment"]]
+        },
+        {
+          "prompt": "Have doctors finally found a {} for malaria? (U R E C)",
+          "answers": [["cure"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Each of the words in bold is in the wrong sentence. Write the correct word.",
+      "items": [
+        {
+          "prompt": "It can be difficult to **exercise** at the top of a very high mountain. {}",
+          "answers": [["breathe"]]
+        },
+        {
+          "prompt": "I know I should **recover** more often, but it's not easy to find the time. {}",
+          "answers": [["exercise"]]
+        },
+        {
+          "prompt": "It will take you a few weeks to completely **suffer** from your illness. {}",
+          "answers": [["recover"]]
+        },
+        {
+          "prompt": "Both my grandparents **cough** from arthritis. {}",
+          "answers": [["suffer"]]
+        },
+        {
+          "prompt": "If you have to **breathe**, please put your hand in front of your mouth! {}",
+          "answers": [["cough"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "If you work in an office, you spend most of the day sitting {}.",
+          "answers": [["down"]]
+        },
+        {
+          "prompt": "If you're a teacher, you spend a lot of your time standing {}.",
+          "answers": [["up"]]
+        },
+        {
+          "prompt": "I fell {} on the way home from school and hurt my knee.",
+          "answers": [["down", "over"]]
+        },
+        {
+          "prompt": "My dad has put {} two kilos since he gave up smoking.",
+          "answers": [["on"]]
+        },
+        {
+          "prompt": "Do you think I should cut {} on how much sugar I have in tea and coffee?",
+          "answers": [["down"]]
+        },
+        {
+          "prompt": "I've got a headache, so I'm going to lie {}.",
+          "answers": [["down"]]
+        },
+        {
+          "prompt": "My mum has had flu but she's getting {} it now.",
+          "answers": [["over"]]
+        },
+        {
+          "prompt": "This chicken smells awful. It must have gone {}.",
+          "answers": [["off"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first sentence. Use no more than two words.",
+      "items": [
+        {
+          "prompt": "I think I've gained weight in the last few months!\nI think I've {} weight in the last few months.",
+          "answers": [["put on"]]
+        },
+        {
+          "prompt": "This milk isn't fresh any more.\nThis milk {} off.",
+          "answers": [["has gone"]]
+        },
+        {
+          "prompt": "I hope James recovers from his illness soon.\nI hope James {} his illness soon.",
+          "answers": [["gets"]]
+        },
+        {
+          "prompt": "You should eat less chocolate!\nYou should {} on the amount of chocolate you eat!",
+          "answers": [["cut down"]]
+        },
+        {
+          "prompt": "If you're tired, have a rest on the sofa for half an hour.\nIf you're tired, {} down on the sofa for half an hour.",
+          "answers": [["lie"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "G",
+      "instruction": "Complete each sentence using the word given. Write between two and three words.",
+      "items": [
+        {
+          "prompt": "When there's a flu epidemic, old people are particularly {}. (RISK)",
+          "answers": [["at risk"]]
+        },
+        {
+          "prompt": "I've put on a lot of weight recently, so I'm thinking of going {}. (DIET)",
+          "answers": [["on a diet"]]
+        },
+        {
+          "prompt": "I don't sleep well {} and I often feel tired during the day. (NIGHT)",
+          "answers": [["at night"]]
+        },
+        {
+          "prompt": "{} most of my friends, I eat very healthy food. (COMPARISON)",
+          "answers": [["In comparison to", "In comparison with"]]
+        },
+        {
+          "prompt": "I'm thinking of running a marathon, so I'd better get myself {}! (SHAPE)",
+          "answers": [["in shape"]]
+        },
+        {
+          "prompt": "{} all the fruit I eat, I also have a vitamin pill once a day. (ADDITION)",
+          "answers": [["In addition to"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete by changing the form of the word in capitals when this is necessary.",
+      "items": [
+        {
+          "prompt": "I've never had a serious {} problem, thank goodness! (MEDICINE)",
+          "answers": [["medical"]]
+        },
+        {
+          "prompt": "Toby is thinking of taking up {}. (JOG)",
+          "answers": [["jogging"]]
+        },
+        {
+          "prompt": "My mum works in a {}, so she brings home loads of lovely cakes. (BAKE)",
+          "answers": [["bakery", "baker's"]]
+        },
+        {
+          "prompt": "We used to have an electric {}, but now we've got a gas one. (COOK)",
+          "answers": [["cooker"]]
+        },
+        {
+          "prompt": "It's not very {} to eat such a large meal just before going to bed. (SENSE)",
+          "answers": [["sensible"]]
+        },
+        {
+          "prompt": "This spoon is {}. I'll get another one. (BEND)",
+          "answers": [["bent"]]
+        },
+        {
+          "prompt": "You look thinner. Have you lost {}? (WEIGH)",
+          "answers": [["weight"]]
+        },
+        {
+          "prompt": "It's not Karen's {} to give up eating meat completely. (INTEND)",
+          "answers": [["intention"]]
+        },
+        {
+          "prompt": "Over the last ten years, there's been a {} in the number of children being born in this country. (REDUCE)",
+          "answers": [["reduction"]]
+        },
+        {
+          "prompt": "I fell over and my knee is still a bit {}, but it's slowly getting better. (PAIN)",
+          "answers": [["painful"]]
+        },
+        {
+          "prompt": "Harry is quite {}, so be careful what you say about his new haircut. (SENSE)",
+          "answers": [["sensitive"]]
+        },
+        {
+          "prompt": "I've just bought a new {} book. It's got some great recipes in it. (COOK)",
+          "answers": [["cookery", "cook"]]
+        },
+        {
+          "prompt": "The injection is quite {}. You won't even feel the needle going in. (PAIN)",
+          "answers": [["painless"]]
+        }
+      ]
+    },
+    {
+      "letter": "I",
+      "instruction": "Write one word in each gap.",
+      "passage": true,
+      "passageTitle": "Mr Grapley loved chocolate",
+      "items": [
+        {
+          "prompt": "Mr Grapley loved chocolate. In fact, he was addicted {} chocolate—he ate more than thirty bars a day. He had chocolate for breakfast, lunch and dinner, and also made delicious chocolate cakes. If anyone needed a recipe {} the best chocolate cake in the world, they went to Mr Grapley. His whole house smelled {} chocolate and, when he had guests, he made the most amazing meals. He'd combine chocolate {} everything. One of his best creations was chicken with chocolate sauce. Everyone was so pleased {} this recipe that they built a statue of him in the town square. One day, however, something terrible happened. Mr Grapley woke up and went to make a cup of hot chocolate. On his way to the kitchen, he passed a mirror. He was covered {} spots. He quickly went to see Dr Getwellsoon. ‘Oh dear,’ said the doctor. ‘I'm afraid I've got some bad news. You've become allergic {} chocolate. If you continue to eat it, you'll have these spots.’ ‘But that's not possible!’ shouted Mr Grapley. ‘I can't live without chocolate. There must be a cure {} this allergy.’ ‘No,’ said the doctor. ‘I'm afraid there isn't. If you want to recover {} this illness, you'll have to stop eating chocolate.’ ‘And if I don't stop?’ asked Mr Grapley. ‘Well, you're not going to die {} an allergy to chocolate, but the spots won't go away. It's a straight choice. Spots ... or no chocolate.’ Mr Grapley spent the next three days complaining {} everyone {} what the doctor had said. ‘He's a doctor. He's supposed to cure me. That's what doctors do!’ he shouted to anyone who was listening. Mr Grapley was just discovering that, in the real world, things don't always happen the way we want them to. But he was determined to fight {} the truth for as long as he could.",
+          "answers": [
+            ["to"],
+            ["for"],
+            ["of"],
+            ["with"],
+            ["with"],
+            ["in", "with"],
+            ["to"],
+            ["for"],
+            ["from"],
+            ["from", "of"],
+            ["to"],
+            ["about"],
+            ["against"]
+          ]
+        }
+      ]
+    }
+  ]
+}

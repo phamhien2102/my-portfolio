@@ -339,6 +339,14 @@ const warnings = {
       </Example>
     </p>
   ),
+  "d1-u32-forms": (
+    <p>
+      Use statement word order in reported questions: <Example>She asked where I lived.</Example>
+      <Example incorrect>
+        She asked where <s>did I live</s>.
+      </Example>
+    </p>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function WatchOut({ chapter }: { chapter: string }) {

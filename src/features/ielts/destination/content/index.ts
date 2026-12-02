@@ -6,7 +6,7 @@ import { UNITS_LATER } from "./units-later";
 
 const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"] as const;
 
-/** Units 7–26 and Reviews R1–R8 (data-driven lessons). */
+/** Units 7–42 and Reviews R1–R14 (data-driven lessons). */
 export const REST_SPECS: readonly UnitSpec[] = [...UNITS_REST, ...UNITS_LATER];
 
 export function chaptersFromSpec(spec: UnitSpec): readonly DestChapterMeta[] {

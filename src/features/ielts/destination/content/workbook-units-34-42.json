@@ -1,0 +1,805 @@
+{
+  "34": [
+    {
+      "letter": "A",
+      "instruction": "Complete the sentences",
+      "items": [
+        {
+          "prompt": "Simon gave Jill {} flowers.",
+          "answers": [["some"]]
+        },
+        {
+          "prompt": "I bought an umbrella {} George.",
+          "answers": [["for"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Enter the extra word or tick",
+      "items": [
+        {
+          "prompt": "Mum makes **for** the old lady some soup. {}",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "Sing to us a song! {}",
+          "answers": [["✓"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Rewrite with the direct object at the end",
+      "items": [
+        {
+          "prompt": "Susan bought a present for her mum. {}",
+          "answers": [["Susan bought her mum a present"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Rewrite with the indirect object at the end",
+      "items": [
+        {
+          "prompt": "Pass Ed the potatoes. {}",
+          "answers": [["Pass the potatoes to Ed"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write a preposition or a dash",
+      "items": [
+        {
+          "prompt": "Write a letter {} the editor.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "I have made sandwiches {} you.",
+          "answers": [["for"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Enter the extra word or tick",
+      "items": [
+        {
+          "prompt": "It cost **to** him two hundred euros. {}",
+          "answers": [["to"]]
+        }
+      ]
+    }
+  ],
+  "35": [
+    {
+      "letter": "A",
+      "instruction": "Complete with wish",
+      "items": [
+        {
+          "prompt": "I wish I {} a million euros. (have)",
+          "answers": [["had"]]
+        },
+        {
+          "prompt": "I wish we {} in a bigger house. (live)",
+          "answers": [["lived"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete the sentences",
+      "items": [
+        {
+          "prompt": "I wish I {} in the countryside.",
+          "answers": [["lived"]]
+        },
+        {
+          "prompt": "She wishes she {} straight hair.",
+          "answers": [["had"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Express a past regret",
+      "items": [
+        {
+          "prompt": "I wish I {} the lottery. (win)",
+          "answers": [["had won"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Correct the word",
+      "items": [
+        {
+          "prompt": "I wish I **can** speak German. {}",
+          "answers": [["could"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer",
+      "items": [
+        {
+          "prompt": "I wish I {} an MP3 player.",
+          "answers": [["had"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Choose wish or hope",
+      "items": [
+        {
+          "prompt": "I {} tomorrow is better.",
+          "answers": [["hope"]]
+        }
+      ]
+    }
+  ],
+  "36": [
+    {
+      "letter": "A",
+      "instruction": "Complete using nature vocabulary",
+      "items": [
+        {
+          "prompt": "What is the weather {} for tomorrow?",
+          "answers": [["forecast"]]
+        },
+        {
+          "prompt": "Britain is experiencing a {}.",
+          "answers": [["heatwave"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write the word from its first letter",
+      "items": [
+        {
+          "prompt": "If we all r{} paper…",
+          "answers": [["recycle"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Correct the wrong word",
+      "items": [
+        {
+          "prompt": "The sun is at the centre of the solar **origin**. {}",
+          "answers": [["system"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the phrasal verb",
+      "items": [
+        {
+          "prompt": "They will blow {} the bridge.",
+          "answers": [["up"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete the phrase",
+      "items": [
+        {
+          "prompt": "An eagle sat {} the tree. (top)",
+          "answers": [["on top of"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Correct the word form",
+      "items": [
+        {
+          "prompt": "This path looks **danger**. {}",
+          "answers": [["dangerous"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Write one word",
+      "items": [
+        {
+          "prompt": "We are worried {} our planet.",
+          "answers": [["about"]]
+        }
+      ]
+    }
+  ],
+  "37": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct verb form",
+      "items": [
+        {
+          "prompt": "Dad gave up {}.",
+          "answers": [["smoking"]]
+        },
+        {
+          "prompt": "I enjoyed {} to music.",
+          "answers": [["listening"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Correct the verb form",
+      "items": [
+        {
+          "prompt": "Stop pretending **being** asleep. {}",
+          "answers": [["to be"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete the sentence",
+      "items": [
+        {
+          "prompt": "He denied {} the money.",
+          "answers": [["taking"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Rewrite using the word given",
+      "items": [
+        {
+          "prompt": "They succeeded in escaping. (managed) They {}.",
+          "answers": [["managed to escape"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete with the correct verb form",
+      "items": [
+        {
+          "prompt": "I forgot {} my homework.",
+          "answers": [["to bring"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete with -ing or infinitive",
+      "items": [
+        {
+          "prompt": "Doctors suggest {} laughter.",
+          "answers": [["doing"]]
+        }
+      ]
+    }
+  ],
+  "38": [
+    {
+      "letter": "A",
+      "instruction": "Correct the phrase",
+      "items": [
+        {
+          "prompt": "**both and Mary and Oliver** were late. {}",
+          "answers": [["both Mary and Oliver"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Join using either or",
+      "items": [
+        {
+          "prompt": "You can have ice cream or fruit. {}",
+          "answers": [["You can have either ice cream or fruit"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Choose the correct conjunction",
+      "items": [
+        {
+          "prompt": "Neither Alex {} Gareth knew.",
+          "answers": [["nor"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Join using neither nor",
+      "items": [
+        {
+          "prompt": "Jim was not surprised or shocked. {}",
+          "answers": [["Jim was neither surprised nor shocked"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word",
+      "items": [
+        {
+          "prompt": "‘We went too.’ ‘So {} we.’",
+          "answers": [["did"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write a response",
+      "items": [
+        {
+          "prompt": "both / enjoy / run {}",
+          "answers": [["We both enjoy running"]]
+        }
+      ]
+    }
+  ],
+  "39": [
+    {
+      "letter": "A",
+      "instruction": "Complete the vocabulary clue",
+      "items": [
+        {
+          "prompt": "My brother can be naughty and gets into trouble. {}",
+          "answers": [["naughty"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Match the dialogue",
+      "items": [
+        {
+          "prompt": "Alice seems depressed. {}",
+          "answers": [["Maybe she has had bad news."]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Choose the correct word",
+      "items": [
+        {
+          "prompt": "My grandfather had a strong {}.",
+          "answers": [["character"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete with a phrasal verb",
+      "items": [
+        {
+          "prompt": "Talk more loudly: {}",
+          "answers": [["speak up"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete the phrase",
+      "items": [
+        {
+          "prompt": "Sometimes I miss my old friends. {}",
+          "answers": [["at times"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Form a word",
+      "items": [
+        {
+          "prompt": "Chaplin spread {} (HAPPY).",
+          "answers": [["happiness"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Write one word",
+      "items": [
+        {
+          "prompt": "I'm nervous {} the exam.",
+          "answers": [["about"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Correct the preposition",
+      "items": [
+        {
+          "prompt": "She is happy **from** her results. {}",
+          "answers": [["about"]]
+        }
+      ]
+    }
+  ],
+  "40": [
+    {
+      "letter": "A",
+      "instruction": "Correct the future time clause",
+      "items": [
+        {
+          "prompt": "We will eat when we **will get** home. {}",
+          "answers": [["get"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete with a verb",
+      "items": [
+        {
+          "prompt": "Call me as soon as you {} news.",
+          "answers": [["have"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Choose although or despite",
+      "items": [
+        {
+          "prompt": "{} the water was cold, we swam.",
+          "answers": [["Although"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the connective",
+      "items": [
+        {
+          "prompt": "{} being expensive, the CD was poor quality.",
+          "answers": [["In spite of"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using unless",
+      "items": [
+        {
+          "prompt": "Unless traffic {} bad, she will arrive at six.",
+          "answers": [["is"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete the connective",
+      "items": [
+        {
+          "prompt": "{} you choose the right door, you go free.",
+          "answers": [["If"]]
+        }
+      ]
+    }
+  ],
+  "41": [
+    {
+      "letter": "A",
+      "instruction": "Complete with have",
+      "items": [
+        {
+          "prompt": "Let us {} the wall knocked down.",
+          "answers": [["have"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Use the past participle",
+      "items": [
+        {
+          "prompt": "I have my teeth {} by a dentist.",
+          "answers": [["cleaned"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Correct or tick",
+      "items": [
+        {
+          "prompt": "Mandy **is having cut her hair**. {}",
+          "answers": [["is having her hair cut"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Use the causative",
+      "items": [
+        {
+          "image": "/ielts/destination/unit-41/causative-2.jpg",
+          "imageDescription": "Destination B1 causative cartoon",
+          "imageWidth": 234,
+          "imageHeight": 148,
+          "prompt": "Harry Hippo is cleaning the car. Mr Lazylion {}.",
+          "answers": [["is having his car cleaned by Harry Hippo"]]
+        },
+        {
+          "image": "/ielts/destination/unit-41/causative-3.jpg",
+          "imageDescription": "Destination B1 causative cartoon",
+          "imageWidth": 234,
+          "imageHeight": 148,
+          "prompt": "The Mice Sisters will cook supper. Mr Lazylion {}.",
+          "answers": [["will have his supper cooked by the Mice Sisters"]]
+        },
+        {
+          "image": "/ielts/destination/unit-41/causative-4.jpg",
+          "imageDescription": "Destination B1 causative cartoon",
+          "imageWidth": 234,
+          "imageHeight": 148,
+          "prompt": "Ellie Phant brushed his hair. Mr Lazylion {}.",
+          "answers": [["has just had his hair brushed by Ellie Phant"]]
+        },
+        {
+          "image": "/ielts/destination/unit-41/causative-5.jpg",
+          "imageDescription": "Destination B1 causative cartoon",
+          "imageWidth": 234,
+          "imageHeight": 148,
+          "prompt": "Marty Monkey tickles his feet. He loves {}.",
+          "answers": [["having his feet tickled by Marty Monkey"]]
+        },
+        {
+          "image": "/ielts/destination/unit-41/causative-6.jpg",
+          "imageDescription": "Destination B1 causative cartoon",
+          "imageWidth": 234,
+          "imageHeight": 148,
+          "prompt": "George is making a suit. Mr Lazylion {}.",
+          "answers": [["is having a suit made by George"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the right form",
+      "items": [
+        {
+          "prompt": "He had things {} for him.",
+          "answers": [["done"]]
+        }
+      ]
+    }
+  ],
+  "42": [
+    {
+      "letter": "A",
+      "instruction": "Name the verb",
+      "items": [
+        {
+          "prompt": "“I did not take it!” {}",
+          "answers": [["deny"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Choose the correct word",
+      "items": [
+        {
+          "prompt": "Do not {} to be asleep.",
+          "answers": [["pretend"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Form a word",
+      "items": [
+        {
+          "prompt": "That is the most {} idea. (BLESSINE)",
+          "answers": [["sensible"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Match the picture prompt",
+      "items": [
+        {
+          "image": "/ielts/destination/unit-42/phrasal-1.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 1",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 1 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 2
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-2.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 2",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 2 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 3
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-3.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 3",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 3 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 6
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-4.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 4",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 4 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 5
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-5.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 5",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 5 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 0
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-6.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 6",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 6 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 1
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-7.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 7",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 7 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 7
+        },
+        {
+          "image": "/ielts/destination/unit-42/phrasal-8.jpg",
+          "imageDescription": "Destination B1 phrasal verb picture 8",
+          "imageWidth": 238,
+          "imageHeight": 208,
+          "prompt": "Picture 8 {}",
+          "options": [
+            "A Watch out!",
+            "B Let’s share this out.",
+            "C I’ll hang this up.",
+            "D I’d better pick this up.",
+            "E I can’t work this out.",
+            "F I think we’ve run out.",
+            "G I’ll just put this back.",
+            "H Thanks for sorting that out."
+          ],
+          "correct": 4
+        }
+      ],
+      "select": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word",
+      "items": [
+        {
+          "prompt": "You will be {} big trouble.",
+          "answers": [["in"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Form a word",
+      "items": [
+        {
+          "prompt": "Do you get {}? (CONFUSE)",
+          "answers": [["confused"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Complete the pattern",
+      "items": [
+        {
+          "prompt": "Jim does not believe {} ghosts.",
+          "answers": [["in"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Choose the preposition",
+      "items": [
+        {
+          "prompt": "Deal {} a difficult child.",
+          "answers": [["with"]]
+        }
+      ]
+    }
+  ]
+}

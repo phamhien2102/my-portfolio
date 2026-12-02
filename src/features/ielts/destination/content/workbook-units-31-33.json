@@ -1,0 +1,724 @@
+{
+  "31": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct answer.",
+      "lettered": true,
+      "items": [
+        {
+          "prompt": "Tony said that he {} to his friend the day before.",
+          "options": ["spoke", "had spoken", "has spoken", "will speak"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘I’m going to the cinema,’ Sarah said. Sarah said that she {} to the cinema.",
+          "options": ["is going", "was going", "has gone", "will go"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘We have finished,’ they said. They said that they {}.",
+          "options": ["finished", "have finished", "had finished", "were finishing"],
+          "correct": 2
+        },
+        {
+          "prompt": "‘I can swim,’ he said. He said that he {} swim.",
+          "options": ["can", "could", "will", "may"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘I saw Jack yesterday,’ Mary said. Mary said that she had seen Jack {}.",
+          "options": ["tomorrow", "the day before", "now", "next day"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘I’ll help you,’ Ben said. Ben promised that he {} help me.",
+          "options": ["will", "would", "can", "has"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘I am tired,’ she said. She said that she {} tired.",
+          "options": ["is", "has been", "was", "will be"],
+          "correct": 2
+        },
+        {
+          "prompt": "‘We are staying here,’ they said. They said that they were staying {}.",
+          "options": ["here", "there", "this place", "these"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete the sentences using the words in the box.",
+      "bank": "the next day · the day before · his · their · them · there · that · that night",
+      "items": [
+        {
+          "prompt": "‘I’ll see you tomorrow.’ He said he would see me {}.",
+          "answers": [["the next day"]]
+        },
+        {
+          "prompt": "‘I saw her yesterday.’ He said that he had seen her {}.",
+          "answers": [["the day before"]]
+        },
+        {
+          "prompt": "‘I’ve met your friends.’ She said that she had met {}.",
+          "answers": [["them"]]
+        },
+        {
+          "prompt": "‘This is my book.’ He said that it was {} book.",
+          "answers": [["his"]]
+        },
+        {
+          "prompt": "“I came here last week.” She said that she had gone {} the week before.",
+          "answers": [["there"]]
+        },
+        {
+          "prompt": "‘We love our new house.’ They said that they loved {} new house.",
+          "answers": [["their"]]
+        },
+        {
+          "prompt": "‘I like this town.’ He said that he liked {} town.",
+          "answers": [["that"]]
+        },
+        {
+          "prompt": "‘I’ll phone you tonight.’ She said she would phone me {}.",
+          "answers": [["that night"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Find and correct the mistake in each sentence.",
+      "items": [
+        {
+          "prompt": "‘I have been to Rome,’ he said. He said he **has been** to Rome. {}",
+          "answers": [["had been", "was"]]
+        },
+        {
+          "prompt": "‘We won the match,’ they said. They said they **won** the match. {}",
+          "answers": [["had won"]]
+        },
+        {
+          "prompt": "‘I met her two days ago,’ Tom said. Tom said he had met her two days **ago**. {}",
+          "answers": [["before"]]
+        },
+        {
+          "prompt": "‘We are tired,’ they said. They said **he** was tired. {}",
+          "answers": [["they"]]
+        },
+        {
+          "prompt": "‘I was at home,’ she said. She said she **was** at home. {}",
+          "answers": [["had been"]]
+        },
+        {
+          "prompt": "‘We have spent a week here,’ they said. They said they **have spent** a week there. {}",
+          "answers": [["were spending"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the second sentence so that it means the same as the first.",
+      "items": [
+        {
+          "prompt": "‘I’m going to the shops,’ he said. He said {}.",
+          "answers": [["he was going to the shops"]]
+        },
+        {
+          "prompt": "‘Richard has passed his test,’ she said. She said {}.",
+          "answers": [["Richard had passed his test"]]
+        },
+        {
+          "prompt": "‘We’re staying in tonight,’ they said. They said {}.",
+          "answers": [["they were staying in that night"]]
+        },
+        {
+          "prompt": "‘I’m thinking about it,’ he said. He said {}.",
+          "answers": [["he was thinking about it"]]
+        },
+        {
+          "prompt": "‘My sister lived in Paris,’ she said. She said {}.",
+          "answers": [["her sister had lived in Paris"]]
+        },
+        {
+          "prompt": "‘I went snowboarding last year,’ Jill said. Jill said she had been snowboarding {}.",
+          "answers": [["the year before", "the previous year"]]
+        },
+        {
+          "prompt": "‘I’ll call you tomorrow,’ Karl said. Karl said he would call me {}.",
+          "answers": [["the next day", "the following day"]]
+        },
+        {
+          "prompt": "‘We’re flying home next week,’ they said. They said they were flying home {}.",
+          "answers": [["the following week", "the next week"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Write the sentence in reported speech using the verb given.",
+      "items": [
+        {
+          "prompt": "‘I’m sorry I told everyone your secret,’ my sister said. (apologise) {}",
+          "answers": [["My sister apologised for telling everyone my secret"]]
+        },
+        {
+          "prompt": "‘I didn’t give John the money,’ Ali said. (deny) {}",
+          "answers": [["Ali denied giving the money to John"]]
+        },
+        {
+          "prompt": "‘I’ll love you for ever,’ Francis said. (promise) {}",
+          "answers": [["Francis promised to love Elizabeth for ever"]]
+        },
+        {
+          "prompt": "‘I won’t open the door,’ Mandy said. (refuse) {}",
+          "answers": [["Mandy refused to open the door"]]
+        },
+        {
+          "prompt": "‘Why don’t we call Jenny?’ Albert said. (suggest) {}",
+          "answers": [["Albert suggested giving Jenny a call", "Albert suggested calling Jenny"]]
+        }
+      ]
+    }
+  ],
+  "32": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct answer.",
+      "lettered": true,
+      "items": [
+        {
+          "prompt": "She asked me where I {}.",
+          "options": ["had gone", "have gone", "did go", "will go"],
+          "correct": 0
+        },
+        {
+          "prompt": "He asked if I {} the answer.",
+          "options": ["know", "knew", "will know", "have known"],
+          "correct": 1
+        },
+        {
+          "prompt": "They asked what time it {}.",
+          "options": ["is", "has been", "was", "will be"],
+          "correct": 2
+        },
+        {
+          "prompt": "Mum asked if I {} my homework.",
+          "options": ["had done", "do", "have done", "will do"],
+          "correct": 0
+        },
+        {
+          "prompt": "I asked them whether they {} a party.",
+          "options": ["have", "are having", "were having", "will have"],
+          "correct": 2
+        },
+        {
+          "prompt": "He asked me why I {} to leave.",
+          "options": ["need", "needed", "will need", "have needed"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete each sentence with one word.",
+      "items": [
+        {
+          "prompt": "‘I’ll see you tomorrow.’ She said she would see me {}.",
+          "answers": [["the next day"]]
+        },
+        {
+          "prompt": "‘I saw him yesterday.’ He said he had seen him the day {}.",
+          "answers": [["before"]]
+        },
+        {
+          "prompt": "‘I invited your friends.’ She said she had invited {}.",
+          "answers": [["them"]]
+        },
+        {
+          "prompt": "‘This is my bag.’ He said it was {} bag.",
+          "answers": [["his"]]
+        },
+        {
+          "prompt": "“I was there last week.” She said she had been there the week {}.",
+          "answers": [["before"]]
+        },
+        {
+          "prompt": "‘We like our new teacher.’ They said they liked {} new teacher.",
+          "answers": [["their"]]
+        },
+        {
+          "prompt": "‘I live in this town.’ He said he lived in {} town.",
+          "answers": [["that"]]
+        },
+        {
+          "prompt": "‘I’ll call you tonight.’ She said she would call me {}.",
+          "answers": [["that night"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Rewrite each question in reported speech.",
+      "items": [
+        {
+          "prompt": "‘When did my brother join the club?’ she asked. She asked {}.",
+          "answers": [["when my brother had joined the club"]]
+        },
+        {
+          "prompt": "‘What was your trip to Turkey like?’ he asked. He asked {}.",
+          "answers": [["what her trip to Turkey had been like"]]
+        },
+        {
+          "prompt": "‘How will we find our keys?’ they asked. They asked {}.",
+          "answers": [["how they would find their keys"]]
+        },
+        {
+          "prompt": "‘Why was Rob on TV?’ she asked. She asked {}.",
+          "answers": [["why Rob had been on TV"]]
+        },
+        {
+          "prompt": "‘Who saw you at the park?’ he asked. He asked {}.",
+          "answers": [["who had seen me at the park"]]
+        },
+        {
+          "prompt": "‘Who did you see at the park?’ she asked. She asked {}.",
+          "answers": [["who I had seen at the park"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Report what the people said. Use the prompts.",
+      "items": [
+        {
+          "image": "/ielts/destination/unit-32/order-1.webp",
+          "imageDescription": "A boy being told to tidy his room",
+          "prompt": "Mum told me {}.",
+          "answers": [["to tidy my room"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        },
+        {
+          "image": "/ielts/destination/unit-32/order-2.webp",
+          "imageDescription": "A dog following a person",
+          "prompt": "I told the dog {}.",
+          "answers": [["to stop following me"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        },
+        {
+          "image": "/ielts/destination/unit-32/order-3.webp",
+          "imageDescription": "A woman being asked to listen",
+          "prompt": "He told the woman {}.",
+          "answers": [["to listen carefully"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        },
+        {
+          "image": "/ielts/destination/unit-32/order-4.webp",
+          "imageDescription": "A boy being told to be quiet",
+          "prompt": "She told Tom {}.",
+          "answers": [["to shut up"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        },
+        {
+          "image": "/ielts/destination/unit-32/order-5.webp",
+          "imageDescription": "A woman being encouraged to push",
+          "prompt": "The man told her {}.",
+          "answers": [["to push harder"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        },
+        {
+          "image": "/ielts/destination/unit-32/order-6.webp",
+          "imageDescription": "A girl being asked to pick a card",
+          "prompt": "He told the girl {}.",
+          "answers": [["to pick a card"]],
+          "imageWidth": 170,
+          "imageHeight": 220
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "lettered": true,
+      "items": [
+        {
+          "prompt": "I asked her when {} her model.",
+          "options": [
+            "will she finish making",
+            "she finishes making",
+            "would she finish making",
+            "she would finish making"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "He told me {} the window.",
+          "options": ["that I open", "to open", "open", "opening"],
+          "correct": 1
+        },
+        {
+          "prompt": "She asked me {} I liked coffee.",
+          "options": ["that", "if", "what", "which"],
+          "correct": 1
+        },
+        {
+          "prompt": "They asked where {}.",
+          "options": ["was the station", "the station was", "is the station", "did the station be"],
+          "correct": 1
+        },
+        {
+          "prompt": "Dad asked us {} noise.",
+          "options": ["not make", "not to make", "to not making", "don't make"],
+          "correct": 1
+        },
+        {
+          "prompt": "‘Can you help me?’ she asked. She asked {} help her.",
+          "options": ["that I can", "if I could", "what I could", "could I"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Find and correct the mistake, or tick the sentence if it is correct.",
+      "items": [
+        {
+          "prompt": "He asked me where **did I live**. {}",
+          "answers": [["I lived"]]
+        },
+        {
+          "prompt": "She told me **to not make** a noise. {}",
+          "answers": [["not to make"]]
+        },
+        {
+          "prompt": "He asked if I could help him. {}",
+          "answers": [["✓", "correct"]]
+        },
+        {
+          "prompt": "Mum told me **give** her the book. {}",
+          "answers": [["to give"]]
+        },
+        {
+          "prompt": "They told us **to not move**. {}",
+          "answers": [["not to move"]]
+        },
+        {
+          "prompt": "He asked me whether I was ready. {}",
+          "answers": [["✓", "correct"]]
+        }
+      ]
+    }
+  ],
+  "33": [
+    {
+      "letter": "A",
+      "instruction": "Match the pictures with the words in the box.",
+      "bank": "create · design · fix · fold · match · stretch · tear",
+      "pictureChoices": true,
+      "items": [
+        {
+          "image": "/ielts/destination/unit-33/verb-1.webp",
+          "imageDescription": "Picture of fixing an object",
+          "prompt": "{}",
+          "answers": [["fix"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-2.webp",
+          "imageDescription": "Picture of folding fabric",
+          "prompt": "{}",
+          "answers": [["fold"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-3.webp",
+          "imageDescription": "Picture of tearing paper",
+          "prompt": "{}",
+          "answers": [["tear"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-4.webp",
+          "imageDescription": "Picture of designing",
+          "prompt": "{}",
+          "answers": [["design"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-5.webp",
+          "imageDescription": "Picture of stretching",
+          "prompt": "{}",
+          "answers": [["stretch"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-6.webp",
+          "imageDescription": "Picture of matching items",
+          "prompt": "{}",
+          "answers": [["match"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        },
+        {
+          "image": "/ielts/destination/unit-33/verb-7.webp",
+          "imageDescription": "Picture of creating something",
+          "prompt": "{}",
+          "answers": [["create"]],
+          "imageWidth": 338,
+          "imageHeight": 235
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Find and correct the mistake in each sentence.",
+      "items": [
+        {
+          "prompt": "Those trousers are too **lose** for me. {}",
+          "answers": [["loose"]]
+        },
+        {
+          "prompt": "My new **stripes** shirt is blue and white. {}",
+          "answers": [["striped"]]
+        },
+        {
+          "prompt": "These shoes are very **practice** for walking. {}",
+          "answers": [["practical"]]
+        },
+        {
+          "prompt": "This jacket is too **tightly** around the shoulders. {}",
+          "answers": [["tight"]]
+        },
+        {
+          "prompt": "He wore a **checks** shirt. {}",
+          "answers": [["checked"]]
+        },
+        {
+          "prompt": "These clothes are **suit** for cold weather. {}",
+          "answers": [["suitable"]]
+        },
+        {
+          "prompt": "This material feels **roughly**. {}",
+          "answers": [["rough"]]
+        },
+        {
+          "prompt": "They live in an **anciently** house. {}",
+          "answers": [["ancient"]]
+        },
+        {
+          "prompt": "The table has a **smoothly** surface. {}",
+          "answers": [["smooth"]]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "We saw several paintings at the {}.",
+          "options": ["gallery", "cotton"],
+          "correct": 0
+        },
+        {
+          "prompt": "This scarf is made of {}.",
+          "options": ["silk", "tool"],
+          "correct": 0
+        },
+        {
+          "prompt": "You should {} your clothes carefully.",
+          "options": ["maintain", "design"],
+          "correct": 0
+        },
+        {
+          "prompt": "The shirt has long {}.",
+          "options": ["sleeves", "materials"],
+          "correct": 0
+        },
+        {
+          "prompt": "This dress is made from {}.",
+          "options": ["cotton", "tools"],
+          "correct": 0
+        },
+        {
+          "prompt": "The artist put away his {}.",
+          "options": ["tools", "silk"],
+          "correct": 0
+        },
+        {
+          "prompt": "What {} is this coat made of?",
+          "options": ["material", "gallery"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the text using the words in the box.",
+      "bank": "cut · do · fill · have · leave · put · take · try",
+      "passage": true,
+      "items": [
+        {
+          "prompt": "You should {} a list before shopping. {} clothes on first to see if they fit. {} out different combinations and {} your best to create a new look. {} inspiration from fashion magazines, but {} room for your own ideas. {} up an old box for storage and {} down a long skirt to make it shorter.",
+          "answers": [["have"], ["put"], ["try"], ["do"], ["take"], ["leave"], ["fill"], ["cut"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete each phrase with one word.",
+      "items": [
+        {
+          "prompt": "Our house is at the back {} the garden.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "That style is in {} again this year.",
+          "answers": [["fashion"]]
+        },
+        {
+          "prompt": "There’s a chair in the corner {} the room.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "She stood in front {} the mirror.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "We’ll meet at the end {} the street.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "Those shoes are out {} style now.",
+          "answers": [["of"]]
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete the sentences by changing the form of the word in capitals.",
+      "start": 29,
+      "items": [
+        {
+          "prompt": "Use your {} when you design the room. (IMAGINE)",
+          "answers": [["imagination"]]
+        },
+        {
+          "prompt": "This suitcase is easy to {}. (HANDLE)",
+          "answers": [["handle"]]
+        },
+        {
+          "prompt": "The famous {} wrote many operas. (COMPOSE)",
+          "answers": [["composer"]]
+        },
+        {
+          "prompt": "She’s very {} and learns quickly. (INTELLIGENCE)",
+          "answers": [["intelligent"]]
+        },
+        {
+          "prompt": "He has great {} ability. (ART)",
+          "answers": [["artistic"]]
+        },
+        {
+          "prompt": "This glass is almost {}. (BREAK)",
+          "answers": [["unbreakable"]]
+        },
+        {
+          "prompt": "Good {} is important before a trip. (PREPARE)",
+          "answers": [["preparation"]]
+        },
+        {
+          "prompt": "The gallery is opening a new {} next week. (EXHIBIT)",
+          "answers": [["exhibition"]]
+        },
+        {
+          "prompt": "The artist worked hard to achieve {}. (PERFECT)",
+          "answers": [["perfection"]]
+        },
+        {
+          "prompt": "The country won its {} many years ago. (FREE)",
+          "answers": [["freedom"]]
+        }
+      ]
+    },
+    {
+      "letter": "G",
+      "instruction": "Circle the correct answer.",
+      "start": 39,
+      "items": [
+        {
+          "prompt": "This picture was painted {} my brother.",
+          "options": ["by", "with"],
+          "correct": 0
+        },
+        {
+          "prompt": "The children are keen {} making models.",
+          "options": ["on", "at"],
+          "correct": 0
+        },
+        {
+          "prompt": "I’m not familiar {} that artist’s work.",
+          "options": ["to", "with"],
+          "correct": 1
+        },
+        {
+          "prompt": "She has a talent {} music.",
+          "options": ["of", "for"],
+          "correct": 1
+        },
+        {
+          "prompt": "He’s good {} drawing portraits.",
+          "options": ["with", "at"],
+          "correct": 1
+        },
+        {
+          "prompt": "They are interested {} modern art.",
+          "options": ["in", "on"],
+          "correct": 0
+        },
+        {
+          "prompt": "This design is similar {} the one I saw yesterday.",
+          "options": ["with", "to"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete the second sentence using the word given.",
+      "start": 46,
+      "items": [
+        {
+          "prompt": "Take the painting away from the wall. (remove) {}",
+          "answers": [["remove the painting from the wall"]]
+        },
+        {
+          "prompt": "Tell me how this machine works. (explain) {}",
+          "answers": [["explain how this machine works to me"]]
+        },
+        {
+          "prompt": "He said that I was like his sister. (describe) {}",
+          "answers": [["described me as like his sister", "described me as his sister"]]
+        },
+        {
+          "prompt": "This song makes me think of our holiday. (remind) {}",
+          "answers": [["reminds me of our holiday"]]
+        },
+        {
+          "prompt": "The artist made the old room a studio. (change) {}",
+          "answers": [["changed the old room into a studio"]]
+        }
+      ]
+    }
+  ]
+}
