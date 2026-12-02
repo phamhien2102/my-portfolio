@@ -382,6 +382,56 @@ const hints = {
       </p>
     </HintBox>
   ),
+  "d1-u20-modals": (
+    <HintBox>
+      <p>
+        In spoken English, <strong>have to</strong> is more common than <strong>must</strong>. Use{" "}
+        <strong>must</strong> often in written notices and instructions.
+      </p>
+      <ul>
+        <li>
+          <em>
+            Passengers <strong>must</strong> turn off their mobile phones.
+          </em>
+        </li>
+        <li>
+          <em>
+            We <strong>have to</strong> pay the phone bill today.
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u23-question-tags": (
+    <HintBox>
+      <p>
+        In sentences with <em>I am</em>, use <em>aren’t I?</em> In sentences with <em>I’m not</em>,
+        use <em>am I?</em>
+      </p>
+      <ul>
+        <li>
+          <em>
+            If I’m right, <strong>aren’t I?</strong>
+          </em>
+        </li>
+        <li>
+          <em>
+            I’m not stupid, <strong>am I?</strong>
+          </em>
+        </li>
+      </ul>
+    </HintBox>
+  ),
+  "d1-u23-indirect-questions": (
+    <HintBox>
+      <p>
+        After <em>Can/Could you tell me</em> or <em>Do you know</em>, use statement word order:
+      </p>
+      <Phrases
+        items={["Could you tell me where the bank is?", "Do you know if Alison lives there?"]}
+      />
+    </HintBox>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function HelpfulHints({ chapter }: { chapter: string }) {

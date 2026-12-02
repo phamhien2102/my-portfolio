@@ -354,7 +354,7 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
       </div>
 
       <p className="colophon">
-        Exercises in Units 1–19 and Reviews 1–6 are based on Destination B1 Grammar &amp; Vocabulary
+        Exercises in Units 1–24 and Reviews 1–8 are based on Destination B1 Grammar &amp; Vocabulary
         by Malcolm Mann and Steve Taylore-Knowles (Macmillan).
       </p>
     </div>

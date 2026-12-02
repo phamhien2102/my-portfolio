@@ -7,9 +7,11 @@ import practiceData from "./content/workbook-units-2-10.json";
 import newUnitData from "./content/workbook-units-11-12.json";
 import laterUnitData from "./content/workbook-units-13-15.json";
 import latestUnitData from "./content/workbook-units-16-19.json";
+import nextUnitData from "./content/workbook-units-20-24.json";
 import reviewData from "./content/workbook-reviews-1-3.json";
 import laterReviewData from "./content/workbook-reviews-4-5.json";
 import latestReviewData from "./content/workbook-reviews-6.json";
+import nextReviewData from "./content/workbook-reviews-7-8.json";
 import {
   AnswerFeedback,
   AnswerField,
@@ -57,11 +59,13 @@ const exercises: Record<number, ExerciseSpec[]> = {
   ...newUnitData,
   ...laterUnitData,
   ...latestUnitData,
+  ...nextUnitData,
 };
 const reviews: Record<string, ExerciseSpec[]> = {
   ...reviewData,
   ...laterReviewData,
   ...latestReviewData,
+  ...nextReviewData,
 };
 
 export function hasWorkbookPractice(section: number | string) {
@@ -182,8 +186,8 @@ export function WorkbookPractice({ unit, letters }: { unit: number | string; let
             {(state) => (
               <>
                 {exercise.passageTitle && <h3>{exercise.passageTitle}</h3>}
-                <WorkbookIllustration unit={unit} illustration={exercise} />
                 {exercise.bank && <p className="d1-workbook-bank">{exercise.bank}</p>}
+                <WorkbookIllustration unit={unit} illustration={exercise} />
                 {exercise.example && <p className="d1-workbook-example">{exercise.example}</p>}
                 {exercise.passage ? (
                   <p className="d1-workbook-bank">

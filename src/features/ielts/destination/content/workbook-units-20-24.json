@@ -1,0 +1,1417 @@
+{
+  "20": [
+    {
+      "letter": "A",
+      "instruction": "Choose the sentence (A, B or C) which means the same as the first sentence.",
+      "items": [
+        {
+          "prompt": "We have to pay the electricity bill before Friday. {}",
+          "options": ["We can pay it if we want to.", "We must pay it.", "We’ve already paid it."],
+          "correct": 1
+        },
+        {
+          "prompt": "You don’t need to buy me a birthday present. {}",
+          "options": [
+            "You must buy me a birthday present.",
+            "It’s not necessary to buy me a birthday present.",
+            "You mustn’t buy me a birthday present."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "I have to do some work on my project this evening. {}",
+          "options": [
+            "I haven’t got time to do the work.",
+            "I’ve already done the work.",
+            "I need to do the work."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Lenny didn’t have to see the head teacher after all. {}",
+          "options": [
+            "It wasn’t necessary for Lenny to see the head teacher.",
+            "Lenny went to see the head teacher.",
+            "Lenny is waiting to see the head teacher."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Students mustn’t run in school buildings. {}",
+          "options": [
+            "They can run if they want to.",
+            "Students don’t like running.",
+            "Running isn’t allowed."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "All passengers must fasten their seatbelts. {}",
+          "options": [
+            "They have to fasten their seatbelts now.",
+            "They don’t have to fasten their seatbelts.",
+            "They can fasten their seatbelts."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "Mr Reed had to go to the police station to answer some questions. {}",
+          "options": [
+            "Mr Reed was able to go to the police station.",
+            "Mr Reed forgot to go to the police station.",
+            "Mr Reed was obliged to go to the police station."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "It’s kind of you to offer to help, but you really don’t need to. {}",
+          "options": [
+            "I don’t want you to help me.",
+            "Your help isn’t necessary.",
+            "You won’t be able to help me."
+          ],
+          "correct": 1
+        }
+      ],
+      "lettered": true
+    },
+    {
+      "letter": "B",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "“Smoking isn’t allowed in the airport.” You {} smoke in the airport.",
+          "options": ["mustn’t", "don’t have to"],
+          "correct": 0
+        },
+        {
+          "prompt": "“It’s not necessary to come to the train station to meet me.” You {} meet her at the train station.",
+          "options": ["have to", "don’t have to"],
+          "correct": 1
+        },
+        {
+          "prompt": "“We were forced to wait for over two hours in the rain!” They {} wait for over two hours in the rain.",
+          "options": ["had to", "didn’t need to"],
+          "correct": 0
+        },
+        {
+          "prompt": "“The instructions tell you to write in pencil.” You {} write in pencil.",
+          "options": ["must", "needn’t"],
+          "correct": 0
+        },
+        {
+          "prompt": "“You can contact us by either phone or e-mail.” You {} phone them.",
+          "options": ["mustn’t", "don’t have to"],
+          "correct": 1
+        },
+        {
+          "prompt": "“In my country, you can carry your passport with you if you want, but it’s not necessary.” In her country, you {} carry your passport with you.",
+          "options": ["don’t need to", "mustn’t"],
+          "correct": 0
+        },
+        {
+          "prompt": "“My grandfather was made to start work when he was just fourteen years old.” He {} start work when he was just fourteen years old.",
+          "options": ["had to", "must"],
+          "correct": 0
+        },
+        {
+          "prompt": "“It’s not necessary to book a hotel; you can stay in our spare room.” You {} stay in a hotel.",
+          "options": ["mustn’t", "don’t have to"],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the correct form of have to. You may have to use some negative forms.",
+      "items": [
+        {
+          "prompt": "Jade can’t come out tonight. She {} look after her little brother.",
+          "answers": [["has to"]]
+        },
+        {
+          "prompt": "I didn’t have enough money, so I {} borrow some from Yuri.",
+          "answers": [["had to"]]
+        },
+        {
+          "prompt": "It’s raining really hard, but luckily we {} go out this evening.",
+          "answers": [["don’t have to"]]
+        },
+        {
+          "prompt": "To start the laptop you {} press the power button.",
+          "answers": [["have to"]]
+        },
+        {
+          "prompt": "Robbie worked last weekend, but I {}.",
+          "answers": [["didn’t have to"]]
+        },
+        {
+          "prompt": "{} you {} go to piano lessons when you were younger?",
+          "answers": [["Did"], ["have to"]]
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Match the sentences with the explanations. You have to use some explanations more than once.",
+      "items": [
+        {
+          "prompt": "“Someone is at the door. It must be Mrs Johnson from next door.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 0
+        },
+        {
+          "prompt": "“Lena might not know where the cinema is.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 2
+        },
+        {
+          "prompt": "“Dad should know what the capital of New Zealand is.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 1
+        },
+        {
+          "prompt": "“Greg can’t be in the final! He’s a terrible player!” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 0
+        },
+        {
+          "prompt": "“The dog is wet. It must be raining outside.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 0
+        },
+        {
+          "prompt": "“We may go to the Canary Islands for Easter.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 2
+        },
+        {
+          "prompt": "“Ken must like that film. He’s seen it six times!” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 0
+        },
+        {
+          "prompt": "“Barry ought to be able to cook Chinese food. He lived there for two years.” {}",
+          "options": ["I’m almost certain.", "It’s probable.", "Maybe/Perhaps."],
+          "correct": 1
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Rewrite the sentences using the words given.",
+      "items": [
+        {
+          "prompt": "You’re expecting David to ring. The phone rings. (must) {}",
+          "answers": [["It must be David", "That must be David"]]
+        },
+        {
+          "prompt": "Anna is a better runner than Rula. You think Anna will probably win the race tomorrow. (should) {}",
+          "answers": [["Anna should win the race tomorrow"]]
+        },
+        {
+          "prompt": "A letter arrives. It’s possible that it’s from your cousin, Janice. (could) {}",
+          "answers": [
+            [
+              "It could be from Janice",
+              "The letter could be from Janice",
+              "It could be from my cousin Janice",
+              "The letter could be from my cousin Janice"
+            ]
+          ]
+        },
+        {
+          "prompt": "There’s a knock at the door. Your mum says it might be Colin, but you know Colin is on holiday. (can’t) {}",
+          "answers": [["It can’t be Colin"]]
+        },
+        {
+          "prompt": "You see someone wearing a costume. You think there’s a strong probability that she’s going to a fancy-dress party. (must) {}",
+          "answers": [["She must be going to a fancy-dress party"]]
+        },
+        {
+          "prompt": "Your sister is looking for her hairbrush. You think it’s possible that it’s in the living room. (might) {}",
+          "answers": [
+            ["Your hairbrush might be in the living room", "It might be in the living room"]
+          ]
+        },
+        {
+          "prompt": "You’re waiting for Harriet to arrive. You think she’ll probably be there in half an hour. (should) {}",
+          "answers": [
+            ["Harriet should be here in half an hour", "She should be here in half an hour"]
+          ]
+        },
+        {
+          "prompt": "You’re talking about why James seems to be sad. You think it’s possible he’s in trouble at school. (could) {}",
+          "answers": [["James could be in trouble at school", "He could be in trouble at school"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    }
+  ],
+  "21": [
+    {
+      "letter": "A",
+      "instruction": "Complete using a word formed from the letters given.",
+      "items": [
+        {
+          "prompt": "You can tell Martin is from Denmark by his {}. (N C E C T A)",
+          "answers": [["accent"]]
+        },
+        {
+          "prompt": "Did the {} say that our plane was delayed or cancelled? (E U N T N E C M A N O N)",
+          "answers": [["announcement"]]
+        },
+        {
+          "prompt": "We’ve got relatives in Canada, but we don’t have much {} with them. (T T A C N C O)",
+          "answers": [["contact"]]
+        },
+        {
+          "prompt": "You need to save what you’ve written as a {} and then send it to me by e-mail. (E I L F)",
+          "answers": [["file"]]
+        },
+        {
+          "prompt": "The first {} that was sent by radio from New York to London was a picture of the American president. (A I E G M)",
+          "answers": [["image"]]
+        },
+        {
+          "prompt": "The {} started in the 1980s and now it connects millions of computers around the world. (T N R T N E I E)",
+          "answers": [["Internet"]]
+        },
+        {
+          "prompt": "You need to {} the computers together and then you can send things directly from one to the other. (N I K L)",
+          "answers": [["link"]]
+        },
+        {
+          "prompt": "You shouldn’t believe everything you read or hear in the {}. (D E A I M)",
+          "answers": [["media"]]
+        },
+        {
+          "prompt": "According to the {} on the TV news, the Prime Minister is coming to our town soon. (T O E P R R)",
+          "answers": [["report"]]
+        },
+        {
+          "prompt": "You can’t listen to the radio when you’re on the underground because the {} isn’t strong enough. (A N G S I L)",
+          "answers": [["signal"]]
+        },
+        {
+          "prompt": "If you’re a regular {} of our programme, then you’ll know that we often interview ordinary people. (I E V R E W)",
+          "answers": [["viewer"]]
+        },
+        {
+          "prompt": "I got the information from a {}. Hang on and I’ll give you the address. (I B E S W T E B)",
+          "answers": [["website"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete using the correct form of the verbs in the box.",
+      "items": [
+        {
+          "prompt": "You have to {} on the picture by pressing the left button on your mouse.",
+          "answers": [["click"]]
+        },
+        {
+          "prompt": "Writing and sending e-mails is a lot faster if you learn how to {} properly.",
+          "answers": [["type"]]
+        },
+        {
+          "prompt": "I couldn’t believe it when Greg {} in front of the head teacher!",
+          "answers": [["swore"]]
+        },
+        {
+          "prompt": "The man on the telephone {} for a moment and then said, “Tell no one!”",
+          "answers": [["paused"]]
+        },
+        {
+          "prompt": "This programme was first {} in 1967 and hasn’t been shown on TV since then.",
+          "answers": [["broadcast"]]
+        },
+        {
+          "prompt": "Please don’t {} me. Let me finish what I wanted to say.",
+          "answers": [["interrupt"]]
+        },
+        {
+          "prompt": "Our school might {} a weekly magazine to keep parents and students informed about what’s happening.",
+          "answers": [["publish"]]
+        },
+        {
+          "prompt": "You should {} Michael and let him know about the plan for this evening.",
+          "answers": [["ring"]]
+        }
+      ],
+      "bank": "broadcast · click · interrupt · pause · publish · ring · swear · type"
+    },
+    {
+      "letter": "C",
+      "instruction": "Circle the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "What John said on the phone wasn’t very {} so I asked him to repeat it.",
+          "options": ["clear", "online"],
+          "correct": 0
+        },
+        {
+          "prompt": "“Meet me after school,” he {} quietly in my ear.",
+          "options": ["whispered", "requested"],
+          "correct": 0
+        },
+        {
+          "prompt": "How do you {} your name?",
+          "options": ["persuade", "pronounce"],
+          "correct": 1
+        },
+        {
+          "prompt": "You should use {} language when you’re writing to someone you don’t know personally.",
+          "options": ["formal", "informal"],
+          "correct": 0
+        },
+        {
+          "prompt": "Why do you keep on switching {}? I’m trying to watch this film!",
+          "options": ["channels", "mobile phones"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete using the correct form of the phrasal verbs in the box.",
+      "items": [
+        {
+          "prompt": "I’ve got an e-mail from Mick! Wait a second and I’ll {} it {} so you don’t have to read it on the screen.",
+          "answers": [["print"], ["out"]]
+        },
+        {
+          "prompt": "I was talking to Matt on the phone when the train went into a tunnel and we were {}.",
+          "answers": [["cut off"]]
+        },
+        {
+          "prompt": "You just have to {} this form and we’ll send the money for you.",
+          "answers": [["fill in"]]
+        },
+        {
+          "prompt": "My favourite magazine, Teen Scene, {} every Friday.",
+          "answers": [["comes out"]]
+        },
+        {
+          "prompt": "Len was talking on the phone, but when I entered the room he {}.",
+          "answers": [["hung up"]]
+        },
+        {
+          "prompt": "I can’t {} because I can’t remember my password.",
+          "answers": [["log on", "log onto"]]
+        },
+        {
+          "prompt": "I’m afraid Mr Brown isn’t here. Could you {} in an hour?",
+          "answers": [["call back"]]
+        },
+        {
+          "prompt": "Tom surfed the Internet for hours and {} at three in the morning!",
+          "answers": [["logged off"]]
+        }
+      ],
+      "bank": "call back · come out · cut off · fill in · hang up · log off · log on (to) · print out"
+    },
+    {
+      "letter": "E",
+      "instruction": "Complete using one word in each gap.",
+      "items": [
+        {
+          "prompt": "The Internet travels fast these days, there’s no excuse for not knowing what’s happening in the world. {} TV and on {} radio, news programmes keep us up to date with all the important events. We read about problems on the other side of the world {} the Internet as soon as they happen, and we see live pictures {} the news 24 hours a day. Even personal news travels fast today. Whether we keep in touch {} phone or e-mail, we’re never more than a few seconds away from friends and family. The days when the only means of communication was {} letter are gone forever. So, the next time you’re {} the phone, just remember how things have changed.",
+          "answers": [["on"], ["the"], ["on"], ["on"], ["by"], ["by"], ["on"]]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "F",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits the gap.",
+      "items": [
+        {
+          "prompt": "I was walking down the street when a woman appeared in front of me. “Please! You must help me!” she cried. I could tell from her {} that she was frightened. She {} English with a Russian accent. She put a piece of paper into my hand. “This contains important {}. I can’t say any more, but there will be a {} tonight.” She started to leave. “Contact the person in the message. But do it {}! No one must know!” I looked at the message but didn’t understand. When I looked up, she was gone. That was how my adventures began ...",
+          "answers": [["expression"], ["spoke"], ["information"], ["delivery"], ["secretly"]]
+        }
+      ],
+      "passage": true,
+      "passageTitle": "The Secret Message",
+      "hints": ["EXPRESS", "SPEAK", "INFORM", "DELIVER", "SECRET"]
+    },
+    {
+      "letter": "G",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "I didn’t read the newspaper properly. I just glanced {} it, really.",
+          "answers": [["at"]]
+        },
+        {
+          "prompt": "I’ve got an e-mail in Spanish. Could you translate it {} English for me?",
+          "answers": [["into"]]
+        },
+        {
+          "prompt": "My grandma says people don’t talk {} each other like they used to.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "You should receive a letter {} our company in the next few days.",
+          "answers": [["from"]]
+        },
+        {
+          "prompt": "Press this button to reply {} the e-mail.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "I got a letter from Alex {} her new job. It sounds interesting.",
+          "answers": [["about"]]
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "Did Olivia say anything about your website? (comment) Did Olivia {} your website?",
+          "answers": [["comment on"]]
+        },
+        {
+          "prompt": "Carl described his new mobile phone to me. (told) Carl {} his new mobile phone.",
+          "answers": [["told me about"]]
+        },
+        {
+          "prompt": "This website describes the history of communication. (information) This website has {} the history of communication.",
+          "answers": [["information about"]]
+        },
+        {
+          "prompt": "Remind me to send Nigel a letter about our plans. (write) Remind me to {} our plans.",
+          "answers": [["write to Nigel about"]]
+        },
+        {
+          "prompt": "Some chimpanzees use sign language to talk to people. (communicate) Some chimpanzees {} people through sign language.",
+          "answers": [["communicate with"]]
+        },
+        {
+          "prompt": "Could you tell Gail about the party by e-mail? (send) Could you {} Gail about the party?",
+          "answers": [["send an e-mail to"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    }
+  ],
+  "22": [
+    {
+      "letter": "A",
+      "instruction": "Complete using the correct form of the verbs in brackets.",
+      "items": [
+        {
+          "prompt": "We could {} (take) the bus, but in the end we decided to walk.",
+          "answers": [["have taken"]]
+        },
+        {
+          "prompt": "Although I could {} (buy) the DVD, I actually got the video.",
+          "answers": [["have bought"]]
+        },
+        {
+          "prompt": "Alan could {} (go) to the concert with Sindy, but he stayed at home instead.",
+          "answers": [["have gone"]]
+        },
+        {
+          "prompt": "They could {} (catch) an earlier plane, but they decided to get the later one.",
+          "answers": [["have caught"]]
+        },
+        {
+          "prompt": "Could you {} (stay) longer or did you have to leave then?",
+          "answers": [["have stayed"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Look at the pictures and complete the sentences. Use should or shouldn’t and the correct form of the verbs in the box.",
+      "items": [
+        {
+          "prompt": "Mr Appleby {} an umbrella with him.",
+          "answers": [["should have taken"]]
+        },
+        {
+          "prompt": "Jenny {} her room.",
+          "answers": [["should have tidied"]]
+        },
+        {
+          "prompt": "Alex {} the ball so hard.",
+          "answers": [["shouldn’t have kicked"]]
+        },
+        {
+          "prompt": "Tim {} a fancy-dress costume.",
+          "answers": [["should have worn"]]
+        },
+        {
+          "prompt": "They {} there earlier.",
+          "answers": [["should have got"]]
+        },
+        {
+          "prompt": "They {} so much!",
+          "answers": [["shouldn’t have eaten"]]
+        }
+      ],
+      "bank": "eat · get · kick · take · tidy · wear",
+      "image": "modal-advice",
+      "imageDescription": "Six drawings show people who should have taken an umbrella, tidied a room, avoided kicking a ball too hard, worn a costume, arrived before tickets sold out and eaten less.",
+      "imageWidth": 715,
+      "imageHeight": 296
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "I expect Adrian did a lot of revision. (must) Adrian {} a lot of revision.",
+          "answers": [["must have done"]]
+        },
+        {
+          "prompt": "I don’t believe that Jim stole the money. (can’t) Jim {} the money.",
+          "answers": [["can’t have stolen"]]
+        },
+        {
+          "prompt": "It’s possible that I have made a mistake. (could) I {} a mistake.",
+          "answers": [["could have made"]]
+        },
+        {
+          "prompt": "There’s a chance that someone saw us. (may) Someone {} us.",
+          "answers": [["may have seen"]]
+        },
+        {
+          "prompt": "It’s possible that Tim hasn’t arrived yet. (might) Tim {} yet.",
+          "answers": [["might not have arrived"]]
+        },
+        {
+          "prompt": "I’m sure that Irene wasn’t at the party because she was ill. (have) Irene {} at the party because she was ill.",
+          "answers": [["can’t have been"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first sentence.",
+      "items": [
+        {
+          "prompt": "They said they were going to deliver the computer at lunchtime, but they didn’t. They should {}.",
+          "answers": [["have delivered the computer at lunchtime"]]
+        },
+        {
+          "prompt": "I was expecting the film to come out at the cinema last week. The film ought {}.",
+          "answers": [["to have come out at the cinema last week"]]
+        },
+        {
+          "prompt": "The shop wasn’t supposed to close so early. The shop shouldn’t {}.",
+          "answers": [["have closed so early"]]
+        },
+        {
+          "prompt": "Was the programme supposed to start at eight o’clock? Should {}?",
+          "answers": [["the programme have started at eight o’clock"]]
+        }
+      ],
+      "start": 2,
+      "example": "1 · We were expecting Dave to call, but he hasn’t. · Dave should have called.",
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "Ronny {} have gone to Switzerland, but I’m not totally sure.",
+          "options": ["must", "could", "can’t", "should"],
+          "correct": 1
+        },
+        {
+          "prompt": "You {} have lied to me! Why didn’t you tell me the truth?",
+          "options": ["mustn’t", "might not", "shouldn’t", "couldn’t"],
+          "correct": 2
+        },
+        {
+          "prompt": "Helen {} to have seen a doctor weeks ago. Why didn’t she?",
+          "options": ["ought", "should", "must", "can’t"],
+          "correct": 0
+        },
+        {
+          "prompt": "They {} have seen the play last night as they went to a football match instead.",
+          "options": ["could", "must", "might", "can’t"],
+          "correct": 3
+        },
+        {
+          "prompt": "Carl {} have been here by now. Maybe he got stuck in traffic.",
+          "options": ["might", "must", "should", "can’t"],
+          "correct": 2
+        },
+        {
+          "prompt": "You {} have been really excited when you heard you’d won the competition!",
+          "options": ["must", "should", "might", "could"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "My cousin Tina is a professional dancer. Her mum – my aunt – says that Tina {} dance really well even before she was able to walk! When Tina was ten, she could {} gone to a special school for dancers in New York, but she decided not to because she didn’t want to leave her friends. Even today, Tina’s mum thinks that Tina {} have gone to the school. I’m sure it {} have been a very difficult decision for Tina to make, but she says that she doesn’t regret not going. She carried on dancing in her spare time, often getting up at five o’clock in the morning for a dance lesson before school. That can’t have {} much fun! Today, she’s really successful. She’s been in lots of shows and she’s even appeared on TV a few times. In fact, she {} have got the main part in a new show in London. She’s not sure yet. They {} to have contacted her yesterday about it, but they didn’t. Hopefully she’ll hear in the next few days. Whether she gets the part or not, I’m really proud of my cousin!",
+          "answers": [
+            ["could"],
+            ["have"],
+            ["should"],
+            ["must"],
+            ["been"],
+            ["might", "could", "may"],
+            ["ought"]
+          ]
+        }
+      ],
+      "passage": true,
+      "passageTitle": "My cousin Tina"
+    }
+  ],
+  "23": [
+    {
+      "letter": "A",
+      "instruction": "The words and phrases in bold in each sentence are wrong. Write the correct word or phrase.",
+      "items": [
+        {
+          "prompt": "Does Debbie **likes** Greek food? {}",
+          "answers": [["like"]]
+        },
+        {
+          "prompt": "Did Anne and Carlo **went** to Spain last year? {}",
+          "answers": [["go"]]
+        },
+        {
+          "prompt": "**Was** Dawn and Jennifer with you? {}",
+          "answers": [["Were"]]
+        },
+        {
+          "prompt": "**Has Claudia** a haircut every Thursday? {}",
+          "answers": [["Does Claudia have"]]
+        },
+        {
+          "prompt": "Have you **buy** the new Arctic Monkeys’ CD yet? {}",
+          "answers": [["bought"]]
+        },
+        {
+          "prompt": "**Does** Tim going to be in the school play? {}",
+          "answers": [["Is"]]
+        },
+        {
+          "prompt": "**It would be** the best thing to do? {}",
+          "answers": [["Would it be"]]
+        },
+        {
+          "prompt": "Were you **play** basketball when it started snowing? {}",
+          "answers": [["playing"]]
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "Rachel: Hi, Ben! {} are you?\nBen: I’m fine. {} you hear about Mr Watkins, the maths teacher?\nRachel: No. {} happened to him?\nBen: He fell out of the window of his classroom!\nRachel: {} pushed him?\nBen: No one!\nRachel: So how {} it happen?\nBen: He was sitting on the windowsill and he just fell backwards!\nRachel: Oh dear! Poor Mr Watkins. {} he hurt?\nBen: No. Luckily his classroom is on the ground floor.\nRachel: That’s lucky! {} you there at the time?\nBen: Yes! We were having a maths lesson.\nRachel: So {} did you all do?\nBen: We ran outside to help him. We were all laughing, though!\nRachel: {} he think it was funny, too?\nBen: Not at first, but he laughed about it afterwards.",
+          "answers": [
+            ["How"],
+            ["Did"],
+            ["What"],
+            ["Who"],
+            ["did"],
+            ["Was"],
+            ["Were"],
+            ["what"],
+            ["Did"]
+          ]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "C",
+      "instruction": "Match to make sentences.",
+      "items": [
+        {
+          "prompt": "You live in a village, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "You’re not fifteen years old, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "Carol has a maths test tomorrow, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 7
+        },
+        {
+          "prompt": "They were having lunch at the time, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You’ve been to France, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "I’m not the only one, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 9
+        },
+        {
+          "prompt": "They all passed the test, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "You haven’t seen Linda anywhere, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "She won’t tell anyone else, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 6
+        },
+        {
+          "prompt": "This is the right DVD, {}",
+          "options": [
+            "weren’t they?",
+            "have you?",
+            "don’t you?",
+            "didn’t they?",
+            "are you?",
+            "haven’t you?",
+            "will she?",
+            "doesn’t she?",
+            "isn’t it?",
+            "am I?"
+          ],
+          "correct": 8
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete the question tags.",
+      "items": [
+        {
+          "prompt": "Mark doesn’t eat meat, {} he?",
+          "answers": [["does"]]
+        },
+        {
+          "prompt": "We should phone Grandma, {} we?",
+          "answers": [["shouldn’t"]]
+        },
+        {
+          "prompt": "I didn’t get you into trouble, {} I?",
+          "answers": [["did"]]
+        },
+        {
+          "prompt": "You weren’t waiting for me, {} you?",
+          "answers": [["were"]]
+        },
+        {
+          "prompt": "Jill has finished her homework, {} she?",
+          "answers": [["hasn’t"]]
+        },
+        {
+          "prompt": "You’ll call me later, {} you?",
+          "answers": [["won’t"]]
+        },
+        {
+          "prompt": "Let’s go out tonight, {} we?",
+          "answers": [["shall"]]
+        },
+        {
+          "prompt": "I’m going to pass the exam, {} I?",
+          "answers": [["aren’t"]]
+        }
+      ]
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "Excuse me. Could you tell me how much {}?",
+          "options": ["are these jeans", "these jeans are"],
+          "correct": 1
+        },
+        {
+          "prompt": "Can you let me know what time {}?",
+          "options": ["does the train arrive", "the train arrives"],
+          "correct": 1
+        },
+        {
+          "prompt": "Do you know if {} at seven o’clock?",
+          "options": ["the show starts", "does the show start"],
+          "correct": 0
+        },
+        {
+          "prompt": "I wonder if you could tell me what {}?",
+          "options": ["is the difference", "the difference is"],
+          "correct": 1
+        },
+        {
+          "prompt": "I wonder if you know who {} ask.",
+          "options": ["I should", "should I"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete each second sentence so that it has a similar meaning to the first sentence.",
+      "items": [
+        {
+          "prompt": "Where’s the post office? I wonder if you could tell me {}.",
+          "answers": [["where the post office is"]]
+        },
+        {
+          "prompt": "Why did you do that? Could you tell us {}?",
+          "answers": [["why you did that"]]
+        },
+        {
+          "prompt": "How much will the holiday cost? Can you let me know {}?",
+          "answers": [["how much the holiday will cost"]]
+        },
+        {
+          "prompt": "Are there any cafés near here? Could you tell me {}?",
+          "answers": [["if there are any cafes near here", "if there are any cafés near here"]]
+        },
+        {
+          "prompt": "Does Jim like jazz music? Do you know {}?",
+          "answers": [["if Jim likes jazz music"]]
+        }
+      ],
+      "long": true,
+      "selfCheck": true
+    }
+  ],
+  "24": [
+    {
+      "letter": "A",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "Is it {} to drive without wearing a seatbelt?",
+          "options": ["illegal", "familiar"],
+          "correct": 0
+        },
+        {
+          "prompt": "Rob is very {}. You can trust him completely.",
+          "options": ["typical", "responsible"],
+          "correct": 1
+        },
+        {
+          "prompt": "The area where I live has a lot of {} problems.",
+          "options": ["illegal", "social"],
+          "correct": 1
+        },
+        {
+          "prompt": "Her face looked {} but I wasn’t sure who she was.",
+          "options": ["responsible", "familiar"],
+          "correct": 1
+        },
+        {
+          "prompt": "It was just another {} day at the office.",
+          "options": ["typical", "social"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Complete the crossword.",
+      "items": [
+        {
+          "prompt": "If you’ve broken the law, you’re a {}. (8)",
+          "answers": [["criminal"]],
+          "number": "2 Across",
+          "grid": [2, 4]
+        },
+        {
+          "prompt": "A new {} is elected every four years. (10)",
+          "answers": [["government"]],
+          "number": "7 Across",
+          "grid": [5, 1]
+        },
+        {
+          "prompt": "Are you a {} or are you just visiting? (8)",
+          "answers": [["resident"]],
+          "number": "9 Across",
+          "grid": [7, 8]
+        },
+        {
+          "prompt": "How much money do you give to {}? (7)",
+          "answers": [["charity"]],
+          "number": "10 Across",
+          "grid": [8, 1]
+        },
+        {
+          "prompt": "I really feel part of the local {}. (9)",
+          "answers": [["community"]],
+          "number": "12 Across",
+          "grid": [11, 3]
+        },
+        {
+          "prompt": "The {} of our village is decreasing. Soon there will be no one living here at all. (10)",
+          "answers": [["population"]],
+          "number": "14 Across",
+          "grid": [13, 5]
+        },
+        {
+          "prompt": "It’s a {} in my family to go for a walk on New Year’s Day. (9)",
+          "answers": [["tradition"]],
+          "number": "16 Across",
+          "grid": [17, 2]
+        },
+        {
+          "prompt": "Biting your fingernails is a horrible {}! (5)",
+          "answers": [["habit"]],
+          "number": "1 Down",
+          "grid": [1, 10]
+        },
+        {
+          "prompt": "The police officer asked to see my {} card. (8)",
+          "answers": [["identity"]],
+          "number": "3 Down",
+          "grid": [2, 6]
+        },
+        {
+          "prompt": "I’ve had to change my {} now I start work earlier. (7)",
+          "answers": [["routine"]],
+          "number": "4 Down",
+          "grid": [2, 14]
+        },
+        {
+          "prompt": "She’s got a very busy {} today. (8)",
+          "answers": [["schedule"]],
+          "number": "5 Down",
+          "grid": [3, 12]
+        },
+        {
+          "prompt": "Let’s go to the {} club after school! (5)",
+          "answers": [["youth"]],
+          "number": "6 Down",
+          "grid": [4, 2]
+        },
+        {
+          "prompt": "He was sent to {} for six years. (6)",
+          "answers": [["prison"]],
+          "number": "8 Down",
+          "grid": [7, 4]
+        },
+        {
+          "prompt": "The judge entered the {} and everyone stood up. (5)",
+          "answers": [["court"]],
+          "number": "10 Down",
+          "grid": [8, 1]
+        },
+        {
+          "prompt": "I’m in a very difficult {}. I should tell my parents that I lost the money, but I’m afraid they’ll be angry! (9)",
+          "answers": [["situation"]],
+          "number": "11 Down",
+          "grid": [9, 10]
+        },
+        {
+          "prompt": "In a democratic {}, people have the right to vote. (7)",
+          "answers": [["society"]],
+          "number": "13 Down",
+          "grid": [12, 13]
+        },
+        {
+          "prompt": "My brother is very interested in {}. He’d like to be a member of parliament one day. (8)",
+          "answers": [["politics"]],
+          "number": "15 Down",
+          "grid": [13, 7]
+        }
+      ]
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete using the correct form of the verbs in the box.",
+      "items": [
+        {
+          "prompt": "You’ve never {} a crime, have you?",
+          "answers": [["committed"]]
+        },
+        {
+          "prompt": "Most people who {} banks get caught eventually.",
+          "answers": [["rob"]]
+        },
+        {
+          "prompt": "I think we should {} about the council’s plans to close the playground.",
+          "answers": [["protest"]]
+        },
+        {
+          "prompt": "John finally {} that he had broken the window after all.",
+          "answers": [["admitted"]]
+        },
+        {
+          "prompt": "If you didn’t have enough money for food, would you {} from a supermarket?",
+          "answers": [["steal"]]
+        },
+        {
+          "prompt": "A man has been {} in connection with the bank robbery last Tuesday.",
+          "answers": [["arrested"]]
+        },
+        {
+          "prompt": "Are you going to {} in the local elections next week?",
+          "answers": [["vote"]]
+        }
+      ],
+      "bank": "admit · arrest · commit · protest · rob · steal · vote"
+    },
+    {
+      "letter": "D",
+      "instruction": "Match to make sentences.",
+      "items": [
+        {
+          "prompt": "Someone has broken {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "I missed a few lessons but I’m catching {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "You’ll never get {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 6
+        },
+        {
+          "prompt": "I didn’t want to get {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "Our new neighbours moved {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 7
+        },
+        {
+          "prompt": "Do you want me to help you put {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "When I woke {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "You’re going to wash {}",
+          "options": [
+            "up with the rest of the class quite quickly.",
+            "those plates up, aren’t you?",
+            "up when the alarm clock rang this morning.",
+            "up, I realised I was late for school.",
+            "into my car and stolen the CD player.",
+            "all these clothes away?",
+            "away with this!",
+            "in next door today."
+          ],
+          "correct": 1
+        }
+      ],
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "Dear Sir,\nI am writing {} response {} the letter from Mrs A Taylor, which was published in the last issue of The Village Times. Mrs Taylor spoke quite rudely about the young people who hang around in the park after school and at weekends. She seems to suggest that a group of teenagers meeting and having fun {} public is {} the law. Well, it isn’t! She should try to remember what she was like {} the age {} fifteen. I know several people {} their teens who like to spend time in the park. They are polite, honest and helpful, and I am proud to have them in the village. Perhaps I could put Mrs Taylor {} touch {} them. They might teach her not to be so rude and unpleasant in future.\nYours,\nWendy Partridge",
+          "answers": [
+            ["in"],
+            ["to"],
+            ["in"],
+            ["against", "breaking"],
+            ["at"],
+            ["of"],
+            ["in"],
+            ["in"],
+            ["with"]
+          ]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "F",
+      "instruction": "Complete by changing the form of the word in capitals.",
+      "items": [
+        {
+          "prompt": "Running after that thief was very {} of you! (COURAGE)\nYou looked so {} when you fell asleep on the sofa. (PEACE)\nAll four of my grandparents are still {}. (LIVE)\nDid you vote in the last {}? (ELECT)\nIt can be very difficult for {} when they leave prison and go back into the community. (PRISON)\nAt the end of the film, you hear a single {} and then Al Pacino falls to the ground. (SHOOT)\nIt’s {}! I’ve lost my glasses again! (BELIEVE)\nI think we’re all in {} that something must be done about the problem. (AGREE)\nShould I write “British” or “English” as my {}? (NATION)\nWe’ll only have real {} when women earn as much money as men. (EQUAL)",
+          "answers": [
+            ["courageous"],
+            ["peaceful"],
+            ["alive", "living"],
+            ["election"],
+            ["prisoners"],
+            ["shot"],
+            ["unbelievable"],
+            ["agreement"],
+            ["nationality"],
+            ["equality"]
+          ]
+        }
+      ],
+      "passage": true
+    },
+    {
+      "letter": "G",
+      "instruction": "Circle the correct word.",
+      "items": [
+        {
+          "prompt": "Don’t blame the theft {} Tim. He didn’t steal anything!",
+          "options": ["on", "for"],
+          "correct": 0
+        },
+        {
+          "prompt": "I’ll share these sandwiches {} you, if you like.",
+          "options": ["to", "with"],
+          "correct": 1
+        },
+        {
+          "prompt": "They accused Tonya {} telling lies, but she was telling the truth.",
+          "options": ["of", "for"],
+          "correct": 0
+        },
+        {
+          "prompt": "Are you still angry {} me?",
+          "options": ["with", "about"],
+          "correct": 1
+        },
+        {
+          "prompt": "I’d completely forgotten {} the party. I’m not ready!",
+          "options": ["for", "about"],
+          "correct": 1
+        },
+        {
+          "prompt": "Trudy is such a lovely baby. She always smiles {} you when you sing to her.",
+          "options": ["at", "to"],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "letter": "H",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "You can’t blame me {} the bad weather!",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "You shouldn’t criticise people {} the way that they look.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "I’m thinking of inviting Eliot {} the barbecue.",
+          "answers": [["to"]]
+        },
+        {
+          "prompt": "You’re not angry {} what I said, are you?",
+          "answers": [["about"]]
+        },
+        {
+          "prompt": "The head teacher is going to punish us {} being late for class.",
+          "answers": [["for"]]
+        },
+        {
+          "prompt": "Ronald Jennings, you have been found guilty {} murder.",
+          "answers": [["of"]]
+        },
+        {
+          "prompt": "I’ll never forgive you {} what you’ve done!",
+          "answers": [["for"]]
+        }
+      ]
+    }
+  ]
+}

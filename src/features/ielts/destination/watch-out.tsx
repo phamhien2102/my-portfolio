@@ -298,6 +298,47 @@ const warnings = {
       </li>
     </ul>
   ),
+  "d1-u20-modals": (
+    <>
+      <p>
+        <em>Mustn’t</em> and <em>don’t have to</em> do not mean the same.
+      </p>
+      <Example>
+        You <strong>mustn’t</strong> do that! (= Don’t do that!)
+      </Example>
+      <Example>
+        You <strong>don’t have to</strong> do that. (= You can do that if you want to, but it isn’t
+        necessary.)
+      </Example>
+    </>
+  ),
+  "d1-u23-questions": (
+    <ul>
+      <li>
+        In passive questions, put the first auxiliary before the subject.
+        <Example>Has Mr Jenkins been arrested?</Example>
+      </li>
+      <li>
+        With <em>who</em> and <em>what</em>, use <em>do</em> when the question word is the object.
+        <Example>Who did you tell?</Example>
+      </li>
+    </ul>
+  ),
+  "d1-u23-question-tags": (
+    <p>
+      With <em>Let’s</em>, use <em>shall we?</em> in the tag:{" "}
+      <em>Let’s do the washing-up later, shall we?</em>
+    </p>
+  ),
+  "d1-u23-indirect-questions": (
+    <p>
+      Keep statement word order after the opening phrase:{" "}
+      <em>Could you tell me where the bank is?</em>
+      <Example incorrect>
+        Could you tell me where <s>is the bank</s>?
+      </Example>
+    </p>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export function WatchOut({ chapter }: { chapter: string }) {

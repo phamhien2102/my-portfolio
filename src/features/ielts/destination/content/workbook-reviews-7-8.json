@@ -1,0 +1,451 @@
+{
+  "R7": [
+    {
+      "letter": "A",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap.",
+      "items": [
+        {
+          "prompt": "Finding an accurate {} from one language to another is not always easy and the job of an interpreter can be {}. Many {} in one language don’t work in another language and trying to give a good idea of what a {} wants to say can be difficult. The most important thing is that no {} should be lost. The interpreter has to have complete {} that they understand the message and their {} language has to be very good. Interpreters can provide a real {} for people who speak different languages. They are {} an important part of international {}.",
+          "answers": [
+            ["translation"],
+            ["unpredictable"],
+            ["expressions"],
+            ["speaker"],
+            ["information"],
+            ["certainty"],
+            ["spoken"],
+            ["connection"],
+            ["certainly"],
+            ["communication"]
+          ]
+        }
+      ],
+      "passage": true,
+      "passageTitle": "From one language to another",
+      "hints": [
+        "TRANSLATE",
+        "PREDICT",
+        "EXPRESS",
+        "SPEAK",
+        "INFORM",
+        "CERTAIN",
+        "SPEAK",
+        "CONNECT",
+        "CERTAIN",
+        "COMMUNICATE"
+      ]
+    },
+    {
+      "letter": "B",
+      "instruction": "Write one word in each gap.",
+      "items": [
+        {
+          "prompt": "When does Stephen King’s new book come {}?\nWe didn’t pay the bill, so they cut our phone {}.\nCould you ask Mr Jones to call me {} later today?\nThe woman on the phone started shouting at me, so I hung {}.\nI’d like to print this e-mail {}. Is that possible?\nI logged {} my favourite website and started reading the latest news.\nYou have to fill {} a form to enter the competition.\nI finished reading the web page, logged {} and then went to watch TV.",
+          "answers": [
+            ["out"],
+            ["off"],
+            ["back"],
+            ["up"],
+            ["out"],
+            ["onto", "on to"],
+            ["in"],
+            ["off"]
+          ]
+        }
+      ],
+      "passage": true,
+      "start": 11
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "Katy sent me a text message. (received) I {} Katy.",
+          "answers": [["received a text message from"]]
+        },
+        {
+          "prompt": "It’s not necessary to pay to use the office phone. (have) You {} pay to use the office phone.",
+          "answers": [["don’t have to"]]
+        },
+        {
+          "prompt": "Mike is able to read and write Japanese. (can) Mike {} Japanese.",
+          "answers": [["can read and write"]]
+        },
+        {
+          "prompt": "It wasn’t necessary for me to buy a stamp for my letter. (need) I {} to buy a stamp for my letter.",
+          "answers": [["didn’t need"]]
+        },
+        {
+          "prompt": "It’s possible that the e-mail is from Alex. (might) The e-mail {} from Alex.",
+          "answers": [["might be"]]
+        },
+        {
+          "prompt": "Jill described her holiday to me. (told) Jill {} her holiday.",
+          "answers": [["told me about"]]
+        },
+        {
+          "prompt": "Companies shouldn’t ring people at home to sell them things. (ought) Companies {} ring people at home to sell them things.",
+          "answers": [["ought not to"]]
+        },
+        {
+          "prompt": "I’m almost certain this phone is broken because I can’t hear anything. (must) This phone {} because I can’t hear anything.",
+          "answers": [["must be broken"]]
+        }
+      ],
+      "start": 19,
+      "marks": 2,
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "I couldn’t {} the programme so I turned the TV up.",
+          "options": ["hear", "heard", "hearing", "to hear"],
+          "correct": 0
+        },
+        {
+          "prompt": "My brother {} write when he was just three years old.",
+          "options": ["can", "could", "might", "should"],
+          "correct": 1
+        },
+        {
+          "prompt": "{} I use your computer to check my e-mail?",
+          "options": ["Will", "Ought", "May", "Would"],
+          "correct": 2
+        },
+        {
+          "prompt": "My teacher thinks I {} to pay more attention in class.",
+          "options": ["might", "may", "ought", "would"],
+          "correct": 2
+        },
+        {
+          "prompt": "All compositions {} be handed in to me by Friday at the latest.",
+          "options": ["must", "need", "have", "ought"],
+          "correct": 0
+        },
+        {
+          "prompt": "That {} be my mobile — mine is silver and that one is black.",
+          "options": ["mustn’t", "shouldn’t", "wouldn’t", "can’t"],
+          "correct": 3
+        },
+        {
+          "prompt": "I sent the letter yesterday, so it {} get there tomorrow.",
+          "options": ["can", "need", "should", "ought"],
+          "correct": 2
+        },
+        {
+          "prompt": "Did you {} to pay to send the package back?",
+          "options": ["must", "should", "ought", "have"],
+          "correct": 3
+        }
+      ],
+      "start": 27,
+      "lettered": true
+    },
+    {
+      "letter": "E",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "Did you write to Irina {} her visit this summer?",
+          "options": ["for", "of", "on", "about"],
+          "correct": 3
+        },
+        {
+          "prompt": "You have to {} on the word “Next” to see the next web page.",
+          "options": ["press", "click", "push", "hit"],
+          "correct": 1
+        },
+        {
+          "prompt": "I read about the accident {} the Internet.",
+          "options": ["on", "in", "to", "at"],
+          "correct": 0
+        },
+        {
+          "prompt": "Please don’t {} me when I’m speaking.",
+          "options": ["break", "prevent", "pause", "interrupt"],
+          "correct": 3
+        },
+        {
+          "prompt": "When you have written your letter, save the {} in “My Documents”.",
+          "options": ["paper", "notebook", "file", "line"],
+          "correct": 2
+        },
+        {
+          "prompt": "I finally managed to {} Simon to lend me his laptop.",
+          "options": ["persuade", "make", "say", "allow"],
+          "correct": 0
+        },
+        {
+          "prompt": "Even when he’s very angry, my dad never {} or uses bad language.",
+          "options": ["swears", "tells", "whispers", "broadcasts"],
+          "correct": 0
+        },
+        {
+          "prompt": "I didn’t read the message carefully. I just glanced {} it.",
+          "options": ["with", "to", "on", "at"],
+          "correct": 3
+        }
+      ],
+      "start": 35,
+      "lettered": true
+    }
+  ],
+  "R8": [
+    {
+      "letter": "A",
+      "instruction": "Choose the correct answer.",
+      "items": [
+        {
+          "prompt": "You {} have told me you were going to be late!",
+          "options": ["tell", "have told", "to tell", "to have told"],
+          "correct": 1
+        },
+        {
+          "prompt": "The football match {} have finished by now. It started over four hours ago!",
+          "options": ["must", "ought", "can’t", "wouldn’t"],
+          "correct": 0
+        },
+        {
+          "prompt": "I wonder if you know where {}",
+          "options": [
+            "is the post office?",
+            "is the post office.",
+            "the post office is?",
+            "the post office is."
+          ],
+          "correct": 3
+        },
+        {
+          "prompt": "You don’t eat meat, {}?",
+          "options": ["are", "have", "eat", "do"],
+          "correct": 3
+        },
+        {
+          "prompt": "Let’s see what’s on at the cinema, {}?",
+          "options": ["do we", "shall us", "shall we", "let us"],
+          "correct": 2
+        },
+        {
+          "prompt": "She {} have bought the tickets today, but I can’t be sure.",
+          "options": ["must", "might", "can’t", "shouldn’t"],
+          "correct": 1
+        },
+        {
+          "prompt": "Could you tell us {}?",
+          "options": [
+            "when you were born",
+            "when were you born",
+            "when you were born",
+            "when were you born"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "I’m sleeping in Jim’s room tonight, {}?",
+          "options": ["am not I", "don’t I", "aren’t I", "isn’t I"],
+          "correct": 2
+        }
+      ],
+      "lettered": true
+    },
+    {
+      "letter": "B",
+      "instruction": "Match to make sentences.",
+      "items": [
+        {
+          "prompt": "Someone broke {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "I’ll just put {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 4
+        },
+        {
+          "prompt": "Mum always wakes me {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "If you wash these plates {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 5
+        },
+        {
+          "prompt": "The flat is empty, so you can move {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 2
+        },
+        {
+          "prompt": "If you don’t get {}",
+          "options": [
+            "up at half past seven.",
+            "into our neighbour’s house yesterday.",
+            "in whenever you like.",
+            "up soon, you’ll be late for school.",
+            "these things away and then I’ll be ready.",
+            "up, I’ll start cooking dinner."
+          ],
+          "correct": 3
+        }
+      ],
+      "start": 9,
+      "select": true,
+      "endingBank": true
+    },
+    {
+      "letter": "C",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
+      "items": [
+        {
+          "prompt": "I’m almost certain I didn’t leave my wallet in the café. (can’t) I {} my wallet in the café.",
+          "answers": [["can’t have left"]]
+        },
+        {
+          "prompt": "They’ll find out that you’ve lied to them about your age. (away) You won’t {} lying to them about your age.",
+          "answers": [["get away with"]]
+        },
+        {
+          "prompt": "Todd lost my favourite CD, but I’ve forgiven him. (for) I’ve forgiven {} my favourite CD.",
+          "answers": [["Todd for losing"]]
+        },
+        {
+          "prompt": "The woman said that my uncle was a thief! (accused) The woman {} a thief!",
+          "answers": [["accused my uncle of being"]]
+        },
+        {
+          "prompt": "Why didn’t you check the time of the film? (should) You {} the time of the film!",
+          "answers": [["should have checked"]]
+        },
+        {
+          "prompt": "It’ll be difficult to reach the others as they’re a long way ahead. (up) It’ll be difficult to {} the others as they’re a long way ahead.",
+          "answers": [["catch up with"]]
+        },
+        {
+          "prompt": "Everyone said that I’d stolen the money! (blamed) Everyone {} stealing the money.",
+          "answers": [["blamed me for"]]
+        },
+        {
+          "prompt": "It’s possible that Jean saw Don in the town centre. (may) Jean {} Don in the town centre.",
+          "answers": [["may have seen"]]
+        },
+        {
+          "prompt": "Our teacher thought that Trudy was responsible for the damage, but she wasn’t. (blamed) Our teacher {} Trudy, but she didn’t do it.",
+          "answers": [["blamed the damage on"]]
+        },
+        {
+          "prompt": "It was wrong of you to take that money. (have) You {} that money.",
+          "answers": [["ought not to have taken", "shouldn’t have taken"]]
+        }
+      ],
+      "start": 15,
+      "marks": 2,
+      "long": true,
+      "selfCheck": true
+    },
+    {
+      "letter": "D",
+      "instruction": "Complete using the words in the box.",
+      "items": [
+        {
+          "prompt": "I’ve got a passport, but I haven’t got an identity {}.",
+          "answers": [["card"]]
+        },
+        {
+          "prompt": "That kind of behaviour is okay in private, but not in {}!",
+          "answers": [["public"]]
+        },
+        {
+          "prompt": "I learnt to ride a bike at the {} of three.",
+          "answers": [["age"]]
+        },
+        {
+          "prompt": "It’s against the {} to drive a car without a driving licence.",
+          "answers": [["law"]]
+        },
+        {
+          "prompt": "Could you put me in {} with someone who knows about starting a website?",
+          "answers": [["touch"]]
+        },
+        {
+          "prompt": "Shall we go to the youth {} tonight?",
+          "answers": [["club"]]
+        },
+        {
+          "prompt": "When I was in my {}, I wanted to break all the rules!",
+          "answers": [["teens"]]
+        },
+        {
+          "prompt": "I am writing in {} to your letter of 15th November.",
+          "answers": [["response"]]
+        }
+      ],
+      "start": 25,
+      "bank": "age · card · club · law · public · response · teens · touch"
+    },
+    {
+      "letter": "E",
+      "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap.",
+      "items": [
+        {
+          "prompt": "It’s my {} that we all have some very important questions to ask in this {}. What kind of a country do we want to live in? How can we achieve {} for everyone? How can we all live {} with each other? I think that everyone here who was {} 20 or 30 years ago will be in complete {} that life is better now than it was then. But there are still many local and {} problems to solve. Who’s going to solve them? My political party, or the other parties? I want you, the voter, to be {} and vote for the only person who can really make a difference. Me!",
+          "answers": [
+            ["belief"],
+            ["election"],
+            ["equality"],
+            ["peacefully"],
+            ["alive", "living"],
+            ["agreement"],
+            ["national", "international"],
+            ["courageous"]
+          ]
+        }
+      ],
+      "passage": true,
+      "passageTitle": "A politician speaks",
+      "start": 33,
+      "hints": ["BELIEVE", "ELECT", "EQUAL", "PEACE", "LIVE", "AGREE", "NATION", "COURAGE"]
+    }
+  ]
+}
