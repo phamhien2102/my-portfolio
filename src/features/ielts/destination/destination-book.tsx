@@ -17,7 +17,7 @@ const mono = JetBrains_Mono({
 });
 
 /**
- * /ielts-hub/destination-1: Destination B1 lessons and workbook practice.
+ * /ielts-hub/destination-b1: Destination B1 lessons and workbook practice.
  */
 export function DestinationBook() {
   return (

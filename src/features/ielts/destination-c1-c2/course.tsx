@@ -123,7 +123,16 @@ export function DestinationC1C2Course() {
             aria-label={notes.items.length ? `Notes, ${notes.items.length}` : "Notes"}
             onClick={() => setNotesOpen(true)}
           >
-            <span aria-hidden="true">✎</span>
+            <svg className="notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <b className="btn-label">Notes</b>
             {notes.items.length > 0 && <span>{notes.items.length}</span>}
           </button>

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "ielts-hub · Practice, Official, Study & Destination",
   description:
-    "Choose a room: Practice Lab, Official Academic papers, the four-week Study course, or Destination B1 grammar.",
+    "Choose Practice Lab, Official Academic papers, the four-week Study course, Destination B1, or Destination C1 & C2.",
   // Unlisted: not in SITE.nav / products / sitemap, and out of search indexes.
   robots: { index: false, follow: false },
 };

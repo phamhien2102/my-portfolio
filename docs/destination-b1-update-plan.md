@@ -2,7 +2,7 @@
 
 ## Scope
 
-`/ielts-hub/destination-1` publishes Units 1–42 and Reviews 1–14. The sidebar lists published lessons in book order and counts progress from those lessons. All book sections are available; don't show a **Coming soon** notice.
+`/ielts-hub/destination-b1` publishes Units 1–42 and Reviews 1–14. The former `/ielts-hub/destination-1` route permanently redirects here. The sidebar lists published lessons in book order and counts progress from those lessons. All book sections are available; don't show a **Coming soon** notice.
 
 Follow the [shared Destination rules](destination-shared-rules.md) and read only the entries below for the requested section.
 
