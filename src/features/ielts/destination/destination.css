@@ -604,6 +604,7 @@
   background: var(--tile);
   color: var(--ink);
   font: inherit;
+  font-size: 16px;
 }
 
 .d1-workbook-field.is-long {
@@ -745,6 +746,7 @@
   background: var(--tile);
   color: var(--ink);
   font: inherit;
+  font-size: 16px;
 }
 
 .d1-workbook-stacked-choices {
