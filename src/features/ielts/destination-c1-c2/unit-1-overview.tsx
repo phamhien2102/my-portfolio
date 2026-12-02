@@ -4,7 +4,7 @@ function GrammarTable({ title, rows }: { title: string; rows: [string, ReactNode
   return (
     <section className="c1-rule">
       <h3>{title}</h3>
-      <table>
+      <table className="d1-grammar-table">
         <tbody>
           {rows.map(([use, example]) => (
             <tr key={use}>
@@ -39,7 +39,7 @@ function WatchOut({ children }: { children: ReactNode }) {
 }
 export function Unit1Overview() {
   return (
-    <article id="c1-u1-overview" className="c1-overview">
+    <article id="c1-u1-overview" className="c1-overview c1-u1-overview">
       <h2>Unit 1 · Grammar · Present time</h2>
       <GrammarTable
         title="Present simple"

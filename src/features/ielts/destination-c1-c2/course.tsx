@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { JetBrains_Mono } from "next/font/google";
 import { createChecklist } from "@/lib/checklist";
 
@@ -12,6 +12,8 @@ import { StudyTools } from "../components/study-tools";
 import { useSideCollapsed } from "../lib/layout-store";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { Unit1 } from "./unit-1";
+import { Unit2Overview } from "./unit-2-overview";
+import { Unit2Practice } from "./unit-2-practice";
 import "../ielts.css";
 import "../destination/destination.css";
 
@@ -23,34 +25,64 @@ const mono = JetBrains_Mono({
 
 type View = "overview" | "practice";
 const useProgress = createChecklist("destination-c1-c2-read");
-const lessonIds = ["c1-u1-overview", "c1-u1-practice"] as const;
+const lessonIds = ["c1-u1-overview", "c1-u1-practice", "c1-u2-overview", "c1-u2-practice"] as const;
 
 export function DestinationC1C2Course() {
   const [view, setView] = useState<View>("overview");
+  const [unit, setUnit] = useState<1 | 2>(1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
-  const [unitOpen, setUnitOpen] = useState(true);
+  const [unit1Open, setUnit1Open] = useState(true);
+  const [unit2Open, setUnit2Open] = useState(true);
   const stageRef = useRef<HTMLDivElement>(null);
+  const unit1ResetRef = useRef<() => void>(() => {});
+  const unit2ResetRef = useRef<() => void>(() => {});
+  const registerUnit1Reset = useCallback((reset: () => void) => {
+    unit1ResetRef.current = reset;
+  }, []);
+  const registerUnit2Reset = useCallback((reset: () => void) => {
+    unit2ResetRef.current = reset;
+  }, []);
   const { collapsed, toggle: toggleSide } = useSideCollapsed();
   const progress = useProgress();
   const flashcards = useFlashcards();
   const notes = useNotes();
-  const activeId = `c1-u1-${view}`;
+  const activeId = `c1-u${unit}-${view}`;
   const isRead = progress.isDone(activeId);
+  const estimatedMinutes =
+    unit === 1 ? (view === "overview" ? 12 : 25) : view === "overview" ? 10 : 30;
 
   useEffect(() => {
-    const syncView = () =>
-      setView(window.location.hash === "#c1-u1-practice" ? "practice" : "overview");
+    const syncView = () => {
+      const hash = window.location.hash;
+      setUnit(hash.startsWith("#c1-u2-") ? 2 : 1);
+      setView(hash.endsWith("-practice") ? "practice" : "overview");
+    };
     syncView();
     window.addEventListener("hashchange", syncView);
     return () => window.removeEventListener("hashchange", syncView);
   }, []);
 
   function open(next: View) {
+    setUnit(1);
     setView(next);
     setMenuOpen(false);
     window.history.replaceState(null, "", `#c1-u1-${next}`);
+  }
+
+  function openUnit2Overview() {
+    setUnit(2);
+    setView("overview");
+    setMenuOpen(false);
+    window.history.replaceState(null, "", "#c1-u2-overview");
+  }
+
+  function openUnit2Practice() {
+    setUnit(2);
+    setView("practice");
+    setMenuOpen(false);
+    window.history.replaceState(null, "", "#c1-u2-practice");
   }
 
   function openNote(note: Note) {
@@ -143,11 +175,11 @@ export function DestinationC1C2Course() {
               <button
                 type="button"
                 className="part-toggle"
-                aria-expanded={unitOpen}
-                onClick={() => setUnitOpen(!unitOpen)}
+                aria-expanded={unit1Open}
+                onClick={() => setUnit1Open(!unit1Open)}
               >
                 <svg
-                  className={`chevron ${unitOpen ? "is-open" : ""}`}
+                  className={`chevron ${unit1Open ? "is-open" : ""}`}
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -164,16 +196,18 @@ export function DestinationC1C2Course() {
                   <span className="d1-part-kicker">Unit 1 · Grammar</span>
                   <span>Present time</span>
                 </span>
-                <span className="count">{progress.countOf(lessonIds)}/2</span>
+                <span className="count">
+                  {progress.countOf(["c1-u1-overview", "c1-u1-practice"])}/2
+                </span>
               </button>
-              {unitOpen && (
+              {unit1Open && (
                 <ul className="tree">
                   {(["overview", "practice"] as const).map((item) => (
                     <li key={item}>
                       <a
                         href={`#c1-u1-${item}`}
-                        className={`leaf ${view === item ? "is-active" : ""}`}
-                        aria-current={view === item ? "page" : undefined}
+                        className={`leaf ${unit === 1 && view === item ? "is-active" : ""}`}
+                        aria-current={unit === 1 && view === item ? "page" : undefined}
                         onClick={(event) => {
                           event.preventDefault();
                           open(item);
@@ -194,9 +228,67 @@ export function DestinationC1C2Course() {
                 </ul>
               )}
             </li>
+            <li>
+              <button
+                type="button"
+                className="part-toggle"
+                aria-expanded={unit2Open}
+                onClick={() => setUnit2Open(!unit2Open)}
+              >
+                <svg
+                  className={`chevron ${unit2Open ? "is-open" : ""}`}
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m9 6 6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <FolderIcon />
+                <span className="part-name">
+                  <span className="d1-part-kicker">Unit 2 · Vocabulary</span>
+                  <span>Thinking and learning</span>
+                </span>
+                <span className="count">
+                  {progress.countOf(["c1-u2-overview", "c1-u2-practice"])}/2
+                </span>
+              </button>
+              {unit2Open && (
+                <ul className="tree">
+                  {(["overview", "practice"] as const).map((item) => (
+                    <li key={item}>
+                      <a
+                        href={`#c1-u2-${item}`}
+                        className={`leaf ${unit === 2 && view === item ? "is-active" : ""}`}
+                        aria-current={unit === 2 && view === item ? "page" : undefined}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          if (item === "overview") openUnit2Overview();
+                          else openUnit2Practice();
+                        }}
+                      >
+                        <FileIcon />
+                        <span className="d1-leaf-label">
+                          {item === "overview" ? "Overview" : "Practice"}
+                        </span>
+                        {progress.isDone(`c1-u2-${item}`) && (
+                          <span className="tick" aria-label="read">
+                            ✓
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
           </ul>
           <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Unit 2 Thinking and learning
+            <strong>Coming soon</strong> · Unit 3 Past time
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -207,13 +299,34 @@ export function DestinationC1C2Course() {
         </aside>
         <main className="lesson">
           <div className="lesson-head">
-            <p className="crumbs">Unit 1 / Present time</p>
-            <ul className="chips">
-              <li className="chip y">{view === "overview" ? "Overview" : "Practice"}</li>
-            </ul>
+            <p className="crumbs">
+              {unit === 1 ? "Unit 1 / Present time" : "Unit 2 / Thinking and learning"}
+            </p>
+            <div className="d1-lesson-tools">
+              <ul className="chips" aria-label="About this section">
+                <li className="chip y">{estimatedMinutes} min</li>
+                <li className="chip y">{view === "overview" ? "Overview" : "Practice"}</li>
+              </ul>
+              {view === "practice" && (
+                <button
+                  type="button"
+                  className="d1-btn d1-unit-reset"
+                  aria-label={`Reset answers for Unit ${unit}`}
+                  onClick={() => (unit === 1 ? unit1ResetRef.current() : unit2ResetRef.current())}
+                >
+                  Reset answers
+                </button>
+              )}
+            </div>
           </div>
           <div ref={stageRef} className="stage">
-            <Unit1 view={view} />
+            {unit === 1 ? (
+              <Unit1 view={view} onResetReady={registerUnit1Reset} />
+            ) : view === "overview" ? (
+              <Unit2Overview />
+            ) : (
+              <Unit2Practice onResetReady={registerUnit2Reset} />
+            )}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />
           <nav className="lesson-foot" aria-label="Lessons">
@@ -221,7 +334,7 @@ export function DestinationC1C2Course() {
               type="button"
               className="btn"
               disabled={view === "overview"}
-              onClick={() => open("overview")}
+              onClick={() => (unit === 1 ? open("overview") : openUnit2Overview())}
             >
               ← Overview
             </button>
@@ -237,9 +350,9 @@ export function DestinationC1C2Course() {
               type="button"
               className="btn primary"
               disabled={view === "practice"}
-              onClick={() => open("practice")}
+              onClick={() => (unit === 1 ? open("practice") : openUnit2Practice())}
             >
-              Practice →
+              {unit === 2 ? "Next: Unit 2 Practice →" : "Practice →"}
             </button>
           </nav>
         </main>

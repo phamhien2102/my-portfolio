@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import exercises from "./unit-1-exercises.json";
 import { Unit1Overview } from "./unit-1-overview";
 import { conversation, verbBank } from "./unit-1-conversation";
@@ -543,7 +543,13 @@ function renderPrompt(
     );
   });
 }
-export function Unit1({ view }: { view: "overview" | "practice" }) {
+export function Unit1({
+  view,
+  onResetReady,
+}: {
+  view: "overview" | "practice";
+  onResetReady?: (reset: () => void) => void;
+}) {
   const [resetVersion, setResetVersion] = useState(0);
   const answers = JSON.parse(useSyncExternalStore(subscribe, read, empty)) as Record<
     string,
@@ -555,14 +561,18 @@ export function Unit1({ view }: { view: "overview" | "practice" }) {
     } catch {}
     window.dispatchEvent(new Event(signal));
   }
-  function reset() {
+  const reset = useCallback(() => {
     if (!window.confirm("Reset Unit 1 answers?")) return;
     try {
       localStorage.removeItem(key);
     } catch {}
     window.dispatchEvent(new Event(signal));
     setResetVersion((version) => version + 1);
-  }
+  }, []);
+  useEffect(() => {
+    onResetReady?.(reset);
+    return () => onResetReady?.(() => {});
+  }, [onResetReady, reset]);
   return (
     <section className="c1-unit">
       {view === "overview" ? (
@@ -570,9 +580,6 @@ export function Unit1({ view }: { view: "overview" | "practice" }) {
       ) : (
         <article id="c1-u1-practice">
           <h2>Unit 1 · Practice</h2>
-          <button type="button" className="d1-btn d1-unit-reset" onClick={reset}>
-            Reset answers
-          </button>
           {exercises.map((ex) => (
             <Exercise
               key={`${ex.letter}-${resetVersion}`}
