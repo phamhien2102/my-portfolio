@@ -209,7 +209,20 @@ export function DictationWorkspace({
 
   const goNextSentence = () => {
     if (!sentencePassed || turn.index >= unit.turns.length - 1) return;
-    onSelectTurn(turn.index + 1);
+    const nextIdx = turn.index + 1;
+    // Always start the next sentence with a blank field (and no leftover check state).
+    setSentenceInputs((prev) => {
+      const next = { ...prev };
+      delete next[nextIdx];
+      return next;
+    });
+    setSentenceDiffs((prev) => {
+      const next = { ...prev };
+      delete next[nextIdx];
+      return next;
+    });
+    setAnswerReveal({ turn: -1, open: false });
+    onSelectTurn(nextIdx);
   };
 
   return (
@@ -633,6 +646,7 @@ export function DictationWorkspace({
                     })}
                   </span>
                   <textarea
+                    key={`mask-${unit.id}-${turn.index}`}
                     rows={3}
                     className="pr-dictation-textarea pr-sentence-mask-input"
                     spellCheck={false}
@@ -666,6 +680,7 @@ export function DictationWorkspace({
               <label className="pr-dictation-box-wrap">
                 <span className="of-sr-only">Type what you hear</span>
                 <textarea
+                  key={`plain-${unit.id}-${turn.index}`}
                   rows={3}
                   className="pr-dictation-textarea"
                   placeholder="Type what you hear…"
