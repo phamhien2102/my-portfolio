@@ -212,10 +212,18 @@ export function ShadowMicRecorder({ label }: { label: string }) {
   return (
     <div className={cn("pr-mic-bar", state === "recording" && "is-recording")}>
       {state === "idle" || state === "blocked" ? (
-        <button type="button" className="pr-mic-main" onClick={startRecording}>
-          <span className="pr-mic-dot" aria-hidden="true" />
-          Record
-        </button>
+        <>
+          <button type="button" className="pr-mic-main is-idle-cue" onClick={startRecording}>
+            <span className="pr-mic-dot" aria-hidden="true" />
+            Record
+          </button>
+          {state === "idle" ? (
+            <span className="pr-mic-cue" aria-hidden="true">
+              <span className="pr-mic-cue-arrow">←</span>
+              Tap to record your shadow
+            </span>
+          ) : null}
+        </>
       ) : null}
 
       {state === "recording" ? (
