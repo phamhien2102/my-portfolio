@@ -55,6 +55,14 @@ import { Unit17Overview } from "./unit-17-overview";
 import { Unit17Practice } from "./unit-17-practice";
 import { Unit18Overview } from "./unit-18-overview";
 import { Unit18Practice } from "./unit-18-practice";
+import { Review9 } from "./review-9";
+import { Unit19Overview } from "./unit-19-overview";
+import { Unit19Practice } from "./unit-19-practice";
+import { Unit20Overview } from "./unit-20-overview";
+import { Unit20Practice } from "./unit-20-practice";
+import { Review10 } from "./review-10";
+import { Unit21Overview } from "./unit-21-overview";
+import { Unit21Practice } from "./unit-21-practice";
 import "../ielts.css";
 import "../destination/destination.css";
 
@@ -65,8 +73,29 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18;
-type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type UnitId =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16
+  | 17
+  | 18
+  | 19
+  | 20
+  | 21;
+type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 type ProgressTestId = 1;
 type CourseSection = {
   unit: UnitId;
@@ -188,6 +217,24 @@ const unitMeta: Record<
     overviewMin: 10,
     practiceMin: 40,
   },
+  19: {
+    kicker: "Unit 19 · Grammar",
+    title: "Complex sentences",
+    overviewMin: 12,
+    practiceMin: 40,
+  },
+  20: {
+    kicker: "Unit 20 · Vocabulary",
+    title: "Power and social issues",
+    overviewMin: 10,
+    practiceMin: 40,
+  },
+  21: {
+    kicker: "Unit 21 · Grammar",
+    title: "Noun phrases",
+    overviewMin: 12,
+    practiceMin: 40,
+  },
 };
 
 const reviewMeta: Record<
@@ -241,6 +288,18 @@ const reviewMeta: Record<
     crumb: "Review 8 / Units 15 and 16",
     minutes: 25,
     unit: 16,
+  },
+  9: {
+    label: "Review 9 · Units 17 and 18",
+    crumb: "Review 9 / Units 17 and 18",
+    minutes: 25,
+    unit: 18,
+  },
+  10: {
+    label: "Review 10 · Units 19 and 20",
+    crumb: "Review 10 / Units 19 and 20",
+    minutes: 25,
+    unit: 20,
   },
 };
 
@@ -302,6 +361,14 @@ const courseSections: CourseSection[] = [
   { unit: 17, view: "practice", label: "Practice" },
   { unit: 18, view: "overview", label: "Unit 18 Overview" },
   { unit: 18, view: "practice", label: "Practice" },
+  { unit: 18, view: "overview", label: "Review 9", review: 9 },
+  { unit: 19, view: "overview", label: "Overview" },
+  { unit: 19, view: "practice", label: "Practice" },
+  { unit: 20, view: "overview", label: "Unit 20 Overview" },
+  { unit: 20, view: "practice", label: "Practice" },
+  { unit: 20, view: "overview", label: "Review 10", review: 10 },
+  { unit: 21, view: "overview", label: "Overview" },
+  { unit: 21, view: "practice", label: "Practice" },
 ];
 
 const useProgress = createChecklist("destination-c1-c2-read");
@@ -351,6 +418,14 @@ const lessonIds = [
   "c1-u17-practice",
   "c1-u18-overview",
   "c1-u18-practice",
+  "c1-r9",
+  "c1-u19-overview",
+  "c1-u19-practice",
+  "c1-u20-overview",
+  "c1-u20-practice",
+  "c1-r10",
+  "c1-u21-overview",
+  "c1-u21-practice",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -399,6 +474,14 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "c1-u17-practice": "Unit 17 · Practice",
   "c1-u18-overview": "Unit 18 · Overview",
   "c1-u18-practice": "Unit 18 · Practice",
+  "c1-r9": "Review 9",
+  "c1-u19-overview": "Unit 19 · Overview",
+  "c1-u19-practice": "Unit 19 · Practice",
+  "c1-u20-overview": "Unit 20 · Overview",
+  "c1-u20-practice": "Unit 20 · Practice",
+  "c1-r10": "Review 10",
+  "c1-u21-overview": "Unit 21 · Overview",
+  "c1-u21-practice": "Unit 21 · Practice",
 };
 
 function sectionHref(section: CourseSection) {
@@ -443,6 +526,11 @@ export function DestinationC1C2Course() {
     r8: true,
     u17: true,
     u18: true,
+    r9: true,
+    u19: true,
+    u20: true,
+    r10: true,
+    u21: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<UnitId, () => void>>({
@@ -464,6 +552,9 @@ export function DestinationC1C2Course() {
     16: () => {},
     17: () => {},
     18: () => {},
+    19: () => {},
+    20: () => {},
+    21: () => {},
   });
   const registerReset = useCallback(
     (id: UnitId) => (reset: () => void) => {
@@ -881,9 +972,14 @@ export function DestinationC1C2Course() {
             {renderReviewFolder(8, "r8")}
             {renderUnitFolder(17, "u17")}
             {renderUnitFolder(18, "u18")}
+            {renderReviewFolder(9, "r9")}
+            {renderUnitFolder(19, "u19")}
+            {renderUnitFolder(20, "u20")}
+            {renderReviewFolder(10, "r10")}
+            {renderUnitFolder(21, "u21")}
           </ul>
           <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Review 9 Units 17 and 18
+            <strong>Coming soon</strong> · Unit 22 Quality and the arts
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -945,6 +1041,10 @@ export function DestinationC1C2Course() {
               <Review7 />
             ) : review === 8 ? (
               <Review8 />
+            ) : review === 9 ? (
+              <Review9 />
+            ) : review === 10 ? (
+              <Review10 />
             ) : unit === 1 ? (
               <Unit1 view={view} onResetReady={registerReset(1)} />
             ) : view === "overview" ? (
@@ -980,8 +1080,14 @@ export function DestinationC1C2Course() {
                 <Unit16Overview />
               ) : unit === 17 ? (
                 <Unit17Overview />
-              ) : (
+              ) : unit === 18 ? (
                 <Unit18Overview />
+              ) : unit === 19 ? (
+                <Unit19Overview />
+              ) : unit === 20 ? (
+                <Unit20Overview />
+              ) : (
+                <Unit21Overview />
               )
             ) : unit === 2 ? (
               <Unit2Practice onResetReady={registerReset(2)} />
@@ -1015,8 +1121,14 @@ export function DestinationC1C2Course() {
               <Unit16Practice onResetReady={registerReset(16)} />
             ) : unit === 17 ? (
               <Unit17Practice onResetReady={registerReset(17)} />
-            ) : (
+            ) : unit === 18 ? (
               <Unit18Practice onResetReady={registerReset(18)} />
+            ) : unit === 19 ? (
+              <Unit19Practice onResetReady={registerReset(19)} />
+            ) : unit === 20 ? (
+              <Unit20Practice onResetReady={registerReset(20)} />
+            ) : (
+              <Unit21Practice onResetReady={registerReset(21)} />
             )}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />
