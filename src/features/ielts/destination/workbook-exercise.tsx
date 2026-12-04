@@ -99,7 +99,12 @@ export function WorkbookExercise({
   instruction: string;
   children: (state: ExerciseState) => ReactNode;
 }) {
-  const section = typeof unit === "number" ? `unit-${unit}` : `review-${unit.slice(1)}`;
+  const section =
+    typeof unit === "number"
+      ? `unit-${unit}`
+      : unit.startsWith("pt")
+        ? `progress-test-${unit.slice(2)}`
+        : `review-${unit.slice(1)}`;
   const key = answerKeyPrefix(section, edition) + storageLetter;
   const heading = useId();
   const answers = parse(useSyncExternalStore(subscribe, () => read(key), emptySnapshot));
