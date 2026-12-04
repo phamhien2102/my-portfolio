@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnswerFeedback } from "../destination/workbook-exercise";
+import { PairBankExercise } from "./pair-bank-exercise";
 
 const storeKey = "destination-c1-c2:unit-10";
 const emptySnapshot = () => "{}";
@@ -27,6 +28,7 @@ type Item = {
   choices?: string[];
   blanks?: number;
   bankBefore?: string[];
+  pairBank?: string[];
   tick?: boolean;
 };
 type ExerciseData = {
@@ -34,7 +36,7 @@ type ExerciseData = {
   instruction: string;
   passage?: string;
   title?: string;
-  type?: "input" | "choice" | "circle" | "tick" | "transform";
+  type?: "input" | "choice" | "circle" | "tick" | "transform" | "pair";
   items: Item[];
   bank?: string[];
 };
@@ -42,115 +44,134 @@ type ExerciseData = {
 const exercises: ExerciseData[] = [
   {
     letter: "A",
+    type: "pair",
     instruction: "Complete using the correct form of the words in the boxes.",
     items: [
       {
-        bankBefore: ["boast", "contradict", "exaggerate", "flatter"],
         prompt:
           "I think Dave's ___ the magazine's importance. It actually has a very small readership.",
         answers: ["exaggerating"],
+        pairBank: ["boast", "contradicted", "exaggerating", "flattering"],
       },
       {
         prompt:
           "Caroline said the hotel was fantastic and then Paul immediately ___ her and said it wasn't actually very nice at all.",
         answers: ["contradicted"],
+        pairBank: ["boast", "contradicted", "exaggerating", "flattering"],
       },
       {
         prompt:
           "I know Suzanne's wealthy but there's no need for her to ___ about it to everyone all the time.",
         answers: ["boast"],
+        pairBank: ["boast", "contradicted", "exaggerating", "flattering"],
       },
       {
         prompt: "Adam said I could be a professional model but I think he was just ___ me.",
         answers: ["flattering"],
+        pairBank: ["boast", "contradicted", "exaggerating", "flattering"],
       },
       {
-        bankBefore: ["allege", "assert", "insist", "utter"],
         prompt: "The politician has continually ___ his innocence.",
         answers: ["asserted"],
+        pairBank: ["alleged", "asserted", "insist", "utter"],
       },
       {
         prompt: "As your lawyer, I ___ on your telling me the truth.",
         answers: ["insist"],
+        pairBank: ["alleged", "asserted", "insist", "utter"],
       },
       {
         prompt: "Thompson is ___ to have accepted a bribe from a local businesswoman.",
         answers: ["alleged"],
+        pairBank: ["alleged", "asserted", "insist", "utter"],
       },
       {
         prompt: "Don't ___ a single word until you've spoken to your lawyer.",
         answers: ["utter"],
+        pairBank: ["alleged", "asserted", "insist", "utter"],
       },
       {
-        bankBefore: ["confide", "confirm", "convey", "disclose"],
         prompt: "You know you can ___ in me at any time, don't you?",
         answers: ["confide"],
+        pairBank: ["confide", "confirm", "convey", "disclosed"],
       },
       {
         prompt: "We would like to ___ that your application has been approved.",
         answers: ["confirm"],
+        pairBank: ["confide", "confirm", "convey", "disclosed"],
       },
       {
         prompt: "Your password will not be ___ to any third party.",
         answers: ["disclosed"],
+        pairBank: ["confide", "confirm", "convey", "disclosed"],
       },
       {
         prompt: "I can't begin to ___ how sorry I am for the trouble I've caused.",
         answers: ["convey"],
+        pairBank: ["confide", "confirm", "convey", "disclosed"],
       },
       {
-        bankBefore: ["mumble", "murmur", "stumble", "stutter"],
         prompt: "I could hear the audience ___ but couldn't make out any distinct comments.",
         answers: ["murmuring"],
+        pairBank: ["mumble", "murmuring", "stumbles", "stuttering"],
       },
       {
         prompt: "It's so embarrassing when a newsreader ___ over their words.",
         answers: ["stumbles"],
+        pairBank: ["mumble", "murmuring", "stumbles", "stuttering"],
       },
       {
         prompt: "I stood there ___ in shock, unable to think of anything sensible to say.",
         answers: ["stuttering"],
+        pairBank: ["mumble", "murmuring", "stumbles", "stuttering"],
       },
       {
         prompt: "Please don't ___ when you're talking to me. Open your mouth when you talk!",
         answers: ["mumble"],
+        pairBank: ["mumble", "murmuring", "stumbles", "stuttering"],
       },
       {
-        bankBefore: ["quibble", "rant", "rave", "scribble"],
         prompt: "Linda was ___ about that new sitcom on ITV. She said it's hilarious.",
         answers: ["raving"],
+        pairBank: ["quibbling", "rants", "raving", "scribbling"],
       },
       {
         prompt: "Stop ___ on the desk!",
         answers: ["scribbling"],
+        pairBank: ["quibbling", "rants", "raving", "scribbling"],
       },
       {
         prompt:
           "There's no point ___ over the bill. It's only a few euros more than we thought it would be anyway.",
         answers: ["quibbling"],
+        pairBank: ["quibbling", "rants", "raving", "scribbling"],
       },
       {
         prompt: "When my boss gets in a bad mood, she just ___ at everybody.",
         answers: ["rants"],
+        pairBank: ["quibbling", "rants", "raving", "scribbling"],
       },
       {
-        bankBefore: ["clarification", "context", "gist", "tip"],
         prompt:
           "Here's a ___ for all budding writers out there. Never let the truth get in the way of a good story!",
         answers: ["tip"],
+        pairBank: ["clarification", "context", "gist", "tip"],
       },
       {
         prompt: "Please do contact me if you require further ___ on any of these issues.",
         answers: ["clarification"],
+        pairBank: ["clarification", "context", "gist", "tip"],
       },
       {
         prompt:
           "I understood the ___ of her argument, but I can't say I understood all the fine points.",
         answers: ["gist"],
+        pairBank: ["clarification", "context", "gist", "tip"],
       },
       {
         prompt: "They quoted me completely out of ___. I didn't mean that at all.",
         answers: ["context"],
+        pairBank: ["clarification", "context", "gist", "tip"],
       },
     ],
   },
@@ -869,6 +890,18 @@ export function Unit10Practice({ onResetReady }: { onResetReady?: (reset: () => 
                 save={save}
                 checked={Boolean(checked[exercise.letter])}
                 revealed={Boolean(revealed[exercise.letter])}
+              />
+            ) : exercise.type === "pair" ? (
+              <PairBankExercise
+                letter={exercise.letter}
+                items={exercise.items}
+                saved={saved}
+                save={save}
+                checked={Boolean(checked[exercise.letter])}
+                revealed={Boolean(revealed[exercise.letter])}
+                isCorrect={isCorrect}
+                formatPrompt={formatPrompt}
+                normalise={normalise}
               />
             ) : exercise.passage ? (
               <PassageGaps

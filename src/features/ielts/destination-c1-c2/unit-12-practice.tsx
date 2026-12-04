@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnswerFeedback } from "../destination/workbook-exercise";
+import { PairBankExercise } from "./pair-bank-exercise";
 
 const storeKey = "destination-c1-c2:unit-12";
 const emptySnapshot = () => "{}";
@@ -27,6 +28,7 @@ type Item = {
   choices?: string[];
   blanks?: number;
   bankBefore?: string[];
+  pairBank?: string[];
   tick?: boolean;
   tickRemove?: boolean;
 };
@@ -35,7 +37,7 @@ type ExerciseData = {
   instruction: string;
   passage?: string;
   title?: string;
-  type?: "input" | "choice" | "circle" | "tick" | "tick-replace" | "fill-tick";
+  type?: "input" | "choice" | "circle" | "tick" | "tick-replace" | "fill-tick" | "pair";
   items: Item[];
   bank?: string[];
 };
@@ -149,84 +151,93 @@ const exercises: ExerciseData[] = [
   },
   {
     letter: "C",
+    type: "pair",
     instruction: "Complete using the correct form of the words in the boxes.",
     items: [
       {
-        bankBefore: ["haphazard", "spontaneous"],
         prompt:
           "Have you ever done something completely ___, like suddenly deciding to quit your job?",
         answers: ["spontaneous"],
+        pairBank: ["haphazard", "spontaneous"],
       },
       {
         prompt:
           "This government doesn't seem to have a plan and is just reacting to events in a ___ manner.",
         answers: ["haphazard"],
+        pairBank: ["haphazard", "spontaneous"],
       },
       {
-        bankBefore: ["blow", "mishap"],
         prompt:
           "Having an accident in the first race was a real ___ to Johnson's ambitions of becoming world champion.",
         answers: ["blow"],
+        pairBank: ["blow", "mishaps"],
       },
       {
         prompt: "We should get there by midnight, as long as there are no ___ along the way.",
         answers: ["mishaps"],
+        pairBank: ["blow", "mishaps"],
       },
       {
-        bankBefore: ["freak", "inadvertent"],
         prompt: "Nobody could have foreseen what would happen – it was just a ___ accident.",
         answers: ["freak"],
+        pairBank: ["freak", "inadvertent"],
       },
       {
         prompt: "The politician's ___ comments to the press started a national scandal.",
         answers: ["inadvertent"],
+        pairBank: ["freak", "inadvertent"],
       },
       {
-        bankBefore: ["odds", "statistics"],
         prompt: "It seems to me that you can prove just about anything with ___.",
         answers: ["statistics"],
+        pairBank: ["odds", "statistics"],
       },
       {
         prompt: "The ___ are 7-1 against Argentina getting to the final of the competition.",
         answers: ["odds"],
+        pairBank: ["odds", "statistics"],
       },
       {
-        bankBefore: ["jinxed", "superstitious"],
         prompt: "Seven people have got ill on the voyage so far; I think the cruise is ___.",
         answers: ["jinxed"],
+        pairBank: ["jinxed", "superstitious"],
       },
       {
         prompt:
           "Aren't ___ people just looking for a way to control things that are really out of their control?",
         answers: ["superstitious"],
+        pairBank: ["jinxed", "superstitious"],
       },
       {
-        bankBefore: ["ascribe", "assign"],
         prompt:
           "Andy's been lucky enough to be ___ to the Sydney office and he's leaving next week.",
         answers: ["assigned"],
+        pairBank: ["ascribed", "assigned"],
       },
       {
         prompt: "Wilson ___ his defeat to bad luck.",
         answers: ["ascribed"],
+        pairBank: ["ascribed", "assigned"],
       },
       {
-        bankBefore: ["random", "stray"],
         prompt: "Apparently, the car was hit by a ___ bullet during the riot.",
         answers: ["stray"],
+        pairBank: ["random", "stray"],
       },
       {
         prompt: "Just think of a ___ number and then write it on here.",
         answers: ["random"],
+        pairBank: ["random", "stray"],
       },
       {
-        bankBefore: ["cause", "transpire"],
         prompt: "It looks like the fire was ___ by a discarded cigarette.",
         answers: ["caused"],
+        pairBank: ["caused", "transpired"],
       },
       {
         prompt: "We may never know what ___ that fateful night.",
         answers: ["transpired"],
+        pairBank: ["caused", "transpired"],
       },
     ],
   },
@@ -914,6 +925,18 @@ export function Unit12Practice({ onResetReady }: { onResetReady?: (reset: () => 
                 save={save}
                 checked={Boolean(checked[exercise.letter])}
                 revealed={Boolean(revealed[exercise.letter])}
+              />
+            ) : exercise.type === "pair" ? (
+              <PairBankExercise
+                letter={exercise.letter}
+                items={exercise.items}
+                saved={saved}
+                save={save}
+                checked={Boolean(checked[exercise.letter])}
+                revealed={Boolean(revealed[exercise.letter])}
+                isCorrect={isCorrect}
+                formatPrompt={formatPrompt}
+                normalise={normalise}
               />
             ) : (
               <ol className="d1-workbook-list">

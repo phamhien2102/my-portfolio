@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnswerFeedback } from "../destination/workbook-exercise";
+import { PairBankExercise } from "./pair-bank-exercise";
 
 const storeKey = "destination-c1-c2:unit-8";
 const emptySnapshot = () => "{}";
@@ -35,7 +36,7 @@ type ExerciseData = {
   instruction: string;
   passage?: string;
   title?: string;
-  type?: "input" | "choice" | "tick" | "multi";
+  type?: "input" | "choice" | "tick" | "multi" | "pair";
   items: Item[];
   bank?: string[];
   bankA?: string[];
@@ -45,141 +46,363 @@ type ExerciseData = {
 const exercises: ExerciseData[] = [
   {
     letter: "A",
+    type: "pair",
     instruction: "Complete using the correct form of the words in the boxes.",
     items: [
       {
-        bankBefore: [
-          "clench",
-          "clutch",
-          "fumble",
-          "gesture",
-          "grab",
-          "grasp",
-          "point",
-          "punch",
-          "wave",
-        ],
         prompt: "I ___ my school bag from the table and rushed out of the house.",
         answers: ["grabbed"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "Grace ___ in her bag for her car keys and finally found them.",
         answers: ["fumbled"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "A man ran from the burning house, ___ a baby in his arms.",
         answers: ["clutching"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "The old man ___ his finger straight at me and I felt a chill go down my spine.",
         answers: ["pointed"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "As the train left the station, Charlie ___ goodbye.",
         answers: ["waved"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "Jamie came home from school with a black eye because someone had ___ him.",
         answers: ["punched"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt:
           "I asked Karen where the phone was and without taking her eyes off the TV she ___ lazily in the direction of the kitchen.",
         answers: ["gestured", "pointed"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "Lina ___ her fists tightly in anger but managed to control herself.",
         answers: ["clenched"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
         prompt: "He ___ my hand firmly and I could see that he was trying to thank me.",
         answers: ["grasped"],
+        pairBank: [
+          "clenched",
+          "clutching",
+          "fumbled",
+          "gestured",
+          "grabbed",
+          "grasped",
+          "pointed",
+          "punched",
+          "waved",
+        ],
       },
       {
-        bankBefore: [
-          "crawl",
-          "creep",
-          "dash",
-          "hop",
-          "jog",
-          "leap",
-          "march",
-          "skip",
-          "step",
-          "stride",
-        ],
         prompt: "The burglar ___ very quietly along the corridor, trying not to wake anybody.",
         answers: ["crept"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "How long do you think you could ___ on one leg?",
         answers: ["hop"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "I ___ in the park most mornings because I like to keep myself in shape.",
         answers: ["jog"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt:
           "Just ___ this way, sir, and the customer services manager will be with you in a moment.",
         answers: ["step"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt:
           "When we heard the noise, we quickly ___ round the corner to see what had happened.",
         answers: ["dashed"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "Before he learnt to walk, my younger brother used to ___ everywhere on all fours.",
         answers: ["crawl"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "The army ___ for two days before they came to the outskirts of the city.",
         answers: ["marched"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "The speaker ___ onto the stage and smiled confidently at the audience.",
         answers: ["strode", "stepped"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt: "When he saw me coming, our dog ___ over the gate and came to greet me.",
         answers: ["leapt", "leaped"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
         prompt:
           "Polly was so happy she ___ along the pavement to school, jumping from one foot to the other.",
         answers: ["skipped"],
+        pairBank: [
+          "crawl",
+          "crept",
+          "dashed",
+          "hop",
+          "jog",
+          "leaped",
+          "leapt",
+          "marched",
+          "skipped",
+          "step",
+          "stepped",
+          "strode",
+        ],
       },
       {
-        bankBefore: ["drift", "roam", "wander"],
         prompt:
           "When the men were finally found, they had been ___ at sea in a tiny boat for days.",
         answers: ["drifting"],
+        pairBank: ["drifting", "roam", "wandered"],
       },
       {
         prompt: "Wolves used to ___ this whole area, looking for food.",
         answers: ["roam"],
+        pairBank: ["drifting", "roam", "wandered"],
       },
       {
         prompt: "I was bored so I ___ into the centre of town and did a bit of window shopping.",
         answers: ["wandered"],
+        pairBank: ["drifting", "roam", "wandered"],
       },
       {
-        bankBefore: ["skid", "slide", "slip", "trip"],
         prompt: "I didn't see the oil on the floor and I ___ on it.",
         answers: ["slipped"],
+        pairBank: ["skidded", "slide", "slipped", "tripped"],
       },
       {
         prompt: "This wardrobe is really heavy, but maybe we can ___ it along the ground.",
         answers: ["slide"],
+        pairBank: ["skidded", "slide", "slipped", "tripped"],
       },
       {
         prompt: "I didn't see the step and I ___ over it.",
         answers: ["tripped"],
+        pairBank: ["skidded", "slide", "slipped", "tripped"],
       },
       {
         prompt: "The road was wet, so when I pressed the brakes the car ___.",
         answers: ["skidded"],
+        pairBank: ["skidded", "slide", "slipped", "tripped"],
       },
     ],
   },
@@ -885,6 +1108,18 @@ export function Unit8Practice({ onResetReady }: { onResetReady?: (reset: () => v
                 save={save}
                 checked={Boolean(checked[exercise.letter])}
                 revealed={Boolean(revealed[exercise.letter])}
+              />
+            ) : exercise.type === "pair" ? (
+              <PairBankExercise
+                letter={exercise.letter}
+                items={exercise.items}
+                saved={saved}
+                save={save}
+                checked={Boolean(checked[exercise.letter])}
+                revealed={Boolean(revealed[exercise.letter])}
+                isCorrect={isCorrect}
+                formatPrompt={formatPrompt}
+                normalise={normalise}
               />
             ) : (
               <ol className="d1-workbook-list">

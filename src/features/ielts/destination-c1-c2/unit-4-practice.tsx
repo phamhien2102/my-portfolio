@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnswerFeedback } from "../destination/workbook-exercise";
+import { PairBankExercise } from "./pair-bank-exercise";
 
 const storeKey = "destination-c1-c2:unit-4";
 const emptySnapshot = () => "{}";
@@ -866,11 +867,15 @@ export function Unit4Practice({ onResetReady }: { onResetReady?: (reset: () => v
               />
             ) : exercise.items.some((item) => item.pairBank) ? (
               <PairBankExercise
-                exercise={exercise}
+                letter={exercise.letter}
+                items={exercise.items}
                 saved={saved}
                 save={save}
                 checked={Boolean(checked[exercise.letter])}
                 revealed={Boolean(revealed[exercise.letter])}
+                isCorrect={isCorrect}
+                formatPrompt={formatPrompt}
+                normalise={normalise}
               />
             ) : (
               <ol className="d1-workbook-list">
@@ -1118,87 +1123,6 @@ function PassageGaps({
         );
       })}
     </div>
-  );
-}
-
-function PairBankExercise({
-  exercise,
-  saved,
-  save,
-  checked,
-  revealed,
-}: {
-  exercise: ExerciseData;
-  saved: Record<string, string>;
-  save: (id: string, value: string) => void;
-  checked: boolean;
-  revealed: boolean;
-}) {
-  return (
-    <ol className="d1-workbook-list c1-u4-pair-items">
-      {exercise.items.map((item, index) => {
-        const id = `${exercise.letter}-${index}`;
-        const value = saved[id] ?? "";
-        const correct = isCorrect(item, value);
-        const result = checked
-          ? correct
-            ? "correct"
-            : value
-              ? "incorrect"
-              : "unanswered"
-          : undefined;
-        const parts = item.prompt.split("___");
-        const options = item.pairBank ?? [];
-        const lemma = item.answers[0] ?? "";
-        return (
-          <li key={id}>
-            <p className="c1-u4-pair-line c1-inline-choice">
-              {parts.map((part, partIndex) => (
-                <span key={partIndex}>
-                  {formatPrompt(part)}
-                  {partIndex < parts.length - 1 && (
-                    <span
-                      className="c1-inline-options"
-                      role="radiogroup"
-                      aria-label={`Exercise ${exercise.letter}, item ${index + 1}`}
-                      data-result={result}
-                    >
-                      {options.map((option) => {
-                        const selected =
-                          normalise(value) === normalise(option) ||
-                          (normalise(option) === normalise(lemma) &&
-                            item.answers.some(
-                              (answer) => normalise(answer) === normalise(value),
-                            ));
-                        return (
-                          <label className="d1-word-choice" key={option}>
-                            <input
-                              type="radio"
-                              name={id}
-                              value={option}
-                              checked={selected}
-                              onChange={() => save(id, option)}
-                            />
-                            <span data-result={selected ? result : undefined}>{option}</span>
-                          </label>
-                        );
-                      })}
-                    </span>
-                  )}
-                </span>
-              ))}
-              {checked && <AnswerFeedback result={result} />}
-              {revealed && (
-                <span className="d1-workbook-solution">
-                  Answer: {lemma}
-                  {item.answers[1] && item.answers[1] !== lemma ? ` → ${item.answers[1]}` : ""}
-                </span>
-              )}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 
