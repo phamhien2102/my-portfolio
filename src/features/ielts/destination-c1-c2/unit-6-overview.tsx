@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const time = `abrupt (adj) • anachronism (n) • annual (adj) • antique (adj, n) • century (n) • chronological (adj) • contemporary (n, adj) • decade (n) • duration (n) • elapse (v) • era (n) • eternal (adj) • expire (v) • frequency (n) • instantaneous (adj) • interim (n, adj) • interval (n) • lapse (v, n) • lifetime (n) • long-standing (adj) • millennium (n) • obsolete (adj) • overdue (adj) • period (n) • permanent (adj) • phase (n) • postpone (v) • prior (adj) • prompt (adj) • provisional (adj) • punctual (adj) • seasonal (adj) • simultaneous (adj) • span (v, n) • spell (n) • stint (n) • subsequent (adj) • temporary (adj) • timely (adj) • vintage (n, adj)`;
@@ -358,6 +359,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit6Overview() {
   return (
     <article id="c1-u6-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Time">
         <VocabularyTable terms={time} />
       </Card>

@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const thinking = `assess (v) • assume (v) • baffle (v) • biased (adj) • concentrate (v) • consider (v) • contemplate (v) • cynical (adj) • deduce (v) • deliberate (v) • dilemma (n) • discriminate (v) • dubious (adj) • estimate (v, n) • faith (n) • gather (v) • genius (n) • grasp (v) • guesswork (n) • hunch (n) • ideology (n) • ingenious (adj) • inspiration (n) • intuition (n) • justify (v) • naïve (adj) • notion (n) • optimistic (adj) • paradox (n) • pessimistic (adj) • plausible (adj) • ponder (v) • prejudiced (adj) • presume (v) • query (v, n) • reckon (v) • reflect (v) • sceptical/skeptical (adj) • speculate (v) • suppose (v)`;
@@ -344,6 +345,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit2Overview() {
   return (
     <article id="c1-u2-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Thinking">
         <VocabularyTable terms={thinking} />
       </Card>

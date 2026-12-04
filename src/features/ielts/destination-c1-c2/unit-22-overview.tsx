@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const quality = `aggravate (v) • better (v) • blemish (n) • chaos (n) • cheapen (v) • contaminate (v) • decay (v) • decline (v) • defective (adj) • detrimental (adj) • devastate (v) • enhance (v) • evaluate (v) • exacerbate (v) • exquisite (adj) • first-rate (adj) • flaw (n) • ideal (adj) • inadequate (adj) • invaluable (adj) • optimum (n, adj) • outclass (v) • prime (adj) • redeeming feature (n phr) • refurbish (v) • reinforce (v) • renovate (v) • rotten (adj) • rusty (adj) • satisfactory (adj) • shambles (n) • shoddy (adj) • sound (adj) • stale (adj) • streamline (v) • strengthen (v) • surpass (v) • ultimate (adj) • worsen (v) • wreck (v, n)`;
@@ -410,6 +411,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit22Overview() {
   return (
     <article id="c1-u22-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Quality">
         <VocabularyTable terms={quality} />
       </Card>

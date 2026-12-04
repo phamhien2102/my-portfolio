@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const change = `adapt (v) • adjust (v) • alternate (v, adj) • alternative (n, adj) • amend (v) • conservative (adj) • convert (v, n) • decay (v, n) • deteriorate (v) • distort (v) • novel (adj) • persist (v) • potential (n, adj) • progress (v, n) • radical (adj) • refine (v) • reform (v, n) • remain (v) • revise (v) • revolution (n) • dynamic (adj) • endure (v) • evolve (v) • influence (v, n) • innovation (n) • innovative (adj) • last (v) • maintain (v) • mature (v, adj) • modify (v) • shift (v, n) • spoil (v) • status quo (n phr) • steady (v, adj) • substitute (v, n) • sustain (v) • switch (v, n) • transform (v) • trend (n) • uniform (adj)`;
@@ -346,6 +347,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit4Overview() {
   return (
     <article id="c1-u4-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Change">
         <VocabularyTable terms={change} />
       </Card>

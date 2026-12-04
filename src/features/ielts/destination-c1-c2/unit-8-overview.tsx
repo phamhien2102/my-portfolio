@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const movement = `accelerate (v) • approach (v, n) • ascend (v) • bounce (v, n) • clamber (v) • clench (v) • clutch (v) • crawl (v) • creep (v) • dash (v) • descend (v) • drift (v, n) • emigrate (v) • float (v) • flow (v, n) • fumble (v) • gesture (v, n) • glide (v) • grab (v) • grasp (v) • hop (v, n) • immigrant (n) • jog (v, n) • leap (v, n) • march (v, n) • migrate (v) • point (v) • punch (v) • refugee (n) • roam (v) • roll (v) • rotate (v) • route (n) • sink (v) • skid (v, n) • skip (v) • slide (v, n) • slip (v) • step (v, n) • stride (v, n) • trip (v) • velocity (n) • wander (v) • wave (v, n)`;
@@ -345,6 +346,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit8Overview() {
   return (
     <article id="c1-u8-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Movement">
         <VocabularyTable terms={movement} />
       </Card>

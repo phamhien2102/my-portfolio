@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const materials = `block (v, n) • brittle (adj) • chip (v, n) • compact (v, adj) • concentrate (v) • crack (v, n) • crumb (n) • crush (v, n) • dense (adj) • dilute (v, adj) • dissolve (v) • fabric (n) • firm (adj) • flake (v, n) • fragile (adj) • friction (n) • grain (n) • gravity (n) • grind (v) • hollow (adj) • liquid (n, adj) • lump (v, n) • mineral (n) • mould (v, n) • opaque (adj) • pat (v, n) • pile (v, n) • polish (v, n) • scratch (v, n) • scrub (v, n) • smash (v) • solid (n, adj) • speck (n) • squash (v, n) • squeeze (v, n) • stack (v, n) • stiff (adj) • stroke (v, n) • stuff (v, n) • substance (n) • synthetic (adj) • tear (v, n) • texture (n) • transparent (adj)`;
@@ -394,6 +395,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit16Overview() {
   return (
     <article id="c1-u16-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Materials">
         <VocabularyTable terms={materials} />
       </Card>

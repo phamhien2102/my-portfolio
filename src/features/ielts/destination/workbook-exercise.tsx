@@ -104,7 +104,9 @@ export function WorkbookExercise({
       ? `unit-${unit}`
       : unit.startsWith("pt")
         ? `progress-test-${unit.slice(2)}`
-        : `review-${unit.slice(1)}`;
+        : unit.startsWith("rt")
+          ? `revision-test-${unit.slice(2)}`
+          : `review-${unit.slice(1)}`;
   const key = answerKeyPrefix(section, edition) + storageLetter;
   const heading = useId();
   const answers = parse(useSyncExternalStore(subscribe, () => read(key), emptySnapshot));

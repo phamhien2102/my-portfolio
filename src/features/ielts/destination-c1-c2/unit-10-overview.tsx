@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const communication = `allege (v) • ambiguous (adj) • assert (v) • blunt (adj) • boast (v, n) • clarification (n) • colloquial (adj) • comprehend (v) • confide (v) • confirm (v) • context (n) • contradict (v) • convey (v) • declare (v) • denounce (v) • disclose (v) • exaggerate (v) • flatter (v) • gist (n) • hint (v, n) • illegible (adj) • inkling (n) • insist (v) • jargon (n) • literal (adj) • mumble (v, n) • murmur (v, n) • petition (n) • placard (n) • quibble (v) • rant (v, n) • rave (v) • relevant (adj) • scribble (v, n) • slang (n, adj) • stumble (v, n) • stutter (v, n) • tip (n) • utter (v) • vague (adj)`;
@@ -388,6 +389,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit10Overview() {
   return (
     <article id="c1-u10-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Communication">
         <VocabularyTable terms={communication} />
       </Card>

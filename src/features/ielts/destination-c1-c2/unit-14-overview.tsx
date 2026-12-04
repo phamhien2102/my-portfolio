@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const quantity = `abundant (adj) • ample (adj) • area (n) • average (n, adj) • batch (v, n) • bulk (n) • considerable (adj) • countless (adj) • dimension (n) • diminish (v) • equation (n) • equidistant (adj) • expand (v) • extent (n) • finite (adj) • force (v, n) • fraction (n) • heap (v, n) • imbalance (n) • immense (adj) • intensity (n) • magnitude (n) • major (adj) • mass (n) • meagre (adj) • minor (adj) • minute (adj) • multiple (n, adj) • proportion (n) • quantify (v) • rate (v, n) • ratio (n) • ration (v, n) • shrink (v) • sufficient (adj) • sum (n) • uneven (adj) • vast (adj) • volume (n) • widespread (adj)`;
@@ -411,6 +412,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit14Overview() {
   return (
     <article id="c1-u14-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Quantity">
         <VocabularyTable terms={quantity} />
       </Card>

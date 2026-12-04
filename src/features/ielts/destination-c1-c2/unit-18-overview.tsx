@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const reactions = `acknowledge (v) • agonise (v) • apathy (n) • avoid (v) • behaviour (n) • chuckle (v, n) • comfort (v, n) • conduct (v, n) • consequence (n) • contentment (n) • cross (adj) • dignity (n) • disgust (v, n) • disillusioned (adj) • fed up (adj) • giggle (v, n) • glance (v, n) • glimpse (v, n) • gloat (v) • glum (adj) • grimace (v, n) • grin (v, n) • handle (v) • impatient (adj) • inertia (n) • manners (n) • manoeuvre (v, n) • moan (v, n) • mock (v) • neglect (v, n) • peep (v, n) • peer (v) • prevent (v) • rejoice (v) • resent (v) • resolute (adj) • smirk (v, n) • snap (v) • tactic (n) • terror (n)`;
@@ -412,6 +413,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit18Overview() {
   return (
     <article id="c1-u18-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Reactions">
         <VocabularyTable terms={reactions} />
       </Card>

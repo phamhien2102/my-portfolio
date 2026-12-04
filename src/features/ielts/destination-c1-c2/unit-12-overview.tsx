@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const chance = `approximate (v, adj) • ascribe (v) • assign (v) • attribute (v) • blow (n) • cause (v, n) • coincidence (n) • curse (v, n) • deliberate (adj) • determine (v) • fate (n) • fluctuate (v) • foresee (v) • freak (n, adj) • gamble (v) • haphazard (adj) • hazard (n) • inadvertent (adj) • instrumental (adj) • jinxed (adj) • likelihood (n) • lucky charm (n phr) • meander (v) • mishap (n) • mutate (v) • odds (n) • pick (v, n) • pot luck (n phr) • random (adj) • sign (n) • speculate (v) • spontaneous (adj) • startle (v) • statistics (n) • stray (v, adj, n) • superstition (n) • superstitious (adj) • transpire (v) • uncertainty (n) • wobble (v)`;
@@ -356,6 +357,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit12Overview() {
   return (
     <article id="c1-u12-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Chance">
         <VocabularyTable terms={chance} />
       </Card>

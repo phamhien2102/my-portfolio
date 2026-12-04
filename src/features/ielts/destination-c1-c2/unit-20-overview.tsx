@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const power = `aggression (n) • authority (n) • benign (adj) • bully (v, n) • command (v, n) • conquer (v) • consent (v, n) • controversy (n) • dictator (n) • dominate (v) • eliminate (v) • enforce (v) • entitled (adj) • exempt (adj) • former (adj) • impose (v) • inferior (adj) • intimidate (v) • label (v, n) • liberate (v) • mainstream (n, adj) • master (v, n) • minister (n) • monarch (n) • prohibit (v) • reign (v, n) • reinforce (v) • reluctant (adj) • resist (v) • restrict (v) • society (n) • subject (v, n) • subjective (adj) • submit (v) • summon (v) • superior (adj) • undermine (v) • unrest (n) • victimise (v) • vulnerable (adj)`;
@@ -401,6 +402,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit20Overview() {
   return (
     <article id="c1-u20-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Power">
         <VocabularyTable terms={power} />
       </Card>

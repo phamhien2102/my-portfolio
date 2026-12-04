@@ -71,6 +71,25 @@ import { Unit23Practice } from "./unit-23-practice";
 import { Unit24Overview } from "./unit-24-overview";
 import { Unit24Practice } from "./unit-24-practice";
 import { Review12 } from "./review-12";
+import { Unit25Overview } from "./unit-25-overview";
+import { Unit25Practice } from "./unit-25-practice";
+import { Unit26Overview } from "./unit-26-overview";
+import { Unit26Practice } from "./unit-26-practice";
+import { Review13 } from "./review-13";
+import { ProgressTest2 } from "./progress-test-2";
+import {
+  ReferenceTopicVocabulary,
+  ReferencePhrasalVerbs,
+  ReferencePhrases,
+  ReferenceIdioms,
+  ReferenceWordFormation,
+} from "./reference";
+import { RevisionTest1 } from "./revision-test-1";
+import { RevisionTest2 } from "./revision-test-2";
+import { RevisionTest3 } from "./revision-test-3";
+import { RevisionTest4 } from "./revision-test-4";
+import { RevisionTest5 } from "./revision-test-5";
+import { RevisionTest6 } from "./revision-test-6";
 import "../ielts.css";
 import "../destination/destination.css";
 
@@ -105,15 +124,21 @@ type UnitId =
   | 21
   | 22
   | 23
-  | 24;
-type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
-type ProgressTestId = 1;
+  | 24
+  | 25
+  | 26;
+type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+type ProgressTestId = 1 | 2;
+type ReferenceId = "topic" | "phrasal" | "phrases" | "idioms" | "word-formation";
+type RevisionId = 1 | 2 | 3 | 4 | 5 | 6;
 type CourseSection = {
   unit: UnitId;
   view: View;
   label: string;
   review?: ReviewId;
   progressTest?: ProgressTestId;
+  reference?: ReferenceId;
+  revision?: RevisionId;
 };
 
 const unitMeta: Record<
@@ -264,6 +289,18 @@ const unitMeta: Record<
     overviewMin: 10,
     practiceMin: 40,
   },
+  25: {
+    kicker: "Unit 25 · Grammar",
+    title: "Reporting",
+    overviewMin: 12,
+    practiceMin: 40,
+  },
+  26: {
+    kicker: "Unit 26 · Vocabulary",
+    title: "Preference and leisure activities",
+    overviewMin: 10,
+    practiceMin: 40,
+  },
 };
 
 const reviewMeta: Record<
@@ -342,6 +379,12 @@ const reviewMeta: Record<
     minutes: 25,
     unit: 24,
   },
+  13: {
+    label: "Review 13 · Units 25 and 26",
+    crumb: "Review 13 / Units 25 and 26",
+    minutes: 25,
+    unit: 26,
+  },
 };
 
 const progressTestMeta: Record<
@@ -354,6 +397,65 @@ const progressTestMeta: Record<
     minutes: 50,
     unit: 12,
   },
+  2: {
+    label: "Progress Test 2 · Units 13–26",
+    crumb: "Progress Test 2 / Units 13–26",
+    minutes: 50,
+    unit: 26,
+  },
+};
+
+const referenceMeta: Record<
+  ReferenceId,
+  { label: string; crumb: string; minutes: number; hash: string; unit: UnitId }
+> = {
+  topic: {
+    label: "Topic vocabulary",
+    crumb: "Reference / Topic vocabulary",
+    minutes: 20,
+    hash: "c1-ref-topic",
+    unit: 26,
+  },
+  phrasal: {
+    label: "Phrasal verbs",
+    crumb: "Reference / Phrasal verbs",
+    minutes: 15,
+    hash: "c1-ref-phrasal",
+    unit: 26,
+  },
+  phrases: {
+    label: "Phrases, patterns and collocations",
+    crumb: "Reference / Phrases and collocations",
+    minutes: 15,
+    hash: "c1-ref-phrases",
+    unit: 26,
+  },
+  idioms: {
+    label: "Idioms",
+    crumb: "Reference / Idioms",
+    minutes: 10,
+    hash: "c1-ref-idioms",
+    unit: 26,
+  },
+  "word-formation": {
+    label: "Word formation",
+    crumb: "Reference / Word formation",
+    minutes: 10,
+    hash: "c1-ref-word-formation",
+    unit: 26,
+  },
+};
+
+const revisionMeta: Record<
+  RevisionId,
+  { label: string; crumb: string; minutes: number; unit: UnitId }
+> = {
+  1: { label: "Revision Test 1 · Units 1–4", crumb: "Revision Test 1 / Units 1–4", minutes: 30, unit: 4 },
+  2: { label: "Revision Test 2 · Units 5–8", crumb: "Revision Test 2 / Units 5–8", minutes: 30, unit: 8 },
+  3: { label: "Revision Test 3 · Units 9–12", crumb: "Revision Test 3 / Units 9–12", minutes: 30, unit: 12 },
+  4: { label: "Revision Test 4 · Units 13–16", crumb: "Revision Test 4 / Units 13–16", minutes: 30, unit: 16 },
+  5: { label: "Revision Test 5 · Units 17–20", crumb: "Revision Test 5 / Units 17–20", minutes: 30, unit: 20 },
+  6: { label: "Revision Test 6 · Units 21–24", crumb: "Revision Test 6 / Units 21–24", minutes: 30, unit: 24 },
 };
 
 const courseSections: CourseSection[] = [
@@ -418,6 +520,23 @@ const courseSections: CourseSection[] = [
   { unit: 24, view: "overview", label: "Unit 24 Overview" },
   { unit: 24, view: "practice", label: "Practice" },
   { unit: 24, view: "overview", label: "Review 12", review: 12 },
+  { unit: 25, view: "overview", label: "Overview" },
+  { unit: 25, view: "practice", label: "Practice" },
+  { unit: 26, view: "overview", label: "Unit 26 Overview" },
+  { unit: 26, view: "practice", label: "Practice" },
+  { unit: 26, view: "overview", label: "Review 13", review: 13 },
+  { unit: 26, view: "overview", label: "Progress Test 2", progressTest: 2 },
+  { unit: 26, view: "overview", label: "Topic vocabulary", reference: "topic" },
+  { unit: 26, view: "overview", label: "Phrasal verbs", reference: "phrasal" },
+  { unit: 26, view: "overview", label: "Phrases", reference: "phrases" },
+  { unit: 26, view: "overview", label: "Idioms", reference: "idioms" },
+  { unit: 26, view: "overview", label: "Word formation", reference: "word-formation" },
+  { unit: 4, view: "overview", label: "Revision Test 1", revision: 1 },
+  { unit: 8, view: "overview", label: "Revision Test 2", revision: 2 },
+  { unit: 12, view: "overview", label: "Revision Test 3", revision: 3 },
+  { unit: 16, view: "overview", label: "Revision Test 4", revision: 4 },
+  { unit: 20, view: "overview", label: "Revision Test 5", revision: 5 },
+  { unit: 24, view: "overview", label: "Revision Test 6", revision: 6 },
 ];
 
 const useProgress = createChecklist("destination-c1-c2-read");
@@ -483,6 +602,23 @@ const lessonIds = [
   "c1-u24-overview",
   "c1-u24-practice",
   "c1-r12",
+  "c1-u25-overview",
+  "c1-u25-practice",
+  "c1-u26-overview",
+  "c1-u26-practice",
+  "c1-r13",
+  "c1-pt2",
+  "c1-ref-topic",
+  "c1-ref-phrasal",
+  "c1-ref-phrases",
+  "c1-ref-idioms",
+  "c1-ref-word-formation",
+  "c1-rt1",
+  "c1-rt2",
+  "c1-rt3",
+  "c1-rt4",
+  "c1-rt5",
+  "c1-rt6",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -547,10 +683,29 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "c1-u24-overview": "Unit 24 · Overview",
   "c1-u24-practice": "Unit 24 · Practice",
   "c1-r12": "Review 12",
+  "c1-u25-overview": "Unit 25 · Overview",
+  "c1-u25-practice": "Unit 25 · Practice",
+  "c1-u26-overview": "Unit 26 · Overview",
+  "c1-u26-practice": "Unit 26 · Practice",
+  "c1-r13": "Review 13",
+  "c1-pt2": "Progress Test 2",
+  "c1-ref-topic": "Reference · Topic vocabulary",
+  "c1-ref-phrasal": "Reference · Phrasal verbs",
+  "c1-ref-phrases": "Reference · Phrases",
+  "c1-ref-idioms": "Reference · Idioms",
+  "c1-ref-word-formation": "Reference · Word formation",
+  "c1-rt1": "Revision Test 1",
+  "c1-rt2": "Revision Test 2",
+  "c1-rt3": "Revision Test 3",
+  "c1-rt4": "Revision Test 4",
+  "c1-rt5": "Revision Test 5",
+  "c1-rt6": "Revision Test 6",
 };
 
 function sectionHref(section: CourseSection) {
   if (section.progressTest) return `#c1-pt${section.progressTest}`;
+  if (section.revision) return `#c1-rt${section.revision}`;
+  if (section.reference) return `#${referenceMeta[section.reference].hash}`;
   if (section.review) return `#c1-r${section.review}`;
   return `#c1-u${section.unit}-${section.view}`;
 }
@@ -560,6 +715,8 @@ export function DestinationC1C2Course() {
   const [unit, setUnit] = useState<UnitId>(1);
   const [review, setReview] = useState<ReviewId | null>(null);
   const [progressTest, setProgressTest] = useState<ProgressTestId | null>(null);
+  const [reference, setReference] = useState<ReferenceId | null>(null);
+  const [revision, setRevision] = useState<RevisionId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -601,6 +758,17 @@ export function DestinationC1C2Course() {
     u23: true,
     u24: true,
     r12: true,
+    u25: true,
+    u26: true,
+    r13: true,
+    pt2: true,
+    ref: true,
+    rt1: true,
+    rt2: true,
+    rt3: true,
+    rt4: true,
+    rt5: true,
+    rt6: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<UnitId, () => void>>({
@@ -628,6 +796,8 @@ export function DestinationC1C2Course() {
     22: () => {},
     23: () => {},
     24: () => {},
+    25: () => {},
+    26: () => {},
   });
   const registerReset = useCallback(
     (id: UnitId) => (reset: () => void) => {
@@ -641,26 +811,36 @@ export function DestinationC1C2Course() {
   const notes = useNotes();
   const activeId = progressTest
     ? `c1-pt${progressTest}`
-    : review
-      ? `c1-r${review}`
-      : `c1-u${unit}-${view}`;
+    : revision
+      ? `c1-rt${revision}`
+      : reference
+        ? referenceMeta[reference].hash
+        : review
+          ? `c1-r${review}`
+          : `c1-u${unit}-${view}`;
   const isRead = progress.isDone(activeId);
   const activeSectionIndex = courseSections.findIndex(
     (section) =>
       section.unit === unit &&
       section.view === view &&
       (section.review ?? null) === review &&
-      (section.progressTest ?? null) === progressTest,
+      (section.progressTest ?? null) === progressTest &&
+      (section.reference ?? null) === reference &&
+      (section.revision ?? null) === revision,
   );
   const previousSection = courseSections[activeSectionIndex - 1];
   const nextSection = courseSections[activeSectionIndex + 1];
   const estimatedMinutes = progressTest
     ? progressTestMeta[progressTest].minutes
-    : review
-      ? reviewMeta[review].minutes
-      : view === "overview"
-        ? unitMeta[unit].overviewMin
-        : unitMeta[unit].practiceMin;
+    : revision
+      ? revisionMeta[revision].minutes
+      : reference
+        ? referenceMeta[reference].minutes
+        : review
+          ? reviewMeta[review].minutes
+          : view === "overview"
+            ? unitMeta[unit].overviewMin
+            : unitMeta[unit].practiceMin;
 
   useEffect(() => {
     const syncView = () => {
@@ -670,8 +850,36 @@ export function DestinationC1C2Course() {
         const id = Number(progressMatch[1]) as ProgressTestId;
         if (progressTestMeta[id]) {
           setProgressTest(id);
+          setRevision(null);
+          setReference(null);
           setReview(null);
           setUnit(progressTestMeta[id].unit);
+          setView("overview");
+          return;
+        }
+      }
+      const revisionMatch = /^#c1-rt(\d+)/.exec(hash);
+      if (revisionMatch) {
+        const id = Number(revisionMatch[1]) as RevisionId;
+        if (revisionMeta[id]) {
+          setProgressTest(null);
+          setRevision(id);
+          setReference(null);
+          setReview(null);
+          setUnit(revisionMeta[id].unit);
+          setView("overview");
+          return;
+        }
+      }
+      const referenceMatch = /^#c1-ref-([a-z-]+)/.exec(hash);
+      if (referenceMatch) {
+        const id = referenceMatch[1] as ReferenceId;
+        if (referenceMeta[id]) {
+          setProgressTest(null);
+          setRevision(null);
+          setReference(id);
+          setReview(null);
+          setUnit(referenceMeta[id].unit);
           setView("overview");
           return;
         }
@@ -681,6 +889,8 @@ export function DestinationC1C2Course() {
         const id = Number(reviewMatch[1]) as ReviewId;
         if (reviewMeta[id]) {
           setProgressTest(null);
+          setRevision(null);
+          setReference(null);
           setReview(id);
           setUnit(reviewMeta[id].unit);
           setView("overview");
@@ -688,6 +898,8 @@ export function DestinationC1C2Course() {
         }
       }
       setProgressTest(null);
+      setRevision(null);
+      setReference(null);
       setReview(null);
       const unitMatch = /^#c1-u(\d+)/.exec(hash);
       const nextUnit = Number(unitMatch?.[1] ?? 1) as UnitId;
@@ -701,6 +913,8 @@ export function DestinationC1C2Course() {
 
   function openSection(section: CourseSection) {
     setProgressTest(section.progressTest ?? null);
+    setRevision(section.revision ?? null);
+    setReference(section.reference ?? null);
     setReview(section.review ?? null);
     setUnit(section.unit);
     setView(section.view);
@@ -716,9 +930,13 @@ export function DestinationC1C2Course() {
     const target = courseSections.find((section) =>
       section.progressTest
         ? note.chapterId === `c1-pt${section.progressTest}`
-        : section.review
-          ? note.chapterId === `c1-r${section.review}`
-          : note.chapterId === `c1-u${section.unit}-${section.view}`,
+        : section.revision
+          ? note.chapterId === `c1-rt${section.revision}`
+          : section.reference
+            ? note.chapterId === referenceMeta[section.reference].hash
+            : section.review
+              ? note.chapterId === `c1-r${section.review}`
+              : note.chapterId === `c1-u${section.unit}-${section.view}`,
     );
     if (target) openSection(target);
     setNotesOpen(false);
@@ -929,6 +1147,142 @@ export function DestinationC1C2Course() {
     );
   }
 
+  function renderReferenceGroup() {
+    const open = openFolders.ref;
+    const ids = Object.keys(referenceMeta) as ReferenceId[];
+    const lessonList = ids.map((id) => referenceMeta[id].hash);
+    return (
+      <li key="ref">
+        <button
+          type="button"
+          className="part-toggle"
+          aria-expanded={open}
+          onClick={() => toggleFolder("ref")}
+        >
+          <svg
+            className={`chevron ${open ? "is-open" : ""}`}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="m9 6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <FolderIcon />
+          <span className="part-name">
+            <span className="d1-part-kicker">Reference</span>
+            <span>Databases</span>
+          </span>
+          <span className="count">
+            {progress.countOf(lessonList)}/{lessonList.length}
+          </span>
+        </button>
+        {open && (
+          <ul className="tree">
+            {ids.map((id) => {
+              const meta = referenceMeta[id];
+              const lessonId = meta.hash;
+              return (
+                <li key={id}>
+                  <a
+                    href={`#${lessonId}`}
+                    className={`leaf ${reference === id ? "is-active" : ""}`}
+                    aria-current={reference === id ? "page" : undefined}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openSection({
+                        unit: meta.unit,
+                        view: "overview",
+                        label: meta.label,
+                        reference: id,
+                      });
+                    }}
+                  >
+                    <FileIcon />
+                    <span className="d1-leaf-label">{meta.label}</span>
+                    {progress.isDone(lessonId) && (
+                      <span className="tick" aria-label="read">
+                        ✓
+                      </span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </li>
+    );
+  }
+
+  function renderRevisionFolder(id: RevisionId, folderKey: string) {
+    const meta = revisionMeta[id];
+    const open = openFolders[folderKey];
+    const lessonId = `c1-rt${id}` as const;
+    return (
+      <li key={`rt${id}`}>
+        <button
+          type="button"
+          className="part-toggle"
+          aria-expanded={open}
+          onClick={() => toggleFolder(folderKey)}
+        >
+          <svg
+            className={`chevron ${open ? "is-open" : ""}`}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="m9 6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <FolderIcon />
+          <span className="part-name">
+            <span className="d1-part-kicker">Revision Test {id}</span>
+            <span>{meta.label.replace(/^Revision Test \d+ · /, "")}</span>
+          </span>
+          <span className="count">{progress.countOf([lessonId])}/1</span>
+        </button>
+        {open && (
+          <ul className="tree">
+            <li>
+              <a
+                href={`#${lessonId}`}
+                className={`leaf ${revision === id ? "is-active" : ""}`}
+                aria-current={revision === id ? "page" : undefined}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection({
+                    unit: meta.unit,
+                    view: "overview",
+                    label: `Revision Test ${id}`,
+                    revision: id,
+                  });
+                }}
+              >
+                <FileIcon />
+                <span className="d1-leaf-label">Exercises</span>
+                {progress.isDone(lessonId) && (
+                  <span className="tick" aria-label="read">
+                    ✓
+                  </span>
+                )}
+              </a>
+            </li>
+          </ul>
+        )}
+      </li>
+    );
+  }
+
   return (
     <div data-page-theme="light" className={`ielts-app d1-app c1-app ${mono.variable}`}>
       <header className="topbar">
@@ -983,9 +1337,13 @@ export function DestinationC1C2Course() {
           <span className="d1-top-hint">
             {progressTest
               ? `Progress Test ${progressTest}`
-              : review
-                ? `Review ${review}`
-                : `Unit ${unit} of 26`}
+              : revision
+                ? `Revision Test ${revision}`
+                : reference
+                  ? "Reference"
+                  : review
+                    ? `Review ${review}`
+                    : `Unit ${unit} of 26`}
           </span>
         </div>
       </header>
@@ -1055,10 +1413,18 @@ export function DestinationC1C2Course() {
             {renderUnitFolder(23, "u23")}
             {renderUnitFolder(24, "u24")}
             {renderReviewFolder(12, "r12")}
+            {renderUnitFolder(25, "u25")}
+            {renderUnitFolder(26, "u26")}
+            {renderReviewFolder(13, "r13")}
+            {renderProgressTestFolder(2, "pt2")}
+            {renderReferenceGroup()}
+            {renderRevisionFolder(1, "rt1")}
+            {renderRevisionFolder(2, "rt2")}
+            {renderRevisionFolder(3, "rt3")}
+            {renderRevisionFolder(4, "rt4")}
+            {renderRevisionFolder(5, "rt5")}
+            {renderRevisionFolder(6, "rt6")}
           </ul>
-          <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Unit 25 Reporting
-          </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
             <strong>
@@ -1071,9 +1437,13 @@ export function DestinationC1C2Course() {
             <p className="crumbs">
               {progressTest
                 ? progressTestMeta[progressTest].crumb
-                : review
-                  ? reviewMeta[review].crumb
-                  : `Unit ${unit} / ${unitMeta[unit].title}`}
+                : revision
+                  ? revisionMeta[revision].crumb
+                  : reference
+                    ? referenceMeta[reference].crumb
+                    : review
+                      ? reviewMeta[review].crumb
+                      : `Unit ${unit} / ${unitMeta[unit].title}`}
             </p>
             <div className="d1-lesson-tools">
               <ul className="chips" aria-label="About this section">
@@ -1081,14 +1451,18 @@ export function DestinationC1C2Course() {
                 <li className="chip y">
                   {progressTest
                     ? "Progress Test"
-                    : review
-                      ? "Review"
-                      : view === "overview"
-                        ? "Overview"
-                        : "Practice"}
+                    : revision
+                      ? "Revision Test"
+                      : reference
+                        ? "Reference"
+                        : review
+                          ? "Review"
+                          : view === "overview"
+                            ? "Overview"
+                            : "Practice"}
                 </li>
               </ul>
-              {view === "practice" && !review && !progressTest && (
+              {view === "practice" && !review && !progressTest && !reference && !revision && (
                 <button
                   type="button"
                   className="d1-btn d1-unit-reset"
@@ -1103,6 +1477,30 @@ export function DestinationC1C2Course() {
           <div ref={stageRef} className="stage">
             {progressTest === 1 ? (
               <ProgressTest1 />
+            ) : progressTest === 2 ? (
+              <ProgressTest2 />
+            ) : revision === 1 ? (
+              <RevisionTest1 />
+            ) : revision === 2 ? (
+              <RevisionTest2 />
+            ) : revision === 3 ? (
+              <RevisionTest3 />
+            ) : revision === 4 ? (
+              <RevisionTest4 />
+            ) : revision === 5 ? (
+              <RevisionTest5 />
+            ) : revision === 6 ? (
+              <RevisionTest6 />
+            ) : reference === "topic" ? (
+              <ReferenceTopicVocabulary />
+            ) : reference === "phrasal" ? (
+              <ReferencePhrasalVerbs />
+            ) : reference === "phrases" ? (
+              <ReferencePhrases />
+            ) : reference === "idioms" ? (
+              <ReferenceIdioms />
+            ) : reference === "word-formation" ? (
+              <ReferenceWordFormation />
             ) : review === 1 ? (
               <Review1 />
             ) : review === 2 ? (
@@ -1127,6 +1525,8 @@ export function DestinationC1C2Course() {
               <Review11 />
             ) : review === 12 ? (
               <Review12 />
+            ) : review === 13 ? (
+              <Review13 />
             ) : unit === 1 ? (
               <Unit1 view={view} onResetReady={registerReset(1)} />
             ) : view === "overview" ? (
@@ -1174,8 +1574,12 @@ export function DestinationC1C2Course() {
                 <Unit22Overview />
               ) : unit === 23 ? (
                 <Unit23Overview />
-              ) : (
+              ) : unit === 24 ? (
                 <Unit24Overview />
+              ) : unit === 25 ? (
+                <Unit25Overview />
+              ) : (
+                <Unit26Overview />
               )
             ) : unit === 2 ? (
               <Unit2Practice onResetReady={registerReset(2)} />
@@ -1221,8 +1625,12 @@ export function DestinationC1C2Course() {
               <Unit22Practice onResetReady={registerReset(22)} />
             ) : unit === 23 ? (
               <Unit23Practice onResetReady={registerReset(23)} />
-            ) : (
+            ) : unit === 24 ? (
               <Unit24Practice onResetReady={registerReset(24)} />
+            ) : unit === 25 ? (
+              <Unit25Practice onResetReady={registerReset(25)} />
+            ) : (
+              <Unit26Practice onResetReady={registerReset(26)} />
             )}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />

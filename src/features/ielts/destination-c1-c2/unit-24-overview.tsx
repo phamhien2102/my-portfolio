@@ -1,3 +1,4 @@
+import { ReferenceLinks } from "./reference-links";
 import "./course.css";
 
 const relationships = `adjacent (adj) • attach (v) • bond (v, n) • coexist (v) • coherent (adj) • compatible (adj) • comprise (v) • compromise (v, n) • conflict (v, n) • confront (v) • consistent (adj) • contradict (v) • contrasting (adj) • cooperate (v) • correspond (v) • dispute (v, n) • distinguish (v) • diverse (adj) • divorce (v, n) • equivalent (n, adj) • exclude (v) • external (adj) • identify (v) • integral (adj) • integrate (v) • interfere (v) • intermediate (adj) • internal (adj) • intervene (v) • intimate (adj) • involve (v) • joint (adj) • liken (v) • link (v, n) • merge (v) • mutual (adj) • negotiate (v) • related (adj) • relative (adj) • resemblance (n)`;
@@ -411,6 +412,7 @@ function TermTable({ rows, caption }: { rows: TermRow[]; caption: string }) {
 export function Unit24Overview() {
   return (
     <article id="c1-u24-overview" className="c1-overview">
+      <ReferenceLinks />
       <Card title="Topic vocabulary: Relationships">
         <VocabularyTable terms={relationships} />
       </Card>
