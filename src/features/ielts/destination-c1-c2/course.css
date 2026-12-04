@@ -216,9 +216,30 @@
   border-radius: 0.5rem;
   background: #fff;
 }
+/* Unit 4 Exercise C — inline pair choices only (no side word boxes). */
+.c1-u4-pair-items > li {
+  line-height: 1.95;
+}
+.c1-u4-pair-line {
+  display: block;
+  margin: 0;
+  line-height: 1.95;
+}
+.c1-u4-pair-line.c1-inline-choice {
+  margin: 0;
+}
+.c1-u4-pair-line .c1-inline-options {
+  margin-inline: 0.15rem;
+}
+.c1-u4-pair-line .d1-workbook-feedback,
+.c1-u4-pair-line .d1-workbook-solution {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  white-space: nowrap;
+}
 .c1-u2-practice .c1-u2-item {
-  margin: 0.7rem 0;
-  padding: 0.25rem 0;
+  margin: 1rem 0;
+  padding: 0.35rem 0;
 }
 .c1-u2-practice .d1-workbook-list {
   margin: 1rem 0;
@@ -354,9 +375,15 @@
 .c1-u3-practice .c1-u3-input {
   display: inline-flex;
   align-items: baseline;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.25rem;
   margin-inline: 0.2rem;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.c1-u3-practice .c1-u3-input .d1-workbook-field {
+  flex: 0 1 auto;
+  width: min(10rem, 100%);
 }
 .c1-u3-practice .c1-u3-passage-gap {
   white-space: nowrap;
@@ -639,11 +666,13 @@
   line-height: 1.5;
   vertical-align: baseline;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field {
+/* All practice/review articles reuse .c1-u2-practice — keep field + list spacing in sync. */
+.c1-app .c1-u2-practice .d1-workbook-field {
   display: inline-block;
+  box-sizing: border-box;
   width: min(10rem, calc(100vw - 5rem));
   min-height: 2rem;
-  margin: 0.3rem 0.45rem;
+  margin: 0.35rem 0.45rem;
   padding: 0.15rem 0.35rem;
   border: 0;
   border-bottom: 1px dotted currentColor;
@@ -655,24 +684,24 @@
   line-height: 1.5;
   vertical-align: baseline;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field:focus {
+.c1-app .c1-u2-practice .d1-workbook-field:focus {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   border-radius: 6px;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-list li {
-  margin-block: 0.85rem;
+.c1-app .c1-u2-practice .d1-workbook-list > li {
+  margin-block: 1rem;
   line-height: 2;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-feedback {
+.c1-app .c1-u2-practice .d1-workbook-feedback {
   margin-inline-start: 0.4rem;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="correct"] {
+.c1-app .c1-u2-practice .d1-workbook-field[data-result="correct"] {
   background: #e5f5e8;
   color: #176338;
 }
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="incorrect"],
-.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="unanswered"] {
+.c1-app .c1-u2-practice .d1-workbook-field[data-result="incorrect"],
+.c1-app .c1-u2-practice .d1-workbook-field[data-result="unanswered"] {
   background: #fbe8e8;
   color: #a42122;
 }
