@@ -54,10 +54,10 @@ export function IeltsHub() {
           <div className="ih-hero-copy">
             <p className="ih-eyebrow">Practice · Official · Study · Destination</p>
             <p className="ih-brand-hero">ielts-hub</p>
-            <h1 className="ih-headline">Five rooms. One study loop.</h1>
+            <h1 className="ih-headline">Six rooms. One study loop.</h1>
             <p className="ih-support">
               Drill listening, sit Academic papers, study with the four-week course, or practise
-              grammar and vocabulary with Destination B1 or C1 &amp; C2.
+              grammar and vocabulary with Destination B1, B2, or C1 &amp; C2.
             </p>
           </div>
           <div className="ih-mascot">

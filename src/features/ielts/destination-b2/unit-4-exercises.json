@@ -1,0 +1,389 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": [
+      "course",
+      "court",
+      "pitch",
+      "ring",
+      "rink",
+      "track",
+      "beat",
+      "win",
+      "score",
+      "bat",
+      "stick",
+      "rod",
+      "racket"
+    ],
+    "items": [
+      {
+        "prompt": "We used to go skating at the ice ___ every Saturday.",
+        "answers": ["rink"]
+      },
+      {
+        "prompt": "Keith had never seen such a large golf ___ until he went to Scotland.",
+        "answers": ["course"]
+      },
+      {
+        "prompt": "We all met at the basketball ___ at half past three.",
+        "answers": ["court"]
+      },
+      {
+        "prompt": "It's called a boxing ___, but it's actually square!",
+        "answers": ["ring"]
+      },
+      {
+        "prompt": "For the 800 metres race, you have to run round the ___ twice.",
+        "answers": ["track"]
+      },
+      {
+        "prompt": "The football match had to be called off because the ___ was flooded.",
+        "answers": ["pitch"]
+      },
+      {
+        "prompt": "Our team ___ until half time, but in the second half the other team ___ three goals, and so they ___ us. But it was a great match!",
+        "answers": ["was winning", "scored", "beat"]
+      },
+      {
+        "prompt": "Adrian got a new fishing ___ for his birthday.",
+        "answers": ["rod"]
+      },
+      {
+        "prompt": "Can I borrow your tennis ___?",
+        "answers": ["racket"]
+      },
+      {
+        "prompt": "Why are hockey ___ such a strange shape?",
+        "answers": ["sticks"]
+      },
+      {
+        "prompt": "I'd spend hours putting linseed oil on my cricket ___ to keep the wood strong.",
+        "answers": ["bat", "bats"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "The ___ blew the whistle and the most important football match I've ever played began.",
+        "choices": ["umpire", "referee"],
+        "answers": ["referee"]
+      },
+      {
+        "prompt": "We used to play rugby in the winter term, football in the spring term, and we'd do ___ and swimming in the summer term.",
+        "choices": ["athletics", "sport"],
+        "answers": ["athletics"]
+      },
+      {
+        "prompt": "Do you fancy a ___ of cards?",
+        "choices": ["game", "play"],
+        "answers": ["game"]
+      },
+      {
+        "prompt": "I only do magic tricks for fun. I've never thought of becoming ___.",
+        "choices": ["an amateur", "a professional"],
+        "answers": ["a professional"]
+      },
+      {
+        "prompt": "The play was so boring, we walked out during ___.",
+        "choices": ["half time", "the interval"],
+        "answers": ["the interval"]
+      },
+      {
+        "prompt": "Coventry City ___ 3-3 with Sunderland in the match last Saturday.",
+        "choices": ["equalled", "drew"],
+        "answers": ["drew"]
+      },
+      {
+        "prompt": "___ who watched last week's programme will remember we were looking at the history of baseball.",
+        "choices": ["Spectators", "Viewers"],
+        "answers": ["Viewers"]
+      },
+      {
+        "prompt": "We got through to the ___, but then lost to Cirencester.",
+        "choices": ["final", "finale"],
+        "answers": ["final"]
+      },
+      {
+        "prompt": "Most people prefer films which have a happy ___.",
+        "choices": ["end", "ending"],
+        "answers": ["ending"]
+      },
+      {
+        "prompt": "Would all ___ please make their way to the starting line?",
+        "choices": ["opponents", "competitors"],
+        "answers": ["competitors"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "I don't know how you can stand getting up so early to go to the pool.\n**put**",
+        "prompt": "I don't know how you can ___ up so early to go to the pool.",
+        "answers": ["put up with getting"]
+      },
+      {
+        "stem": "I've finally started sorting out my postcard collection.\n**round**",
+        "prompt": "I've finally ___ sorting out my postcard collection.",
+        "answers": ["got round to"]
+      },
+      {
+        "stem": "What did you do at the weekend?\n**get**",
+        "prompt": "What did you ___ at the weekend?",
+        "answers": ["get up to"]
+      },
+      {
+        "stem": "I'm not so keen on skiing now I've discovered snowboarding.\n**gone**",
+        "prompt": "I've ___ since I discovered snowboarding.",
+        "answers": ["gone off skiing"]
+      },
+      {
+        "stem": "Why do you continue to have riding lessons if you can't afford them?\n**on**",
+        "prompt": "Why do you ___ riding lessons if you can't afford them?",
+        "answers": ["carry on having"]
+      },
+      {
+        "stem": "We can't delay the match any longer.\n**put**",
+        "prompt": "We can't ___ any longer.",
+        "answers": ["put off the match", "put the match off"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Tony never used to want to join ___ with the other kids in the playground.",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "Look ___! There's a car coming!",
+        "answers": ["out"]
+      },
+      {
+        "prompt": "Simone's ___ to wearing a helmet whenever she goes cycling.",
+        "answers": ["taken"]
+      },
+      {
+        "prompt": "I was thinking of taking ___ scuba diving until I found out how expensive the equipment is.",
+        "answers": ["up"]
+      },
+      {
+        "prompt": "They were knocked ___ in the semi-final.",
+        "answers": ["out"]
+      },
+      {
+        "prompt": "Maybe we should bring the meeting ___ to this Tuesday instead of having it in two weeks' time.",
+        "answers": ["forward"]
+      },
+      {
+        "prompt": "Becca had to pull ___ of the race when she sprained her ankle.",
+        "answers": ["out"]
+      },
+      {
+        "prompt": "Melissa doesn't ___ in for adventure sports.",
+        "answers": ["go"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Why don't you ___ a go? It's not difficult!",
+        "choices": ["A make", "B have", "C do", "D set"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Carl wasn't very good at mountain climbing as he's afraid of ___.",
+        "choices": ["A highs", "B highness", "C heights", "D height"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "There's little ___ of our getting into the final.",
+        "choices": ["A opportunity", "B chance", "C luck", "D fortune"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Rachel is mad ___ the Eurovision Song Contest.",
+        "choices": ["A from", "B against", "C for", "D about"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Just ___ your best – that's all anyone can ask of you.",
+        "choices": ["A do", "B make", "C be", "D have"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "It's ___ time you learned to swim.",
+        "choices": ["A big", "B tall", "C high", "D far"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Grandma ___ a lot of pleasure from gardening.",
+        "choices": ["A does", "B has", "C makes", "D gets"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "___ your time – don't rush.",
+        "choices": ["A Tell", "B Find", "C Spend", "D Take"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Each player takes it ___ turn to roll the dice.",
+        "choices": ["A on", "B in", "C at", "D to"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Time ___ so quickly when you're doing something enjoyable.",
+        "choices": ["A takes", "B spends", "C passes", "D finds"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Our new coach is popular ___ the whole team.",
+        "choices": ["A for", "B to", "C by", "D with"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "She'd ___ hours lying on her bed, reading.",
+        "choices": ["A spend", "B take", "C make", "D pass"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "He'd been planning to leave the team the ___ time, and hadn't told anyone.",
+        "choices": ["A complete", "B whole", "C total", "D full"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I'm not siding ___ her because she's my sister, but because she's right.",
+        "choices": ["A from", "B for", "C to", "D with"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A in playing for the school team.",
+      "B to find enough time to have any hobbies.",
+      "C to try to find the golf balls we'd lost.",
+      "D of playing in goal.",
+      "E from finishing the game.",
+      "F to what the coach thinks first.",
+      "G on getting fit."
+    ],
+    "items": [
+      { "matchLeft": "I'm not very fond", "answers": ["D"] },
+      { "matchLeft": "She's interested", "answers": ["A"] },
+      { "matchLeft": "You should concentrate", "answers": ["G"] },
+      { "matchLeft": "I used to find it difficult", "answers": ["B"] },
+      { "matchLeft": "Let's listen", "answers": ["F"] },
+      { "matchLeft": "We stopped", "answers": ["C"] },
+      { "matchLeft": "The bad weather stopped us", "answers": ["E"] }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Water has damaged part of this text about sport at school. Read it and decide what you think each of the original words was. Write the words in the blank spaces.",
+    "kind": "passage",
+    "title": "Sport at school",
+    "passage": "I used to wear glasses when I was at school, and so I [[1]] sport very difficult. I wanted to be involved [[2]] school sports competitions, and I loved the idea of teams competing [[3]] each other, but being on the rugby team, for example, [[4]] having to take off my glasses, and that meant [[5]] I couldn't see! And it's difficult [[6]] catch a ball when you can't see it! So, I wasn't very good and the captains always [[7]] sure that I wasn't on their team. This meant I [[8]] free to do other activities, like being on the debating team, and actually I preferred to [[9]] things I was good at doing [[10]] than have everyone laugh at me.",
+    "items": [
+      { "answers": ["found"] },
+      { "answers": ["in"] },
+      { "answers": ["against", "with"] },
+      { "answers": ["involved", "meant"] },
+      { "answers": ["that"] },
+      { "answers": ["to"] },
+      { "answers": ["made"] },
+      { "answers": ["was"] },
+      { "answers": ["do"] },
+      { "answers": ["rather"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I need to buy a new pair of ___.",
+        "cue": "TRAIN",
+        "answers": ["trainers"]
+      },
+      {
+        "prompt": "Ellie used to ___ for hours to learn to juggle properly.",
+        "cue": "PRACTICE",
+        "answers": ["practise"]
+      },
+      {
+        "prompt": "That was the most ___ book I've ever read. I can't wait for the sequel!",
+        "cue": "INTEREST",
+        "answers": ["interesting"]
+      },
+      {
+        "prompt": "Would you describe yourself as a ___ person?",
+        "cue": "COMPETE",
+        "answers": ["competitive"]
+      },
+      {
+        "prompt": "Many professional basketball players earn a ___ these days.",
+        "cue": "FORTUNE",
+        "answers": ["fortune"]
+      },
+      {
+        "prompt": "F.A. stands for Football ___.",
+        "cue": "ASSOCIATE",
+        "answers": ["Association"]
+      },
+      {
+        "prompt": "The gold, silver and bronze ___ took their places on the podium for the presentation ceremony.",
+        "cue": "MEDAL",
+        "answers": ["medallists"]
+      },
+      {
+        "prompt": "In Britain, the money parents give their children is often called pocket money. In America, it's often called an ___.",
+        "cue": "ALLOW",
+        "answers": ["allowance"]
+      },
+      {
+        "prompt": "I'm afraid the swimming pool is closed at the moment as they're carrying out some essential ___.",
+        "cue": "MAINTAIN",
+        "answers": ["maintenance"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "title": "A snooker player speaks",
+    "passage": "When I first started playing snooker, I had no real [[1]] of the rules. I just thought it looked an [[2]] game. Also, I didn't need to buy any expensive [[3]] because the snooker hall near my house had tables and cues. I spent [[4]] all the free time I had practising, and then decided to enter a [[5]]. It was great fun! My [[6]] was someone who'd been playing for years. Of course, he beat me, but the fact that I'd [[7]] didn't put me off at all. And, [[8]], my game improved enough for me to become a professional snooker player three years ago.",
+    "items": [
+      { "answers": ["knowledge"], "cue": "KNOW" },
+      { "answers": ["enjoyable"], "cue": "ENJOY" },
+      { "answers": ["equipment"], "cue": "EQUIP" },
+      { "answers": ["practically"], "cue": "PRACTICAL" },
+      { "answers": ["competition"], "cue": "COMPETE" },
+      { "answers": ["opponent"], "cue": "OPPOSE" },
+      { "answers": ["lost"], "cue": "LOSE" },
+      { "answers": ["fortunately"], "cue": "FORTUNE" }
+    ]
+  }
+]

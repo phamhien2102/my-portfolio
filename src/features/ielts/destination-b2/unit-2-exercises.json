@@ -1,0 +1,398 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "You need a passport to cross the ___ between Mexico and the United States.",
+        "choices": ["A edge", "B line", "C border", "D rim"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The hotel where we are ___ is quite luxurious.",
+        "choices": ["A living", "B remaining", "C existing", "D staying"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "When you ___ your destination, your tour guide will meet you at the airport.",
+        "choices": ["A arrive", "B get", "C reach", "D achieve"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "It can be quite busy here during the tourist ___.",
+        "choices": ["A season", "B period", "C phase", "D stage"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "David ___ me to the train station every morning.",
+        "choices": ["A goes", "B takes", "C has", "D makes"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I always enjoy our school ___ to France.",
+        "choices": ["A excursion", "B journey", "C trip", "D travel"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Hurry up, or we'll ___ the bus!",
+        "choices": ["A avoid", "B miss", "C drop", "D lose"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "The brochure says that the hotel has a great ___ of the sea.",
+        "choices": ["A appearance", "B look", "C sight", "D view"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I must remember to ___ a souvenir back from Spain for my grandmother.",
+        "choices": ["A go", "B take", "C bring", "D keep"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The ___ from London to Berlin is about 919 kilometres.",
+        "choices": ["A measure", "B length", "C gap", "D distance"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Make sure you ___ a hotel before you come to our island, especially in the summer.",
+        "choices": ["A book", "B keep", "C put", "D take"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I live in Barcelona, but my ___ town is Madrid.",
+        "choices": ["A birth", "B home", "C native", "D origin"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I hope to go on a trip round the ___ one day.",
+        "choices": ["world", "earth"],
+        "answers": ["world"]
+      },
+      {
+        "prompt": "You learn a lot about the local ___ by speaking to local people.",
+        "choices": ["territory", "area"],
+        "answers": ["area"]
+      },
+      {
+        "prompt": "It's good to have someone to ___ you when you are on holiday.",
+        "choices": ["lead", "guide"],
+        "answers": ["guide"]
+      },
+      {
+        "prompt": "I get the train to work every day and the ___ is quite expensive.",
+        "choices": ["fare", "fee"],
+        "answers": ["fare"]
+      },
+      {
+        "prompt": "Captain Cook discovered Australia on a ___ to the Pacific.",
+        "choices": ["voyage", "travel"],
+        "answers": ["voyage"]
+      },
+      {
+        "prompt": "Most tourist attractions in London charge an admission ___.",
+        "choices": ["fee", "ticket"],
+        "answers": ["fee"]
+      },
+      {
+        "prompt": "The sunset over Niagara Falls really is a magnificent ___.",
+        "choices": ["look", "sight"],
+        "answers": ["sight"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": ["catch", "check", "get", "go", "make", "pick", "pull", "see"],
+    "items": [
+      {
+        "prompt": "Let's go to the airport to ___ Grandpa off when he flies back home.",
+        "answers": ["see"]
+      },
+      {
+        "prompt": "If it starts to rain, ___ for a nearby cave to wait for it to pass.",
+        "answers": ["make"]
+      },
+      {
+        "prompt": "We would like to remind all guests that they must ___ out before midday.",
+        "answers": ["check"]
+      },
+      {
+        "prompt": "Please ___ in and stop so that I can buy something to drink.",
+        "answers": ["pull"]
+      },
+      {
+        "prompt": "Every Saturday night my dad ___ us up outside the cinema.",
+        "answers": ["picks"]
+      },
+      {
+        "prompt": "I think the neighbours have ___ away for the weekend.",
+        "answers": ["gone"]
+      },
+      {
+        "prompt": "John's up ahead so Greg is pedalling fast to ___ up with him.",
+        "answers": ["catch"]
+      },
+      {
+        "prompt": "We're going on holiday tomorrow, but we'll call you when we ___ back.",
+        "answers": ["get"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write a phrasal verb in the correct form to replace the words in italics. Add any other words you need.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "We can *start our journey* ___ towards the mountains at dawn.",
+        "answers": ["set out", "set off", "set out/off"]
+      },
+      {
+        "prompt": "Dad fetched the luggage while Mum *registered* ___ at the hotel.",
+        "answers": ["checked in"]
+      },
+      {
+        "prompt": "I asked the taxi driver to *let me get out* ___ outside the train station.",
+        "answers": ["drop me off"]
+      },
+      {
+        "prompt": "Oh, no! I've forgotten my passport! We'll have to *go back* ___ and get it!",
+        "answers": ["turn round", "turn around"]
+      },
+      {
+        "prompt": "The most exciting moment is when the plane *leaves the ground* ___.",
+        "answers": ["takes off"]
+      },
+      {
+        "prompt": "Stop the car! I think we've *hit* ___ a dog.",
+        "answers": ["run over"]
+      },
+      {
+        "prompt": "I don't think a horse can ever *stay at the same speed as* ___ a car.",
+        "answers": ["keep up with"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "The speed ___ in towns is 50 km/h and you shouldn't go faster than that.",
+        "answers": ["limit"]
+      },
+      {
+        "prompt": "Why don't we ___ the scenic route along the coast?",
+        "answers": ["take"]
+      },
+      {
+        "prompt": "If you buy your plane ticket ___ advance, it's often cheaper than if you wait.",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "I can't remember the name of the hotel we stayed at off the ___ of my head.",
+        "answers": ["top"]
+      },
+      {
+        "prompt": "I'm sorry I'm late! I ___ my way and had to ask for directions.",
+        "answers": ["lost"]
+      },
+      {
+        "prompt": "My mum's away in Germany on a business ___ at the moment.",
+        "answers": ["trip"]
+      },
+      {
+        "prompt": "The bank? Well, turn left here, then go ___ ahead for a kilometre and it's on the left.",
+        "answers": ["straight"]
+      },
+      {
+        "prompt": "If you look on your left-hand ___ as we turn this corner, you'll see Big Ben.",
+        "answers": ["side"]
+      },
+      {
+        "prompt": "I'll look round the shops in the morning and then ___ sightseeing in the afternoon.",
+        "answers": ["go"]
+      },
+      {
+        "prompt": "My grandma hasn't driven since she ___ an accident last year.",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "I love visiting foreign places, ___ the sights and learning about other cultures.",
+        "answers": ["seeing"]
+      },
+      {
+        "prompt": "During the 70s, many British people started to go ___ holiday to Spain.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "While you're in London, you should take a tour ___ the Houses of Parliament.",
+        "answers": ["of", "around", "round"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "I've always dreamt ___ China.",
+        "choices": ["A to visit", "B of visiting", "C I visit", "D visit"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "The travel agency is arranging for us ___ at a really nice hotel.",
+        "choices": ["A stay", "B of staying", "C to stay", "D staying"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "My dad says he always regrets ___ more.",
+        "choices": [
+          "A to not travel",
+          "B not travelling",
+          "C he not travel",
+          "D of not travelling"
+        ],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "John seems keen ___ how to drive as soon as he can.",
+        "choices": ["A of learning", "B he learn", "C for learn", "D to learn"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Now, class, I'd like you all to write ___ a description of your last holiday.",
+        "choices": ["A me", "B to me", "C it me", "D about me"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "When you arrive ___, have your passport ready.",
+        "choices": ["A to the airport", "B in the airport", "C on the airport", "D at the airport"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The Joneses have invited us ___ to Australia with them this summer.",
+        "choices": ["A going", "B for going", "C about going", "D to go"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The in-flight entertainment may differ ___ that advertised.",
+        "choices": ["A to", "B from", "C in", "D at"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Find the extra word in each line.",
+    "kind": "gaps",
+    "title": "The cancelled trip",
+    "items": [
+      {
+        "prompt": "Oh, let me tell you about our trip. Did you know that Sara is afraid of ___ flying?",
+        "answers": ["be"]
+      },
+      {
+        "prompt": "We had arranged ___ with her family to go to France for a few days.",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "I have always wanted to see Paris and would love to live ___ there one day.",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "Well, we got to the airport and Sara appeared ___ nervous. I asked her if",
+        "answers": ["being"]
+      },
+      {
+        "prompt": "she was okay and she said she was fine, so we continued on ___ our way.",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "We went through passport control and I could see ___ that Sara wasn't",
+        "answers": ["so"]
+      },
+      {
+        "prompt": "keen on going any further. Just then, a voice announced: 'We regret ___ to",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "inform passengers that Flight 114 to France is ___ cancelled.' That was",
+        "answers": ["been"]
+      },
+      {
+        "prompt": "our flight! Sarah said she was glad because ___ she was too frightened to",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "fly anyway! So, we all went ___ home. That was the end of *that* trip!",
+        "answers": ["to"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "passage": "It's not always easy being a [[1]] **(TOUR)**. You spend half your time making [[2]] **(ARRANGE)** for your holiday and the other half worrying about sticking to the [[3]] **(TIME)**. I think it's relaxing sometimes to spend a holiday at home. There are no [[4]] **(CULTURE)** problems, you don't need someone to be the [[5]] **(PHOTOGRAPH)** and you know that the local [[6]] **(INHABIT)** are always friendly!",
+    "items": [
+      { "answers": ["tourist"] },
+      { "answers": ["arrangements"] },
+      { "answers": ["timetable"] },
+      { "answers": ["cultural"] },
+      { "answers": ["photographer"] },
+      { "answers": ["inhabitants"] }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Beijing has changed so much in the last few years that it's almost ___. (RECOGNISE)",
+        "answers": ["unrecognisable", "unrecognizable"]
+      },
+      {
+        "prompt": "The number of cars ___ is about a billion and is increasing all the time. (WORLD)",
+        "answers": ["worldwide"]
+      },
+      {
+        "prompt": "The new maglev trains run on a completely ___ system from ordinary trains. (DIFFER)",
+        "answers": ["different"]
+      },
+      {
+        "prompt": "Living in a foreign country really does ___ your horizons. (BROAD)",
+        "answers": ["broaden"]
+      },
+      {
+        "prompt": "I can't find a ___ flight from London to Delhi so I've booked one that changes in Frankfurt. (DIRECT)",
+        "answers": ["direct"]
+      },
+      {
+        "prompt": "All passengers must complete a visa form upon ___ at Singapore airport. (ARRIVE)",
+        "answers": ["arrival"]
+      },
+      {
+        "prompt": "You can still see old milestones by the side of the road in England, showing the ___ to the nearest town. (DISTANT)",
+        "answers": ["distance"]
+      },
+      {
+        "prompt": "The Museum of Transport has a full-sized jet plane next to the ___. (ENTER)",
+        "answers": ["entrance"]
+      }
+    ]
+  }
+]

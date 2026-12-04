@@ -177,18 +177,26 @@
   border: 1px solid #55a962;
   border-left: 5px solid #159521;
 }
-.c1-overview .c1-watch h3 {
+/* Beat `.c1-u1-overview .c1-rule h3` pill styles when Watch out sits inside a rule. */
+.c1-overview .c1-watch h3,
+.c1-app .c1-u1-overview .c1-rule .c1-watch h3 {
   display: block;
-  grid-row: auto;
+  /* Span every content row so multiple <p>/<ul> siblings stay in the text column. */
+  grid-row: 1 / -1;
   margin: 0;
   padding: 0;
+  border: 0;
   border-radius: 0;
   background: transparent;
   color: #167a20;
   font-size: 1rem;
+  letter-spacing: 0;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   align-self: center;
+}
+.c1-overview .c1-watch > :not(h3) {
+  grid-column: 2;
 }
 .c1-overview .c1-watch ul {
   margin: 0;
@@ -501,10 +509,14 @@
   .c1-overview .c1-watch {
     grid-template-columns: 1fr;
   }
-  .c1-overview .c1-watch h3 {
+  .c1-overview .c1-watch h3,
+  .c1-app .c1-u1-overview .c1-rule .c1-watch h3 {
     writing-mode: initial;
     transform: none;
     grid-row: auto;
+  }
+  .c1-overview .c1-watch > :not(h3) {
+    grid-column: 1;
   }
 }
 .c1-choices {

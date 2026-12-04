@@ -1,0 +1,434 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "Elizabeth ___ to bed at around eleven o'clock.",
+        "choices": ["usually goes", "is usually going"],
+        "answers": ["usually goes"]
+      },
+      {
+        "prompt": "Dan ___ on the other phone right now.",
+        "choices": ["talks", "is talking"],
+        "answers": ["is talking"]
+      },
+      {
+        "prompt": "We ___ any meat at the moment as we're both on a diet.",
+        "choices": ["don't eat", "aren't eating"],
+        "answers": ["aren't eating"]
+      },
+      {
+        "prompt": "___ increasingly safe?",
+        "choices": ["Does air travel get", "Is air travel getting"],
+        "answers": ["Is air travel getting"]
+      },
+      {
+        "prompt": "My mum ___ me every weekend without fail.",
+        "choices": ["calls", "is calling"],
+        "answers": ["calls"]
+      },
+      {
+        "prompt": "How much ___?",
+        "choices": ["do babysitters generally earn", "are babysitters generally earning"],
+        "answers": ["do babysitters generally earn"]
+      },
+      {
+        "prompt": "___ up with excuses for not having done your homework. It's so annoying!",
+        "choices": ["You always come", "You're always coming"],
+        "answers": ["You're always coming"]
+      },
+      {
+        "prompt": "___ out much during the week but ___ to go out somewhere on Saturday night.",
+        "choices": ["I don't go", "I'm not going", "I always try", "I'm always trying"],
+        "answers": ["I don't go", "I always try"],
+        "both": true
+      },
+      {
+        "prompt": "No, the train ___ at Cirencester on Saturdays.",
+        "choices": ["does stop", "is stopping"],
+        "answers": ["does stop"]
+      },
+      {
+        "prompt": "My mum ___ part in ice-skating competitions almost every weekend.",
+        "choices": ["takes", "is taking"],
+        "answers": ["takes"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Rewrite correctly. Change the words or phrases in bold.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "My dad **is often getting up** late on Saturday mornings.",
+        "prompt": "___",
+        "answers": ["often gets up", "My dad often gets up late on Saturday mornings."]
+      },
+      {
+        "stem": "**Are you speaking** any other languages apart from English?",
+        "prompt": "___",
+        "answers": ["Do you speak", "Do you speak any other languages apart from English?"]
+      },
+      {
+        "stem": "I **already buy** all my Christmas presents and it's only October!",
+        "prompt": "___",
+        "answers": [
+          "I've already bought",
+          "I have already bought",
+          "I've already bought all my Christmas presents and it's only October!"
+        ]
+      },
+      {
+        "stem": "It's the first time **I'm ever having** a party at home.",
+        "prompt": "___",
+        "answers": [
+          "I've ever had",
+          "I have ever had",
+          "It's the first time I've ever had a party at home."
+        ]
+      },
+      {
+        "stem": "Actually, I think Darren **does works** quite hard sometimes.",
+        "prompt": "___",
+        "answers": ["works", "does work"]
+      },
+      {
+        "stem": "Carlo **is never eating** Chinese food before.",
+        "prompt": "___",
+        "answers": ["has never eaten", "Carlo has never eaten Chinese food before."]
+      },
+      {
+        "stem": "Sean **already books** a table for tonight.",
+        "prompt": "___",
+        "answers": ["Sean has already booked", "Sean's already booked", "has already booked"]
+      },
+      {
+        "stem": "**Needs Melanie** any help painting her new flat?",
+        "prompt": "___",
+        "answers": ["Does Melanie need", "Does Melanie need any help painting her new flat?"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the verb in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "It's the first time ___ (**I / ever / eat**) octopus!",
+        "answers": ["I've ever eaten", "I have ever eaten"]
+      },
+      {
+        "prompt": "Sandy ___ (**not / see**) his sister since she went to university.",
+        "answers": ["hasn't seen", "has not seen"]
+      },
+      {
+        "prompt": "They ___ (**go**) on holiday to Spain and won't be back until the end of the month.",
+        "answers": ["have gone"]
+      },
+      {
+        "prompt": "Poor Tracy! She ___ (**write**) that essay for hours now and she still hasn't finished!",
+        "answers": ["has been writing"]
+      },
+      {
+        "prompt": "___ (**you / ever / meet**) anyone famous?",
+        "answers": ["Have you ever met"]
+      },
+      {
+        "prompt": "___ (**I / try**) to get in touch with Jenny all morning but I can't find her anywhere.",
+        "answers": ["I've been trying", "I have been trying"]
+      },
+      {
+        "prompt": "___ (**I / not finish**) the book yet so I can't tell you what happens.",
+        "answers": ["I haven't finished", "I have not finished"]
+      },
+      {
+        "prompt": "___ (**you / already / decide**) where you're going this summer?",
+        "answers": ["Have you already decided"]
+      },
+      {
+        "prompt": "___ (**We / live**) here for the last six years.",
+        "answers": ["We've lived", "We've been living", "We have lived", "We have been living"]
+      },
+      {
+        "prompt": "___ (**I / never / hear**) such nonsense!",
+        "answers": ["I've never heard", "I have never heard"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete using the words in the box.",
+    "kind": "gaps",
+    "bank": ["already", "before", "ever", "for", "just", "rarely", "since", "so", "still", "yet"],
+    "items": [
+      { "prompt": "Have you ___ dreamt of winning the lottery?", "answers": ["ever"] },
+      {
+        "prompt": "I haven't worked out how to set the timer on the video ___.",
+        "answers": ["yet"]
+      },
+      { "prompt": "My dad's lived in the same house ___ he was born.", "answers": ["since"] },
+      { "prompt": "The film's only been on ___ a couple of minutes.", "answers": ["for"] },
+      {
+        "prompt": "Bruce has knocked three men out of the competition ___ far.",
+        "answers": ["so"]
+      },
+      {
+        "prompt": "I ___ get the chance to get any exercise – I'm just too busy.",
+        "answers": ["rarely"]
+      },
+      { "prompt": "He's only ___ got home.", "answers": ["just"] },
+      {
+        "prompt": "It's eleven o'clock and Todd ___ hasn't come home. Where could he be?",
+        "answers": ["still"]
+      },
+      { "prompt": "I've never met Ruth ___. What's she like?", "answers": ["before"] },
+      { "prompt": "Have you finished ___? That was quick!", "answers": ["already"] }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Ian ___ a shower at the moment, so could you call back in about half an hour?",
+        "choices": ["A takes", "B is taking", "C has taken", "D has been taking"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "___ to Ipswich before?",
+        "choices": [
+          "A Do you ever go",
+          "B Are you ever going",
+          "C Have you ever been",
+          "D Have you ever been going"
+        ],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I ___ to all the local newspapers and TV stations to complain.",
+        "choices": [
+          "A already write",
+          "B already writing",
+          "C have already written",
+          "D have already been writing"
+        ],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "___ TV for the last four hours? Turn it off and get some exercise!",
+        "choices": [
+          "A Do you watch",
+          "B Are you watching",
+          "C Watched you",
+          "D Have you been watching"
+        ],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Eric, ___ hockey competitively or just for fun?",
+        "choices": [
+          "A do you usually play",
+          "B are you usually playing",
+          "C have you usually played",
+          "D have you usually been playing"
+        ],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "That's the first time ___ an answer right today!",
+        "choices": ["A I get", "B I am getting", "C I have got", "D I have been getting"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Jessica has ___ left, I'm afraid.",
+        "choices": ["A already", "B yet", "C still", "D so far"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Dan ___ in the living room while we redecorate his bedroom.",
+        "choices": ["A sleeps", "B is sleeping", "C has slept", "D does sleep"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Unfortunately, Simone ___ a day off very often.",
+        "choices": ["A doesn't get", "B isn't getting", "C hasn't got", "D hasn't been getting"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Actually, I ___ a cup of tea first thing every morning but then I switch to coffee.",
+        "choices": ["A do drink", "B am drinking", "C have drunk", "D have been drinking"],
+        "answers": ["A"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "passage",
+    "bank": ["be", "disagree", "do", "include", "know", "look", "see", "seem", "understand"],
+    "title": "Ancient aviators?",
+    "passage": "Everyone [[1]] that humans have been flying for only a few hundred years. But [[2]] it possible that ancient civilizations also had the ability and technology to fly?\n\nIn the Nazcan Desert in southern Peru, there are hundreds of lines which can only be fully appreciated from the air. On the ground, they just [[3]] like straight lines. But when you [[4]] them from the air, you [[5]] exactly what they are – enormous pictures. The pictures [[6]] animals, birds and symbols.\n\nOne bizarre theory, which most mainstream scientists [[7]] with, is that the people who made the lines thousands of years ago flew above the lines in balloons. It [[8]] incredible, but a few people [[9]] believe it's possible.",
+    "items": [
+      { "answers": ["knows"] },
+      { "answers": ["is"] },
+      { "answers": ["look"] },
+      { "answers": ["see"] },
+      { "answers": ["understand", "know", "see"] },
+      { "answers": ["include"] },
+      { "answers": ["disagree"] },
+      { "answers": ["seems"] },
+      { "answers": ["do"] }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A darker hair than her sister.",
+      "B I'm going to buy the new Racetrack CD.",
+      "C a haircut at the moment.",
+      "D for his glasses. Have you seen them?",
+      "E not old enough to drive a car.",
+      "F of getting Dad a CD for his birthday.",
+      "G very annoying at the moment!",
+      "H like he needs a holiday!"
+    ],
+    "items": [
+      { "matchLeft": "I think", "answers": ["B"] },
+      { "matchLeft": "I'm thinking", "answers": ["F"] },
+      { "matchLeft": "Phil's looking", "answers": ["D"] },
+      { "matchLeft": "Phil looks", "answers": ["H"] },
+      { "matchLeft": "Claire has", "answers": ["A"] },
+      { "matchLeft": "Claire is having", "answers": ["C"] },
+      { "matchLeft": "Andy is", "answers": ["E"] },
+      { "matchLeft": "Andy is being", "answers": ["G"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Find the extra word in each line.",
+    "kind": "gaps",
+    "title": "International friends",
+    "items": [
+      {
+        "prompt": "I've been ___ travelling round Europe all summer. It's the first time I've",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "ever been ___ abroad, and I've had a fantastic time! I've seen",
+        "answers": ["going"]
+      },
+      {
+        "prompt": "loads of interesting places and I have ___ also made loads of new friends.",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "I've ___ decided to stay in touch with them now I'm back. One of",
+        "answers": ["been"]
+      },
+      {
+        "prompt": "them, Giselle, is French. She was ___ on holiday too. We now send",
+        "answers": ["making"]
+      },
+      {
+        "prompt": "text messages ___ to each other all the time. They're usually in English",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "because my French isn't very good! I'm planning to ___ visit her in",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "France next year sometime. I hope I can. I ___ love meeting people from",
+        "answers": ["am"]
+      },
+      {
+        "prompt": "other countries! I want to have ___ lots of friends from all over the world!",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "Travelling certainly broadens the mind but it also ___ broadens your circle of friends!",
+        "answers": ["is"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "Holiday Blues",
+    "passage": "'You've [[1]] looking at that timetable for the last ten minutes. It can't be that confusing!' said Sheila angrily.\n\n'I [[2]] wish you'd be quiet! I've [[3]] a splitting headache thanks to you!' replied Matt.\n\n'Mum! Dad! Please!' said Alison. 'You're both [[4]] very silly. [[5]] is no point at all in blaming each other. That's not going to help us find out what time the next train to Budapest is due to leave.'\n\n'You [[6]] quite right, darling. I [[7]] sorry,' said Sheila.\n\n'Me too,' mumbled Matt. 'Now, let's have another look at this timetable. Well, it [[8]] like we [[9]] definitely missed the last train today. That was the 18.20 we just missed, wasn't it?'\n\n'I [[10]] so,' said Sheila. 'I mean, it did leave at 18.20. Whether it's actually going to Budapest or not is another question.'\n\n'Well, one thing is [[11]] in doubt,' said Matt.\n\n'What's that?' asked Sheila and Alison together.\n\n'This is the worst holiday we've [[12]] been on,' said Matt. 'Next year, we're going to try something far less adventurous.'\n\n'Agreed!' said Sheila and Alison.",
+    "items": [
+      { "answers": ["been"] },
+      { "answers": ["do", "really"] },
+      { "answers": ["got"] },
+      { "answers": ["being"] },
+      { "answers": ["There"] },
+      { "answers": ["are"] },
+      { "answers": ["am"] },
+      { "answers": ["looks", "seems"] },
+      { "answers": ["have"] },
+      { "answers": ["think"] },
+      { "answers": ["not"] },
+      { "answers": ["ever"] }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "What's the price of the tickets, Jimmy?\n**much**",
+        "prompt": "How ___ , Jimmy?",
+        "answers": ["much do the tickets cost", "much are the tickets"]
+      },
+      {
+        "stem": "Are these your trainers?\n**to**",
+        "prompt": "Do ___ you?",
+        "answers": ["these trainers belong to"]
+      },
+      {
+        "stem": "Sasha's not keen on team sports at all.\n**like**",
+        "prompt": "Sasha ___ team sports at all.",
+        "answers": ["does not like", "doesn't like"]
+      },
+      {
+        "stem": "It's only her second time in a recording studio.\n**been**",
+        "prompt": "She ___ in a recording studio once before.",
+        "answers": ["has only been"]
+      },
+      {
+        "stem": "We got here three hours ago.\n**have**",
+        "prompt": "We ___ three hours.",
+        "answers": ["have been here for", "have been here"]
+      },
+      {
+        "stem": "I started writing this hours ago and it's still not right.\n**writing**",
+        "prompt": "I ___ hours and it's still not right.",
+        "answers": ["have been writing this for"]
+      },
+      {
+        "stem": "This is my first experience of flying alone.\n**time**",
+        "prompt": "It is the first ___ alone.",
+        "answers": ["time I have flown"]
+      },
+      {
+        "stem": "Sharon's in the bath at the moment.\n**a**",
+        "prompt": "Sharon ___ at the moment.",
+        "answers": ["is having a bath"]
+      },
+      {
+        "stem": "Paul enjoys surprises apart from on his birthday.\n**does**",
+        "prompt": "Paul ___ surprises, just not on his birthday!",
+        "answers": ["does enjoy"]
+      }
+    ]
+  }
+]
