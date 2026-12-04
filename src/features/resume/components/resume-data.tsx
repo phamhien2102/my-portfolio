@@ -17,6 +17,24 @@ import {
 /** Resume-only skills: tools used day to day that are not part of the website's skill bars. */
 export const EXTRA_SKILLS = [
   {
+    title: "Libraries",
+    // Curated from The Ring React Native app stack.
+    items: [
+      "React Navigation",
+      "TanStack Query",
+      "Zustand",
+      "Reanimated",
+      "MMKV",
+      "Shopify Skia",
+      "FlashList",
+      "Restyle",
+      "React Hook Form",
+      "Zod",
+      "Sentry",
+      "i18next",
+    ],
+  },
+  {
     title: "Quality",
     items: ["Jest", "Fastlane", "Firebase App Distribution"],
   },

@@ -20,7 +20,7 @@ export const PROJECTS: readonly Project[] = [
     title: "Raymond’s Products",
     summary:
       "The front door to three hands-on courses: an IELTS course reader with notes and flashcards, an interactive system design course, and a step-by-step data structures and algorithms lab, in English, Vietnamese, French and German.",
-    tags: ["Next.js", "TypeScript", "SVG", "i18n"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Three.js", "SVG", "i18n"],
     year: "Nov 25, 2026",
     href: "/products",
     addedAt: "2026-11-25",
@@ -29,7 +29,7 @@ export const PROJECTS: readonly Project[] = [
     title: "Date Airways",
     summary:
       "A date invite told as an airport check-in: a split-flap board that cancels every flight but one, a CAPTCHA full of Raymonds, and a hold-to-take-off cockpit. Try it: name guest, code DEMO2026.",
-    tags: ["Next.js", "TypeScript", "Web Audio", "SVG"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind", "Web Audio", "SVG"],
     year: "Oct 17, 2026",
     // Demo link for portfolio visitors: the check-in hints reveal this name and code.
     href: "/dating?passenger=guest&code=DEMO2026",
@@ -40,7 +40,7 @@ export const PROJECTS: readonly Project[] = [
     title: "My Epic (Vail Resorts)",
     summary:
       "Commerce and passes in the My Epic mobile app: pass and lift-ticket browsing, product pages, cart and checkout, driven by CMS content and feature flags.",
-    tags: ["React Native", "TypeScript", "iOS", "Android"],
+    tags: ["React Native", "TypeScript", "Redux", "Contentstack", "LaunchDarkly", "iOS", "Android"],
     year: "2025 — Present",
     href: "https://www.vailresorts.com/",
     links: [
@@ -59,7 +59,19 @@ export const PROJECTS: readonly Project[] = [
     title: "The Ring (boxing news app)",
     summary:
       "A boxing app with news and articles, fight schedules, rankings and fighter profiles, plus push notifications, consent management and iPad support.",
-    tags: ["React Native", "TypeScript", "Contentful", "iOS", "Android"],
+    tags: [
+      "React Native",
+      "TypeScript",
+      "TanStack Query",
+      "Zustand",
+      "Reanimated",
+      "MMKV",
+      "Contentful",
+      "Firebase",
+      "Sentry",
+      "iOS",
+      "Android",
+    ],
     year: "2025",
     href: "https://www.ringmagazine.com/",
     links: [
@@ -75,7 +87,7 @@ export const PROJECTS: readonly Project[] = [
     title: "AI Chat (ChatGPT-style)",
     summary:
       "A Flutter mobile app and a Next.js website where people chat with AI agents or switch between them.",
-    tags: ["Flutter", "Next.js", "AI"],
+    tags: ["Flutter", "Dart", "Next.js", "TypeScript", "AI"],
     year: "2023 — 2024",
     href: "#",
   },
@@ -83,7 +95,7 @@ export const PROJECTS: readonly Project[] = [
     title: "Blockchain Game Store",
     summary:
       "A game store plus Pikachu, Block Puzzle and Jumps, built in Flutter for Android, iOS and web.",
-    tags: ["Flutter", "Blockchain"],
+    tags: ["Flutter", "Dart", "Blockchain", "Android", "iOS", "Web"],
     year: "2022",
     href: "#",
   },
@@ -91,8 +103,17 @@ export const PROJECTS: readonly Project[] = [
     title: "Autonomous Connect",
     summary:
       "A React Native app (formerly SmartDesk 4) that sets up and controls smart desks, lights and thermals over Bluetooth and MQTT, and sends NFTs to a Raspberry Pi Smart Frame.",
-    tags: ["React Native", "MQTT", "Redux Saga", "Python"],
+    tags: ["React Native", "Redux Saga", "MQTT", "Bluetooth", "Python", "Raspberry Pi"],
     year: "2020 — 2022",
     href: "#",
   },
 ];
+
+/**
+ * Resolve tech-stack tags for an experience project name.
+ * Experience labels can add a parenthetical alias (e.g. "Autonomous Connect (formerly …)").
+ */
+export function stackForProject(name: string): readonly string[] | undefined {
+  const project = PROJECTS.find((item) => item.title === name || name.startsWith(item.title));
+  return project?.tags;
+}

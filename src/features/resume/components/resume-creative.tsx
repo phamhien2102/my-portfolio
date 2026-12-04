@@ -4,7 +4,8 @@ import { SITE } from "@/config/site";
 import { accentAt } from "@/config/theme";
 import { ABOUT } from "@/features/about";
 import { EXPERIENCE } from "@/features/experience";
-import { PROJECTS } from "@/features/projects";
+import { PROJECTS, stackForProject } from "@/features/projects";
+
 import { SKILL_GROUPS } from "@/features/skills";
 
 import {
@@ -117,49 +118,71 @@ export function ResumeCreative() {
       {/* Roles with their release notes, newest first. */}
       <section className="mt-12">
         <SectionTitle note="Newest first">Experience</SectionTitle>
-        <ol className="mt-2 divide-y divide-zinc-200">
+        <ol className="mt-5 space-y-5">
           {EXPERIENCE.map((role, i) => (
             <li
               key={`${role.company}-${role.period}`}
-              className="grid gap-4 py-7 sm:grid-cols-[9.5rem_1fr] sm:gap-8"
+              className="overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50/60 shadow-[0_1px_0_rgba(24,24,27,0.04)]"
             >
-              <div>
-                <p className="font-mono text-sm leading-snug tracking-wide text-zinc-700 uppercase">
-                  {role.period}
-                </p>
-                {i === 0 && (
-                  <span className="mt-3 inline-block rounded-full bg-(--accent) px-3 py-0.5 text-xs font-bold text-black">
-                    Current
-                  </span>
-                )}
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold">
-                  {role.title}
-                  <span className="font-normal text-zinc-500"> &middot; {role.company}</span>
-                </h3>
-                {role.projects && (
-                  <ul aria-label="Projects" className="mt-3 flex flex-wrap gap-2">
-                    {role.projects.map((project) => (
-                      <li
-                        key={project}
-                        className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700"
-                      >
-                        {project}
+              <div className="grid gap-5 p-5 sm:grid-cols-[9.5rem_1fr] sm:gap-8 sm:p-6">
+                <div className="sm:border-r sm:border-zinc-200 sm:pr-6">
+                  <p className="font-mono text-sm leading-snug tracking-wide text-zinc-600 uppercase">
+                    {role.period}
+                  </p>
+                  {i === 0 && (
+                    <span className="mt-3 inline-block rounded-full bg-(--accent) px-3 py-0.5 text-xs font-bold text-black">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-lg font-semibold tracking-tight text-zinc-900">
+                    {role.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium text-zinc-500">{role.company}</p>
+
+                  {role.projects && (
+                    <ul aria-label="Projects" className="mt-4 space-y-3">
+                      {role.projects.map((project) => {
+                        const stack = stackForProject(project);
+                        return (
+                          <li
+                            key={project}
+                            className="rounded-2xl border border-zinc-200 bg-white p-3.5"
+                          >
+                            <p className="text-[11px] font-semibold tracking-[0.16em] text-zinc-400 uppercase">
+                              Project
+                            </p>
+                            <p className="mt-1 text-sm font-semibold text-zinc-900">{project}</p>
+                            {stack && (
+                              <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                                {stack.map((tech) => (
+                                  <li
+                                    key={tech}
+                                    className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600"
+                                  >
+                                    {tech}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  <p className="mt-5 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                    What&apos;s new
+                  </p>
+                  <ul className="mt-2 list-disc space-y-2 pl-5 text-zinc-700 marker:text-(--accent)">
+                    {role.highlights.map((line) => (
+                      <li key={line}>
+                        <Emphasis text={line} className="font-bold text-zinc-900" />
                       </li>
                     ))}
                   </ul>
-                )}
-                <p className="mt-4 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                  What&apos;s new
-                </p>
-                <ul className="mt-2 list-disc space-y-2 pl-5 text-zinc-700 marker:text-(--accent)">
-                  {role.highlights.map((line) => (
-                    <li key={line}>
-                      <Emphasis text={line} className="font-bold text-zinc-900" />
-                    </li>
-                  ))}
-                </ul>
+                </div>
               </div>
             </li>
           ))}
@@ -200,7 +223,7 @@ export function ResumeCreative() {
                   <p className="mt-2 line-clamp-4 text-sm text-zinc-400">{project.summary}</p>
                 </div>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
+                  {project.tags.map((tag) => (
                     <li
                       key={tag}
                       className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-zinc-300"

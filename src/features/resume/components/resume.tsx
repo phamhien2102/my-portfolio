@@ -4,6 +4,7 @@ import { SITE } from "@/config/site";
 import { THEME, accentAt } from "@/config/theme";
 import { ABOUT } from "@/features/about";
 import { EXPERIENCE } from "@/features/experience";
+import { stackForProject } from "@/features/projects";
 import { SKILL_GROUPS } from "@/features/skills";
 import { cn } from "@/lib/cn";
 
@@ -140,14 +141,39 @@ export function Resume({ preview = false }: { preview?: boolean }) {
                 <span className="font-normal text-zinc-600"> &middot; {role.company}</span>
               </h3>
               {role.projects && (
-                <p className="mt-[1mm] break-after-avoid text-zinc-700">
-                  <span className="font-semibold text-zinc-900">
-                    {role.projects.length > 1 ? "Projects" : "Project"}:
-                  </span>{" "}
-                  {role.projects.join(" · ")}
-                </p>
+                <ul className="mt-[2mm] break-after-avoid space-y-[1.6mm]">
+                  {role.projects.map((project) => {
+                    const stack = stackForProject(project);
+                    return (
+                      <li
+                        key={project}
+                        className="break-inside-avoid rounded-[1.6mm] border border-zinc-200 bg-zinc-50 px-[2.5mm] py-[2mm]"
+                      >
+                        <p className="flex items-baseline gap-[1.5mm] text-[8.5pt] leading-tight">
+                          <span className="font-mono text-[7pt] tracking-[0.18em] text-zinc-500 uppercase">
+                            Project
+                          </span>
+                          <span className="font-semibold text-zinc-900">{project}</span>
+                        </p>
+                        {stack && (
+                          <ul className="mt-[1.4mm] flex flex-wrap gap-[1mm]">
+                            {stack.map((tech) => (
+                              <li
+                                key={tech}
+                                className="rounded-full bg-white px-[2mm] py-[0.5mm] font-mono text-[7pt] tracking-wide text-zinc-600 ring-1 ring-zinc-200"
+                              >
+                                {tech}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
-              <ul className="mt-[1.5mm] list-disc space-y-[0.8mm] pl-[4mm] text-zinc-700 marker:text-zinc-400">
+
+              <ul className="mt-[2mm] list-disc space-y-[0.8mm] pl-[4mm] text-zinc-700 marker:text-zinc-400">
                 {role.highlights.map((line) => (
                   <li key={line} className="break-inside-avoid">
                     <Emphasis text={line} className="font-bold text-zinc-900" />
