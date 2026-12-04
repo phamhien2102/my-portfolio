@@ -22,6 +22,14 @@ import { Unit4Practice } from "./unit-4-practice";
 import { Review2 } from "./review-2";
 import { Unit5Overview } from "./unit-5-overview";
 import { Unit5Practice } from "./unit-5-practice";
+import { Unit6Overview } from "./unit-6-overview";
+import { Unit6Practice } from "./unit-6-practice";
+import { Review3 } from "./review-3";
+import { Unit7Overview } from "./unit-7-overview";
+import { Unit7Practice } from "./unit-7-practice";
+import { Unit8Overview } from "./unit-8-overview";
+import { Unit8Practice } from "./unit-8-practice";
+import { Review4 } from "./review-4";
 import "../ielts.css";
 import "../destination/destination.css";
 
@@ -32,8 +40,8 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type UnitId = 1 | 2 | 3 | 4 | 5;
-type ReviewId = 1 | 2;
+type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type ReviewId = 1 | 2 | 3 | 4;
 type CourseSection = {
   unit: UnitId;
   view: View;
@@ -75,11 +83,54 @@ const unitMeta: Record<
     overviewMin: 12,
     practiceMin: 35,
   },
+  6: {
+    kicker: "Unit 6 · Vocabulary",
+    title: "Time and work",
+    overviewMin: 10,
+    practiceMin: 35,
+  },
+  7: {
+    kicker: "Unit 7 · Grammar",
+    title: "Passives and causatives",
+    overviewMin: 12,
+    practiceMin: 35,
+  },
+  8: {
+    kicker: "Unit 8 · Vocabulary",
+    title: "Movement and transport",
+    overviewMin: 10,
+    practiceMin: 35,
+  },
 };
 
-const reviewMeta: Record<ReviewId, { label: string; crumb: string; minutes: number }> = {
-  1: { label: "Review 1 · Units 1 and 2", crumb: "Review 1 / Units 1 and 2", minutes: 25 },
-  2: { label: "Review 2 · Units 3 and 4", crumb: "Review 2 / Units 3 and 4", minutes: 25 },
+const reviewMeta: Record<
+  ReviewId,
+  { label: string; crumb: string; minutes: number; unit: UnitId }
+> = {
+  1: {
+    label: "Review 1 · Units 1 and 2",
+    crumb: "Review 1 / Units 1 and 2",
+    minutes: 25,
+    unit: 2,
+  },
+  2: {
+    label: "Review 2 · Units 3 and 4",
+    crumb: "Review 2 / Units 3 and 4",
+    minutes: 25,
+    unit: 4,
+  },
+  3: {
+    label: "Review 3 · Units 5 and 6",
+    crumb: "Review 3 / Units 5 and 6",
+    minutes: 25,
+    unit: 6,
+  },
+  4: {
+    label: "Review 4 · Units 7 and 8",
+    crumb: "Review 4 / Units 7 and 8",
+    minutes: 25,
+    unit: 8,
+  },
 };
 
 const courseSections: CourseSection[] = [
@@ -95,6 +146,14 @@ const courseSections: CourseSection[] = [
   { unit: 4, view: "overview", label: "Review 2", review: 2 },
   { unit: 5, view: "overview", label: "Overview" },
   { unit: 5, view: "practice", label: "Practice" },
+  { unit: 6, view: "overview", label: "Unit 6 Overview" },
+  { unit: 6, view: "practice", label: "Practice" },
+  { unit: 6, view: "overview", label: "Review 3", review: 3 },
+  { unit: 7, view: "overview", label: "Overview" },
+  { unit: 7, view: "practice", label: "Practice" },
+  { unit: 8, view: "overview", label: "Unit 8 Overview" },
+  { unit: 8, view: "practice", label: "Practice" },
+  { unit: 8, view: "overview", label: "Review 4", review: 4 },
 ];
 
 const useProgress = createChecklist("destination-c1-c2-read");
@@ -111,6 +170,14 @@ const lessonIds = [
   "c1-r2",
   "c1-u5-overview",
   "c1-u5-practice",
+  "c1-u6-overview",
+  "c1-u6-practice",
+  "c1-r3",
+  "c1-u7-overview",
+  "c1-u7-practice",
+  "c1-u8-overview",
+  "c1-u8-practice",
+  "c1-r4",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -126,6 +193,14 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "c1-r2": "Review 2",
   "c1-u5-overview": "Unit 5 · Overview",
   "c1-u5-practice": "Unit 5 · Practice",
+  "c1-u6-overview": "Unit 6 · Overview",
+  "c1-u6-practice": "Unit 6 · Practice",
+  "c1-r3": "Review 3",
+  "c1-u7-overview": "Unit 7 · Overview",
+  "c1-u7-practice": "Unit 7 · Practice",
+  "c1-u8-overview": "Unit 8 · Overview",
+  "c1-u8-practice": "Unit 8 · Practice",
+  "c1-r4": "Review 4",
 };
 
 function sectionHref(section: CourseSection) {
@@ -142,10 +217,16 @@ export function DestinationC1C2Course() {
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({
     u1: true,
     u2: true,
-    reviews: true,
+    r1: true,
     u3: true,
     u4: true,
+    r2: true,
     u5: true,
+    u6: true,
+    r3: true,
+    u7: true,
+    u8: true,
+    r4: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<UnitId, () => void>>({
@@ -154,6 +235,9 @@ export function DestinationC1C2Course() {
     3: () => {},
     4: () => {},
     5: () => {},
+    6: () => {},
+    7: () => {},
+    8: () => {},
   });
   const registerReset = useCallback(
     (id: UnitId) => (reset: () => void) => {
@@ -185,15 +269,17 @@ export function DestinationC1C2Course() {
       const reviewMatch = /^#c1-r(\d+)/.exec(hash);
       if (reviewMatch) {
         const id = Number(reviewMatch[1]) as ReviewId;
-        setReview(id === 2 ? 2 : 1);
-        setUnit(id === 2 ? 4 : 2);
-        setView("overview");
-        return;
+        if (reviewMeta[id]) {
+          setReview(id);
+          setUnit(reviewMeta[id].unit);
+          setView("overview");
+          return;
+        }
       }
       setReview(null);
       const unitMatch = /^#c1-u(\d+)/.exec(hash);
-      const nextUnit = Number(unitMatch?.[1] ?? 1);
-      setUnit(nextUnit === 2 || nextUnit === 3 || nextUnit === 4 || nextUnit === 5 ? nextUnit : 1);
+      const nextUnit = Number(unitMatch?.[1] ?? 1) as UnitId;
+      setUnit(unitMeta[nextUnit] ? nextUnit : 1);
       setView(hash.endsWith("-practice") ? "practice" : "overview");
     };
     syncView();
@@ -234,7 +320,7 @@ export function DestinationC1C2Course() {
     const meta = unitMeta[id];
     const open = openFolders[folderKey];
     return (
-      <li key={id}>
+      <li key={`u${id}`}>
         <button
           type="button"
           className="part-toggle"
@@ -292,6 +378,70 @@ export function DestinationC1C2Course() {
                 </a>
               </li>
             ))}
+          </ul>
+        )}
+      </li>
+    );
+  }
+
+  function renderReviewFolder(id: ReviewId, folderKey: string) {
+    const meta = reviewMeta[id];
+    const open = openFolders[folderKey];
+    const lessonId = `c1-r${id}` as const;
+    return (
+      <li key={`r${id}`}>
+        <button
+          type="button"
+          className="part-toggle"
+          aria-expanded={open}
+          onClick={() => toggleFolder(folderKey)}
+        >
+          <svg
+            className={`chevron ${open ? "is-open" : ""}`}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="m9 6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <FolderIcon />
+          <span className="part-name">
+            <span className="d1-part-kicker">Review {id}</span>
+            <span>{meta.label.replace(/^Review \d+ · /, "")}</span>
+          </span>
+          <span className="count">{progress.countOf([lessonId])}/1</span>
+        </button>
+        {open && (
+          <ul className="tree">
+            <li>
+              <a
+                href={`#${lessonId}`}
+                className={`leaf ${review === id ? "is-active" : ""}`}
+                aria-current={review === id ? "page" : undefined}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection({
+                    unit: meta.unit,
+                    view: "overview",
+                    label: `Review ${id}`,
+                    review: id,
+                  });
+                }}
+              >
+                <FileIcon />
+                <span className="d1-leaf-label">Exercises</span>
+                {progress.isDone(lessonId) && (
+                  <span className="tick" aria-label="read">
+                    ✓
+                  </span>
+                )}
+              </a>
+            </li>
           </ul>
         )}
       </li>
@@ -383,67 +533,19 @@ export function DestinationC1C2Course() {
           <ul className="parts">
             {renderUnitFolder(1, "u1")}
             {renderUnitFolder(2, "u2")}
-            <li>
-              <button
-                type="button"
-                className="part-toggle"
-                aria-expanded={openFolders.reviews}
-                onClick={() => toggleFolder("reviews")}
-              >
-                <svg
-                  className={`chevron ${openFolders.reviews ? "is-open" : ""}`}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="m9 6 6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <FolderIcon />
-                <span className="part-name">Reviews</span>
-                <span className="count">{progress.countOf(["c1-r1", "c1-r2"])}/2</span>
-              </button>
-              {openFolders.reviews && (
-                <ul className="tree">
-                  {([1, 2] as const).map((id) => (
-                    <li key={id}>
-                      <a
-                        href={`#c1-r${id}`}
-                        className={`leaf ${review === id ? "is-active" : ""}`}
-                        aria-current={review === id ? "page" : undefined}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          openSection({
-                            unit: id === 1 ? 2 : 4,
-                            view: "overview",
-                            label: `Review ${id}`,
-                            review: id,
-                          });
-                        }}
-                      >
-                        <FileIcon />
-                        <span className="d1-leaf-label">{reviewMeta[id].label}</span>
-                        {progress.isDone(`c1-r${id}`) && (
-                          <span className="tick" aria-label="read">
-                            ✓
-                          </span>
-                        )}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
+            {renderReviewFolder(1, "r1")}
             {renderUnitFolder(3, "u3")}
             {renderUnitFolder(4, "u4")}
+            {renderReviewFolder(2, "r2")}
             {renderUnitFolder(5, "u5")}
+            {renderUnitFolder(6, "u6")}
+            {renderReviewFolder(3, "r3")}
+            {renderUnitFolder(7, "u7")}
+            {renderUnitFolder(8, "u8")}
+            {renderReviewFolder(4, "r4")}
           </ul>
           <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Unit 6 Time and work
+            <strong>Coming soon</strong> · Unit 9 Modals and semi-modals
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -481,6 +583,10 @@ export function DestinationC1C2Course() {
               <Review1 />
             ) : review === 2 ? (
               <Review2 />
+            ) : review === 3 ? (
+              <Review3 />
+            ) : review === 4 ? (
+              <Review4 />
             ) : unit === 1 ? (
               <Unit1 view={view} onResetReady={registerReset(1)} />
             ) : view === "overview" ? (
@@ -490,8 +596,14 @@ export function DestinationC1C2Course() {
                 <Unit3Overview />
               ) : unit === 4 ? (
                 <Unit4Overview />
-              ) : (
+              ) : unit === 5 ? (
                 <Unit5Overview />
+              ) : unit === 6 ? (
+                <Unit6Overview />
+              ) : unit === 7 ? (
+                <Unit7Overview />
+              ) : (
+                <Unit8Overview />
               )
             ) : unit === 2 ? (
               <Unit2Practice onResetReady={registerReset(2)} />
@@ -499,8 +611,14 @@ export function DestinationC1C2Course() {
               <Unit3Practice onResetReady={registerReset(3)} />
             ) : unit === 4 ? (
               <Unit4Practice onResetReady={registerReset(4)} />
-            ) : (
+            ) : unit === 5 ? (
               <Unit5Practice onResetReady={registerReset(5)} />
+            ) : unit === 6 ? (
+              <Unit6Practice onResetReady={registerReset(6)} />
+            ) : unit === 7 ? (
+              <Unit7Practice onResetReady={registerReset(7)} />
+            ) : (
+              <Unit8Practice onResetReady={registerReset(8)} />
             )}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />

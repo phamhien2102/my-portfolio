@@ -158,7 +158,6 @@ function formatReviewText(text: string) {
 export function Review2() {
   return (
     <article className="c1-overview c1-u2-practice c1-review" id="c1-r2">
-      <h2>Review 2 · Units 3 and 4</h2>
       <WorkbookExercise
         edition="c1-c2"
         unit="r2"
