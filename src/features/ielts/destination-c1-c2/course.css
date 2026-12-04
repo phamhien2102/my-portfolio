@@ -392,30 +392,40 @@
   font-family: Georgia, serif;
   font-style: italic;
 }
-.c1-u3-practice .c1-u3-corrections {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(8rem, 1fr));
-  gap: 0.45rem 0.8rem;
-  margin: 0.8rem 0 1rem;
-  padding-left: 2rem;
+.c1-u3-practice .c1-u3-correction-gap {
+  white-space: normal;
 }
-.c1-u3-practice .c1-u3-corrections .d1-workbook-field {
-  min-width: 6rem;
-  width: 100%;
+.c1-u3-practice .c1-u3-correction-gap .d1-workbook-field {
+  width: min(9rem, calc(100vw - 5rem));
+  margin-inline: 0.2rem 0.45rem;
 }
-.c1-u3-tick {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2rem;
+.c1-u3-practice .c1-u3-tick-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-end: 0.35rem;
+  border: 1px solid #7a8492;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: #525d6b;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.c1-u3-practice .c1-u3-tick-button[aria-pressed="true"] {
+  background: #eef1f5;
+}
+.c1-u3-practice .c1-u3-tick-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 @media (max-width: 650px) {
   .c1-review .c1-review-options,
   .c1-u3-practice .c1-u3-choice-list {
     grid-template-columns: 1fr;
-  }
-  .c1-u3-practice .c1-u3-corrections {
-    grid-template-columns: repeat(2, minmax(7rem, 1fr));
   }
   .c1-u3-practice .c1-u3-passage-G {
     column-count: 1;

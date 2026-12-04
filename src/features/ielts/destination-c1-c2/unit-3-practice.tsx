@@ -394,7 +394,10 @@ const ex: Exercise[] = [
       "have become",
       "✓",
       "✓",
-    ].map((a) => ({ prompt: "", answers: [a] })),
+    ].map((answer) => ({
+      prompt: "",
+      answers: answer === "✓" ? ["✓", "✔", "tick"] : [answer],
+    })),
   },
   {
     letter: "H",
@@ -540,12 +543,16 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
   } catch {
     /* use empty */
   }
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [checked, setChecked] = useState<Record<string, Record<string, string | null> | null>>({});
   const [shown, setShown] = useState<Record<string, boolean>>({});
-  const [edited, setEdited] = useState<Record<string, boolean>>({});
   const save = (id: string, value: string) => {
     const next = { ...saved, [id]: value };
-    setEdited((c) => ({ ...c, [id]: true }));
+    setChecked((current) => {
+      const exercise = id.slice(0, id.indexOf("-"));
+      const snapshot = current[exercise];
+      if (!snapshot) return current;
+      return { ...current, [exercise]: { ...snapshot, [id]: null } };
+    });
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch {
@@ -558,9 +565,17 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});
-    setEdited({});
     window.dispatchEvent(new Event(EVENT));
   }, []);
+  const isChecked = (letter: string, id: string) => {
+    const snapshot = checked[letter];
+    return (
+      snapshot !== null &&
+      snapshot !== undefined &&
+      snapshot[id] !== null &&
+      snapshot[id] === saved[id]
+    );
+  };
   useEffect(() => {
     onResetReady?.(reset);
     return () => onResetReady?.(() => {});
@@ -570,7 +585,7 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
     const val = saved[id] ?? "";
     const answers = item.answers[blank] ? item.answers[blank].split("/") : [];
     const correct = answers.some((a) => norm(a) === norm(val));
-    const activeCheck = checked[letter] && !edited[id];
+    const activeCheck = isChecked(letter, id);
     return (
       <span className="c1-u3-input">
         <input
@@ -582,10 +597,23 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
             activeCheck ? (correct ? "correct" : val ? "incorrect" : "unanswered") : undefined
           }
         />
+        {letter === "G" && (
+          <button
+            type="button"
+            className="c1-u3-tick-button"
+            aria-label={`Enter a tick for exercise G, item ${i + 1}`}
+            aria-pressed={["✓", "✔", "tick"].includes(norm(val))}
+            onClick={() => save(id, ["✓", "✔", "tick"].includes(norm(val)) ? "" : "✓")}
+          >
+            ✓
+          </button>
+        )}
         {activeCheck && (
           <AnswerFeedback result={correct ? "correct" : val ? "incorrect" : "unanswered"} />
         )}
-        {shown[letter] && <span className="d1-workbook-solution">{answers.join(" / ")}</span>}
+        {shown[letter] && (
+          <span className="d1-workbook-solution">Answer: {answers.join(" / ")}</span>
+        )}
       </span>
     );
   };
@@ -630,65 +658,29 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
               {e.title && (
                 <h3 className={`c1-u3-passage-title c1-u3-passage-title-${e.letter}`}>{e.title}</h3>
               )}
-              {e.passage.split(/(\[\[\d+\]\])/g).map((part, idx) => {
-                const m = part.match(/^\[\[(\d+)\]\]$/);
-                if (!m) return <span key={idx}>{rich(part)}</span>;
-                const i = Number(m[1]) - 1;
-                return (
-                  <span className="c1-u3-passage-gap" key={idx}>
-                    ({i + 1}) {renderGap(e.letter, e.items[i], i)}
-                  </span>
-                );
-              })}
+              {e.letter === "G"
+                ? e.passage.split(/(\(\d+\) \*\*.*?\*\*)/g).map((part, idx) => {
+                    const correction = part.match(/^\((\d+)\) \*\*(.*?)\*\*$/);
+                    if (!correction) return <span key={idx}>{part}</span>;
+                    const i = Number(correction[1]) - 1;
+                    return (
+                      <span className="c1-u3-correction-gap" key={idx}>
+                        ({correction[1]}) <strong>{correction[2]}</strong>{" "}
+                        {renderGap("G", e.items[i], i)}
+                      </span>
+                    );
+                  })
+                : e.passage.split(/(\[\[\d+\]\])/g).map((part, idx) => {
+                    const m = part.match(/^\[\[(\d+)\]\]$/);
+                    if (!m) return <span key={idx}>{rich(part)}</span>;
+                    const i = Number(m[1]) - 1;
+                    return (
+                      <span className="c1-u3-passage-gap" key={idx}>
+                        ({i + 1}) {renderGap(e.letter, e.items[i], i)}
+                      </span>
+                    );
+                  })}
             </div>
-          )}
-          {e.letter === "G" && (
-            <ol className="c1-u3-corrections">
-              {e.items.map((item, i) => {
-                const id = `G-${i}-0`;
-                const value = saved[id] ?? "";
-                const correct = item.answers.some((answer) => norm(answer) === norm(value));
-                const active = checked.G && !edited[id];
-                return (
-                  <li key={id}>
-                    {item.answers[0] === "✓" ? (
-                      <label className="c1-u3-tick">
-                        <input
-                          type="checkbox"
-                          checked={value === "✓"}
-                          onChange={(event) => save(id, event.target.checked ? "✓" : "")}
-                        />
-                        <span>✓</span>
-                      </label>
-                    ) : (
-                      <input
-                        className="d1-workbook-field"
-                        aria-label={`Exercise G, item ${i + 1}`}
-                        value={value}
-                        onChange={(event) => save(id, event.target.value)}
-                        data-result={
-                          active
-                            ? correct
-                              ? "correct"
-                              : value
-                                ? "incorrect"
-                                : "unanswered"
-                            : undefined
-                        }
-                      />
-                    )}{" "}
-                    {active && (
-                      <AnswerFeedback
-                        result={correct ? "correct" : value ? "incorrect" : "unanswered"}
-                      />
-                    )}{" "}
-                    {shown.G && (
-                      <span className="d1-workbook-solution">Answer: {item.answers[0]}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
           )}
           {!e.passage && (
             <ol className="d1-workbook-list">
@@ -715,7 +707,7 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
                                 />
                                 <span
                                   data-result={
-                                    checked[e.letter] && !edited[id] && selected
+                                    isChecked(e.letter, id) && selected
                                       ? good
                                         ? "correct"
                                         : "incorrect"
@@ -729,7 +721,7 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
                           })}
                         </span>
                         <span>{item.prompt.split("___")[1]}</span>
-                        {checked[e.letter] && !edited[`${e.letter}-${i}-0`] && (
+                        {isChecked(e.letter, `${e.letter}-${i}-0`) && (
                           <AnswerFeedback
                             result={
                               norm(saved[`${e.letter}-${i}-0`] ?? "") === norm(item.answers[0])
@@ -766,7 +758,7 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
                                 />
                                 <span
                                   data-result={
-                                    checked[e.letter] && !edited[id] && selected
+                                    isChecked(e.letter, id) && selected
                                       ? good
                                         ? "correct"
                                         : "incorrect"
@@ -779,7 +771,7 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
                             );
                           })}
                         </div>
-                        {checked[e.letter] && !edited[`${e.letter}-${i}-0`] && (
+                        {isChecked(e.letter, `${e.letter}-${i}-0`) && (
                           <AnswerFeedback
                             result={
                               item.answers.includes(saved[`${e.letter}-${i}-0`] ?? "")
@@ -816,27 +808,24 @@ export function Unit3Practice({ onResetReady }: { onResetReady?: (reset: () => v
             <button
               type="button"
               className="d1-btn d1-workbook-action"
-              aria-label={`${checked[e.letter] ? "Hide feedback" : "Check answers"} for exercise ${e.letter}`}
-              data-active={Boolean(checked[e.letter])}
+              aria-label={`${checked[e.letter] !== undefined && checked[e.letter] !== null ? "Hide feedback" : "Check answers"} for exercise ${e.letter}`}
+              data-active={checked[e.letter] !== undefined && checked[e.letter] !== null}
               onClick={() => {
-                const next = !checked[e.letter];
-                setChecked((c) => ({ ...c, [e.letter]: next }));
-                if (next)
-                  setEdited((c) =>
-                    Object.fromEntries(
-                      Object.entries(c).map(([id, changed]) => [
-                        id,
-                        id.startsWith(`${e.letter}-`) ? false : changed,
-                      ]),
-                    ),
-                  );
+                setChecked((current) => ({
+                  ...current,
+                  [e.letter]: current[e.letter] ? null : { ...saved },
+                }));
               }}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="m8 12 2.5 2.5L16 9" />
               </svg>
-              <span>{checked[e.letter] ? "Hide feedback" : "Check answers"}</span>
+              <span>
+                {checked[e.letter] !== undefined && checked[e.letter] !== null
+                  ? "Hide feedback"
+                  : "Check answers"}
+              </span>
             </button>
             <button
               type="button"
