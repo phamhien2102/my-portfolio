@@ -12,6 +12,7 @@
 ## Build the lesson
 
 - Render native HTML with individual image assets. Each Unit has a continuous **Overview** containing all theory, headings and worked examples, and **Practice** containing every question and answer field. Split mixed chapters accordingly. Reviews and Tests open as exercises.
+- Keep every Unit as a direct sibling under **Course**, regardless of whether it is Grammar or Vocabulary. Nest that Unit’s Overview and Practice beneath it. Put Reviews, Progress Tests and Revision Tests in separate top-level groups; never nest a Unit under another Unit or Review. Preserve book order in navigation.
 - Scope section visibility and progress to the active edition and Unit. Preserve IDs or add aliases when reorganizing. Keep the Course header pinned, full menu labels readable, tables and options responsive, and mobile inputs at least 16px. Support keyboard use. The selection toolbar offers highlights, flashcards and notes.
 - Read each instruction and item before choosing a control. Supply one field per blank, visible fields for corrections and selectable options for choices. Circle selected inline words. For transformations preserve cues, fixed surrounding text and word limits. Keep worked examples visible.
 - Match each exercise's printed layout: keep numbered sentences separate, put choices at their original position in the sentence, preserve word banks above their questions, keep dialogue speaker labels and passage flow, and show paired A/B sentences together. Preserve bold on cue words and on the incorrect text in correction exercises.

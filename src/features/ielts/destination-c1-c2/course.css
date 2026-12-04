@@ -172,13 +172,18 @@
   display: grid;
   grid-template-columns: 5rem 1fr;
   gap: 0.7rem;
+  padding: 0.75rem 1rem;
   background: #e9f7e9;
   border: 1px solid #55a962;
   border-left: 5px solid #159521;
 }
 .c1-overview .c1-watch h3 {
-  grid-row: 1 / span 3;
+  display: block;
+  grid-row: auto;
   margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
   color: #167a20;
   font-size: 1rem;
   writing-mode: vertical-rl;
@@ -288,6 +293,130 @@
   align-items: baseline;
   gap: 0.2rem;
   white-space: nowrap;
+}
+.c1-review .d1-workbook-exercise {
+  margin: 1.35rem 0 2rem;
+}
+.c1-review .d1-workbook-actions {
+  padding-top: 2rem;
+}
+.c1-review .c1-review-passage {
+  line-height: 2.65;
+  padding: 1rem;
+  border: 1px solid #b8cdb9;
+  background: #fff;
+}
+.c1-review .c1-review-passage .d1-workbook-field {
+  min-width: 7rem;
+  margin-inline: 0.2rem;
+}
+.c1-review .d1-workbook-list > li {
+  margin-block: 0.8rem;
+  line-height: 2;
+}
+.c1-review .c1-review-prompt {
+  white-space: pre-line;
+}
+.c1-review .c1-review-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(12rem, 1fr));
+  gap: 0.4rem 1.25rem;
+}
+.c1-review .c1-review-options label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.c1-review .c1-review-total {
+  text-align: right;
+  font-weight: 700;
+}
+.c1-u3-practice .c1-u3-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  margin-inline: 0.2rem;
+}
+.c1-u3-practice .c1-u3-choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(12rem, 1fr));
+  gap: 0.4rem 1.2rem;
+  margin: 0.35rem 0 0.7rem;
+}
+.c1-u3-practice .c1-u3-choice-list label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.c1-u3-practice .c1-u3-input {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline: 0.2rem;
+}
+.c1-u3-practice .c1-u3-passage-gap {
+  white-space: nowrap;
+}
+.c1-u3-practice .c1-u3-passage-title {
+  margin: 0.15rem 0 0.6rem;
+  text-align: center;
+  color: #178a2b;
+  font-size: 1.45rem;
+}
+.c1-u3-practice .c1-u3-passage-C {
+  padding: 0.8rem;
+  border: 2px solid #2aa344;
+  background: #fff;
+}
+.c1-u3-practice .c1-u3-passage-title-C {
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+}
+.c1-u3-practice .c1-u3-passage-G {
+  column-count: 2;
+  column-gap: 1.5rem;
+  padding: 0.8rem;
+  border: 1px solid #c8d2e1;
+  background: #fff;
+}
+.c1-u3-practice .c1-u3-passage-title-G {
+  break-after: avoid;
+  font-size: 1.8rem;
+}
+.c1-u3-practice .c1-u3-passage-title-I {
+  color: #89cda0;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.c1-u3-practice .c1-u3-corrections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(8rem, 1fr));
+  gap: 0.45rem 0.8rem;
+  margin: 0.8rem 0 1rem;
+  padding-left: 2rem;
+}
+.c1-u3-practice .c1-u3-corrections .d1-workbook-field {
+  min-width: 6rem;
+  width: 100%;
+}
+.c1-u3-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+}
+@media (max-width: 650px) {
+  .c1-review .c1-review-options,
+  .c1-u3-practice .c1-u3-choice-list {
+    grid-template-columns: 1fr;
+  }
+  .c1-u3-practice .c1-u3-corrections {
+    grid-template-columns: repeat(2, minmax(7rem, 1fr));
+  }
+  .c1-u3-practice .c1-u3-passage-G {
+    column-count: 1;
+  }
 }
 @media (max-width: 600px) {
   .c1-overview .c1-watch {
@@ -497,7 +626,7 @@
   line-height: 1.5;
   vertical-align: baseline;
 }
-.c1-app #c1-u2-practice .d1-workbook-field {
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field {
   display: inline-block;
   width: min(10rem, calc(100vw - 5rem));
   min-height: 2rem;
@@ -513,17 +642,26 @@
   line-height: 1.5;
   vertical-align: baseline;
 }
-.c1-app #c1-u2-practice .d1-workbook-field:focus {
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field:focus {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
   border-radius: 6px;
 }
-.c1-app #c1-u2-practice .d1-workbook-list li {
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-list li {
   margin-block: 0.85rem;
   line-height: 2;
 }
-.c1-app #c1-u2-practice .d1-workbook-feedback {
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-feedback {
   margin-inline-start: 0.4rem;
+}
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="correct"] {
+  background: #e5f5e8;
+  color: #176338;
+}
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="incorrect"],
+.c1-app :is(#c1-u2-practice, #c1-u3-practice, #c1-r1) .d1-workbook-field[data-result="unanswered"] {
+  background: #fbe8e8;
+  color: #a42122;
 }
 .c1-app .c1-prompt .d1-workbook-field:focus {
   outline: 2px solid var(--ink);

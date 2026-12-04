@@ -6,8 +6,8 @@ const storageEvent = "destination-b1-answers";
 const temporaryAnswers = new Map<string, string>();
 const emptySnapshot = () => "{}";
 
-function answerKeyPrefix(section: string) {
-  return `destination-b1:with-answer-key:${section}:`;
+function answerKeyPrefix(section: string, edition = "b1") {
+  return `destination-${edition}:with-answer-key:${section}:`;
 }
 
 export function resetUnitAnswers(unit: number) {
@@ -86,19 +86,21 @@ export type ExerciseState = {
 
 export function WorkbookExercise({
   unit = 1,
+  edition = "b1",
   letter,
   storageLetter = letter,
   instruction,
   children,
 }: {
   unit?: number | string;
+  edition?: string;
   letter: string;
   storageLetter?: string;
   instruction: string;
   children: (state: ExerciseState) => ReactNode;
 }) {
   const section = typeof unit === "number" ? `unit-${unit}` : `review-${unit.slice(1)}`;
-  const key = answerKeyPrefix(section) + storageLetter;
+  const key = answerKeyPrefix(section, edition) + storageLetter;
   const heading = useId();
   const answers = parse(useSyncExternalStore(subscribe, () => read(key), emptySnapshot));
   const [checkedAnswers, setCheckedAnswers] = useState<Record<string, string | null> | null>(null);

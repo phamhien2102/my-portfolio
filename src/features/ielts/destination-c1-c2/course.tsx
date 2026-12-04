@@ -14,6 +14,9 @@ import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { Unit1 } from "./unit-1";
 import { Unit2Overview } from "./unit-2-overview";
 import { Unit2Practice } from "./unit-2-practice";
+import { Review1 } from "./review-1";
+import { Unit3Overview } from "./unit-3-overview";
+import { Unit3Practice } from "./unit-3-practice";
 import "../ielts.css";
 import "../destination/destination.css";
 
@@ -24,51 +27,84 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type CourseSection = { unit: 1 | 2; view: View; label: string };
+type CourseSection = { unit: 1 | 2 | 3; view: View; label: string; review?: boolean };
 const courseSections: CourseSection[] = [
   { unit: 1, view: "overview", label: "Overview" },
   { unit: 1, view: "practice", label: "Practice" },
   { unit: 2, view: "overview", label: "Unit 2 Overview" },
   { unit: 2, view: "practice", label: "Practice" },
+  { unit: 2, view: "overview", label: "Review 1", review: true },
+  { unit: 3, view: "overview", label: "Overview" },
+  { unit: 3, view: "practice", label: "Practice" },
 ];
 const useProgress = createChecklist("destination-c1-c2-read");
-const lessonIds = ["c1-u1-overview", "c1-u1-practice", "c1-u2-overview", "c1-u2-practice"] as const;
+const lessonIds = [
+  "c1-u1-overview",
+  "c1-u1-practice",
+  "c1-u2-overview",
+  "c1-u2-practice",
+  "c1-r1",
+  "c1-u3-overview",
+  "c1-u3-practice",
+] as const;
 
 export function DestinationC1C2Course() {
   const [view, setView] = useState<View>("overview");
-  const [unit, setUnit] = useState<1 | 2>(1);
+  const [unit, setUnit] = useState<1 | 2 | 3>(1);
+  const [review, setReview] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [unit1Open, setUnit1Open] = useState(true);
   const [unit2Open, setUnit2Open] = useState(true);
+  const [reviewsOpen, setReviewsOpen] = useState(true);
+  const [unit3Open, setUnit3Open] = useState(true);
   const stageRef = useRef<HTMLDivElement>(null);
   const unit1ResetRef = useRef<() => void>(() => {});
   const unit2ResetRef = useRef<() => void>(() => {});
+  const unit3ResetRef = useRef<() => void>(() => {});
   const registerUnit1Reset = useCallback((reset: () => void) => {
     unit1ResetRef.current = reset;
   }, []);
   const registerUnit2Reset = useCallback((reset: () => void) => {
     unit2ResetRef.current = reset;
   }, []);
+  const registerUnit3Reset = useCallback((reset: () => void) => {
+    unit3ResetRef.current = reset;
+  }, []);
   const { collapsed, toggle: toggleSide } = useSideCollapsed();
   const progress = useProgress();
   const flashcards = useFlashcards();
   const notes = useNotes();
-  const activeId = `c1-u${unit}-${view}`;
+  const activeId = review ? "c1-r1" : `c1-u${unit}-${view}`;
   const isRead = progress.isDone(activeId);
   const activeSectionIndex = courseSections.findIndex(
-    (section) => section.unit === unit && section.view === view,
+    (section) =>
+      section.unit === unit && section.view === view && Boolean(section.review) === review,
   );
   const previousSection = courseSections[activeSectionIndex - 1];
   const nextSection = courseSections[activeSectionIndex + 1];
-  const estimatedMinutes =
-    unit === 1 ? (view === "overview" ? 12 : 25) : view === "overview" ? 10 : 30;
+  const estimatedMinutes = review
+    ? 25
+    : unit === 1
+      ? view === "overview"
+        ? 12
+        : 25
+      : unit === 2
+        ? view === "overview"
+          ? 10
+          : 30
+        : view === "overview"
+          ? 12
+          : 35;
 
   useEffect(() => {
     const syncView = () => {
       const hash = window.location.hash;
-      setUnit(hash.startsWith("#c1-u2-") ? 2 : 1);
+      setReview(hash === "#c1-r1");
+      setUnit(
+        hash.startsWith("#c1-u3-") ? 3 : hash === "#c1-r1" || hash.startsWith("#c1-u2-") ? 2 : 1,
+      );
       setView(hash.endsWith("-practice") ? "practice" : "overview");
     };
     syncView();
@@ -77,6 +113,7 @@ export function DestinationC1C2Course() {
   }, []);
 
   function open(next: View) {
+    setReview(false);
     setUnit(1);
     setView(next);
     setMenuOpen(false);
@@ -84,6 +121,7 @@ export function DestinationC1C2Course() {
   }
 
   function openUnit2Overview() {
+    setReview(false);
     setUnit(2);
     setView("overview");
     setMenuOpen(false);
@@ -91,6 +129,7 @@ export function DestinationC1C2Course() {
   }
 
   function openUnit2Practice() {
+    setReview(false);
     setUnit(2);
     setView("practice");
     setMenuOpen(false);
@@ -98,13 +137,24 @@ export function DestinationC1C2Course() {
   }
 
   function openSection(section: CourseSection) {
-    if (section.unit === 1) open(section.view);
-    else if (section.view === "overview") openUnit2Overview();
-    else openUnit2Practice();
+    setReview(Boolean(section.review));
+    setUnit(section.unit);
+    setView(section.view);
+    setMenuOpen(false);
+    window.history.replaceState(
+      null,
+      "",
+      section.review ? "#c1-r1" : `#c1-u${section.unit}-${section.view}`,
+    );
   }
 
   function openNote(note: Note) {
-    open(note.chapterId === "c1-u1-practice" ? "practice" : "overview");
+    const target = courseSections.find((section) =>
+      section.review
+        ? note.chapterId === "c1-r1"
+        : note.chapterId === `c1-u${section.unit}-${section.view}`,
+    );
+    if (target) openSection(target);
     setNotesOpen(false);
     window.setTimeout(
       () =>
@@ -166,7 +216,7 @@ export function DestinationC1C2Course() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">Unit 1 of 26</span>
+          <span className="d1-top-hint">{review ? "Review 1" : `Unit ${unit} of 26`}</span>
         </div>
       </header>
       {collapsed && <SideFloat onExpand={toggleSide} />}
@@ -313,9 +363,118 @@ export function DestinationC1C2Course() {
                 </ul>
               )}
             </li>
+            <li>
+              <button
+                type="button"
+                className="part-toggle"
+                aria-expanded={reviewsOpen}
+                onClick={() => setReviewsOpen(!reviewsOpen)}
+              >
+                <svg
+                  className={`chevron ${reviewsOpen ? "is-open" : ""}`}
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m9 6 6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <FolderIcon />
+                <span className="part-name">Reviews</span>
+                <span className="count">{progress.countOf(["c1-r1"])}/1</span>
+              </button>
+              {reviewsOpen && (
+                <ul className="tree">
+                  <li>
+                    <a
+                      href="#c1-r1"
+                      className={`leaf ${review ? "is-active" : ""}`}
+                      aria-current={review ? "page" : undefined}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        openSection({ unit: 2, view: "overview", label: "Review 1", review: true });
+                      }}
+                    >
+                      <FileIcon />
+                      <span className="d1-leaf-label">Review 1 · Units 1 and 2</span>
+                      {progress.isDone("c1-r1") && (
+                        <span className="tick" aria-label="read">
+                          ✓
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                </ul>
+              )}
+            </li>
+            <li>
+              <button
+                type="button"
+                className="part-toggle"
+                aria-expanded={unit3Open}
+                onClick={() => setUnit3Open(!unit3Open)}
+              >
+                <svg
+                  className={`chevron ${unit3Open ? "is-open" : ""}`}
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m9 6 6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <FolderIcon />
+                <span className="part-name">
+                  <span className="d1-part-kicker">Unit 3 · Grammar</span>
+                  <span>Past time</span>
+                </span>
+                <span className="count">
+                  {progress.countOf(["c1-u3-overview", "c1-u3-practice"])}/2
+                </span>
+              </button>
+              {unit3Open && (
+                <ul className="tree">
+                  {(["overview", "practice"] as const).map((item) => (
+                    <li key={item}>
+                      <a
+                        href={`#c1-u3-${item}`}
+                        className={`leaf ${unit === 3 && view === item && !review ? "is-active" : ""}`}
+                        aria-current={unit === 3 && view === item && !review ? "page" : undefined}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          openSection({
+                            unit: 3,
+                            view: item,
+                            label: item === "overview" ? "Overview" : "Practice",
+                          });
+                        }}
+                      >
+                        <FileIcon />
+                        <span className="d1-leaf-label">
+                          {item === "overview" ? "Overview" : "Practice"}
+                        </span>
+                        {progress.isDone(`c1-u3-${item}`) && (
+                          <span className="tick" aria-label="read">
+                            ✓
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
           </ul>
           <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Unit 3 Past time
+            <strong>Coming soon</strong> · Unit 4 Change and technology
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -327,19 +486,33 @@ export function DestinationC1C2Course() {
         <main className="lesson">
           <div className="lesson-head">
             <p className="crumbs">
-              {unit === 1 ? "Unit 1 / Present time" : "Unit 2 / Thinking and learning"}
+              {review
+                ? "Review 1 / Units 1 and 2"
+                : unit === 1
+                  ? "Unit 1 / Present time"
+                  : unit === 2
+                    ? "Unit 2 / Thinking and learning"
+                    : "Unit 3 / Past time"}
             </p>
             <div className="d1-lesson-tools">
               <ul className="chips" aria-label="About this section">
                 <li className="chip y">{estimatedMinutes} min</li>
-                <li className="chip y">{view === "overview" ? "Overview" : "Practice"}</li>
+                <li className="chip y">
+                  {review ? "Review" : view === "overview" ? "Overview" : "Practice"}
+                </li>
               </ul>
               {view === "practice" && (
                 <button
                   type="button"
                   className="d1-btn d1-unit-reset"
                   aria-label={`Reset answers for Unit ${unit}`}
-                  onClick={() => (unit === 1 ? unit1ResetRef.current() : unit2ResetRef.current())}
+                  onClick={() =>
+                    unit === 1
+                      ? unit1ResetRef.current()
+                      : unit === 2
+                        ? unit2ResetRef.current()
+                        : unit3ResetRef.current()
+                  }
                 >
                   Reset answers
                 </button>
@@ -347,12 +520,20 @@ export function DestinationC1C2Course() {
             </div>
           </div>
           <div ref={stageRef} className="stage">
-            {unit === 1 ? (
+            {review ? (
+              <Review1 />
+            ) : unit === 1 ? (
               <Unit1 view={view} onResetReady={registerUnit1Reset} />
             ) : view === "overview" ? (
-              <Unit2Overview />
-            ) : (
+              unit === 2 ? (
+                <Unit2Overview />
+              ) : (
+                <Unit3Overview />
+              )
+            ) : unit === 2 ? (
               <Unit2Practice onResetReady={registerUnit2Reset} />
+            ) : (
+              <Unit3Practice onResetReady={registerUnit3Reset} />
             )}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />
@@ -360,7 +541,11 @@ export function DestinationC1C2Course() {
             {previousSection ? (
               <a
                 className="btn"
-                href={`#c1-u${previousSection.unit}-${previousSection.view}`}
+                href={
+                  previousSection.review
+                    ? "#c1-r1"
+                    : `#c1-u${previousSection.unit}-${previousSection.view}`
+                }
                 onClick={(event) => {
                   event.preventDefault();
                   openSection(previousSection);
@@ -384,7 +569,9 @@ export function DestinationC1C2Course() {
             {nextSection ? (
               <a
                 className="btn primary"
-                href={`#c1-u${nextSection.unit}-${nextSection.view}`}
+                href={
+                  nextSection.review ? "#c1-r1" : `#c1-u${nextSection.unit}-${nextSection.view}`
+                }
                 onClick={(event) => {
                   event.preventDefault();
                   openSection(nextSection);
@@ -403,7 +590,15 @@ export function DestinationC1C2Course() {
       {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
       {notesOpen && (
         <NotesPanel
-          labels={{ "c1-u1-overview": "Unit 1 · Overview", "c1-u1-practice": "Unit 1 · Practice" }}
+          labels={{
+            "c1-u1-overview": "Unit 1 · Overview",
+            "c1-u1-practice": "Unit 1 · Practice",
+            "c1-u2-overview": "Unit 2 · Overview",
+            "c1-u2-practice": "Unit 2 · Practice",
+            "c1-r1": "Review 1",
+            "c1-u3-overview": "Unit 3 · Overview",
+            "c1-u3-practice": "Unit 3 · Practice",
+          }}
           order={lessonIds}
           canOpen={(note) => lessonIds.includes(note.chapterId as (typeof lessonIds)[number])}
           onOpen={openNote}
