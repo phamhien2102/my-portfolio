@@ -92,6 +92,56 @@ export function GrowthStagesFigure() {
   );
 }
 
+const LIFESTYLE_SCENES = [
+  { label: "Leisure", hint: "time to unwind" },
+  { label: "Work", hint: "late nights" },
+  { label: "Adventure", hint: "living fully" },
+] as const;
+
+/** Unit 4 · 3.1 — compact photo for the leisure reading. */
+export function LeisureArticleFigure() {
+  return (
+    <figure className="cv-article">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="cv-article-img"
+        src="/ielts/cambridge-vocab/unit-4/leisure-hobbies.webp?v=3"
+        alt="A girl roller skating, and someone sketching outdoors"
+        loading="lazy"
+        decoding="async"
+        width={682}
+        height={396}
+      />
+    </figure>
+  );
+}
+
+/** Unit 4 · opener — lifestyle strip (no border frame). */
+export function LifestylesFigure() {
+  return (
+    <figure className="cv-lifestyle" aria-label="Life, work and leisure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="cv-lifestyle-img"
+        src="/ielts/cambridge-vocab/unit-4/lifestyles-strip.webp?v=1"
+        alt="Three scenes of lifestyle: fishing by a river, working late at a laptop, and snowboarding in the mountains"
+        loading="lazy"
+        decoding="async"
+        width={842}
+        height={187}
+      />
+      <figcaption className="cv-lifestyle-scenes">
+        {LIFESTYLE_SCENES.map((scene) => (
+          <span key={scene.label} className="cv-lifestyle-scene">
+            <span className="cv-lifestyle-label">{scene.label}</span>
+            <span className="cv-lifestyle-hint">{scene.hint}</span>
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Book speaking prompts for 3.2 / 3.4 — two comic panels side by side. */
 export function SpeakingFigures() {
   const v = "4";

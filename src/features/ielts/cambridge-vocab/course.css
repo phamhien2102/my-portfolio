@@ -392,6 +392,242 @@
   background: #f7fbfc;
 }
 
+/* Unit 4 · 4.1 — book-style verb branches + noun box */
+.cv-app .cv-colloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 14rem);
+  gap: 1rem 1.5rem;
+  align-items: start;
+  margin: 0.85rem 0 0.35rem;
+}
+
+.cv-app .cv-colloc-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.75rem;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-row {
+  display: grid;
+  grid-template-columns: 4.6rem 0.55rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.3rem;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-row[data-branches="no"] {
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+}
+
+.cv-app .cv-colloc-row[data-branches="no"] .cv-colloc-lines {
+  grid-column: 2;
+}
+
+.cv-app .cv-colloc-verb {
+  font-weight: 700;
+  color: var(--cv-ink);
+  line-height: 1.2;
+}
+
+.cv-app .cv-colloc-brace {
+  display: block;
+  width: 0.55rem;
+  align-self: stretch;
+  min-height: 2.2rem;
+  border: 1.5px solid var(--cv-ink);
+  border-right: none;
+  border-radius: 0.45rem 0 0 0.45rem;
+  justify-self: end;
+}
+
+.cv-app .cv-colloc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-example {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.12rem 0.2rem 0.18rem;
+  border-bottom: 1.5px dotted #8aa3ad;
+  color: var(--cv-teal);
+  font-family: "Segoe Script", "Snell Roundhand", "Bradley Hand", cursive;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.cv-app .cv-colloc-gap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  background: transparent;
+  border-bottom: 1.5px dotted #8aa3ad;
+}
+
+.cv-app .cv-colloc-gap:focus,
+.cv-app .cv-colloc-gap:focus-visible {
+  background: #eef5f7;
+  border-bottom-style: solid;
+}
+
+.cv-app .cv-colloc-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.15rem 1rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  background: #d9ebf0;
+  border: none;
+  border-radius: 0.15rem;
+  align-self: start;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-box-col {
+  margin: 0;
+  min-width: 0;
+}
+
+.cv-app .cv-colloc-box-item {
+  margin: 0.18rem 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-colloc-key {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.cv-app .cv-colloc-key > p {
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 900px) {
+  .cv-app .cv-colloc {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-colloc-box {
+    order: -1;
+    width: 100%;
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .cv-app .cv-colloc-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-colloc-box {
+    max-width: none;
+  }
+}
+
+/* Unit 4 · 4.2 — full passage + numbered correction grid */
+.cv-app .cv-fix-lead {
+  margin: 0.85rem 0 0.75rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.cv-app .cv-fix-body {
+  margin: 0 0 0.85rem;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.cv-app .cv-strike {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-fix-grid {
+  columns: 2;
+  column-gap: 1.75rem;
+  margin: 1rem 0 0.35rem;
+  max-width: 26rem;
+}
+
+.cv-app .cv-fix-slot {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  align-items: end;
+  column-gap: 0.35rem;
+  min-width: 0;
+  margin: 0.35rem 0;
+  break-inside: avoid;
+}
+
+.cv-app .cv-fix-num {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-fix-example {
+  display: block;
+  min-width: 0;
+  padding: 0.12rem 0.2rem 0.18rem;
+  border-bottom: 1.5px dotted #8aa3ad;
+  color: var(--cv-teal);
+  font-family: "Segoe Script", "Snell Roundhand", "Bradley Hand", cursive;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.cv-app .cv-fix-gap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border-bottom: 1.5px dotted #8aa3ad;
+}
+
+.cv-app .cv-fix-gap:focus,
+.cv-app .cv-fix-gap:focus-visible {
+  background: #eef5f7;
+  border-bottom-style: solid;
+}
+
+.cv-app .cv-fix-key {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.cv-app .cv-fix-key > p {
+  margin: 0.15rem 0;
+}
+
+@media (max-width: 520px) {
+  .cv-app .cv-fix-grid {
+    columns: 1;
+    max-width: none;
+  }
+}
+
 .cv-app .cv-sort-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -433,6 +669,13 @@
   font: inherit;
   line-height: 1.5;
   resize: vertical;
+}
+
+.cv-app .cv-notes:focus,
+.cv-app .cv-notes:focus-visible {
+  outline: none;
+  border-color: var(--cv-teal);
+  box-shadow: none;
 }
 
 .cv-app .cv-notes.cv-writing {
@@ -874,10 +1117,19 @@
   padding: 0.2rem 0.4rem;
   border: none;
   border-bottom: 1.5px solid var(--cv-teal);
+  border-radius: 0;
   background: #eef5f7;
   font: inherit;
   font-weight: 400;
   color: var(--cv-ink);
+}
+
+.cv-app .cv-gap:focus,
+.cv-app .cv-gap:focus-visible {
+  outline: none;
+  border-bottom-color: var(--cv-teal);
+  background: #e4f1f4;
+  box-shadow: none;
 }
 
 .cv-app .cv-gap[data-result="correct"] {
@@ -1029,6 +1281,109 @@
   font-weight: 500;
   color: var(--cv-muted);
   letter-spacing: 0.02em;
+}
+
+/* Book underlines in reading passages (e.g. Unit 4 · 3.1). */
+.cv-app .cv-ul {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--cv-ink);
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+/* Unit 4 · 3.1 — compact photo above the leisure reading. */
+.cv-app .cv-article {
+  margin: 0.45rem 0 0.7rem;
+  padding: 0;
+  border: none !important;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cv-app .cv-article-img {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  border: none;
+  box-shadow: none;
+}
+
+.cv-app .cv-article-body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.cv-app .cv-article-body + .cv-article-body {
+  margin-top: 0.75rem;
+}
+
+/* Unit 4 opener — lifestyle strip, no border, soft labels under the scenes. */
+.cv-app .cv-lifestyle {
+  margin: 0.35rem 0 1.15rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .cv-lifestyle-img {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.cv-app .cv-lifestyle-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  max-width: 42rem;
+  margin: 0.55rem auto 0;
+  padding: 0 0.25rem;
+}
+
+.cv-app .cv-lifestyle-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.cv-app .cv-lifestyle-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-lifestyle-hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  line-height: 1.25;
+}
+
+@media (max-width: 480px) {
+  .cv-app .cv-lifestyle-scenes {
+    gap: 0.45rem 0.4rem;
+  }
+
+  .cv-app .cv-lifestyle-hint {
+    font-size: 0.72rem;
+  }
 }
 
 /* Unit 2 · 1.1 — growth strip as a book picture prompt (not a stretched scan). */

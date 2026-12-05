@@ -2,6 +2,8 @@
 
 import { UNIT_2_TRANSCRIPTS } from "./unit-2-transcripts";
 import { UNIT_3_TRANSCRIPTS } from "./unit-3-transcripts";
+import { UNIT_4_TRANSCRIPTS } from "./unit-4-transcripts";
+import { UNIT_5_TRANSCRIPTS } from "./unit-5-transcripts";
 
 export type CvTranscriptLine = {
   speaker?: string;
@@ -179,6 +181,11 @@ export const UNIT_1_TRANSCRIPTS: Readonly<Record<string, CvTranscript>> = {
 
 export function cambridgeVocabTranscript(track: string): CvTranscript | null {
   return (
-    UNIT_1_TRANSCRIPTS[track] ?? UNIT_2_TRANSCRIPTS[track] ?? UNIT_3_TRANSCRIPTS[track] ?? null
+    UNIT_1_TRANSCRIPTS[track] ??
+    UNIT_2_TRANSCRIPTS[track] ??
+    UNIT_3_TRANSCRIPTS[track] ??
+    UNIT_4_TRANSCRIPTS[track] ??
+    UNIT_5_TRANSCRIPTS[track] ??
+    null
   );
 }

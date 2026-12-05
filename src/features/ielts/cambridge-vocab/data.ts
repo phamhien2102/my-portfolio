@@ -201,13 +201,13 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–3 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–5 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
   unitPart(3, false),
-  unitPart(4, true),
-  unitPart(5, true),
+  unitPart(4, false),
+  unitPart(5, false),
   testPart(1, true),
   unitPart(6, true),
   unitPart(7, true),
@@ -256,6 +256,21 @@ export const CV_U3 = {
   diet: "cv-u3-diet",
   health: "cv-u3-health-and-exercise",
   test: "cv-u3-test",
+} as const;
+
+/** Stable ids for Unit 4 sections (used by chapter components). */
+export const CV_U4 = {
+  life: "cv-u4-life",
+  leisure: "cv-u4-leisure",
+  test: "cv-u4-test",
+} as const;
+
+/** Stable ids for Unit 5 sections (used by chapter components). */
+export const CV_U5 = {
+  study: "cv-u5-study",
+  education: "cv-u5-education",
+  research: "cv-u5-research",
+  test: "cv-u5-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */
