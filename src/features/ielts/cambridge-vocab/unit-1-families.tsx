@@ -3,6 +3,7 @@
 import { CV_U1 } from "./data";
 import { SpeakingFigures } from "./exercise-figure";
 import { GapExercise } from "./practice-widgets";
+import { SpeakingPromptList } from "./speaking-recorder";
 import { TrackAudio } from "./track-audio";
 import {
   UNIT_1_EX_2_2,
@@ -147,11 +148,14 @@ export function Unit1Families() {
           </span>
         </h2>
         <SpeakingFigures />
-        <ol className="cv-list">
-          <li className="cv-body">Tell me about your family.</li>
-          <li className="cv-body">Who are you most similar to in your family?</li>
-          <li className="cv-body">What do you think it takes to be a good parent?</li>
-        </ol>
+        <SpeakingPromptList
+          letter="3.4"
+          prompts={[
+            "Tell me about your family.",
+            "Who are you most similar to in your family?",
+            "What do you think it takes to be a good parent?",
+          ]}
+        />
         <p className="cv-body" style={{ color: "var(--cv-muted)" }}>
           Speaking practice — no single correct answer.
         </p>

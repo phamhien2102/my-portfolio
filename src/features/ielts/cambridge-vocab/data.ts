@@ -201,10 +201,10 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Only Unit 1 is unlocked in V1. */
+/** Units 1–25 with a progress test after every five units. Units 1–2 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
-  unitPart(2, true),
+  unitPart(2, false),
   unitPart(3, true),
   unitPart(4, true),
   unitPart(5, true),
@@ -242,6 +242,13 @@ export const CV_U1 = {
   relationships: "cv-u1-relationships",
   families: "cv-u1-families-and-early-learning",
   test: "cv-u1-test",
+} as const;
+
+/** Stable ids for Unit 2 sections (used by chapter components). */
+export const CV_U2 = {
+  body: "cv-u2-the-body",
+  mind: "cv-u2-the-mind",
+  test: "cv-u2-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

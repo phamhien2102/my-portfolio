@@ -358,6 +358,108 @@
   background: #fff;
 }
 
+.cv-app .cv-table-bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cv-app .cv-table-bullets li {
+  margin: 0.2rem 0;
+}
+
+.cv-app .cv-dev-table th,
+.cv-app .cv-dev-table td {
+  vertical-align: top;
+  font-size: 0.86rem;
+}
+
+.cv-app .cv-bank {
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed #c5d8de;
+  background: #f7fbfc;
+}
+
+.cv-app .cv-sort-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin: 0.75rem 0;
+}
+
+.cv-app .cv-sort-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-match-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-sort-grid,
+  .cv-app .cv-match-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-app .cv-notes {
+  display: block;
+  width: 100%;
+  margin: 0.45rem 0 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #c5d8de;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--cv-ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.cv-app .cv-notes.cv-writing {
+  min-height: 14rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.cv-app .cv-muted-hint {
+  color: var(--cv-muted);
+  font-size: 0.85em;
+}
+
+.cv-app .cv-cue-card {
+  margin: 0.75rem 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #c5d8de;
+  background: #f7fbfc;
+}
+
+.cv-app .cv-cue-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-ad {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--cv-teal);
+  background: #eef6f8;
+}
+
+.cv-app .cv-model {
+  margin: 0.85rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #c5d8de;
+  background: #f7fbfc;
+}
+
 .cv-app .cv-table th[scope="row"] {
   font-weight: 700;
   width: 32%;
@@ -914,6 +1016,196 @@
   font-weight: 500;
   color: var(--cv-muted);
   letter-spacing: 0.02em;
+}
+
+/* Speaking mic — record / stop / play back locally. */
+.cv-app .cv-mic {
+  position: relative;
+  margin: 0.45rem 0 0.85rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #c5d8de;
+  border-radius: 0.65rem;
+  background: #f7fbfc;
+}
+
+.cv-app .cv-mic[data-state="recording"] {
+  border-color: #c45c5c;
+  background: #fff6f6;
+}
+
+.cv-app .cv-mic-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cv-muted);
+}
+
+.cv-app .cv-mic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+}
+
+.cv-app .cv-mic-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.22rem 0.55rem 0.22rem 0.22rem;
+  border: none;
+  border-radius: 999px;
+  background: #cfe8ee;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cv-app .cv-mic-btn.is-stop {
+  background: #f0d0d0;
+  color: #7a1f1f;
+}
+
+.cv-app .cv-mic-btn:hover {
+  background: #b9dde6;
+}
+
+.cv-app .cv-mic-btn.is-stop:hover {
+  background: #e8bdbd;
+}
+
+.cv-app .cv-mic-btn:focus-visible {
+  outline: 2px solid var(--cv-teal);
+  outline-offset: 2px;
+}
+
+.cv-app .cv-mic-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: var(--cv-teal);
+  color: #fff;
+}
+
+.cv-app .cv-mic-btn.is-stop .cv-mic-disc {
+  background: #b33a3a;
+}
+
+.cv-app .cv-mic-disc svg {
+  display: block;
+  width: 0.78rem;
+  height: 0.78rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-app .cv-mic-btn.is-stop .cv-mic-disc svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cv-app .cv-mic-hint {
+  font-size: 0.78rem;
+  color: var(--cv-muted);
+}
+
+.cv-app .cv-mic-pulse {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #c45c5c;
+  box-shadow: 0 0 0 0 rgba(196, 92, 92, 0.45);
+  animation: cv-mic-pulse 1.2s ease-out infinite;
+}
+
+@keyframes cv-mic-pulse {
+  70% {
+    box-shadow: 0 0 0 0.55rem rgba(196, 92, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(196, 92, 92, 0);
+  }
+}
+
+.cv-app .cv-mic-ready {
+  gap: 0.4rem;
+}
+
+.cv-app .cv-mic-audio-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cv-app .cv-mic-btn.is-play .cv-mic-disc svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cv-app .cv-mic-btn.is-play .cv-mic-disc svg rect {
+  fill: currentColor;
+}
+
+.cv-app .cv-mic-icon {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c5d8de;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cv-teal);
+  cursor: pointer;
+}
+
+.cv-app .cv-mic-icon svg {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-app .cv-mic-icon:hover {
+  background: #eef6f8;
+}
+
+.cv-app .cv-mic-icon.is-danger {
+  color: #9a3a3a;
+}
+
+.cv-app .cv-mic-icon.is-danger:hover {
+  background: #fff0f0;
+}
+
+.cv-app .cv-mic-icon:focus-visible {
+  outline: 2px solid var(--cv-teal);
+  outline-offset: 2px;
+}
+
+.cv-app .cv-speaking-prompts > li {
+  margin-bottom: 0.85rem;
 }
 
 /* Speaking 3.2 / 3.4 — two book comic panels as picture prompts. */

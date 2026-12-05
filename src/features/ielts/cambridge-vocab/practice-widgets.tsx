@@ -26,12 +26,15 @@ export function GapExercise({
   instruction,
   items,
   track,
+  start = 1,
 }: {
   letter: string;
   instruction: string;
   items: readonly GapItem[];
   /** Listening track id from the CD (e.g. `1c`) — shows a headphone play chip. */
   track?: string;
+  /** `<ol>` start number when an example occupies earlier slots. */
+  start?: number;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
@@ -44,7 +47,7 @@ export function GapExercise({
         {track ? <TrackAudio track={track} /> : null}
         <span className="cv-instruction">{instruction}</span>
       </h2>
-      <ol className="cv-list" start={1}>
+      <ol className="cv-list" start={start}>
         {items.map((item, index) => {
           const value = answers[item.id] ?? "";
           const ok = matches(value, item.answers);
@@ -55,7 +58,7 @@ export function GapExercise({
                 {item.before}
                 <input
                   className="cv-gap"
-                  aria-label={`Exercise ${letter}, question ${index + 1}`}
+                  aria-label={`Exercise ${letter}, question ${start + index}`}
                   value={value}
                   data-result={result}
                   onChange={(event) => {

@@ -24,6 +24,9 @@ import { CV_PARTS, CV_TITLE, cvUnitSubtitle, type CvChapterMeta, type CvPart } f
 import { Unit1Families } from "./unit-1-families";
 import { Unit1Relationships } from "./unit-1-relationships";
 import { Unit1Test } from "./unit-1-test";
+import { Unit2Body } from "./unit-2-body";
+import { Unit2Mind } from "./unit-2-mind";
+import { Unit2Test } from "./unit-2-test";
 
 const sans = Montserrat({
   subsets: ["latin", "vietnamese"],
@@ -249,8 +252,8 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <p className="d1-upcoming">
-          <strong>Coming soon</strong> · later units keep topic sections + test practice from the
-          Map of the book
+          <strong>Coming soon</strong> · Units 3–25 keep topic sections + test practice from the Map
+          of the book
         </p>
 
         <div className="progress">
@@ -285,8 +288,11 @@ export function CambridgeVocabCourse() {
             <Unit1Relationships />
             <Unit1Families />
             <Unit1Test />
+            <Unit2Body />
+            <Unit2Mind />
+            <Unit2Test />
             {outline
-              .filter((part) => part.id !== "cv-unit-1")
+              .filter((part) => part.id !== "cv-unit-1" && part.id !== "cv-unit-2")
               .flatMap((part) =>
                 part.chapters.map((chapter) => (
                   <Fragment key={chapter.id}>
@@ -331,8 +337,8 @@ export function CambridgeVocabCourse() {
       </div>
 
       <p className="colophon">
-        Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press). Unit
-        1 is interactive in this build; later units unlock as content is added.
+        Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press). Units
+        1–2 are interactive in this build; later units unlock as content is added.
       </p>
 
       <FloatingAudioPlayer

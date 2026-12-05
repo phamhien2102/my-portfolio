@@ -27,29 +27,34 @@ export function ExerciseActions({
   show,
   onToggleCheck,
   onToggleShow,
+  hideCheck,
 }: {
   letter: string;
   checked: boolean;
   show: boolean;
   onToggleCheck: () => void;
   onToggleShow: () => void;
+  /** For free-response tasks where only the key is useful. */
+  hideCheck?: boolean;
 }) {
   const feedbackAction = checked ? "Hide feedback" : "Check answers";
   const answerAction = show ? "Hide answers" : "Show answers";
 
   return (
     <div className="cv-actions">
-      <button
-        type="button"
-        className="cv-action"
-        aria-label={`${feedbackAction} for exercise ${letter}`}
-        aria-pressed={checked}
-        data-active={checked}
-        onClick={onToggleCheck}
-      >
-        <CheckIcon />
-        <span>{feedbackAction}</span>
-      </button>
+      {hideCheck ? null : (
+        <button
+          type="button"
+          className="cv-action"
+          aria-label={`${feedbackAction} for exercise ${letter}`}
+          aria-pressed={checked}
+          data-active={checked}
+          onClick={onToggleCheck}
+        >
+          <CheckIcon />
+          <span>{feedbackAction}</span>
+        </button>
+      )}
       <button
         type="button"
         className="cv-action"

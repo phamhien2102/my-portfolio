@@ -1,5 +1,7 @@
 /** Unit 1 recording scripts (book pp. 156–157), keyed by CD track label. */
 
+import { UNIT_2_TRANSCRIPTS } from "./unit-2-transcripts";
+
 export type CvTranscriptLine = {
   speaker?: string;
   text: string;
@@ -175,5 +177,5 @@ export const UNIT_1_TRANSCRIPTS: Readonly<Record<string, CvTranscript>> = {
 };
 
 export function cambridgeVocabTranscript(track: string): CvTranscript | null {
-  return UNIT_1_TRANSCRIPTS[track] ?? null;
+  return UNIT_1_TRANSCRIPTS[track] ?? UNIT_2_TRANSCRIPTS[track] ?? null;
 }

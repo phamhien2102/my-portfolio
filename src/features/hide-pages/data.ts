@@ -132,7 +132,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     path: "/ielts-hub/cambridge-vocab",
     title: "Cambridge Vocabulary for IELTS",
     blurb:
-      "Topic vocabulary course (Pauline Cullen); Unit 1 Growing up interactive, Units 2–25 coming soon.",
+      "Topic vocabulary course (Pauline Cullen); Units 1–2 interactive, Units 3–25 coming soon.",
     group: "Learning",
     access: "Hub card on /ielts-hub or direct URL (password gate)",
     noindex: true,
