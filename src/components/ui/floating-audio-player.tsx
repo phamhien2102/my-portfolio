@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useState } from "react";
 
-import { audioStore } from "./audio-store";
+import { cn } from "@/lib/cn";
+import type { AudioPlayerStore } from "@/lib/audio-player";
+import { useAudioStore } from "@/lib/audio-player";
+
+import "./floating-audio-player.css";
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -41,15 +45,26 @@ function CloseIcon() {
   );
 }
 
+export type FloatingAudioPlayerProps = {
+  store: AudioPlayerStore;
+  /** Extra classes on the fixed shell (set `--fap-*` theme vars here). */
+  className?: string;
+  /** Title shown beside the rate chip. Defaults to the store label. */
+  formatTitle?: (label: string) => string;
+  regionLabel?: string;
+};
+
 /**
- * Bottom floating transport — appears after the first play of any CV track.
+ * Bottom floating transport bound to a `createAudioStore()` instance.
+ * Renders nothing until the first `toggle`/`play` makes the store active.
  */
-export function FloatingPlayer() {
-  const state = useSyncExternalStore(
-    audioStore.subscribe,
-    audioStore.getSnapshot,
-    audioStore.getServerSnapshot,
-  );
+export function FloatingAudioPlayer({
+  store,
+  className,
+  formatTitle = (label) => label,
+  regionLabel = "Audio player",
+}: FloatingAudioPlayerProps) {
+  const state = useAudioStore(store);
   const labelId = useId();
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -61,7 +76,7 @@ export function FloatingPlayer() {
       return;
     }
 
-    const el = audioStore.ensureElement();
+    const el = store.ensureElement();
     const sync = () => {
       setCurrentTime(el.currentTime || 0);
       setDuration(Number.isFinite(el.duration) ? el.duration : 0);
@@ -77,61 +92,68 @@ export function FloatingPlayer() {
       el.removeEventListener("durationchange", sync);
       el.removeEventListener("seeked", sync);
     };
-  }, [state.active, state.src]);
+  }, [state.active, state.src, store]);
 
-  if (!state.active || !state.track) return null;
+  if (!state.active || !state.label) return null;
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const title = formatTitle(state.label);
 
   return (
-    <div className="cv-player" role="region" aria-labelledby={labelId}>
-      <div className="cv-player-inner">
+    <div
+      className={cn("floating-audio-player", className)}
+      role="region"
+      aria-label={regionLabel}
+      aria-labelledby={labelId}
+      style={{ ["--fap-progress" as string]: `${progress}%` }}
+    >
+      <div className="floating-audio-player__inner">
         <button
           type="button"
-          className="cv-player-toggle"
-          aria-label={state.playing ? `Pause track ${state.track}` : `Play track ${state.track}`}
+          className="floating-audio-player__toggle"
+          aria-label={state.playing ? `Pause ${title}` : `Play ${title}`}
           onClick={() => {
-            if (state.playing) audioStore.pause();
-            else audioStore.play();
+            if (state.playing) store.pause();
+            else store.play();
           }}
         >
           {state.playing ? <PauseIcon /> : <PlayIcon />}
         </button>
 
-        <div className="cv-player-meta">
-          <div className="cv-player-headline">
-            <p id={labelId} className="cv-player-track">
-              Track {state.track}
+        <div className="floating-audio-player__meta">
+          <div className="floating-audio-player__headline">
+            <p id={labelId} className="floating-audio-player__title">
+              {title}
             </p>
             <button
               type="button"
-              className="cv-player-rate"
+              className="floating-audio-player__rate"
               aria-label={`Playback speed ${formatRate(state.rate)}. Click to change.`}
               title="Playback speed"
-              onClick={() => audioStore.cycleRate()}
+              onClick={() => store.cycleRate()}
             >
               {formatRate(state.rate)}
             </button>
           </div>
-          <div className="cv-player-times">
+          <div className="floating-audio-player__times">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration)}</span>
           </div>
-          <label className="cv-player-scrub">
-            <span className="sr-only">Seek</span>
+          <label className="floating-audio-player__scrub">
+            <span className="floating-audio-player__sr-only">Seek</span>
             <input
               type="range"
+              className="floating-audio-player__scrub-input"
               min={0}
               max={duration || 0}
               step={0.1}
               value={Math.min(currentTime, duration || 0)}
               disabled={!duration}
               aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-              style={{ ["--cv-player-progress" as string]: `${progress}%` }}
               onChange={(event) => {
                 const next = Number(event.target.value);
                 setCurrentTime(next);
-                audioStore.seek(next);
+                store.seek(next);
               }}
             />
           </label>
@@ -139,9 +161,9 @@ export function FloatingPlayer() {
 
         <button
           type="button"
-          className="cv-player-close"
+          className="floating-audio-player__close"
           aria-label="Close audio player"
-          onClick={() => audioStore.close()}
+          onClick={() => store.close()}
         >
           <CloseIcon />
         </button>

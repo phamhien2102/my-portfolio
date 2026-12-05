@@ -11,15 +11,16 @@ import {
 } from "react";
 import { Montserrat } from "next/font/google";
 
-import { cn } from "@/lib/cn";
+import { FloatingAudioPlayer } from "@/components/ui/floating-audio-player";
 import { createChecklist } from "@/lib/checklist";
+import { cn } from "@/lib/cn";
 
 import { CourseBookIcon } from "../official/official-icons";
 import "../ielts.css";
 import "./course.css";
+import { audioStore } from "./audio-store";
 import { ComingSoon } from "./coming-soon";
 import { CV_PARTS, CV_TITLE, cvUnitSubtitle, type CvChapterMeta, type CvPart } from "./data";
-import { FloatingPlayer } from "./floating-player";
 import { Unit1Families } from "./unit-1-families";
 import { Unit1Relationships } from "./unit-1-relationships";
 import { Unit1Test } from "./unit-1-test";
@@ -334,7 +335,12 @@ export function CambridgeVocabCourse() {
         1 is interactive in this build; later units unlock as content is added.
       </p>
 
-      <FloatingPlayer />
+      <FloatingAudioPlayer
+        store={audioStore}
+        className="cv-floating-audio"
+        formatTitle={(label) => `Track ${label}`}
+        regionLabel="Cambridge Vocab audio player"
+      />
     </div>
   );
 }

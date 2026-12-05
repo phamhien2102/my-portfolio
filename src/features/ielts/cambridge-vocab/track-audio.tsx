@@ -1,6 +1,8 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
+import { useId } from "react";
+
+import { useAudioStore } from "@/lib/audio-player";
 
 import { cambridgeVocabAudio } from "./audio-map";
 import { audioStore } from "./audio-store";
@@ -39,11 +41,7 @@ export function TrackAudio({
 }) {
   const src = cambridgeVocabAudio(track);
   const reactId = useId();
-  const state = useSyncExternalStore(
-    audioStore.subscribe,
-    audioStore.getSnapshot,
-    audioStore.getServerSnapshot,
-  );
+  const state = useAudioStore(audioStore);
   const isPlaying = Boolean(src && state.src === src && state.playing);
   const available = Boolean(src);
   const title = available
