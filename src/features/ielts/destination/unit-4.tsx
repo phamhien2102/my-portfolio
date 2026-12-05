@@ -4,29 +4,45 @@ import { WatchOut } from "./watch-out";
 import { HelpfulHints } from "./helpful-hints";
 import { WorkbookPractice } from "./workbook-practice";
 
-import { ChoiceDrill, GapDrill } from "./drills";
-
-/** Original Unit 4 — present perfect simple & continuous. */
+/** Unit 4 — present perfect simple & continuous (book Overview + Practice A–F). */
 export function Unit4Chapters() {
   return (
     <>
       <section id="d1-u4-pp-simple" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Present perfect simple</h1>
         <p>
-          <em>have / has</em> + past participle. Negatives: <em>haven&apos;t / hasn&apos;t</em>.
-          Questions: <em>Have / Has</em> + subject + participle?
+          <em>have / has</em> + past participle. Negatives: <em>haven&apos;t / hasn&apos;t</em>. Questions:{" "}
+          <em>Have / Has</em> + subject + participle?
         </p>
-        <ul>
-          <li>
-            <strong>Experience:</strong> I <em>have visited</em> Huế twice.
-          </li>
-          <li>
-            <strong>Unfinished time:</strong> She <em>has sent</em> three emails today.
-          </li>
-          <li>
-            <strong>Present result:</strong> Oh no — I <em>have lost</em> my pass.
-          </li>
-        </ul>
+        <table className="d1-grammar-table">
+          <caption>Uses</caption>
+          <thead>
+            <tr>
+              <th scope="col">Use</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Situations that started in the past and are still true</th>
+              <td>
+                Mrs Jenkins <em>has been</em> the head teacher for three years.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Completed actions at a time in the past which is not mentioned</th>
+              <td>
+                I&apos;ve already <em>read</em> that book.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Completed actions where the important thing is the result now</th>
+              <td>
+                They&apos;ve all <em>done</em> their homework.
+              </td>
+            </tr>
+          </tbody>
+        </table>
         <HelpfulHints chapter="d1-u4-pp-simple" />
         <WatchOut chapter="d1-u4-pp-simple" />
       </section>
@@ -34,120 +50,47 @@ export function Unit4Chapters() {
       <section id="d1-u4-pp-continuous" className="chapter d1-chapter d1-grammar-chapter">
         <h1>Present perfect continuous</h1>
         <p>
-          <em>have / has been</em> + -ing. Focus on the activity lasting up to now, often with{" "}
-          <em>for / since / all day</em>.
+          <em>have / has been</em> + -ing. Actions continuing up to now or just before now, often with{" "}
+          <em>for / since / just</em>.
         </p>
-        <ul>
-          <li>
-            I <em>have been waiting</em> for an hour.
-          </li>
-          <li>
-            It <em>has been raining</em> since lunchtime.
-          </li>
-        </ul>
+        <table className="d1-grammar-table">
+          <caption>Uses</caption>
+          <thead>
+            <tr>
+              <th scope="col">Use</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Actions continuing up to now or just before now</th>
+              <td>
+                We&apos;ve <em>been doing</em> grammar exercises for over an hour. Can we have a break
+                now?
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Recent activity with a present result</th>
+              <td>
+                They&apos;re having a break now because they&apos;ve <em>been working</em> so hard.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The present perfect simple often emphasises the result:{" "}
+          <em>She&apos;s written an article for the school newspaper.</em> (= She&apos;s finished it.) The
+          present perfect continuous often emphasises the action and time spent on it:{" "}
+          <em>She&apos;s been writing an article for the school newspaper.</em> (= She&apos;s started, but
+          she hasn&apos;t finished it yet.)
+        </p>
         <HelpfulHints chapter="d1-u4-pp-continuous" />
         <WatchOut chapter="d1-u4-pp-continuous" />
       </section>
 
-      <section id="d1-u4-mixed" className="chapter d1-chapter d1-practice-chapter">
-        <h1>Unit 4 · Workbook practice</h1>
-        <ChoiceDrill
-          title="Practice · Perfect or past simple?"
-          items={[
-            {
-              id: "u4ps1",
-              prompt: "Life experience (no time given)",
-              options: [
-                "I already saw that series.",
-                "I have already seen that series.",
-                "I am already seeing that series.",
-              ],
-              answer: "I have already seen that series.",
-            },
-            {
-              id: "u4ps2",
-              prompt: "Finished time",
-              options: [
-                "We have finished the project yesterday.",
-                "We finished the project yesterday.",
-                "We have finish the project yesterday.",
-              ],
-              answer: "We finished the project yesterday.",
-            },
-            {
-              id: "u4ps3",
-              prompt: "Unfinished day",
-              options: [
-                "He wrote four pages this morning (and morning continues).",
-                "He has written four pages this morning.",
-                "He was writing four pages this morning as a habit.",
-              ],
-              answer: "He has written four pages this morning.",
-            },
-          ]}
-        />
-
-        <GapDrill
-          title="Practice · have/has + participle"
-          items={[
-            {
-              id: "u4psg1",
-              before: "They",
-              after: "to Japan three times. (be)",
-              answer: "have been",
-            },
-            {
-              id: "u4psg2",
-              before: "Mia",
-              after: "her keys again. (lose)",
-              answer: "has lost",
-            },
-            {
-              id: "u4psg3",
-              before: "",
-              after: "you ever tried bún chả? (have)",
-              answer: "Have",
-            },
-          ]}
-        />
-
-        <ChoiceDrill
-          title="Practice · Simple or continuous perfect?"
-          items={[
-            {
-              id: "u4pc1",
-              prompt: "Focus on duration",
-              options: [
-                "She has read all morning.",
-                "She has been reading all morning.",
-                "She is reading all morning as a fact about yesterday.",
-              ],
-              answer: "She has been reading all morning.",
-            },
-            {
-              id: "u4pc2",
-              prompt: "Completed quantity / result",
-              options: [
-                "I have been writing three emails (finished count).",
-                "I have written three emails.",
-                "I wrote three emails since I woke up (wrong tense feel).",
-              ],
-              answer: "I have written three emails.",
-            },
-            {
-              id: "u4pc3",
-              prompt: "State",
-              options: [
-                "We have been knowing each other since school.",
-                "We have known each other since school.",
-                "We know each other since school.",
-              ],
-              answer: "We have known each other since school.",
-            },
-          ]}
-        />
-
-        <WorkbookPractice unit={4} />
+      <section id="d1-u4-practice" className="chapter d1-chapter d1-practice-chapter">
+        <h1>Unit 4 · Practice</h1>
+        <WorkbookPractice unit={4} letters="ABCDEF" />
       </section>
     </>
   );

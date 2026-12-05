@@ -19,6 +19,14 @@ import {
   type Item,
 } from "./workbook-data";
 
+function illustrationSrc(unit: number | string, image: string) {
+  // Newer workbook JSON may already store a public path with extension
+  // (e.g. /ielts/destination/unit-42/phrasal-1.jpg). Older entries store a
+  // stem and expect unit-${n}/${stem}.webp.
+  if (image.startsWith("/")) return image;
+  return `/ielts/destination/unit-${unit}/${image}.webp`;
+}
+
 function WorkbookIllustration({
   unit,
   illustration,
@@ -31,7 +39,7 @@ function WorkbookIllustration({
   return (
     <Image
       className="d1-workbook-illustration"
-      src={`/ielts/destination/unit-${unit}/${image}.webp`}
+      src={illustrationSrc(unit, image)}
       alt={imageDescription ?? ""}
       width={imageWidth}
       height={imageHeight}

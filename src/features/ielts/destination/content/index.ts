@@ -11,7 +11,7 @@ const COLORS = ["#8fb4d6", "#1f9d8f", "#5b6fd6", "#2f86ce", "#4aa3e8", "#17a8a0"
 export const REST_SPECS: readonly UnitSpec[] = [...UNITS_REST, ...UNITS_LATER];
 
 function isWorkbookSection(chapter: UnitSpec["chapters"][number]) {
-  return Boolean(chapter.workbookLetters) || /^d1-(?:u(?:7|8|10)|r[123])-mixed$/.test(chapter.id);
+  return Boolean(chapter.workbookLetters) || /^d1-(?:u8|r[123])-mixed$/.test(chapter.id);
 }
 
 function isPracticeChapter(chapter: UnitSpec["chapters"][number]) {

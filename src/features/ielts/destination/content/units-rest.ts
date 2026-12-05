@@ -146,154 +146,77 @@ export const UNITS_REST: readonly UnitSpec[] = [
         blocks: [
           {
             type: "lead",
-            text: "Talk about the future with will, going to, the present continuous, and softer options like might.",
+            text: "Talk about the future with the present continuous, will, be going to and the present simple.",
           },
           {
             type: "goals",
             items: [
-              "Choose will vs going to for decisions, predictions, and plans.",
-              "Use present continuous for fixed personal arrangements.",
-              "Soften predictions with might / may.",
+              "Use the present continuous for arrangements.",
+              "Choose will or be going to for decisions, offers, intentions and predictions.",
+              "Use the present simple for timetables.",
             ],
           },
         ],
       },
       {
         id: "d1-u7-will-going",
-        label: "will / going to",
-        minutes: 8,
-        title: "will and going to",
+        label: "Future forms",
+        minutes: 12,
+        title: "Unit 7 · Future time",
         blocks: [
           {
             type: "table",
-            caption: "Future forms",
-            headers: ["Form", "Use", "Example"],
+            caption: "Present continuous",
+            headers: ["Use", "Example"],
+            rows: [["Arrangements", "We're driving to Berlin this weekend."]],
+          },
+          {
+            type: "p",
+            text: "Things we want to do in the future but have not arranged are called intentions. Do not use the present continuous for intentions — use be going to instead. Do not use the present continuous for predictions — use will or be going to instead.",
+          },
+          {
+            type: "table",
+            caption: "will + bare infinitive",
+            headers: ["Use", "Example"],
             rows: [
-              ["will + V", "instant decision, offer, prediction", "I'll help you with that."],
+              ["Facts about the future", "The new airport will be the biggest in Europe."],
+              ["Predictions", "You'll have a great time in the Bahamas."],
+              ["Offers and requests", "We'll help you get ready for your holiday."],
+              ["Decisions made now", "I know! I'll go to China this summer."],
+            ],
+          },
+          {
+            type: "p",
+            text: "With offers which are questions, use Shall with I and we: Shall I drive you to the airport? Do not use will for arrangements.",
+          },
+          {
+            type: "table",
+            caption: "be going to + bare infinitive",
+            headers: ["Use", "Example"],
+            rows: [
+              ["Intentions", "I'm going to become an explorer when I grow up."],
               [
-                "going to + V",
-                "prior plan / evidence-based prediction",
-                "Look at those clouds — it's going to rain.",
+                "Predictions (often with evidence we can see)",
+                "It's going to rain, so take an umbrella.",
               ],
-              ["might / may + V", "uncertain future", "We might stay another day."],
+              ["Facts about the future", "The new airport is going to be the biggest in Europe."],
             ],
           },
           {
-            type: "callout",
-            text: "Present continuous often marks a diary arrangement: I'm meeting Sara at 6.",
-          },
-          {
-            type: "choice",
-            title: "A · Pick the natural form",
-            items: [
-              {
-                id: "u7a1",
-                prompt: "The phone's ringing. — Okay, I ___ it.",
-                options: ["am answering", "will answer", "am going to answer"],
-                answer: "will answer",
-              },
-              {
-                id: "u7a2",
-                prompt: "We bought tickets yesterday. We ___ the match on Saturday.",
-                options: ["will watch", "are watching", "might watch"],
-                answer: "are watching",
-              },
-              {
-                id: "u7a3",
-                prompt: "She's packed a huge suitcase. She ___ for a long time.",
-                options: ["will travel", "is going to travel", "travels"],
-                answer: "is going to travel",
-              },
-            ],
+            type: "table",
+            caption: "Present simple",
+            headers: ["Use", "Example"],
+            rows: [["Timetables", "My plane leaves at six."]],
           },
         ],
       },
       {
-        id: "d1-u7-arrangements",
-        label: "Arrangements",
-        minutes: 6,
-        title: "Arrangements and uncertainty",
-        blocks: [
-          {
-            type: "ul",
-            items: [
-              "Fixed plan already arranged: present continuous + future time.",
-              "Timetables (trains, cinema): present simple — The train leaves at 9.",
-              "Not sure: might / may / probably will.",
-            ],
-          },
-          {
-            type: "gap",
-            title: "A · Complete",
-            items: [
-              {
-                id: "u7b1",
-                before: "I",
-                after: "Tom for lunch tomorrow — we booked a table. (meet)",
-                answer: "am meeting",
-                also: ["'m meeting"],
-              },
-              {
-                id: "u7b2",
-                before: "Take a coat. It",
-                after: "cold later. (be / going to)",
-                answer: "is going to be",
-                also: ["'s going to be"],
-              },
-              {
-                id: "u7b3",
-                before: "I'm not sure. We",
-                after: "take a taxi. (might)",
-                answer: "might",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "d1-u7-mixed",
-        label: "Mixed practice",
-        minutes: 8,
-        title: "Unit 7 · Mixed practice",
-        blocks: [
-          {
-            type: "choice",
-            title: "A · Choose the best option",
-            items: [
-              {
-                id: "u7mx1",
-                prompt: "Don't worry — I ___ you a message when I arrive.",
-                options: ["send", "will send", "am sending"],
-                answer: "will send",
-              },
-              {
-                id: "u7mx2",
-                prompt: "What ___ this evening? Anything planned?",
-                options: ["will you do", "are you doing", "do you do"],
-                answer: "are you doing",
-              },
-              {
-                id: "u7mx3",
-                prompt: "They haven't decided. They ___ move house next year.",
-                options: ["will", "are going to", "might"],
-                answer: "might",
-              },
-            ],
-          },
-          {
-            type: "gap",
-            title: "B · Complete the sentence",
-            items: [
-              {
-                id: "u7mxg1",
-                before: "Look out! That shelf",
-                after: "fall. (going to)",
-                answer: "is going to",
-                also: ["'s going to"],
-              },
-            ],
-          },
-        ],
+        id: "d1-u7-practice",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Unit 7 · Practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
       },
     ],
   },
@@ -674,13 +597,13 @@ export const UNITS_REST: readonly UnitSpec[] = [
         blocks: [
           {
             type: "lead",
-            text: "Form present and past simple passives when the action or result matters more than the agent.",
+            text: "Form present simple, past simple and will passives with be + past participle.",
           },
           {
             type: "goals",
             items: [
-              "Build be + past participle in present and past simple.",
-              "Decide when the agent with by is useful.",
+              "Build be + past participle in present simple, past simple and will.",
+              "Use the passive when the agent is unknown or unimportant.",
               "Rewrite active sentences as passive.",
             ],
           },
@@ -688,120 +611,46 @@ export const UNITS_REST: readonly UnitSpec[] = [
       },
       {
         id: "d1-u10-form",
-        label: "Form",
-        minutes: 8,
-        title: "Passive form (simple)",
+        label: "The passive",
+        minutes: 12,
+        title: "Unit 10 · The passive 1",
         blocks: [
+          {
+            type: "p",
+            text: "Passive = be in the right form + past participle. Statement: Everyone is invited! Negative: Some people aren’t (are not) invited. Question: Is everyone invited?",
+          },
           {
             type: "table",
+            caption: "Form",
             headers: ["Tense", "Active", "Passive"],
             rows: [
-              ["Present simple", "They make phones here.", "Phones are made here."],
-              ["Past simple", "Someone stole my bike.", "My bike was stolen."],
-              ["Negative", "They don't allow dogs.", "Dogs are not allowed."],
+              ["Present simple", "They always invite Grandma.", "Grandma is always invited."],
+              ["Past simple", "They invited Uncle Adrian.", "Uncle Adrian was invited."],
+              [
+                "will",
+                "They will / won’t invite the neighbours.",
+                "The neighbours will / won’t be invited.",
+              ],
             ],
           },
           {
-            type: "callout",
-            text: "Use by + agent only when the person/thing doing the action is important.",
-          },
-          {
-            type: "choice",
-            title: "A · Choose the passive",
-            items: [
-              {
-                id: "u10a1",
-                prompt: "This bread ___ fresh every morning.",
-                options: ["makes", "is made", "was make"],
-                answer: "is made",
-              },
-              {
-                id: "u10a2",
-                prompt: "The windows ___ last week.",
-                options: ["cleaned", "were cleaned", "are cleaned"],
-                answer: "were cleaned",
-              },
-              {
-                id: "u10a3",
-                prompt: "English ___ in many countries.",
-                options: ["speaks", "is spoken", "was spoken"],
-                answer: "is spoken",
-              },
+            type: "table",
+            caption: "Use",
+            headers: ["Use", "Example"],
+            rows: [
+              ["When we don’t know who does something", "My sister’s bike was stolen yesterday."],
+              ["When we don’t want or need to say who does something", "Was Simon invited?"],
             ],
           },
         ],
       },
       {
-        id: "d1-u10-use",
-        label: "Use",
-        minutes: 6,
-        title: "When to use the passive",
-        blocks: [
-          {
-            type: "ul",
-            items: [
-              "Process or general fact: Coffee is grown in Brazil.",
-              "Unknown or unimportant agent: My phone was taken.",
-              "Formal notices: Visitors are requested to wait.",
-            ],
-          },
-          {
-            type: "gap",
-            title: "A · Passive verbs",
-            items: [
-              {
-                id: "u10b1",
-                before: "The museum",
-                after: "in 1890. (build / past)",
-                answer: "was built",
-              },
-              {
-                id: "u10b2",
-                before: "Tickets",
-                after: "online only. (sell / present)",
-                answer: "are sold",
-              },
-              {
-                id: "u10b3",
-                before: "The email",
-                after: "yesterday. (send / past)",
-                answer: "was sent",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        id: "d1-u10-mixed",
-        label: "Mixed practice",
-        minutes: 8,
-        title: "Unit 10 · Mixed practice",
-        blocks: [
-          {
-            type: "choice",
-            title: "A · Choose the best option",
-            items: [
-              {
-                id: "u10mx1",
-                prompt: "These cars ___ in Japan.",
-                options: ["manufacture", "are manufactured", "manufactured"],
-                answer: "are manufactured",
-              },
-              {
-                id: "u10mx2",
-                prompt: "The thief ___ by the police.",
-                options: ["caught", "was caught", "is catch"],
-                answer: "was caught",
-              },
-              {
-                id: "u10mx3",
-                prompt: "A new bridge ___ next to the station last year.",
-                options: ["is built", "was built", "built"],
-                answer: "was built",
-              },
-            ],
-          },
-        ],
+        id: "d1-u10-practice",
+        label: "Workbook practice",
+        minutes: 25,
+        title: "Unit 10 · Practice",
+        blocks: [],
+        workbookLetters: "ABCDEF",
       },
     ],
   },

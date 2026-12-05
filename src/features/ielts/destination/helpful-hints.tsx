@@ -235,7 +235,7 @@ const hints = {
       ))}
     </>
   ),
-  "d1-u10-use": (
+  "d1-u10-form": (
     <HintBox>
       <p>
         If you are not sure how to form a passive sentence, think of the <strong>active</strong>{" "}

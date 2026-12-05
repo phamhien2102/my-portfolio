@@ -49,6 +49,17 @@ const UNIT_2_CHAPTERS: readonly DestChapterMeta[] = [
 ];
 
 export const DESTINATION_CHAPTER_ALIASES: Readonly<Record<string, string>> = {
+  "d1-u4-mixed": "d1-u4-practice",
+  "d1-u7-will-going-practice": "d1-u7-practice",
+  "d1-u7-arrangements": "d1-u7-will-going",
+  "d1-u7-arrangements-practice": "d1-u7-practice",
+  "d1-u7-mixed": "d1-u7-practice",
+  "d1-u7-mixed-practice": "d1-u7-practice",
+  "d1-u10-form-practice": "d1-u10-practice",
+  "d1-u10-use": "d1-u10-form",
+  "d1-u10-use-practice": "d1-u10-practice",
+  "d1-u10-mixed": "d1-u10-practice",
+  "d1-u10-mixed-practice": "d1-u10-practice",
   "d1-u3-words": "d1-u3-overview",
   "d1-u3-collocations": "d1-u3-overview",
   "d1-u3-phrasal-verbs": "d1-u3-overview",
@@ -165,7 +176,14 @@ const UNIT_4_CHAPTERS: readonly DestChapterMeta[] = [
     locked: false,
     hasExercises: false,
   },
-  { id: "d1-u4-mixed", label: "Workbook practice", minutes: 8, locked: false, hasExercises: true },
+  {
+    id: "d1-u4-practice",
+    label: "Practice",
+    minutes: 25,
+    locked: false,
+    hasExercises: true,
+    isPractice: true,
+  },
 ];
 
 const UNIT_5_CHAPTERS: readonly DestChapterMeta[] = [

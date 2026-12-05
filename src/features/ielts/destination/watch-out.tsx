@@ -128,7 +128,7 @@ const warnings = {
     </ul>
   ),
   "d1-u5-past-perf-continuous": <ResultContrast past />,
-  "d1-u7-arrangements": (
+  "d1-u7-will-going": (
     <ul>
       <li>
         Things we want to do in the future but have not arranged are called ‘intentions’. We do not
@@ -144,10 +144,6 @@ const warnings = {
           Do you think you<strong>’re enjoying</strong> your trip to Berlin next week?
         </Example>
       </li>
-    </ul>
-  ),
-  "d1-u7-will-going": (
-    <ul>
       <li>
         With offers which are questions, we use <em>Shall</em> with <em>I</em> and <em>we</em>.
         <Example>
@@ -206,7 +202,7 @@ const warnings = {
       </Example>
     </>
   ),
-  "d1-u10-use": (
+  "d1-u10-form": (
     <ul>
       <li>
         When the verb in a passive sentence is a phrasal verb, don’t forget to include the particle.

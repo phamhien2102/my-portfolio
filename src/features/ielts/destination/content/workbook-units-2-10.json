@@ -2212,7 +2212,7 @@
   "10": [
     {
       "letter": "A",
-      "instruction": "Correct the passive verb form in each sentence.",
+      "instruction": "The words and phrases in bold in each sentence are wrong. Write the correct word or phrase.",
       "items": [
         {
           "prompt": "Every year, several prizes are **giving** to the best students. {}",
@@ -2250,7 +2250,7 @@
     },
     {
       "letter": "B",
-      "instruction": "Complete using the correct passive form.",
+      "instruction": "Complete using the correct passive form of the verbs in brackets.",
       "items": [
         {
           "prompt": "When people {} (arrest), they {} (take) to the police station.",
@@ -2284,7 +2284,7 @@
     },
     {
       "letter": "C",
-      "instruction": "Use the pictures and the verbs in the box to complete the story in the passive.",
+      "instruction": "Look at the pictures and complete the sentences. Use the correct passive form of the verbs in the box. Add any other words you need.",
       "items": [
         {
           "prompt": "At ten o'clock yesterday morning, the local bank in the high street {}.",
@@ -2319,15 +2319,15 @@
     },
     {
       "letter": "D",
-      "instruction": "Answer the questions with your own ideas.",
+      "instruction": "Answer the questions using your own ideas.",
       "items": [
         {
           "prompt": "Where are cars usually fixed? They {}.",
-          "answers": [["are usually fixed at a garage"]]
+          "answers": [["are usually fixed at a garage", "are usually fixed at the garage"]]
         },
         {
           "prompt": "Where will the next Olympic Games be held? They {}.",
-          "answers": [["will be held in a host city"]]
+          "answers": [["will be held in Beijing in China", "will be held in a host city"]]
         },
         {
           "prompt": "Who are Oscars usually awarded to? They {}.",
@@ -2350,7 +2350,7 @@
     },
     {
       "letter": "E",
-      "instruction": "Complete the second sentence using two to five words, including the given word.",
+      "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words.",
       "items": [
         {
           "prompt": "Will they send the letters first class? sent Will {} first class?",
@@ -2380,7 +2380,7 @@
     },
     {
       "letter": "F",
-      "instruction": "Write one word in each gap in the passage about historic houses.",
+      "instruction": "Write one word in each gap.",
       "items": [
         {
           "prompt": "There are lots of beautiful, large houses in Britain. Many of them {} built hundreds of years ago. In the past, they {} owned by very rich families. Today, many of them {} owned by an organisation called The National Trust, which {} created to look after them. The houses {} kept in perfect condition, and visitors {} allowed to look round them. It’s interesting to learn how different life was in an old house. Milk was {} kept in the fridge, because they didn’t have fridges! Washing machines {} only invented very recently, so washing {} done by hand. In some cases, the house {} still lived in today. When this happens, visitors {} only shown part of the house. The private rooms {} kept closed to the public. These houses often have beautiful gardens, too. The gardens {} looked after by professional gardeners. You usually have to pay to look round National Trust houses. Members of the National Trust {} given a discount. This year, millions of people {} be given the chance to see what life in an old country house was like.",
