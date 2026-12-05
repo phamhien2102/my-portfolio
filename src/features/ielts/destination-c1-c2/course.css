@@ -245,6 +245,36 @@
   margin-inline-start: 0.35rem;
   white-space: nowrap;
 }
+/* Passage MC cloze — blank shows the pick; answers live in the list below. */
+.c1-passage-mc-slot {
+  white-space: nowrap;
+}
+.c1-passage-mc-gap {
+  display: inline-block;
+  min-width: 4.75rem;
+  margin-inline: 0.15rem;
+  padding: 0.05rem 0.3rem;
+  border-bottom: 1.5px solid currentColor;
+  line-height: 1.35;
+  text-align: center;
+  vertical-align: baseline;
+}
+.c1-passage-mc-gap[data-filled="true"] {
+  border-bottom-color: transparent;
+  font-weight: 600;
+  min-width: 0;
+}
+.c1-passage-mc-gap[data-result="correct"] {
+  color: #1f6b38;
+}
+.c1-passage-mc-gap[data-result="incorrect"] {
+  color: #a42122;
+}
+.c1-passage-mc-gap[data-result="unanswered"] {
+  outline: 1px solid #a42122;
+  outline-offset: 2px;
+  border-radius: 0.35rem;
+}
 /* Unit 18 C — larger banks sit under the sentence; gap shows the pick. */
 .c1-u18-gap {
   display: inline-block;
@@ -388,68 +418,71 @@
 .c1-review .c1-review-prompt {
   white-space: pre-line;
 }
-.c1-review .c1-review-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(12rem, 1fr));
-  gap: 0.4rem 1.25rem;
-}
-.c1-review .c1-review-options label {
+.c1-review-options {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
   align-items: baseline;
-  gap: 0.45rem;
+}
+.c1-review-options label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
 }
 .c1-review .c1-review-total {
   text-align: right;
   font-weight: 700;
 }
-.c1-review .c1-review-word-box {
+/* Table A/B + word bank — used in reviews and unit practice (e.g. B2 U13 E). */
+.c1-review-word-box {
   margin: 0.35rem 0 0.85rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid #7a8492;
   background: #fff;
 }
-.c1-review .c1-review-ab-table {
+.c1-review-ab-table {
   width: 100%;
   margin-block: 0.35rem 1rem;
   border-collapse: collapse;
   table-layout: fixed;
 }
-.c1-review .c1-review-ab-table th,
-.c1-review .c1-review-ab-table td {
+.c1-review-ab-table th,
+.c1-review-ab-table td {
   padding: 0.4rem 0.55rem;
   border: 1px solid #9aa3af;
   vertical-align: top;
   line-height: 1.55;
 }
-.c1-review .c1-review-ab-table thead th {
+.c1-review-ab-table thead th {
   background: #eef1f5;
   font-weight: 700;
   text-align: center;
   vertical-align: middle;
 }
-.c1-review .c1-review-ab-table th:first-child,
-.c1-review .c1-review-ab-table td:first-child {
+.c1-review-ab-table th:first-child,
+.c1-review-ab-table td:first-child {
   width: 68%;
 }
-.c1-review .c1-review-ab-table th:last-child,
-.c1-review .c1-review-ab-table td:last-child {
+.c1-review-ab-table th:last-child,
+.c1-review-ab-table td:last-child {
   width: 32%;
 }
-.c1-review .c1-review-ab-table td:last-child {
+.c1-review-ab-table td:last-child {
   font-style: italic;
   color: #3d4654;
 }
-.c1-review .c1-review-ab-num {
+.c1-review-ab-num {
   display: inline-block;
   min-width: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
-.c1-review .c1-review-ab-table .c1-u3-input {
+.c1-review-ab-table .c1-u3-input {
   white-space: nowrap;
   margin-inline: 0.15rem;
   vertical-align: baseline;
 }
-/* Beat .c1-app .c1-u2-practice .d1-workbook-field (10rem) so short quantifiers stay inline. */
+/* Beat .c1-app .c1-u2-practice .d1-workbook-field (10rem) so short gaps stay inline. */
+.c1-app .c1-u2-practice .c1-review-ab-table .d1-workbook-field,
 .c1-app .c1-review .c1-review-ab-table .d1-workbook-field {
   display: inline-block;
   width: 5rem;
@@ -461,27 +494,27 @@
   vertical-align: baseline;
 }
 @media (max-width: 700px) {
-  .c1-review .c1-review-ab-table,
-  .c1-review .c1-review-ab-table thead,
-  .c1-review .c1-review-ab-table tbody,
-  .c1-review .c1-review-ab-table tr,
-  .c1-review .c1-review-ab-table th,
-  .c1-review .c1-review-ab-table td {
+  .c1-review-ab-table,
+  .c1-review-ab-table thead,
+  .c1-review-ab-table tbody,
+  .c1-review-ab-table tr,
+  .c1-review-ab-table th,
+  .c1-review-ab-table td {
     display: block;
     width: 100%;
   }
-  .c1-review .c1-review-ab-table thead {
+  .c1-review-ab-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-  .c1-review .c1-review-ab-table tr {
+  .c1-review-ab-table tr {
     margin-block: 0.65rem;
     border: 1px solid #9aa3af;
   }
-  .c1-review .c1-review-ab-table td:last-child {
+  .c1-review-ab-table td:last-child {
     border-top: 0;
     text-align: start;
     background: #f7f8fa;

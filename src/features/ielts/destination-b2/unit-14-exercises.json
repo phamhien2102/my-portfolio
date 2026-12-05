@@ -1,0 +1,397 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": [
+      "prescription",
+      "recipe",
+      "remedy",
+      "cure",
+      "therapy",
+      "examine",
+      "investigate",
+      "operation",
+      "surgery",
+      "pain",
+      "sore",
+      "hurt"
+    ],
+    "items": [
+      {
+        "prompt": "My doctor said I have to stay in bed and gave me a ___ for some medicine.",
+        "answers": ["prescription"]
+      },
+      {
+        "prompt": "You must give me the ___ for that wonderful chocolate cake you made!",
+        "answers": ["recipe"]
+      },
+      {
+        "prompt": "Many rock stars seem to end up in drug ___.",
+        "answers": ["therapy"]
+      },
+      {
+        "prompt": "Do you think a ___ for cancer will ever be found?",
+        "answers": ["cure"]
+      },
+      {
+        "prompt": "My grandma uses an old-fashioned ___ for her arthritis.",
+        "answers": ["remedy"]
+      },
+      {
+        "prompt": "I lifted my shirt so the doctor could ___ my chest.",
+        "answers": ["examine"]
+      },
+      {
+        "prompt": "Police have begun to ___ the break-in at the hospital.",
+        "answers": ["investigate"]
+      },
+      {
+        "prompt": "My mum's thinking of having an ___ to have her nose straightened.",
+        "answers": ["operation"]
+      },
+      {
+        "prompt": "Dr Key told the old man that he needed ___ on his leg.",
+        "answers": ["surgery"]
+      },
+      {
+        "prompt": "My arm is really ___ and I can't move it.",
+        "answers": ["sore"]
+      },
+      {
+        "prompt": "Mind you don't ___ yourself! Oh, too late. Sorry.",
+        "answers": ["hurt"]
+      },
+      {
+        "prompt": "I had a really bad ___ in my foot so I decided to see a doctor.",
+        "answers": ["pain"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "Tim looks really pale and ___. I'm worried he might be ill.",
+        "choices": ["thin", "slim"],
+        "answers": ["thin"]
+      },
+      {
+        "prompt": "It's important to eat a ___ diet with lots of vegetables.",
+        "choices": ["fit", "healthy"],
+        "answers": ["healthy"]
+      },
+      {
+        "prompt": "After picking the flowers, I noticed I had a ___ all over my hands.",
+        "choices": ["fever", "rash"],
+        "answers": ["rash"]
+      },
+      {
+        "prompt": "When I broke a rib, I had to wear a ___ around my chest.",
+        "choices": ["bandage", "plaster"],
+        "answers": ["bandage"]
+      },
+      {
+        "prompt": "Make sure you wash your cut properly so that you don't get a/an ___.",
+        "choices": ["infection", "pollution"],
+        "answers": ["infection"]
+      },
+      {
+        "prompt": "Half an hour after taking the pill, I began to feel the ___.",
+        "choices": ["results", "effects"],
+        "answers": ["effects"]
+      },
+      {
+        "prompt": "The doctor walked along the ___, chatting to all the patients she passed.",
+        "choices": ["ward", "clinic"],
+        "answers": ["ward"]
+      },
+      {
+        "prompt": "Two people have been slightly ___ in an accident on the M1.",
+        "choices": ["injured", "damaged"],
+        "answers": ["injured"]
+      },
+      {
+        "prompt": "It's good for children to get minor ___, such as colds.",
+        "choices": ["diseases", "illnesses"],
+        "answers": ["illnesses"]
+      },
+      {
+        "prompt": "The medicine bottle said the recommended ___ was two teaspoons twice a day.",
+        "choices": ["dose", "fix"],
+        "answers": ["dose"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Dan couldn't work because he caught the flu.\n**down**",
+        "prompt": "Dan ___, which meant he couldn't work.",
+        "answers": ["came down with the flu"]
+      },
+      {
+        "stem": "If you smoke, then stopping can really improve your health.\n**up**",
+        "prompt": "If you ___, you'll really improve your health.",
+        "answers": ["give up smoking"]
+      },
+      {
+        "stem": "We asked the vet to kill the dog to stop her suffering any longer.\n**put**",
+        "prompt": "We asked the vet ___ to stop her suffering any longer.",
+        "answers": ["to put the dog down", "to put down the dog"]
+      },
+      {
+        "stem": "I don't really have enough energy to play tennis.\n**up**",
+        "prompt": "I don't really ___ tennis.",
+        "answers": ["feel up to playing"]
+      },
+      {
+        "stem": "Is it true that getting wet can cause a cold?\n**on**",
+        "prompt": "Is it true that getting wet can ___ a cold?",
+        "answers": ["bring on"]
+      },
+      {
+        "stem": "The flu epidemic started suddenly in June and lots of people got ill.\n**out**",
+        "prompt": "Lots of people got ill when the flu epidemic ___ in June.",
+        "answers": ["broke out"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write a phrasal verb in the correct form to replace the words in bold.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Gill slowly ___ after the operation.",
+        "cue": "became conscious",
+        "answers": ["came round", "came to"]
+      },
+      {
+        "prompt": "My dad is trying to ___ on smoking.",
+        "cue": "do less",
+        "answers": ["cut down"]
+      },
+      {
+        "prompt": "I think the medicine is beginning to ___.",
+        "cue": "stop being effective",
+        "answers": ["wear off"]
+      },
+      {
+        "prompt": "Bill decided that he needed to go on a diet after ___ weight.",
+        "cue": "gaining",
+        "answers": ["putting on"]
+      },
+      {
+        "prompt": "It was so hot in the stadium that a number of people ___.",
+        "cue": "became unconscious",
+        "answers": ["passed out"]
+      },
+      {
+        "prompt": "I finally ___ the cold that I had had all week.",
+        "cue": "recover from",
+        "answers": ["got over"]
+      },
+      {
+        "prompt": "We thought we were going to lose our horse when he got ill, but he managed to ___.",
+        "cue": "survive",
+        "answers": ["pull through"]
+      },
+      {
+        "prompt": "My dentist told me to ___ my teeth.",
+        "cue": "take care of",
+        "answers": ["look after"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Let me ___ you a nice warm bath and you'll feel a lot better.",
+        "choices": ["A make", "B run", "C get", "D build"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "When the snake bit Mike in the forest, he knew he was ___ serious danger.",
+        "choices": ["A to", "B with", "C on", "D in"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Being ___ an injection wasn't as painful as I thought it was going to be.",
+        "choices": ["A given", "B done", "C made", "D taken"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Hello? Yes, I'd like to ___ an appointment for tomorrow with Dr Fletcher, please.",
+        "choices": ["A form", "B do", "C break", "D make"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "My grandfather's over 95 and is ___ pretty poor health these days.",
+        "choices": ["A on", "B to", "C with", "D in"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I was told to ___ the medicine three times a day, before meals.",
+        "choices": ["A take", "B eat", "C get", "D do"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I like to ___ fit by going to the gym at least twice a week.",
+        "choices": ["A continue", "B make", "C keep", "D set"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Eat your vegetables. They'll ___ you good.",
+        "choices": ["A make", "B get", "C have", "D do"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The key to losing weight is to ___ more exercise.",
+        "choices": ["A get", "B make", "C go", "D create"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "You should try to ___ an alternative to all those sugary snacks you eat.",
+        "choices": ["A make", "B find", "C take", "D do"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I'm going to make a real effort to get ___ shape for the summer.",
+        "choices": ["A on", "B to", "C in", "D from"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Try spreading something low fat ___ your bread instead of butter.",
+        "choices": ["A in", "B through", "C around", "D on"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A on with lasers these days?",
+      "B going to the gym more often?",
+      "C losing a bit of weight.",
+      "D telling my dad to give up smoking.",
+      "E to have health problems later in life."
+    ],
+    "items": [
+      {
+        "matchLeft": "It is said that people who eat poorly are likely ..........",
+        "answers": ["E"]
+      },
+      {
+        "matchLeft": "Did you know that you can have your eyes operated ..........",
+        "answers": ["A"]
+      },
+      {
+        "matchLeft": "I'm getting really tired of ..........",
+        "answers": ["D"]
+      },
+      {
+        "matchLeft": "Why don't you try ..........",
+        "answers": ["B"]
+      },
+      {
+        "matchLeft": "It really is worth ..........",
+        "answers": ["C"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Water has damaged part of this text about the drug problem. Read it and decide what you think each of the original words was. Write the words in the blank spaces.",
+    "kind": "passage",
+    "title": "THE DRUG PROBLEM",
+    "passage": "Many people today are worried [[1]] drugs. It seems that more and more people are becoming addicted [[2]] substances, such as heroine and cocaine, that damage their health. But what leads [[3]] people becoming addicts? What makes someone inject a drug [[4]] their veins? Is it because of their inability to cope [[5]] problems in their everyday lives? One thing is for sure. When we complain [[6]] the problems caused by hard drugs, we need [[7]] remember that people suffer [[8]] all kinds of health problems caused by legal drugs, such as alcohol and tobacco. We would all benefit [[9]] more education and the government should attempt [[10]] make sure we all know the risks involved.",
+    "items": [
+      { "answers": ["about", "by"] },
+      { "answers": ["to"] },
+      { "answers": ["to"] },
+      { "answers": ["into"] },
+      { "answers": ["with"] },
+      { "answers": ["about"] },
+      { "answers": ["to"] },
+      { "answers": ["from"] },
+      { "answers": ["from"] },
+      { "answers": ["to"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Most people seem to be ___ of the harmful effects of their diet.",
+        "cue": "AWARE",
+        "answers": ["unaware"]
+      },
+      {
+        "prompt": "I'm ___ to peanuts so I have to be very careful what I eat.",
+        "cue": "ALLERGY",
+        "answers": ["allergic"]
+      },
+      {
+        "prompt": "Jade's ___ turned out to be much more serious than anyone imagined.",
+        "cue": "ILL",
+        "answers": ["illness"]
+      },
+      {
+        "prompt": "Did you know Australia has the highest number of ___ species of snake?",
+        "cue": "POISON",
+        "answers": ["poisonous"]
+      },
+      {
+        "prompt": "After a couple of weeks, the plaster cast on my leg became really ___ and I couldn't wait to take it off.",
+        "cue": "COMFORT",
+        "answers": ["uncomfortable"]
+      },
+      {
+        "prompt": "I was really impressed by the ___ levels of all the athletes.",
+        "cue": "FIT",
+        "answers": ["fitness"]
+      },
+      {
+        "prompt": "Luckily, Ted's ___ weren't serious.",
+        "cue": "INJURE",
+        "answers": ["injuries"]
+      },
+      {
+        "prompt": "Working out can really ___ your muscles.",
+        "cue": "STRONG",
+        "answers": ["strengthen"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "title": "The no-surgery solution!",
+    "passage": "These days, it seems there's an [[1]] for everything. Whether you want something made smaller or you want to [[2]] your best features, you can bet that plastic [[3]] claim to have the solution. We at *BodySculpt* know, though, that you don't want the [[4]] associated with surgery. But you can't enjoy the [[5]] effects without going under the knife, can you? Yes! No need for [[6]] procedures with a long [[7]] period! Our unique service consists of a series of [[8]] that will give you the results you've always wanted! Call now and speak to one of our [[9]] .",
+    "items": [
+      { "cue": "OPERATE", "answers": ["operation"] },
+      { "cue": "EMPHASIS", "answers": ["emphasise"] },
+      { "cue": "SURGERY", "answers": ["surgeons"] },
+      { "cue": "COMFORT", "answers": ["discomfort"] },
+      { "cue": "BENEFIT", "answers": ["beneficial"] },
+      { "cue": "SURGERY", "answers": ["surgical"] },
+      { "cue": "RECOVER", "answers": ["recovery"] },
+      { "cue": "INJECT", "answers": ["injections"] },
+      { "cue": "OPERATE", "answers": ["operators"] }
+    ]
+  }
+]

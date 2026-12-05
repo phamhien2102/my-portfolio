@@ -1,0 +1,537 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "The prime minister ___ criticised for his recent actions.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "When I walked past the Wilsons' house, their new sofa ___ being delivered.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "Our teacher ___ told us to take our favourite book to school tomorrow.",
+        "choices": ["was", "has"],
+        "answers": ["has"]
+      },
+      {
+        "prompt": "I think my mobile ___ been stolen!",
+        "choices": ["was", "has"],
+        "answers": ["has"]
+      },
+      {
+        "prompt": "Jonathan ___ chosen to play the lead role in the school play.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "I'm sleeping downstairs because my bedroom ___.",
+        "choices": ["is being painted", "has been painting"],
+        "answers": ["is being painted"]
+      },
+      {
+        "prompt": "This picture ___ probably taken during the winter.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "Your essays must ___ handed in on Friday morning.",
+        "choices": ["be", "have"],
+        "answers": ["be"]
+      },
+      {
+        "prompt": "Someone ___ left their wallet on the floor.",
+        "choices": ["was", "has"],
+        "answers": ["has"]
+      },
+      {
+        "prompt": "Did you hear about the bank ___ robbed?",
+        "choices": ["being", "having"],
+        "answers": ["being"]
+      },
+      {
+        "prompt": "*Treasure Island* ___ written by Robert Louis Stevenson.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "It was a real shock when my dad ___ fired from his job.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "The Vikings had visited America before it ___ discovered by Columbus.",
+        "choices": ["was", "has"],
+        "answers": ["was"]
+      },
+      {
+        "prompt": "When we got to the airport, we learned that our flight ___ delayed.",
+        "choices": ["was", "had been"],
+        "answers": ["had been"]
+      },
+      {
+        "prompt": "___ your ticket for the concert tomorrow paid for by you or your parents?",
+        "choices": ["Was", "Has"],
+        "answers": ["Was"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete using the correct passive form of the verbs in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "The Earth ___ by the gravity of the Sun and orbits around it.",
+        "cue": "hold",
+        "answers": ["is held"]
+      },
+      {
+        "prompt": "The first feature-length comedy film ___ by Charlie Chaplin.",
+        "cue": "create",
+        "answers": ["was created"]
+      },
+      {
+        "prompt": "The award for best video ___ later this evening.",
+        "cue": "present",
+        "answers": ["is going to be presented", "will be presented"]
+      },
+      {
+        "prompt": "By the time you read this, I ___ for murder.",
+        "cue": "arrest",
+        "answers": ["will have been arrested"]
+      },
+      {
+        "prompt": "I don't know whether our tests ___ yet or not.",
+        "cue": "mark",
+        "answers": ["have been marked"]
+      },
+      {
+        "prompt": "Radio waves ___ by Marconi.",
+        "cue": "discover",
+        "answers": ["were discovered"]
+      },
+      {
+        "prompt": "You wouldn't think it to look at him now, but Jack ___ when he was at school.",
+        "cue": "bully",
+        "answers": ["was bullied"]
+      },
+      {
+        "prompt": "Your application ___ and we will let you know as soon as we've made a decision.",
+        "cue": "consider",
+        "answers": ["is being considered"]
+      },
+      {
+        "prompt": "The roof of the car can ___ by pressing this button here.",
+        "cue": "lower",
+        "answers": ["be lowered"]
+      },
+      {
+        "prompt": "Our tent ___ over in the night by the wind.",
+        "cue": "blow",
+        "answers": ["was blown"]
+      },
+      {
+        "prompt": "Chess ___ for around two thousand years now.",
+        "cue": "play",
+        "answers": ["has been played"]
+      },
+      {
+        "prompt": "Two men ___ at this moment by police in connection with the burglary.",
+        "cue": "question",
+        "answers": ["are being questioned"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write sentences in the passive.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "Our car / service / a mechanic / at the moment.",
+        "prompt": "___",
+        "answers": ["Our car is being serviced by a mechanic at the moment"]
+      },
+      {
+        "stem": "A man / shoot / an air gun / outside the petrol station last night.",
+        "prompt": "___",
+        "answers": ["A man was shot with an air gun outside the petrol station last night"]
+      },
+      {
+        "stem": "Gunpowder / invent / the Chinese.",
+        "prompt": "___",
+        "answers": ["Gunpowder was invented by the Chinese"]
+      },
+      {
+        "stem": "At the surgery yesterday, I / examine / Dr Peterson / and I / give / a prescription.",
+        "prompt": "___",
+        "answers": [
+          "At the surgery yesterday, I was examined by Dr Peterson and I was given a prescription"
+        ]
+      },
+      {
+        "stem": "I went to see it because I / tell / it was a good film / all my friends.",
+        "prompt": "___",
+        "answers": ["I went to see it because I had been told it was a good film by all my friends"]
+      },
+      {
+        "stem": "This photograph / take / my grandfather.",
+        "prompt": "___",
+        "answers": ["This photograph was taken by my grandfather"]
+      },
+      {
+        "stem": "It looked like the window / break / a hammer / some time before.",
+        "prompt": "___",
+        "answers": ["It looked like the window had been broken with a hammer some time before"]
+      },
+      {
+        "stem": "Our dog / give / an injection / a special syringe / the vet.",
+        "prompt": "___",
+        "answers": ["Our dog was given an injection with a special syringe by the vet"]
+      },
+      {
+        "stem": "The winning goal in last night's match / score / Donatello / a brilliant free kick.",
+        "prompt": "___",
+        "answers": [
+          "The winning goal in last night's match was scored by Donatello with a brilliant free kick"
+        ]
+      },
+      {
+        "stem": "Your cheque / send / last Friday and / should / deliver / to you tomorrow.",
+        "prompt": "___",
+        "answers": [
+          "Your cheque was sent last Friday and should be delivered to you tomorrow",
+          "Your check was sent last Friday and should be delivered to you tomorrow"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Rewrite using the phrase given.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "They have been building the new road for a long time now.\n**(under construction)**",
+        "prompt": "___",
+        "answers": ["The new road has been under construction for a long time now"]
+      },
+      {
+        "stem": "They had been training the horse for the race for over a year.\n**(in training)**",
+        "prompt": "___",
+        "answers": ["The horse had been in training for the race for over a year"]
+      },
+      {
+        "stem": "They have been discussing the issue in Parliament.\n**(under discussion)**",
+        "prompt": "___",
+        "answers": ["The issue has been under discussion in Parliament"]
+      },
+      {
+        "stem": "They had been observing the criminal for the past two weeks.\n**(under observation)**",
+        "prompt": "___",
+        "answers": ["The criminal had been under observation for the past two weeks"]
+      },
+      {
+        "stem": "They have been using this plane for over 25 years now.\n**(in use)**",
+        "prompt": "___",
+        "answers": ["This plane has been in use for over 25 years now"]
+      },
+      {
+        "stem": "They have been developing the Cyborg D423 robot for over ten years.\n**(in development)**",
+        "prompt": "___",
+        "answers": ["The Cyborg D423 robot has been in development for over ten years"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Rewrite in the passive starting with the words given.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "People say that Bali is a beautiful island.",
+        "prompt": "It ___",
+        "answers": ["is said that Bali is a beautiful island"]
+      },
+      {
+        "stem": "People generally think that life won't be found on Mars.",
+        "prompt": "It ___",
+        "answers": [
+          "is generally thought that life won't be found on Mars",
+          "is generally thought that life will not be found on Mars"
+        ]
+      },
+      {
+        "stem": "It is generally said that Christmas is too commercialised.",
+        "prompt": "Christmas ___",
+        "answers": [
+          "is generally said to be too commercialised",
+          "is generally said to be too commercialized"
+        ]
+      },
+      {
+        "stem": "People often argue that prison doesn't work.",
+        "prompt": "It ___",
+        "answers": [
+          "is often argued that prison doesn't work",
+          "is often argued that prison does not work"
+        ]
+      },
+      {
+        "stem": "People have suggested that the school should start to produce a magazine.",
+        "prompt": "It ___",
+        "answers": [
+          "has been suggested that the school start to produce a magazine",
+          "has been suggested that the school should start to produce a magazine"
+        ]
+      },
+      {
+        "stem": "People say that crocodile tastes like squid.",
+        "prompt": "Crocodile ___",
+        "answers": ["is said to taste like squid"]
+      },
+      {
+        "stem": "It is said that the Vikings discovered America before Columbus.",
+        "prompt": "The Vikings ___",
+        "answers": ["are said to have discovered America before Columbus"]
+      },
+      {
+        "stem": "People think that heart disease is caused by eating the wrong things.",
+        "prompt": "Heart disease ___",
+        "answers": ["is thought to be caused by eating the wrong things"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "We ___ a swimming pool put in this week.",
+        "choices": ["A get", "B are having", "C have", "D have got"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Why don't you get a doctor ___ at your arm?",
+        "choices": ["A to look", "B looked", "C look", "D be looking"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "My teeth were a little yellow so I ___ by the dentist.",
+        "choices": [
+          "A had cleaned them",
+          "B have them cleaned",
+          "C was cleaned them",
+          "D had them cleaned"
+        ],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Stuart's thinking of having ___!",
+        "choices": [
+          "A shaved his head",
+          "B his head shaving",
+          "C his head shaved",
+          "D shaved to his head"
+        ],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "My sister ___ her ear pierced last weekend.",
+        "choices": ["A made", "B got", "C did", "D took"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Mum and Dad didn't fancy cooking, so we got a pizza ___.",
+        "choices": ["A be delivered", "B to be delivered", "C delivered", "D deliver"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "You should ___ a professional to check your house for earthquake damage.",
+        "choices": ["A have", "B make", "C take", "D get"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Kelly wanted to have a live band ___ at her wedding.",
+        "choices": ["A to be played", "B play", "C played", "D been playing"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Can we ___ this summer?",
+        "choices": [
+          "A get installed air-conditioning",
+          "B get air-conditioning to install",
+          "C have installed air-conditioning",
+          "D have air-conditioning installed"
+        ],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "We ___ while we were on holiday.",
+        "choices": [
+          "A were burgled our house",
+          "B had our house burgled",
+          "C had burgled our house",
+          "D got burgled our house"
+        ],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "Someone has scratched my car on the door!\n**been**",
+        "prompt": "My car ___ on the door!",
+        "answers": ["has been scratched"]
+      },
+      {
+        "stem": "Tommy is having an operation right now.\n**being**",
+        "prompt": "Tommy ___ right now.",
+        "answers": ["is being operated on"]
+      },
+      {
+        "stem": "Has Fiona invited you to her party?\n**been**",
+        "prompt": "Have ___ party?",
+        "answers": ["you been invited to Fiona's"]
+      },
+      {
+        "stem": "Shakespeare probably wrote this play in 1587.\n**written**",
+        "prompt": "This play ___ Shakespeare in 1587.",
+        "answers": ["was probably written by"]
+      },
+      {
+        "stem": "The government is considering a new law to ban smoking following new research.\n**considered**",
+        "prompt": "A new law to ban smoking ___ following new research.",
+        "answers": ["is being considered"]
+      },
+      {
+        "stem": "My mum told me to go to Megagrocers.\n**sent**",
+        "prompt": "I ___ my mum.",
+        "answers": ["was sent to Megagrocer's by", "was sent to Megagrocers by"]
+      },
+      {
+        "stem": "I didn't understand a word so I asked my teacher and she explained it to me.\n**got**",
+        "prompt": "I didn't understand a word so I ___ it to me.",
+        "answers": ["got my teacher to explain"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Find the extra word in each line.",
+    "kind": "gaps",
+    "title": "Wedding disaster",
+    "items": [
+      {
+        "prompt": "My wedding had been being arranged for months. I knew exactly what I ___",
+        "answers": ["being"]
+      },
+      {
+        "prompt": "wanted for that special day. I had the caterers to give me a menu and ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "have got them to provide me with samples so that I could be sure we ___",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "would have the best food. I also wanted to have us a string quartet play ___",
+        "answers": ["us"]
+      },
+      {
+        "prompt": "classical music and I arranged that, too. My dress was been being made ___",
+        "answers": ["been"]
+      },
+      {
+        "prompt": "specially and I had told the dressmaker put silver thread in it. Finally, the ___",
+        "answers": ["told"]
+      },
+      {
+        "prompt": "big day got arrived. My dress was being delivered in the morning, but by ___",
+        "answers": ["got"]
+      },
+      {
+        "prompt": "ten it still hadn't arrived. They called me and said it had been being ___",
+        "answers": ["being"]
+      },
+      {
+        "prompt": "damaged! I was furious! I had my best friend quickly to pop out and get ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "a new dress. I had got my lawyer to call to get my money back. ___",
+        "answers": ["had"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Rewrite with the indirect object at the end of the sentence.",
+    "kind": "gaps",
+    "example": "My dad got me a great computer game!\nMy dad got a great computer game for me.",
+    "start": 2,
+    "items": [
+      {
+        "stem": "Dave sent Jill a really nice letter.",
+        "prompt": "___",
+        "answers": ["Dave sent a really nice letter to Jill"]
+      },
+      {
+        "stem": "I threw Colin the ball.",
+        "prompt": "___",
+        "answers": ["I threw the ball to Colin"]
+      },
+      {
+        "stem": "The waiter offered us a menu.",
+        "prompt": "___",
+        "answers": ["The waiter offered a menu to us"]
+      },
+      {
+        "stem": "The hotel provides its guests with satellite television.",
+        "prompt": "___",
+        "answers": [
+          "The hotel provides satellite television to its guests",
+          "The hotel provides satellite television for its guests"
+        ]
+      },
+      {
+        "stem": "My grandma taught me this song.",
+        "prompt": "___",
+        "answers": ["My grandma taught this song to me"]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "The European Diet",
+    "passage": "It's hard for us to imagine what [[1]] included in the European diet before America [[2]] discovered [[3]] Columbus in 1492. So many ingredients which today [[4]] grown all over the world [[5]] unknown to medieval Europeans. Potatoes, tomatoes, maize and chocolate [[6]] all originally imported from the New World. Until then, meals had [[7]] prepared using ingredients native to Europe, such as root vegetables. Of course, spices such as pepper [[8]] been traded and added to food for centuries. When the potato [[9]] first introduced, it was surprisingly unpopular. It [[10]] considered to be poisonous and it took a long time to become common. There is a story of Parmentier, a French army officer, who [[11]] potatoes planted in the royal garden and [[12]] Marie Antoinette to wear a potato flower to make them fashionable. The poor peasants were curious about the new plants and many of them [[13]] stolen to be planted in their own gardens. It was the start of French fries!",
+    "items": [
+      { "answers": ["was"] },
+      { "answers": ["was"] },
+      { "answers": ["by"] },
+      { "answers": ["are"] },
+      { "answers": ["were"] },
+      { "answers": ["were"] },
+      { "answers": ["been"] },
+      { "answers": ["had"] },
+      { "answers": ["was"] },
+      { "answers": ["was"] },
+      { "answers": ["had", "got"] },
+      { "answers": ["got"] },
+      { "answers": ["were"] }
+    ]
+  }
+]

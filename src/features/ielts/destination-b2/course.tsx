@@ -35,11 +35,20 @@ import { Unit11Overview } from "./unit-11-overview";
 import { Unit11Practice } from "./unit-11-practice";
 import { Unit12Overview } from "./unit-12-overview";
 import { Unit12Practice } from "./unit-12-practice";
+import { Unit13Overview } from "./unit-13-overview";
+import { Unit13Practice } from "./unit-13-practice";
+import { Unit14Overview } from "./unit-14-overview";
+import { Unit14Practice } from "./unit-14-practice";
+import { Unit15Overview } from "./unit-15-overview";
+import { Unit15Practice } from "./unit-15-practice";
 import { Review1 } from "./review-1";
 import { Review2 } from "./review-2";
 import { Review3 } from "./review-3";
 import { Review4 } from "./review-4";
 import { Review5 } from "./review-5";
+import { Review6 } from "./review-6";
+import { Review7 } from "./review-7";
+import { ProgressTest1 } from "./progress-test-1";
 import "../ielts.css";
 import "../destination/destination.css";
 import "../destination-c1-c2/course.css";
@@ -51,13 +60,15 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
-type ReviewId = 1 | 2 | 3 | 4 | 5;
+type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type ProgressTestId = 1;
 type CourseSection = {
   unit: UnitId;
   view: View;
   label: string;
   review?: ReviewId;
+  progressTest?: ProgressTestId;
 };
 
 const unitMeta: Record<
@@ -136,6 +147,24 @@ const unitMeta: Record<
     overviewMin: 10,
     practiceMin: 28,
   },
+  13: {
+    kicker: "Unit 13 · Grammar",
+    title: "Modals",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  14: {
+    kicker: "Unit 14 · Vocabulary",
+    title: "Health and fitness",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  15: {
+    kicker: "Unit 15 · Grammar",
+    title: "The passive / the causative / objects",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
 };
 
 const reviewMeta: Record<
@@ -172,6 +201,30 @@ const reviewMeta: Record<
     unit: 10,
     minutes: 35,
   },
+  6: {
+    label: "Review 6 · Units 11 and 12",
+    crumb: "Review 6 / Units 11 and 12",
+    unit: 12,
+    minutes: 35,
+  },
+  7: {
+    label: "Review 7 · Units 13 and 14",
+    crumb: "Review 7 / Units 13 and 14",
+    unit: 14,
+    minutes: 35,
+  },
+};
+
+const progressTestMeta: Record<
+  ProgressTestId,
+  { label: string; crumb: string; minutes: number; unit: UnitId }
+> = {
+  1: {
+    label: "Progress Test 1 · Units 1–14",
+    crumb: "Progress Test 1 / Units 1–14",
+    minutes: 50,
+    unit: 14,
+  },
 };
 
 const courseSections: CourseSection[] = [
@@ -204,6 +257,15 @@ const courseSections: CourseSection[] = [
   { unit: 11, view: "practice", label: "Practice" },
   { unit: 12, view: "overview", label: "Overview" },
   { unit: 12, view: "practice", label: "Practice" },
+  { unit: 12, view: "overview", label: "Review 6", review: 6 },
+  { unit: 13, view: "overview", label: "Overview" },
+  { unit: 13, view: "practice", label: "Practice" },
+  { unit: 14, view: "overview", label: "Overview" },
+  { unit: 14, view: "practice", label: "Practice" },
+  { unit: 14, view: "overview", label: "Review 7", review: 7 },
+  { unit: 14, view: "overview", label: "Progress Test 1", progressTest: 1 },
+  { unit: 15, view: "overview", label: "Overview" },
+  { unit: 15, view: "practice", label: "Practice" },
 ];
 
 const useProgress = createChecklist("destination-b2-read");
@@ -237,6 +299,15 @@ const lessonIds = [
   "b2-u11-practice",
   "b2-u12-overview",
   "b2-u12-practice",
+  "b2-r6",
+  "b2-u13-overview",
+  "b2-u13-practice",
+  "b2-u14-overview",
+  "b2-u14-practice",
+  "b2-r7",
+  "b2-pt1",
+  "b2-u15-overview",
+  "b2-u15-practice",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -269,9 +340,19 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "b2-u11-practice": "Unit 11 · Practice",
   "b2-u12-overview": "Unit 12 · Overview",
   "b2-u12-practice": "Unit 12 · Practice",
+  "b2-r6": "Review 6",
+  "b2-u13-overview": "Unit 13 · Overview",
+  "b2-u13-practice": "Unit 13 · Practice",
+  "b2-u14-overview": "Unit 14 · Overview",
+  "b2-u14-practice": "Unit 14 · Practice",
+  "b2-r7": "Review 7",
+  "b2-pt1": "Progress Test 1",
+  "b2-u15-overview": "Unit 15 · Overview",
+  "b2-u15-practice": "Unit 15 · Practice",
 };
 
 function sectionHref(section: CourseSection) {
+  if (section.progressTest) return `#b2-pt${section.progressTest}`;
   if (section.review) return `#b2-r${section.review}`;
   return `#b2-u${section.unit}-${section.view}`;
 }
@@ -280,6 +361,7 @@ export function DestinationB2Course() {
   const [view, setView] = useState<View>("overview");
   const [unit, setUnit] = useState<UnitId>(1);
   const [review, setReview] = useState<ReviewId | null>(null);
+  const [progressTest, setProgressTest] = useState<ProgressTestId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -301,6 +383,12 @@ export function DestinationB2Course() {
     r5: true,
     u11: true,
     u12: true,
+    r6: true,
+    u13: true,
+    u14: true,
+    r7: true,
+    pt1: true,
+    u15: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<string, () => void>>({});
@@ -309,18 +397,26 @@ export function DestinationB2Course() {
   const notes = useNotes();
   const { collapsed, toggle: toggleSide } = useSideCollapsed();
 
-  const activeId = review
-    ? (`b2-r${review}` as (typeof lessonIds)[number])
-    : (`b2-u${unit}-${view}` as (typeof lessonIds)[number]);
+  const activeId = progressTest
+    ? (`b2-pt${progressTest}` as (typeof lessonIds)[number])
+    : review
+      ? (`b2-r${review}` as (typeof lessonIds)[number])
+      : (`b2-u${unit}-${view}` as (typeof lessonIds)[number]);
   const isRead = progress.isDone(activeId);
-  const estimatedMinutes = review
-    ? reviewMeta[review].minutes
-    : view === "overview"
-      ? unitMeta[unit].overviewMin
-      : unitMeta[unit].practiceMin;
+  const estimatedMinutes = progressTest
+    ? progressTestMeta[progressTest].minutes
+    : review
+      ? reviewMeta[review].minutes
+      : view === "overview"
+        ? unitMeta[unit].overviewMin
+        : unitMeta[unit].practiceMin;
 
   const currentIndex = courseSections.findIndex(
-    (s) => s.unit === unit && s.view === view && (s.review ?? null) === review,
+    (s) =>
+      s.unit === unit &&
+      s.view === view &&
+      (s.review ?? null) === review &&
+      (s.progressTest ?? null) === progressTest,
   );
   const previousSection = currentIndex > 0 ? courseSections[currentIndex - 1] : null;
   const nextSection =
@@ -332,6 +428,7 @@ export function DestinationB2Course() {
     setUnit(section.unit);
     setView(section.view);
     setReview(section.review ?? null);
+    setProgressTest(section.progressTest ?? null);
     setMenuOpen(false);
     window.location.hash = sectionHref(section).slice(1);
   }, []);
@@ -343,10 +440,22 @@ export function DestinationB2Course() {
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash.replace(/^#/, "");
+      const progressMatch = /^b2-pt(\d+)$/.exec(hash);
+      if (progressMatch) {
+        const id = Number(progressMatch[1]) as ProgressTestId;
+        if (progressTestMeta[id]) {
+          setProgressTest(id);
+          setReview(null);
+          setUnit(progressTestMeta[id].unit);
+          setView("overview");
+          return;
+        }
+      }
       const reviewMatch = /^b2-r(\d+)$/.exec(hash);
       if (reviewMatch) {
         const id = Number(reviewMatch[1]) as ReviewId;
         if (reviewMeta[id]) {
+          setProgressTest(null);
           setReview(id);
           setUnit(reviewMeta[id].unit);
           setView("overview");
@@ -357,6 +466,7 @@ export function DestinationB2Course() {
       if (!match) return;
       const nextUnit = Number(match[1]) as UnitId;
       if (!unitMeta[nextUnit]) return;
+      setProgressTest(null);
       setReview(null);
       setUnit(nextUnit);
       setView(match[2] as View);
@@ -367,6 +477,19 @@ export function DestinationB2Course() {
   }, []);
 
   const openNote = (note: Note) => {
+    const progressMatch = /^b2-pt(\d+)$/.exec(note.chapterId);
+    if (progressMatch) {
+      const id = Number(progressMatch[1]) as ProgressTestId;
+      if (progressTestMeta[id]) {
+        openSection({
+          unit: progressTestMeta[id].unit,
+          view: "overview",
+          label: `Progress Test ${id}`,
+          progressTest: id,
+        });
+      }
+      return;
+    }
     const reviewMatch = /^b2-r(\d+)$/.exec(note.chapterId);
     if (reviewMatch) {
       const id = Number(reviewMatch[1]) as ReviewId;
@@ -437,8 +560,10 @@ export function DestinationB2Course() {
               <li key={leaf}>
                 <a
                   href={`#${lessonId}`}
-                  className={`leaf ${!review && unit === id && view === leaf ? "is-active" : ""}`}
-                  aria-current={!review && unit === id && view === leaf ? "page" : undefined}
+                  className={`leaf ${!review && !progressTest && unit === id && view === leaf ? "is-active" : ""}`}
+                  aria-current={
+                    !review && !progressTest && unit === id && view === leaf ? "page" : undefined
+                  }
                   onClick={(event) => {
                     event.preventDefault();
                     openSection({ unit: id, view: leaf, label });
@@ -497,8 +622,8 @@ export function DestinationB2Course() {
             <li>
               <a
                 href={`#${lessonId}`}
-                className={`leaf ${review === id ? "is-active" : ""}`}
-                aria-current={review === id ? "page" : undefined}
+                className={`leaf ${review === id && !progressTest ? "is-active" : ""}`}
+                aria-current={review === id && !progressTest ? "page" : undefined}
                 onClick={(event) => {
                   event.preventDefault();
                   openSection({
@@ -524,12 +649,79 @@ export function DestinationB2Course() {
     );
   }
 
+  function renderProgressTestFolder(id: ProgressTestId, folderKey: string) {
+    const meta = progressTestMeta[id];
+    const open = openFolders[folderKey];
+    const lessonId = `b2-pt${id}` as const;
+    return (
+      <li key={lessonId}>
+        <button
+          type="button"
+          className="part-toggle"
+          aria-expanded={open}
+          onClick={() => toggleFolder(folderKey)}
+        >
+          <svg
+            className={`chevron ${open ? "is-open" : ""}`}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="m9 6 6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <FolderIcon />
+          <span className="part-name">
+            <span className="d1-part-kicker">Progress Test {id}</span>
+            <span>{meta.label.replace(/^Progress Test \d+ · /, "")}</span>
+          </span>
+          <span className="count">{progress.countOf([lessonId])}/1</span>
+        </button>
+        {open && (
+          <ul className="tree">
+            <li>
+              <a
+                href={`#${lessonId}`}
+                className={`leaf ${progressTest === id ? "is-active" : ""}`}
+                aria-current={progressTest === id ? "page" : undefined}
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection({
+                    unit: meta.unit,
+                    view: "overview",
+                    label: `Progress Test ${id}`,
+                    progressTest: id,
+                  });
+                }}
+              >
+                <FileIcon />
+                <span className="d1-leaf-label">Exercises</span>
+                {progress.isDone(lessonId) && (
+                  <span className="tick" aria-label="read">
+                    ✓
+                  </span>
+                )}
+              </a>
+            </li>
+          </ul>
+        )}
+      </li>
+    );
+  }
+
   function renderStage() {
+    if (progressTest === 1) return <ProgressTest1 onResetReady={registerReset("pt1")} />;
     if (review === 1) return <Review1 onResetReady={registerReset("r1")} />;
     if (review === 2) return <Review2 onResetReady={registerReset("r2")} />;
     if (review === 3) return <Review3 onResetReady={registerReset("r3")} />;
     if (review === 4) return <Review4 onResetReady={registerReset("r4")} />;
     if (review === 5) return <Review5 onResetReady={registerReset("r5")} />;
+    if (review === 6) return <Review6 onResetReady={registerReset("r6")} />;
+    if (review === 7) return <Review7 onResetReady={registerReset("r7")} />;
     const overviews = {
       1: <Unit1Overview />,
       2: <Unit2Overview />,
@@ -543,6 +735,9 @@ export function DestinationB2Course() {
       10: <Unit10Overview />,
       11: <Unit11Overview />,
       12: <Unit12Overview />,
+      13: <Unit13Overview />,
+      14: <Unit14Overview />,
+      15: <Unit15Overview />,
     } as const;
     const practices = {
       1: <Unit1Practice onResetReady={registerReset("u1")} />,
@@ -557,13 +752,20 @@ export function DestinationB2Course() {
       10: <Unit10Practice onResetReady={registerReset("u10")} />,
       11: <Unit11Practice onResetReady={registerReset("u11")} />,
       12: <Unit12Practice onResetReady={registerReset("u12")} />,
+      13: <Unit13Practice onResetReady={registerReset("u13")} />,
+      14: <Unit14Practice onResetReady={registerReset("u14")} />,
+      15: <Unit15Practice onResetReady={registerReset("u15")} />,
     } as const;
     return view === "overview" ? overviews[unit] : practices[unit];
   }
 
-  const crumbs = review ? reviewMeta[review].crumb : `Unit ${unit} / ${unitMeta[unit].title}`;
-  const resetKey = review ? `r${review}` : `u${unit}`;
-  const showReset = Boolean(review) || view === "practice";
+  const crumbs = progressTest
+    ? progressTestMeta[progressTest].crumb
+    : review
+      ? reviewMeta[review].crumb
+      : `Unit ${unit} / ${unitMeta[unit].title}`;
+  const resetKey = progressTest ? `pt${progressTest}` : review ? `r${review}` : `u${unit}`;
+  const showReset = Boolean(progressTest) || Boolean(review) || view === "practice";
 
   return (
     <div data-page-theme="light" className={`ielts-app d1-app c1-app ${mono.variable}`}>
@@ -616,7 +818,7 @@ export function DestinationB2Course() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">Units 1–12 published</span>
+          <span className="d1-top-hint">Units 1–15 published</span>
         </div>
       </header>
       {collapsed && <SideFloat onExpand={toggleSide} />}
@@ -665,9 +867,15 @@ export function DestinationB2Course() {
             {renderReviewFolder(5, "r5")}
             {renderUnitFolder(11, "u11")}
             {renderUnitFolder(12, "u12")}
+            {renderReviewFolder(6, "r6")}
+            {renderUnitFolder(13, "u13")}
+            {renderUnitFolder(14, "u14")}
+            {renderReviewFolder(7, "r7")}
+            {renderProgressTestFolder(1, "pt1")}
+            {renderUnitFolder(15, "u15")}
           </ul>
           <p className="c1-reference-note" style={{ padding: "0.75rem 1rem", margin: 0 }}>
-            Coming soon: Units 13–28, Reviews 6–14, Progress Tests, Reference and Revision Tests.
+            Coming soon: Units 16–28, Reviews 8–14, Progress Test 2, Reference and Revision Tests.
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>
@@ -683,7 +891,13 @@ export function DestinationB2Course() {
               <ul className="chips" aria-label="About this section">
                 <li className="chip y">{estimatedMinutes} min</li>
                 <li className="chip y">
-                  {review ? "Review" : view === "overview" ? "Overview" : "Practice"}
+                  {progressTest
+                    ? "Progress Test"
+                    : review
+                      ? "Review"
+                      : view === "overview"
+                        ? "Overview"
+                        : "Practice"}
                 </li>
               </ul>
               {showReset && (
@@ -691,7 +905,11 @@ export function DestinationB2Course() {
                   type="button"
                   className="d1-btn d1-unit-reset"
                   aria-label={
-                    review ? `Reset answers for Review ${review}` : `Reset answers for Unit ${unit}`
+                    progressTest
+                      ? `Reset answers for Progress Test ${progressTest}`
+                      : review
+                        ? `Reset answers for Review ${review}`
+                        : `Reset answers for Unit ${unit}`
                   }
                   onClick={() => resetRefs.current[resetKey]?.()}
                 >

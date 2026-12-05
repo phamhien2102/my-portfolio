@@ -51,7 +51,8 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     path: "/ielts-hub/destination-b2",
     eyebrow: "Upper-intermediate",
     title: "Destination B2",
-    blurb: "B2 grammar and vocabulary through Units 1–12 and Reviews 1–5; more coming soon.",
+    blurb:
+      "B2 grammar and vocabulary through Units 1–15, Reviews 1–7, and Progress Test 1; more coming soon.",
     cta: "Open Destination",
     tone: "mint",
   },

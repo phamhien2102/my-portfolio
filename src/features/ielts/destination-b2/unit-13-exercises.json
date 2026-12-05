@@ -1,0 +1,475 @@
+[
+  {
+    "letter": "A",
+    "instruction": "If a word or phrase in bold is correct, put a tick (✓). If it is incorrect, rewrite it correctly on the line.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "Can you **to speak** French? ___",
+        "answers": ["speak"]
+      },
+      {
+        "prompt": "I **can** give you a hand tomorrow morning, if you like. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "I'll **can** take my driving test after a few more lessons. ___",
+        "answers": ["be able to"]
+      },
+      {
+        "prompt": "Jack **can** play the guitar before he learnt to talk! ___",
+        "answers": ["could", "was able to"]
+      },
+      {
+        "prompt": "If only I **can** afford to buy that top! ___",
+        "answers": ["could", "was able to"]
+      },
+      {
+        "prompt": "We **can** have gone up the Eiffel Tower while we were in Paris, but we decided to go to the Louvre instead. ___",
+        "answers": ["could"]
+      },
+      {
+        "prompt": "I **could get** a more expensive computer, but it didn't seem worth it. ___",
+        "answers": ["have got", "could have got"]
+      },
+      {
+        "prompt": "I wish I **could** get out of the maths test tomorrow! ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "I bet you'd love to be **can** to get satellite TV. ___",
+        "answers": ["able"]
+      },
+      {
+        "prompt": "You'd better tell the coach if you can't **playing** on Saturday. ___",
+        "answers": ["play"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word or phrase. If both options are correct, circle both.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "Hello. ___ I speak to Mrs Johnson, please?",
+        "choices": ["Could", "Can"],
+        "answers": ["Could", "Can"],
+        "both": true
+      },
+      {
+        "prompt": "We ___ go home early yesterday because our teacher was ill.",
+        "choices": ["could", "were allowed to"],
+        "answers": ["were allowed to"]
+      },
+      {
+        "prompt": "The head teacher said we ___ go home.",
+        "choices": ["could", "were allowed to"],
+        "answers": ["could", "were allowed to"],
+        "both": true
+      },
+      {
+        "prompt": "Do you think I ___ be worried about these spots on my forehead?",
+        "choices": ["should", "could"],
+        "answers": ["should"]
+      },
+      {
+        "prompt": "You ___ enter that talent contest!",
+        "choices": ["ought to", "should"],
+        "answers": ["ought to", "should"],
+        "both": true
+      },
+      {
+        "prompt": "You ___ talk to people like that! It's rude!",
+        "choices": ["couldn't", "shouldn't"],
+        "answers": ["shouldn't"]
+      },
+      {
+        "prompt": "Alan should ___ two essays in the exam yesterday, not one!",
+        "choices": ["write", "have written"],
+        "answers": ["have written"]
+      },
+      {
+        "prompt": "No, you ___ not go out tonight. You know you're grounded!",
+        "choices": ["may", "should"],
+        "answers": ["may"]
+      },
+      {
+        "prompt": "Diana should have ___ for me at the corner. I wonder where she went.",
+        "choices": ["waited", "been waiting"],
+        "answers": ["waited", "been waiting"],
+        "both": true
+      },
+      {
+        "prompt": "What were you doing in the park? You ought to have ___ your homework then!",
+        "choices": ["done", "been doing"],
+        "answers": ["been doing"]
+      },
+      {
+        "prompt": "Yes, of course you ___ open the window if you're too hot!",
+        "choices": ["can", "are able to"],
+        "answers": ["can"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write a form of *must*, *have to*, *need* or *need to* in each gap to complete the sentences. If more than one possibility is correct, write all possibilities.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Oh, I ___ remember to get some potatoes on the way home tonight.",
+        "answers": ["must", "have to", "need to", "will have to", "will need to"]
+      },
+      {
+        "prompt": "Jason ___ see the headmaster during the next break. I wonder what it's about?",
+        "answers": ["has to", "needs to"]
+      },
+      {
+        "prompt": "We ___ light lots of candles during the power cut two nights ago.",
+        "answers": ["had to", "needed to"]
+      },
+      {
+        "prompt": "I'll ___ start doing my Christmas cards soon. It's nearly December.",
+        "answers": ["have to", "need to"]
+      },
+      {
+        "prompt": "Carl, you ___ run into the street like that without looking first. It's dangerous!",
+        "answers": ["mustn't", "must not"]
+      },
+      {
+        "prompt": "People with solar-powered cars ___ worry about the price of petrol.",
+        "answers": ["don't have to", "don't need to", "won't have to", "won't need to"]
+      },
+      {
+        "prompt": "I wouldn't like to ___ get up at five o'clock every morning.",
+        "answers": ["have to"]
+      },
+      {
+        "prompt": "We ___ do any washing-up after the picnic because we'd used disposable plates and cutlery.",
+        "answers": ["didn't have to", "didn't need to"]
+      },
+      {
+        "prompt": "Do professional musicians ___ practise every day?",
+        "answers": ["have to", "need to"]
+      },
+      {
+        "prompt": "I ___ have bothered cooking all that food; they'd eaten before they arrived.",
+        "answers": ["needn't"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "His lights are on so I'm pretty sure Dan is at home.\n**as**",
+        "prompt": "Dan ___ his lights are on.",
+        "answers": ["must be at home as"]
+      },
+      {
+        "stem": "Susie's car's not here so she's almost certainly taking Dobber to the vet.\n**be**",
+        "prompt": "Susie ___ Dobber to the vet since her car's not here.",
+        "answers": ["must be taking"]
+      },
+      {
+        "stem": "There's no way that boy's Simon. He's much taller!\n**boy**",
+        "prompt": "That ___ Simon. He's much taller!",
+        "answers": ["boy can't be", "boy couldn't be"]
+      },
+      {
+        "stem": "I'm certain the Winners don't think we're coming tonight; we arranged it for next Tuesday.\n**expecting**",
+        "prompt": "The Winners ___ tonight; we arranged it for next Tuesday.",
+        "answers": ["can't be expecting us", "couldn't be expecting us"]
+      },
+      {
+        "stem": "I bet you were exhausted after such a long journey!\n**have**",
+        "prompt": "You ___ exhausted after such a long journey!",
+        "answers": ["must have been"]
+      },
+      {
+        "stem": "The only explanation is that Evan was on the phone to someone in Australia!\n**talking**",
+        "prompt": "Evan ___ on the phone to someone in Australia!",
+        "answers": ["must have been talking"]
+      },
+      {
+        "stem": "There's no way Casey won the disco dancing competition – he's got two left feet!\n**have**",
+        "prompt": "Casey ___ the disco dancing competition – he's got two left feet!",
+        "answers": ["can't have won", "couldn't have won"]
+      },
+      {
+        "stem": "I don't believe Helen's been trying to call us all day. The phone hasn't rung once.\n**been**",
+        "prompt": "Helen ___ to call us all day. The phone hasn't rung once.",
+        "answers": ["can't have been trying", "couldn't have been trying"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Use the words in the box only once to complete the sentences in Table A. The meaning of the sentences in Table B will help you.",
+    "kind": "table",
+    "bank": [
+      "able",
+      "cannot",
+      "could",
+      "had",
+      "have",
+      "might",
+      "must",
+      "needn't",
+      "mustn't",
+      "ought",
+      "should",
+      "will"
+    ],
+    "items": [
+      {
+        "prompt": "I ___ have left my bag on the bus.",
+        "meaning": "expressing certainty",
+        "answers": ["must"]
+      },
+      {
+        "prompt": "In a few months, I'll be ___ to buy a car.",
+        "meaning": "expressing future ability",
+        "answers": ["able"]
+      },
+      {
+        "prompt": "I ___ drive when I was thirteen years old!",
+        "meaning": "expressing past ability",
+        "answers": ["could"]
+      },
+      {
+        "prompt": "No, you ___ have any more pocket money!",
+        "meaning": "refusing a request",
+        "answers": ["cannot"]
+      },
+      {
+        "prompt": "I think you ___ consider a career in the armed forces.",
+        "meaning": "giving advice",
+        "answers": ["should"]
+      },
+      {
+        "prompt": "I ___ forget to phone Julie tonight!",
+        "meaning": "expressing personal obligation",
+        "answers": ["mustn't"]
+      },
+      {
+        "prompt": "I ___ to have a filling at the dentist's.",
+        "meaning": "expressing external obligation in the past",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "You don't ___ to do Exercise D for homework.",
+        "meaning": "expressing a lack of obligation",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "You ___ have to work a lot harder if you want to get a good report.",
+        "meaning": "expressing future obligation",
+        "answers": ["will"]
+      },
+      {
+        "prompt": "They ___ to arrive at about 8.",
+        "meaning": "expressing probability",
+        "answers": ["ought"]
+      },
+      {
+        "prompt": "Sean ___ have got stuck in traffic.",
+        "meaning": "expressing possibility",
+        "answers": ["might"]
+      },
+      {
+        "prompt": "I ___ have worried so much about Jan's present. She loved it!",
+        "meaning": "expressing a lack of past obligation",
+        "answers": ["needn't"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Circle the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "___ I have a look at those shoes in the window, please?",
+        "choices": ["A Must", "B Would", "C Should", "D Could"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "We ___ pay for the tickets as Josie won them in a competition.",
+        "choices": ["A mustn't", "B didn't have to", "C couldn't", "D hadn't to"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "You really ___ make such a mountain out of a molehill!",
+        "choices": ["A can't", "B won't", "C mightn't", "D shouldn't"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "You won't ___ to connect to the Internet once you've got broadband as you're online twenty-four hours a day.",
+        "choices": ["A need", "B must", "C ought", "D able"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I hope we ___ find the cinema easily.",
+        "choices": ["A could", "B may", "C might", "D can"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "We couldn't find a hotel room so we ___ sleep in the car. It was awful!",
+        "choices": ["A must", "B should", "C had to", "D could"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "We'd love to ___ afford to go on a round-the-world cruise.",
+        "choices": ["A can", "B be able to", "C will have to", "D have to"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Fiona can't ___ about the meeting. I reminded her this morning!",
+        "choices": ["A forget", "B be forgetting", "C have forgotten", "D have been forgetting"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "She could ___ in the garage when we came round, which would explain why she didn't hear the bell.",
+        "choices": ["A work", "B be working", "C have worked", "D have been working"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "You'll ___ tell the police that your house was broken into.",
+        "choices": ["A have to", "B must", "C had to", "D should"],
+        "answers": ["A"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Write a modal or semi-modal in each gap to replace the phrase in brackets. Add any other words you need.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Bruce ___ (is able to) finish most crosswords in under ten minutes.",
+        "answers": ["can"]
+      },
+      {
+        "prompt": "Charlotte didn't get to the Craig David concert because she ___ (wasn't able to) get tickets.",
+        "answers": ["couldn't", "could not"]
+      },
+      {
+        "prompt": "I ___ (had the opportunity to go) to Oxford but I decided to go to a more modern university.",
+        "answers": ["could have gone"]
+      },
+      {
+        "prompt": "You ___ (were wrong to tell) Angus. You know he can't keep a secret!",
+        "answers": ["ought not to have told", "shouldn't have told", "should not have told"]
+      },
+      {
+        "prompt": "If you have a cashpoint card, you ___ (are not forced to) go into the bank to get money from your account.",
+        "answers": ["don't have to", "don't need to", "do not have to", "do not need to"]
+      },
+      {
+        "prompt": "We ___ (were made to) apologise to the police for wasting their time.",
+        "answers": ["had to"]
+      },
+      {
+        "prompt": "That ___ (almost definitely wasn't) the last can of soda in the fridge. I bought loads this morning!",
+        "answers": [
+          "can't have been",
+          "couldn't have been",
+          "cannot have been",
+          "could not have been"
+        ]
+      },
+      {
+        "prompt": "___ (Were you obliged to) talk about two photographs during the interview?",
+        "answers": ["Did you have to"]
+      },
+      {
+        "prompt": "Children ___ (are not allowed to) be left unattended.",
+        "answers": ["mustn't", "must not"]
+      },
+      {
+        "prompt": "The weather ___ (will probably) be good tomorrow.",
+        "answers": ["ought to", "should"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Choose the correct answer.",
+    "kind": "passage-mc",
+    "title": "Choosing a gym",
+    "passage": "Choosing to go to a gym regularly [[1]] change your life for the better. Don't let it be a decision you regret!\n\nGood gyms have a lot to offer. They [[2]] provide exercise equipment that is just too expensive to buy and their trained staff are [[3]] to provide quality health and fitness advice. But if you're planning to join a gym, you [[4]] definitely ask to look round before you become a member.\n\nThere are a number of things to bear in mind before choosing which gym to join.\n\nBefore the law changed a few years ago, anyone [[5]] set up a gym and even today gyms [[6]] employ trained fitness instructors. Find out what qualifications the staff have. If they're untrained, it's best to go elsewhere.\n\nYou [[7]] be put off by the gym's hard sell. Just because they want you to sign up – they want your money, after all – that doesn't mean you [[8]] decide there and then. See a few gyms before you make your final decision.\n\nAsk yourself: What kind of equipment and facilities do they have? There's little point joining a gym and then thinking a few months later, 'I [[9]] have chosen a gym with a pool.' Do you [[10]] book equipment in advance, or can you just turn up and use it? How busy does the gym get? It [[11]] be very pleasant turning up to find there's no room in the changing room and there's a huge queue for each piece of equipment. It [[12]] also be a good idea to talk to people who already go to that gym to find out their opinion.",
+    "items": [
+      {
+        "choices": ["A must", "B would", "C should", "D will have to"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A can", "B could", "C would", "D must"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A made", "B forced", "C allowed", "D able"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A should", "B would", "C might", "D will"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A can", "B could", "C might", "D may"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A mustn't", "B don't have to", "C can't", "D shouldn't"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A mustn't", "B couldn't", "C won't", "D mightn't"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A can't", "B can", "C would", "D have to"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A ought to", "B must", "C have to", "D can't"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A able", "B must", "C have to", "D allowed"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A won't have to", "B doesn't have to", "C mustn't", "D won't"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A must", "B might", "C has to", "D ought to"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "passage": "When I broke my arm a week ago, I guess it [[1]] to have hurt. But it didn't! We were doing PE at school, and we were making a pyramid. We [[2]] to stand on each other's shoulders. I was right at the top. We [[3]] have been doing it properly because suddenly the pyramid collapsed and we all fell. I landed on my arm.\n\nMr Jenkins [[4]] have known immediately that I'd broken my arm because he sent someone to call an ambulance. 'Sit still, and don't move your arm at all until the ambulance comes,' he said. I [[5]] still remember the feeling – my arm was numb, and looked very strange, but there was no pain at all. I remember thinking: 'It [[6]] be broken. If it was broken, I'd be in agony.' I suppose not feeling any pain [[7]] have been because I was in shock.\n\nThe plaster [[8]] come off in about three weeks but it [[9]] have to stay on longer. It depends on whether the break has healed properly or not. The next three weeks may [[10]] be the best three weeks of my life – no basketball, no playing in the playground, no swimming – but I'm counting my blessings. It [[11]] have been a lot worse!",
+    "items": [
+      { "answers": ["ought"] },
+      { "answers": ["had"] },
+      { "answers": ["can't", "couldn't", "cannot", "could not"] },
+      { "answers": ["must"] },
+      { "answers": ["can"] },
+      { "answers": ["can't", "cannot"] },
+      { "answers": ["may", "might", "could", "must"] },
+      { "answers": ["should", "could", "may", "might"] },
+      { "answers": ["could", "may", "might"] },
+      { "answers": ["not"] },
+      { "answers": ["could", "might"] }
+    ]
+  }
+]
