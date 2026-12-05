@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { SketchSparkleIcon, StudyBotMascot } from "../official/official-icons";
 import "../official/official.css";
 import { HUB_ENTRIES } from "./data";
+import { HubRoomLogo } from "./hub-logos";
 import "./hub.css";
 
 const mono = JetBrains_Mono({
@@ -73,9 +74,10 @@ export function IeltsHub() {
                 className={cn("ih-card", `is-${entry.tone}`)}
                 aria-label={`${entry.title}. ${entry.blurb}`}
               >
-                <p className="ih-card-eyebrow">{entry.eyebrow}</p>
+                <span className="ih-card-logo">
+                  <HubRoomLogo id={entry.logo} size={88} />
+                </span>
                 <h2 className="ih-card-title">{entry.title}</h2>
-                <p className="ih-card-blurb">{entry.blurb}</p>
                 <span className="ih-card-cta">{entry.cta}</span>
               </Link>
             </li>
