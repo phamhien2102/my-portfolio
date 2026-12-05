@@ -60,7 +60,7 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     path: "/ielts-hub/destination-b1",
     eyebrow: "Grammar book",
     title: "Destination B1",
-    blurb: "Interactive grammar and vocabulary practice for Units 1–10 and Reviews 1–3.",
+    blurb: "Interactive grammar and vocabulary practice for Units 1–42 and Reviews 1–14.",
     cta: "Open Destination",
     tone: "lavender",
   },

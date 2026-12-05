@@ -912,7 +912,8 @@
           "options": ["I like it spicy!", "I like it salty!"],
           "correct": 1
         }
-      ]
+      ],
+      "pictureChoices": true
     },
     {
       "letter": "B",
@@ -1064,7 +1065,7 @@
           "answers": [["has gone"]]
         },
         {
-          "prompt": "I hope James recovers from his illness soon.\nI hope James {} his illness soon.",
+          "prompt": "I hope James recovers from his illness soon.\nI hope James {} over his illness soon.",
           "answers": [["gets"]]
         },
         {
@@ -1144,7 +1145,7 @@
           "answers": [["weight"]]
         },
         {
-          "prompt": "It's not Karen's {} to give up eating meat completely. (INTEND)",
+          "prompt": "It's not Karen's {} to give up eating meat completely. She just wants to eat it less often. (INTEND)",
           "answers": [["intention"]]
         },
         {
@@ -1176,7 +1177,7 @@
       "passageTitle": "Mr Grapley loved chocolate",
       "items": [
         {
-          "prompt": "Mr Grapley loved chocolate. In fact, he was addicted {} chocolate—he ate more than thirty bars a day. He had chocolate for breakfast, lunch and dinner, and also made delicious chocolate cakes. If anyone needed a recipe {} the best chocolate cake in the world, they went to Mr Grapley. His whole house smelled {} chocolate and, when he had guests, he made the most amazing meals. He'd combine chocolate {} everything. One of his best creations was chicken with chocolate sauce. Everyone was so pleased {} this recipe that they built a statue of him in the town square. One day, however, something terrible happened. Mr Grapley woke up and went to make a cup of hot chocolate. On his way to the kitchen, he passed a mirror. He was covered {} spots. He quickly went to see Dr Getwellsoon. ‘Oh dear,’ said the doctor. ‘I'm afraid I've got some bad news. You've become allergic {} chocolate. If you continue to eat it, you'll have these spots.’ ‘But that's not possible!’ shouted Mr Grapley. ‘I can't live without chocolate. There must be a cure {} this allergy.’ ‘No,’ said the doctor. ‘I'm afraid there isn't. If you want to recover {} this illness, you'll have to stop eating chocolate.’ ‘And if I don't stop?’ asked Mr Grapley. ‘Well, you're not going to die {} an allergy to chocolate, but the spots won't go away. It's a straight choice. Spots ... or no chocolate.’ Mr Grapley spent the next three days complaining {} everyone {} what the doctor had said. ‘He's a doctor. He's supposed to cure me. That's what doctors do!’ he shouted to anyone who was listening. Mr Grapley was just discovering that, in the real world, things don't always happen the way we want them to. But he was determined to fight {} the truth for as long as he could.",
+          "prompt": "Mr Grapley loved chocolate. In fact, he was addicted {} chocolate—he ate more than thirty bars of chocolate a day. He had chocolate for breakfast, chocolate for lunch and chocolate for dinner. But he didn't just eat bars of chocolate. He also made delicious chocolate cakes. If anyone needed a recipe {} the best chocolate cake in the world, they went to Mr Grapley.\nPeople loved visiting Mr Grapley. His whole house smelled {} chocolate and, when he had guests, Mr Grapley made the most amazing meals. He'd combine chocolate {} everything. One of his best creations was chicken with chocolate sauce. Everyone was so pleased {} this recipe that they built a statue of Mr Grapley in the town square.\nOne day, however, something terrible happened. Mr Grapley woke up and went to make himself a cup of hot chocolate. On his way to the kitchen, he passed a mirror. He was covered {} spots. He quickly went to see Dr Getwellsoon.\n‘Oh dear,’ said Dr Getwellsoon. ‘I'm afraid I've got some bad news. You've become allergic {} chocolate. If you continue to eat chocolate, you'll have these spots.’\n‘But that's not possible!’ shouted Mr Grapley. ‘I can't live without chocolate. There must be a cure {} this allergy.’\n‘No,’ said Dr Getwellsoon. ‘I'm afraid there isn't. If you want to recover {} this illness, you'll have to stop eating chocolate.’\n‘And if I don't stop?’ asked Mr Grapley.\n‘Well, you're not going to die {} an allergy to chocolate, but the spots won't go away. It's a straight choice. Spots ... or no chocolate.’\nMr Grapley spent the next three days complaining {} everyone {} what Dr Getwellsoon had said. ‘He's a doctor. He's supposed to cure me. That's what doctors do!’ shouted Mr Grapley to anyone who was listening. Mr Grapley was just discovering that, in the real world, things don't always happen the way we want them to. But he was determined to fight {} the truth for as long as he could.",
           "answers": [
             ["to"],
             ["for"],

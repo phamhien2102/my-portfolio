@@ -122,7 +122,7 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
   {
     path: "/ielts-hub/destination-b1",
     title: "Destination B1",
-    blurb: "Destination B1 grammar and vocabulary practice for Units 1–10 and Reviews 1–3.",
+    blurb: "Destination B1 grammar and vocabulary practice for Units 1–42 and Reviews 1–14.",
     group: "Learning",
     access: "Hub card on /ielts-hub or direct URL (password gate)",
     noindex: true,

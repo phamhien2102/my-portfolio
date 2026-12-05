@@ -1,4 +1,8 @@
-import { VOCABULARY_CHAPTERS, type VocabularyUnit } from "./vocabulary-outline";
+import {
+  VOCABULARY_CHAPTERS,
+  VOCABULARY_PRACTICE_LETTERS,
+  type VocabularyUnit,
+} from "./vocabulary-outline";
 import { WorkbookPractice } from "./workbook-practice";
 
 const topicWords = [
@@ -91,6 +95,8 @@ function VocabularyTable({ label, entries }: { label: string; entries: string[][
 
 const references = {
   3: {
+    title: "Unit 3 · Fun and games",
+    lead: "Build vocabulary for sport, music, hobbies and free time.",
     topics: topicWords,
     verbs: phrasalVerbs,
     phrases: [
@@ -112,6 +118,8 @@ const references = {
     ],
   },
   6: {
+    title: "Unit 6 · Learning and doing",
+    lead: "Build vocabulary for school, study skills and learning.",
     topics: [
       [
         "achieve (v)",
@@ -199,6 +207,8 @@ const references = {
     ],
   },
   9: {
+    title: "Unit 9 · Coming and going",
+    lead: "Build vocabulary for journeys, transport and travel.",
     topics: [
       [
         "abroad (adv)",
@@ -286,6 +296,8 @@ const references = {
 } satisfies Record<
   VocabularyUnit,
   {
+    title: string;
+    lead: string;
     topics: string[][];
     verbs: string[][];
     phrases: string[];
@@ -294,56 +306,51 @@ const references = {
   }
 >;
 
-function VocabularyReference({
-  unit,
-  section,
-}: {
-  unit: VocabularyUnit;
-  section: (typeof VOCABULARY_CHAPTERS)[VocabularyUnit][number]["section"];
-}) {
-  const { topics, verbs, phrases, forms, patterns } = references[unit];
-  switch (section) {
-    case "topic":
-      return (
-        <div className="d1-vocabulary-columns">
-          {topics.map((column) => (
-            <VocabularyList key={column[0]} items={column} />
-          ))}
-        </div>
-      );
-    case "phrasal-verbs":
-      return <VocabularyTable label="Phrasal verbs and meanings" entries={verbs} />;
-    case "prepositional-phrases":
-      return <VocabularyList items={phrases} />;
-    case "word-formation":
-      return (
-        <div className="d1-vocabulary-columns">
-          <VocabularyTable label="Word formation, first group" entries={forms.slice(0, 5)} />
-          <VocabularyTable label="Word formation, second group" entries={forms.slice(5)} />
-        </div>
-      );
-    case "word-patterns":
-      return (
-        <dl className="d1-vocabulary-patterns">
-          {patterns.map(([type, items]) => (
-            <div key={type}>
-              <dt>{type}</dt>
-              <dd>
-                <VocabularyList items={items} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      );
-  }
+function VocabularyOverview({ unit }: { unit: VocabularyUnit }) {
+  const { title, lead, topics, verbs, phrases, forms, patterns } = references[unit];
+  return (
+    <section id={`d1-u${unit}-overview`} className="chapter d1-chapter">
+      <h1>{title}</h1>
+      <p className="lead">{lead}</p>
+      <h2>Topic vocabulary</h2>
+      <div className="d1-vocabulary-columns">
+        {topics.map((column) => (
+          <VocabularyList key={column[0]} items={column} />
+        ))}
+      </div>
+      <h2>Phrasal verbs</h2>
+      <VocabularyTable label="Phrasal verbs and meanings" entries={verbs} />
+      <h2>Prepositional phrases</h2>
+      <VocabularyList items={phrases} />
+      <h2>Word formation</h2>
+      <div className="d1-vocabulary-columns">
+        <VocabularyTable label="Word formation, first group" entries={forms.slice(0, 5)} />
+        <VocabularyTable label="Word formation, second group" entries={forms.slice(5)} />
+      </div>
+      <h2>Word patterns</h2>
+      <dl className="d1-vocabulary-patterns">
+        {patterns.map(([type, items]) => (
+          <div key={type}>
+            <dt>{type}</dt>
+            <dd>
+              <VocabularyList items={items} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
 
 export function VocabularyUnitChapters({ unit }: { unit: VocabularyUnit }) {
-  return VOCABULARY_CHAPTERS[unit].map(({ id, label, exercises, section }) => (
-    <section key={id} id={id} className="chapter d1-chapter">
-      <h1>{label}</h1>
-      <VocabularyReference unit={unit} section={section} />
-      <WorkbookPractice unit={unit} letters={exercises} />
-    </section>
-  ));
+  const practiceId = VOCABULARY_CHAPTERS[unit][1].id;
+  return (
+    <>
+      <VocabularyOverview unit={unit} />
+      <section id={practiceId} className="chapter d1-chapter d1-practice-chapter">
+        <h1>Unit {unit} · Practice</h1>
+        <WorkbookPractice unit={unit} letters={VOCABULARY_PRACTICE_LETTERS[unit]} />
+      </section>
+    </>
+  );
 }
