@@ -1,0 +1,390 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Each of the words in bold is in the wrong sentence. Write the correct word on the line.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "All twelve members of the **witness** were convinced of Davidson's guilt. ___",
+        "answers": ["jury"]
+      },
+      {
+        "prompt": "I don't think I'd ever **break** a serious crime. ___",
+        "answers": ["commit"]
+      },
+      {
+        "prompt": "If the school **laws** aren't written down anywhere, how are we supposed to know what they are? ___",
+        "answers": ["rules"]
+      },
+      {
+        "prompt": "A psychiatrist was called as an expert **judge** during the trial. ___",
+        "answers": ["witness"]
+      },
+      {
+        "prompt": "If a parent smacks a child, that's an example of **commit** punishment. ___",
+        "answers": ["corporal"]
+      },
+      {
+        "prompt": "Everyone should have the **jury** to a fair trial. ___",
+        "answers": ["right"]
+      },
+      {
+        "prompt": "If you **sentenced** the law, you deserve to be punished! ___",
+        "answers": ["break"]
+      },
+      {
+        "prompt": "Governments must be allowed to introduce, change and scrap **bystanders**. ___",
+        "answers": ["laws"]
+      },
+      {
+        "prompt": "Can you imagine what it's like being **justice** for years in a cell? ___",
+        "answers": ["imprisoned"]
+      },
+      {
+        "prompt": "It's very important that **capital** is seen to be done. ___",
+        "answers": ["justice"]
+      },
+      {
+        "prompt": "Another phrase for '**right** punishment' is 'the death sentence'. ___",
+        "answers": ["capital"]
+      },
+      {
+        "prompt": "The spy was **imprisoned** to life imprisonment. ___",
+        "answers": ["sentenced"]
+      },
+      {
+        "prompt": "A number of **rules** watched the robbers speed off in a getaway car. ___",
+        "answers": ["bystanders"]
+      },
+      {
+        "prompt": "'Silence in court!' shouted the **corporal** angrily. ___",
+        "answers": ["judge"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete the crossword.",
+    "kind": "crossword",
+    "items": [
+      {
+        "number": "2 Across",
+        "grid": [2, 1],
+        "prompt": "A football ... is someone who causes trouble at a football match. (8)",
+        "answers": ["hooligan"]
+      },
+      {
+        "number": "4 Across",
+        "grid": [1, 7],
+        "prompt": "the decision of a judge or jury (7)",
+        "answers": ["verdict"]
+      },
+      {
+        "number": "8 Across",
+        "grid": [10, 4],
+        "prompt": "a burglar, robber or any other person who steals (5)",
+        "answers": ["thief"]
+      },
+      {
+        "number": "10 Across",
+        "grid": [3, 2],
+        "prompt": "It might not be absolute proof of someone's guilt, but it is used to show that someone could be guilty. (8)",
+        "answers": ["evidence"]
+      },
+      {
+        "number": "11 Across",
+        "grid": [13, 8],
+        "prompt": "a person the police think might have committed a crime (7)",
+        "answers": ["suspect"]
+      },
+      {
+        "number": "12 Across",
+        "grid": [6, 4],
+        "prompt": "The jury found her not ... of all charges. (6)",
+        "answers": ["guilty"]
+      },
+      {
+        "number": "13 Across",
+        "grid": [11, 6],
+        "prompt": "take someone to court (9)",
+        "answers": ["prosecute"]
+      },
+      {
+        "number": "1 Down",
+        "grid": [6, 7],
+        "prompt": "A solicitor is a specific type of ... . (6)",
+        "answers": ["lawyer"]
+      },
+      {
+        "number": "3 Down",
+        "grid": [8, 14],
+        "prompt": "put someone in handcuffs and take them to the police station, for example (6)",
+        "answers": ["arrest"]
+      },
+      {
+        "number": "4 Down",
+        "grid": [1, 7],
+        "prompt": "a person who puts graffiti on walls, smashes windows, etc (6)",
+        "answers": ["vandal"]
+      },
+      {
+        "number": "5 Down",
+        "grid": [1, 11],
+        "prompt": "not guilty (8)",
+        "answers": ["innocent"]
+      },
+      {
+        "number": "6 Down",
+        "grid": [1, 12],
+        "prompt": "If the police feel sure a person is guilty, they ... that person with the crime. (6)",
+        "answers": ["charge"]
+      },
+      {
+        "number": "7 Down",
+        "grid": [4, 13],
+        "prompt": "frequently attack or annoy; treat someone badly and deny them their rights (9)",
+        "answers": ["persecute"]
+      },
+      {
+        "number": "9 Down",
+        "grid": [6, 10],
+        "prompt": "the person in court who is on trial (also known as the defendant) (7)",
+        "answers": ["accused"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the phrasal verbs in the box.",
+    "kind": "gaps",
+    "bank": [
+      "break out",
+      "bring in",
+      "chase after",
+      "come forward",
+      "go off",
+      "hold up",
+      "look into",
+      "make off"
+    ],
+    "items": [
+      {
+        "prompt": "So many witnesses have ___ that it will take days to interview them all.",
+        "answers": ["come forward"]
+      },
+      {
+        "prompt": "The two robbers ___ on a motorbike.",
+        "answers": ["made off", "went off"]
+      },
+      {
+        "prompt": "Police are ___ allegations of corruption in the mayor's office.",
+        "answers": ["looking into"]
+      },
+      {
+        "prompt": "The government is thinking of ___ a law to allow on-the-spot fines for hooligans.",
+        "answers": ["bringing in"]
+      },
+      {
+        "prompt": "A robber has ___ three banks in town in the last week.",
+        "answers": ["held up"]
+      },
+      {
+        "prompt": "They spent two years planning their escape before they finally ___ of prison.",
+        "answers": ["broke out"]
+      },
+      {
+        "prompt": "The policewoman ___ the pickpocket, brought him to the ground and finally arrested him.",
+        "answers": ["chased after"]
+      },
+      {
+        "prompt": "Luckily, the bomb disposal squad defused the bomb before it ___.",
+        "answers": ["went off"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "You've been framed!",
+    "passage": "The most incredible thing happened to me yesterday. I was walking home from school when I saw a wallet on the ground full of money. I picked it up, and was just about to take it to the police station to [[1]] it in, when a police officer jumped out and told me I was under arrest for stealing. I tried to explain the situation but he wouldn't [[2]] down. 'I won't let you get [[3]] with this,' he said. 'You're a thief, and thieves have to be punished.' He handcuffed me and drove me to the police station, where he took [[4]] my name and address. I started crying, and begged him to [[5]] me off, again trying to explain that I wasn't going to keep the money. Suddenly, my best friend Adrian and a TV presenter came in and the police officer started laughing. It was a practical joke for a TV show, and I'd been completely [[6]] in!",
+    "items": [
+      { "answers": ["hand"] },
+      { "answers": ["back"] },
+      { "answers": ["away"] },
+      { "answers": ["down"] },
+      { "answers": ["let"] },
+      { "answers": ["taken"] }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I don't know why you're ___ the blame on me.",
+        "choices": ["putting", "taking"],
+        "answers": ["putting"]
+      },
+      {
+        "prompt": "Shelley has no ___ of admitting she lied.",
+        "choices": ["intention", "purpose"],
+        "answers": ["intention"]
+      },
+      {
+        "prompt": "It ___ necessary to set the burglar alarm.",
+        "choices": ["doesn't", "isn't"],
+        "answers": ["isn't"]
+      },
+      {
+        "prompt": "The judge ___ us permission to call a surprise witness.",
+        "choices": ["made", "gave"],
+        "answers": ["gave"]
+      },
+      {
+        "prompt": "We don't know who was at ___ yet, but we'll find out.",
+        "choices": ["fault", "damage"],
+        "answers": ["fault"]
+      },
+      {
+        "prompt": "Sorry, I mistook you ___ someone else.",
+        "choices": ["for", "with"],
+        "answers": ["for"]
+      },
+      {
+        "prompt": "Should judges take children into ___ when sentencing their parents?",
+        "choices": ["reason", "account"],
+        "answers": ["account"]
+      },
+      {
+        "prompt": "The plan ___ wrong, didn't it?",
+        "choices": ["went", "had"],
+        "answers": ["went"]
+      },
+      {
+        "prompt": "We need prisons in ___ to keep society safe from dangerous criminals.",
+        "choices": ["solution", "order"],
+        "answers": ["order"]
+      },
+      {
+        "prompt": "Many people are ___ advantage of the change in the tax law.",
+        "choices": ["making", "taking"],
+        "answers": ["taking"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A for shoplifting.",
+      "B she's guilty.",
+      "C someone to steal something from a shop.",
+      "D of someone shoplifting.",
+      "E stealing the clothes.",
+      "F to steal something from the shop.",
+      "G steal something from the shop.",
+      "H with theft.",
+      "I of shoplifting."
+    ],
+    "items": [
+      { "matchLeft": "They accused me ..........", "answers": ["I"] },
+      { "matchLeft": "Our next-door neighbour was arrested ..........", "answers": ["A"] },
+      { "matchLeft": "Three people have been charged ..........", "answers": ["H"] },
+      { "matchLeft": "She denied ..........", "answers": ["E"] },
+      { "matchLeft": "I doubt whether ..........", "answers": ["B"] },
+      { "matchLeft": "I caught a glimpse ..........", "answers": ["D"] },
+      { "matchLeft": "My friends made me ..........", "answers": ["G"] },
+      { "matchLeft": "She says she was made ..........", "answers": ["F"] },
+      { "matchLeft": "It is illegal for ..........", "answers": ["C"] }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "You've let us down, Owen!",
+    "passage": "Owen Davis used to be my hero. One of the greatest athletes of his generation, Owen made us think that everything was possible. I had so much respect [[1]] him, particularly in terms of his 'no drugs in sport' campaign. And now there's no doubt that all the time Davis was claiming [[2]] drugs were damaging sport, he himself was taking them. Last week, the International Athletics Association found Davis guilty [[3]] taking banned body-enhancing substances. Davis has been banned from taking part in national and international events for the next five years, and the IAA are threatening [[4]] ban future drug-takers for life. I hope they do. I refuse [[5]] accept that we should show sympathy towards Davis at a time like this. We should never forgive people like Owen Davis [[6]] bringing sport into disrepute.",
+    "items": [
+      { "answers": ["for"] },
+      { "answers": ["that"] },
+      { "answers": ["of"] },
+      { "answers": ["to"] },
+      { "answers": ["to"] },
+      { "answers": ["for"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Each of the words in bold is in the wrong form. Write the correct form on the line.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I'm not sure that sending young **offence** to prison is such a good idea. ___",
+        "answers": ["offenders"]
+      },
+      {
+        "prompt": "There's absolutely no solid **prove** that he was anywhere near the scene of the crime. ___",
+        "answers": ["proof"]
+      },
+      {
+        "prompt": "I'm not saying another word until I've spoken to my **law**. ___",
+        "answers": ["lawyer"]
+      },
+      {
+        "prompt": "You shouldn't make **accuse** like that without evidence. ___",
+        "answers": ["accusations"]
+      },
+      {
+        "prompt": "When she left the police force, she worked as a private **investigate** for a while. ___",
+        "answers": ["investigator"]
+      },
+      {
+        "prompt": "'I hope that your **prison** has shown you the error of your ways,' said the prison governor. ___",
+        "answers": ["imprisonment"]
+      },
+      {
+        "prompt": "He was initially sent to a maximum **secure** prison. ___",
+        "answers": ["security"]
+      },
+      {
+        "prompt": "Lying and stealing are both forms of **honest**. ___",
+        "answers": ["dishonesty"]
+      },
+      {
+        "prompt": "Police are looking carefully at the forensic **evident**. ___",
+        "answers": ["evidence"]
+      },
+      {
+        "prompt": "There's no doubt this painting is a **forge**. ___",
+        "answers": ["forgery"]
+      },
+      {
+        "prompt": "Drug **addict** is no excuse – no one should hold up a petrol station! ___",
+        "answers": ["addiction"]
+      },
+      {
+        "prompt": "The **rob** took place at half past ten in the morning. ___",
+        "answers": ["robbery"]
+      },
+      {
+        "prompt": "No one is born a **theft**, and no one has to remain one their whole life. ___",
+        "answers": ["thief"]
+      },
+      {
+        "prompt": "The **convict** of a number of senior executives has left the whole business community in shock. ___",
+        "answers": ["conviction"]
+      },
+      {
+        "prompt": "The problem with prisons is that they're full of **crime** who can teach new inmates all their tricks and skills! ___",
+        "answers": ["criminals"]
+      },
+      {
+        "prompt": "Should a **murder** be given the death penalty? ___",
+        "answers": ["murderer"]
+      }
+    ]
+  }
+]

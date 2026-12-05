@@ -1,0 +1,364 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": [
+      "deny",
+      "refuse",
+      "agree",
+      "accept",
+      "heading",
+      "headline",
+      "feature",
+      "article",
+      "press",
+      "media",
+      "bulletin",
+      "newsflash"
+    ],
+    "items": [
+      {
+        "prompt": "John Sanders, MP, ___ any involvement in the scandal when asked about it yesterday.",
+        "answers": ["denied"]
+      },
+      {
+        "prompt": "The politician ___ to say more when questioned by reporters this morning.",
+        "answers": ["refused"]
+      },
+      {
+        "prompt": "Johnny Depp rarely ___ invitations to do interviews.",
+        "answers": ["accepts"]
+      },
+      {
+        "prompt": "Johnny Depp ___ to appear at a press conference to promote his latest film.",
+        "answers": ["agreed", "has agreed"]
+      },
+      {
+        "prompt": "Did you see the newspaper ___ this morning?",
+        "answers": ["headline", "headlines"]
+      },
+      {
+        "prompt": "If you give every paragraph of your report a ___, it'll be easier to read.",
+        "answers": ["heading"]
+      },
+      {
+        "prompt": "*Living Today* has got a special ___ this month on healthy diets. There are interviews with nutritionists, menus, recipes, and loads of other things too.",
+        "answers": ["feature"]
+      },
+      {
+        "prompt": "There's an interesting ___ in the paper about the Constitution of the European Union.",
+        "answers": ["article"]
+      },
+      {
+        "prompt": "I generally trust what I hear on the news, but rarely believe anything I read in the ___.",
+        "answers": ["press"]
+      },
+      {
+        "prompt": "The ___ involve print journalism, TV, radio and even electronic forms of communication such as the Internet.",
+        "answers": ["media"]
+      },
+      {
+        "prompt": "We interrupt this programme to bring you an urgent ___.",
+        "answers": ["newsflash"]
+      },
+      {
+        "prompt": "And we'll be back with our regular ___ at seven o'clock.",
+        "answers": ["bulletin"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "It's a great computer ___ once you get the hang of it.",
+        "choices": ["programme", "program"],
+        "answers": ["program"]
+      },
+      {
+        "prompt": "I hate ___ newspapers; they're just full of gossip, scandal and lies!",
+        "choices": ["tabloid", "broadsheet"],
+        "answers": ["tabloid"]
+      },
+      {
+        "prompt": "As a ___ for a local paper, you don't have to interview people or attend events. You just have to express your opinions about the issues of the day.",
+        "choices": ["journalist", "columnist"],
+        "answers": ["columnist"]
+      },
+      {
+        "prompt": "There's a great ___ show on BBC1 tonight. Contestants have to race through a supermarket as quickly as they can, filling up their trolleys as they go.",
+        "choices": ["talk", "quiz", "game"],
+        "answers": ["game"]
+      },
+      {
+        "prompt": "On some TV channels, ___ tells you what the next programme is going to be.",
+        "choices": ["an announcer", "a commentator"],
+        "answers": ["an announcer"]
+      },
+      {
+        "prompt": "Join us at half past nine for a live ___ of the State Opening of Parliament.",
+        "choices": ["broadcast", "channel"],
+        "answers": ["broadcast"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Please do not ___ over your examination papers until you are instructed to do so.",
+        "answers": ["turn"]
+      },
+      {
+        "prompt": "I had to ___ in so many forms. It took me hours!",
+        "answers": ["fill"]
+      },
+      {
+        "prompt": "I'd like everyone here to ___ forward as many suggestions as possible.",
+        "answers": ["put"]
+      },
+      {
+        "prompt": "There was a guy in the street ___ out free tickets to that new quiz show.",
+        "answers": ["handing", "giving"]
+      },
+      {
+        "prompt": "He ___ out that he'd worked in children's TV, but in fact he's never been near a TV studio!",
+        "answers": ["made"]
+      },
+      {
+        "prompt": "Could you ___ up her number in the phone book?",
+        "answers": ["look"]
+      },
+      {
+        "prompt": "She ___ out as one of the finest contemporary British novelists around at the moment.",
+        "answers": ["stands"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Her latest bestseller was published last month.\n**out**",
+        "prompt": "Her latest bestseller ___ last month.",
+        "answers": ["came out", "was brought out"]
+      },
+      {
+        "stem": "That story's not true, is it?\n**up**",
+        "prompt": "You ___ , didn't you?",
+        "answers": ["made that story up", "made up that story"]
+      },
+      {
+        "stem": "The programme starts at half past six.\n**on**",
+        "prompt": "The programme ___ at half past six.",
+        "answers": ["comes on", "is on"]
+      },
+      {
+        "stem": "The documentary didn't really explore why the rainforests are being cut down.\n**into**",
+        "prompt": "The documentary didn't really ___ why the rainforests are being cut down.",
+        "answers": ["go into"]
+      },
+      {
+        "stem": "I had a quick look at the magazine in the dentist's waiting room.\n**through**",
+        "prompt": "I ___ in the dentist's waiting room.",
+        "answers": ["flicked through the magazine"]
+      },
+      {
+        "stem": "I don't think we need to mention that now.\n**up**",
+        "prompt": "I don't think we need to ___ now.",
+        "answers": ["bring that up"]
+      },
+      {
+        "stem": "Your lies don't fool me!\n**through**",
+        "prompt": "I can ___ your lies!",
+        "answers": ["see through"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "It's not always easy to ___ the difference between fact and opinion.",
+        "choices": ["A make", "B do", "C say", "D tell"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The debate will ___ place tonight.",
+        "choices": ["A be", "B have", "C take", "D make"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "In my ___, freedom of the press must be maintained.",
+        "choices": ["A mind", "B view", "C sight", "D thought"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Media mogul Ronald Morduck has ___ control of another tabloid.",
+        "choices": ["A made", "B found", "C given", "D taken"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "They ___ a description of the robber on *CrimeTime* and it sounded like you!",
+        "choices": ["A made", "B told", "C said", "D gave"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "J.K. Rowling has ___ an enormous influence on children's literature.",
+        "choices": ["A had", "B given", "C done", "D set"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I could spend hours ___ the Internet!",
+        "choices": ["A surfing", "B diving", "C sailing", "D swimming"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "They said ___ the news that the price of petrol is going up again.",
+        "choices": ["A from", "B in", "C on", "D at"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The issue ___ question is more complex than you think.",
+        "choices": ["A from", "B in", "C on", "D at"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Watch ___ for words like 'so-called' in articles as they express the writer's bias.",
+        "choices": ["A about", "B around", "C over", "D out"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Each of the words in bold is incorrect. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "He's been described by several critics **for** our greatest living poet.",
+        "prompt": "___",
+        "answers": ["as"]
+      },
+      {
+        "stem": "I think you've confused tabloids **by** broadsheets.",
+        "prompt": "___",
+        "answers": ["with"]
+      },
+      {
+        "stem": "Do you believe **about** telepathy?",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "There's **no point of** trying to get an interview with him. He never does interviews!",
+        "prompt": "___",
+        "answers": ["in", "no point in"]
+      },
+      {
+        "stem": "**According from** this report, scientists have discovered a new planet.",
+        "prompt": "___",
+        "answers": ["to", "According to"]
+      },
+      {
+        "stem": "The facts in this article don't correspond **about** my own experience at all.",
+        "prompt": "___",
+        "answers": ["with"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Water has damaged part of this text about an announcement. Decide what each of the original words was.",
+    "kind": "passage",
+    "passage": "The editor sent an e-mail [[1]] every journalist on the news desk announcing [[2]] there would be an emergency editorial meeting at one o'clock. I had heard [[3]] the problems the paper was facing and I heard [[4]] one of my colleagues that the paper might be going to close. Whatever it was, it was likely [[5]] be bad news. At the meeting, the editor told us [[6]] to tell anyone else yet, but the paper had been taken over by Ronald Morduck. He said he had only been informed [[7]] the decision that morning. We were all so surprised [[8]] the news that nobody knew what to say. I made a comment [[9]] a colleague that it was time to start looking for a new job. The editor heard this, and finally managed to persuade us not [[10]] quit until we had seen what changes would be made.",
+    "items": [
+      { "answers": ["to"] },
+      { "answers": ["that"] },
+      { "answers": ["about"] },
+      { "answers": ["from"] },
+      { "answers": ["to"] },
+      { "answers": ["not"] },
+      { "answers": ["of", "about"] },
+      { "answers": ["by", "at"] },
+      { "answers": ["to"] },
+      { "answers": ["to"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Why do press photographers think they can turn up at a celebrity's house completely ___?",
+        "cue": "ANNOUNCE",
+        "answers": ["unannounced"]
+      },
+      {
+        "prompt": "How many means of ___ do you use on a regular basis?",
+        "cue": "COMMUNICATE",
+        "answers": ["communication"]
+      },
+      {
+        "prompt": "Could you write an ___ for the next issue of the school magazine?",
+        "cue": "EDIT",
+        "answers": ["editorial"]
+      },
+      {
+        "prompt": "You have to have a sense of ___ to work on children's TV!",
+        "cue": "HUMOUR",
+        "answers": ["humour"]
+      },
+      {
+        "prompt": "There's an ___ rule on tabloid newspapers that the truth always takes second place to a good story.",
+        "cue": "WRITE",
+        "answers": ["unwritten"]
+      },
+      {
+        "prompt": "When Jill was at ___ school she used to dream of being a DJ on local radio.",
+        "cue": "SECOND",
+        "answers": ["secondary"]
+      },
+      {
+        "prompt": "Are you thinking of a career in ___?",
+        "cue": "JOURNAL",
+        "answers": ["journalism"]
+      },
+      {
+        "prompt": "You don't actually get a lot of ___ from a news report on radio or TV.",
+        "cue": "INFORM",
+        "answers": ["information"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "title": "Politics on TV",
+    "passage": "I love watching [[1]] programmes, and I love politics, so you'd think I'd enjoy watching [[2]] being interviewed on TV. But I don't. All too often, [[3]] ask them the most [[4]] questions, and, when they do get an interesting question, I sit there watching in [[5]] as some of the most [[6]] people in the country give totally [[7]] responses. It's as if they don't care whether their reply is [[8]] or not. Often, they're very poor [[9]], and they're frequently even more [[10]] about key issues than I am. I don't expect them to be particularly [[11]] — they are serious people, after all — but at least they could say something interesting occasionally. It makes me want to stand for election myself!",
+    "items": [
+      { "answers": ["discussion"], "cue": "DISCUSS" },
+      { "answers": ["politicians"], "cue": "POLITICS" },
+      { "answers": ["journalists"], "cue": "JOURNAL" },
+      { "answers": ["ridiculous"], "cue": "RIDICULE" },
+      { "answers": ["disbelief"], "cue": "BELIEVE" },
+      { "answers": ["powerful"], "cue": "POWER" },
+      { "answers": ["unconvincing"], "cue": "CONVINCE" },
+      { "answers": ["believable"], "cue": "BELIEVE" },
+      { "answers": ["communicators"], "cue": "COMMUNICATE" },
+      { "answers": ["uninformed"], "cue": "INFORM" },
+      { "answers": ["humorous"], "cue": "HUMOUR" }
+    ]
+  }
+]

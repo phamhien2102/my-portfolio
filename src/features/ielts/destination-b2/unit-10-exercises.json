@@ -1,0 +1,387 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Everyone said they had ___ themselves at the wedding.",
+        "choices": ["A enjoyed", "B impressed", "C pleased", "D excited"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Mary seems to go out with a different ___ of friends almost every night.",
+        "choices": ["A group", "B band", "C company", "D collection"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "People can become very ___ when they are stuck in traffic for a long time.",
+        "choices": ["A nervous", "B bad-tempered", "C stressful", "D pressed"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "More and more people are living into ___ age and it's a serious social problem.",
+        "choices": ["A high", "B ancient", "C far", "D old"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Stephanie seems to be very ___ with her classmates.",
+        "choices": ["A likeable", "B famous", "C known", "D popular"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Most ___ people have no idea what it's like to be famous.",
+        "choices": ["A usual", "B ordinary", "C typical", "D medium"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "When my parents got divorced, my best friend was very ___ and listened to all my problems.",
+        "choices": ["A likeable", "B amusing", "C sympathetic", "D enjoyable"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Rita's very ___ and easily gets upset when people criticise her.",
+        "choices": ["A level-headed", "B sensitive", "C sensible", "D open-minded"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Police were called in when the ___ of people began to get violent.",
+        "choices": ["A crowd", "B company", "C audience", "D herd"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "My dad says he once met Robbie Williams when he was still ___.",
+        "choices": ["A unknown", "B hidden", "C infamous", "D unrelated"],
+        "answers": ["A"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "These days, many parents find it difficult to ___ a large family.",
+        "choices": ["assist", "support"],
+        "answers": ["support"]
+      },
+      {
+        "prompt": "Forgetting to thank us for dinner is ___ of George.",
+        "choices": ["usual", "typical"],
+        "answers": ["typical"]
+      },
+      {
+        "prompt": "My grandma doesn't have any ___ family her own age left.",
+        "choices": ["close", "near"],
+        "answers": ["close"]
+      },
+      {
+        "prompt": "In ___ times, people had a very different view of the world.",
+        "choices": ["ancient", "old"],
+        "answers": ["ancient"]
+      },
+      {
+        "prompt": "Who was to ___ for the argument?",
+        "choices": ["blame", "fault"],
+        "answers": ["blame"]
+      },
+      {
+        "prompt": "Don't you know it's ___ to close your mouth when you are eating?",
+        "choices": ["kind", "polite"],
+        "answers": ["polite"]
+      },
+      {
+        "prompt": "Nathan's parents were very ___ when they saw him in the school play.",
+        "choices": ["enjoyed", "pleased"],
+        "answers": ["pleased"]
+      },
+      {
+        "prompt": "I have a very good ___ with my mother.",
+        "choices": ["connection", "relationship"],
+        "answers": ["relationship"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the words from the box. You need to use one word twice.",
+    "kind": "passage",
+    "bank": ["get", "make", "put", "look", "bring", "fall", "grow"],
+    "title": "Personality",
+    "passage": "Some of us seem to be infinitely kind, while others seem to [[1]] down on everyone around them. Some of us never forget an argument, while others [[2]] up and forgive easily. As we [[3]] up, our personality develops and we find that we [[4]] on with certain people more than others. Who we are seems to have a large genetic element, but is also influenced by those who [[5]] us up. If we [[6]] up to our parents or other family members, we may want to be like them. On the other hand, if our parents seem to [[7]] us down all the time and we [[8]] out with them a lot, then perhaps we will develop quite different personalities.",
+    "items": [
+      { "answers": ["look"] },
+      { "answers": ["make"] },
+      { "answers": ["grow"] },
+      { "answers": ["get"] },
+      { "answers": ["bring"] },
+      { "answers": ["look"] },
+      { "answers": ["put"] },
+      { "answers": ["fall"] }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write a phrasal verb in the correct form to replace the words in italics. Add any other words you need.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "The doctor said that the old woman had *died* ___ peacefully in her sleep.",
+        "answers": ["passed away"]
+      },
+      {
+        "prompt": "I always *support* ___ my brother when he gets into trouble.",
+        "answers": ["stand up for"]
+      },
+      {
+        "prompt": "Tony seems to have really *fallen in love with* ___ Vanessa.",
+        "answers": ["fallen for"]
+      },
+      {
+        "prompt": "Mark is such a bully and *treats badly* ___ the younger boys at school.",
+        "answers": ["picks on"]
+      },
+      {
+        "prompt": "I was *surprised* ___ when Michaela said I'd hurt her feelings.",
+        "answers": ["taken aback"]
+      },
+      {
+        "prompt": "Richard finally met the woman of his dreams and *got married and started to live quietly* ___ in Australia.",
+        "answers": ["settled down"]
+      },
+      {
+        "prompt": "I saw Mrs Khan in the centre of town and she *asked for news about* ___ you.",
+        "answers": ["asked after"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Could you ___ me a favour and ask Oliver to see me in my office?",
+        "answers": ["do"]
+      },
+      {
+        "prompt": "I don't have many ambitions, but I'd like to graduate and then ___ a family.",
+        "answers": ["have", "start"]
+      },
+      {
+        "prompt": "As we walked down the street, Helen ___ pity on the beggar and gave him some money.",
+        "answers": ["took"]
+      },
+      {
+        "prompt": "Nadia's hair looked awful, but I didn't ___ the courage to tell her.",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "My dad can't stand ___ an argument and always has to have the last word.",
+        "answers": ["losing"]
+      },
+      {
+        "prompt": "The new law seemed to ___ with everyone's approval.",
+        "answers": ["meet"]
+      },
+      {
+        "prompt": "Can you ___ care of your little sister for a minute while I go to the shop?",
+        "answers": ["take"]
+      },
+      {
+        "prompt": "When you first ___ in love, the whole world seems a beautiful place.",
+        "answers": ["fall"]
+      },
+      {
+        "prompt": "I don't really ___ friends very easily because I'm quite shy.",
+        "answers": ["make"]
+      },
+      {
+        "prompt": "I didn't recognise Ed when I saw him because he was ___ disguise.",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "You're in a very good ___. Why are you so happy?",
+        "answers": ["mood"]
+      },
+      {
+        "prompt": "If you keep ___ your promises, people won't trust you any more.",
+        "answers": ["breaking"]
+      },
+      {
+        "prompt": "I ___ a really strange dream last night about my best friend.",
+        "answers": ["had"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "The government is trying to convince people ___ the need for higher taxes.",
+        "choices": ["A with", "B of", "C that", "D for"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I believe that judges should be independent ___ the government.",
+        "choices": ["A to", "B from", "C with", "D on"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Local residents object ___ the new power station in their area.",
+        "choices": ["A to have", "B having", "C of having", "D to having"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Do you think they should ban people ___ smoking in public places?",
+        "choices": ["A from", "B that", "C in", "D of"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "The MP asked ___ the prime minister was aware of the growing social problem.",
+        "choices": ["A that", "B him", "C if", "D what"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Most people seem to agree ___ the newspapers' criticism of the government.",
+        "choices": ["A on", "B to", "C with", "D that"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I don't think people should rely ___ the state, even if they are unemployed.",
+        "choices": ["A to", "B with", "C on", "D by"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The mayor was attacked ___ public money.",
+        "choices": ["A for wasting", "B to waste", "C he waste", "D of wasting"],
+        "answers": ["A"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Find the extra word in each line.",
+    "kind": "gaps",
+    "title": "Living together in society",
+    "items": [
+      {
+        "prompt": "Hell, said Jean-Paul Sartre, is other people, and whether you agree ___",
+        "answers": ["with"]
+      },
+      {
+        "prompt": "or not, we ___ all have to learn to live together. We may not always",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "approve of ___ other people's behaviour, but we do have to live with it.",
+        "answers": ["that"]
+      },
+      {
+        "prompt": "It is impossible to force other people ___ to behave exactly how we think",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "they should behave. Of course, the law bans ___ all kinds of behaviour",
+        "answers": ["from"]
+      },
+      {
+        "prompt": "and if you can convince ___ enough people, you might be able to get the",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "government to pass a new law. Mostly, though, you have to let ___ people",
+        "answers": ["off"]
+      },
+      {
+        "prompt": "live their own lives, in the same way you expect them to allow you ___ to",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "live your life. You don't have to pretend ___ that you like how some other",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "people live, but letting them ___ be themselves is often the only choice.",
+        "answers": ["to"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "passage": "I had a really stupid [[1]] with my best friend the other day. It all started because we were talking about [[2]] and having a family. I said that [[3]] is important when you are married and she said that she thought that was rubbish and that [[4]] is much more important. Well, we were [[5]] to agree and, in the end, she left without saying goodbye. I do hope it doesn't spoil our [[6]].",
+    "items": [
+      { "answers": ["argument"], "cue": "ARGUE" },
+      {
+        "answers": ["marriage", "marrying", "getting married"],
+        "cue": "MARRY"
+      },
+      { "answers": ["politeness"], "cue": "POLITE" },
+      { "answers": ["kindness"], "cue": "KIND" },
+      { "answers": ["unable"], "cue": "ABLE" },
+      { "answers": ["friendship"], "cue": "FRIEND" }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "My best friend has a great ___ and everyone likes her.",
+        "cue": "PERSON",
+        "answers": ["personality"]
+      },
+      {
+        "prompt": "I have a good ___ with my mum and I can talk to her about anything.",
+        "cue": "RELATE",
+        "answers": ["relationship"]
+      },
+      {
+        "prompt": "They've just published a book of George Bush's ___ and it looks really interesting.",
+        "cue": "CORRESPOND",
+        "answers": ["correspondence"]
+      },
+      {
+        "prompt": "Jenny seemed ___ to talk about her argument with Nancy but I eventually got the facts.",
+        "cue": "WILLING",
+        "answers": ["unwilling"]
+      },
+      {
+        "prompt": "As I waited for Kelly to arrive at the cinema, I bit my nails ___.",
+        "cue": "NERVE",
+        "answers": ["nervously"]
+      },
+      {
+        "prompt": "Ignore what Sharon says about you. It's just ___.",
+        "cue": "JEALOUS",
+        "answers": ["jealousy"]
+      },
+      {
+        "prompt": "In the past, children were expected to be very ___.",
+        "cue": "OBEY",
+        "answers": ["obedient"]
+      },
+      {
+        "prompt": "Brenda blames her ___ on being single, but I'm not so sure.",
+        "cue": "HAPPY",
+        "answers": ["unhappiness"]
+      },
+      {
+        "prompt": "Tom knew that being chosen as class president was a real ___.",
+        "cue": "ACHIEVE",
+        "answers": ["achievement"]
+      },
+      {
+        "prompt": "Kevin's so sensitive that you have to be very ___ what you say to him.",
+        "cue": "CARE",
+        "answers": ["careful"]
+      }
+    ]
+  }
+]

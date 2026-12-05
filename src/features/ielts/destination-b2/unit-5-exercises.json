@@ -1,0 +1,561 @@
+[
+  {
+    "letter": "A",
+    "instruction": "If a word or phrase in bold is correct, put a tick (✓). If it is incorrect, rewrite it correctly on the line, including all possibilities.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "The universe **is going to** continue to expand for billions of years. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Look out! **You will** hit the car in front! ___",
+        "answers": ["You're going to", "You are going to"]
+      },
+      {
+        "prompt": "**I'm going to** do the washing-up tonight, if you like. ___",
+        "answers": ["I'll", "I will"]
+      },
+      {
+        "prompt": "Do you think that, in the future, people **will** live to be hundreds of years old? ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "**Will I** carry some of those bags for you, or can you manage? ___",
+        "answers": ["Shall I", "Can I"]
+      },
+      {
+        "prompt": "I know! **I'm going to** have a barbecue on my birthday! ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "**Are you going to** just hold this door open for me for a minute? Thanks a lot! ___",
+        "answers": ["Will you", "Would you", "Could you", "Can you"]
+      },
+      {
+        "prompt": "We've decided **we will try** that new restaurant after the play tomorrow night. ___",
+        "answers": [
+          "✓",
+          "✔",
+          "tick",
+          "yes",
+          "we're going to try",
+          "we are going to try",
+          "we're trying",
+          "we are trying",
+          "to try"
+        ]
+      },
+      {
+        "prompt": "**We're going to** fly to Jamaica in the summer. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "**Shall** we invite Tony and Tim round tonight? ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "**Are we going to** invite Tony and Tim round tonight? ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "**Will you go** to Jason's party next Saturday? ___",
+        "answers": ["Are you going to", "Are you going to go to"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word or phrase. If both options are correct, circle both.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "___ going to miss the train, are we?",
+        "choices": ["We aren't", "We're not"],
+        "answers": ["We aren't", "We're not"],
+        "both": true
+      },
+      {
+        "prompt": "I think ___ really badly in the English test tomorrow.",
+        "choices": ["I'm going to do", "I'm doing"],
+        "answers": ["I'm going to do"]
+      },
+      {
+        "prompt": "Josh ___ a song in the school talent contest next week.",
+        "choices": ["is going to sing", "is singing"],
+        "answers": ["is going to sing", "is singing"],
+        "both": true
+      },
+      {
+        "prompt": "I'm ___ a big yacht if I can when I'm older.",
+        "choices": ["going to buy", "buying"],
+        "answers": ["going to buy"]
+      },
+      {
+        "prompt": "Sports Day is ___ held on the last day of term.",
+        "choices": ["going to be", "being"],
+        "answers": ["going to be", "being"],
+        "both": true
+      },
+      {
+        "prompt": "___ the concert on Thursday last more than two hours?",
+        "choices": ["Does", "Will"],
+        "answers": ["Does", "Will"],
+        "both": true
+      },
+      {
+        "prompt": "___ the music awards live tomorrow night?",
+        "choices": ["Are they going to broadcast", "Will they broadcast"],
+        "answers": ["Are they going to broadcast", "Will they broadcast"],
+        "both": true
+      },
+      {
+        "prompt": "___ the music awards live tomorrow night?",
+        "choices": ["Do they broadcast", "Are they broadcasting"],
+        "answers": ["Are they broadcasting"]
+      },
+      {
+        "prompt": "According to the timetable, the train for Oxford ___ at 10.15.",
+        "choices": ["leaves", "is leaving"],
+        "answers": ["leaves"]
+      },
+      {
+        "prompt": "___ next Sunday?",
+        "choices": ["Does the restaurant open", "Is the restaurant opening"],
+        "answers": ["Does the restaurant open", "Is the restaurant opening"],
+        "both": true
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write a word or short phrase in each gap.",
+    "kind": "passage",
+    "passage": "At the end of this month, I'll [[1]] working on my physics project for about six weeks, but I've still got a lot to do before I hand it in. I'll [[2]] spending the whole day in the physics lab next Saturday doing experiments, and in fact, I [[3]] playing football the weekend after either because I've got to go back to the lab then, too. I guess I'll [[4]] doing lots of similar projects when I'm at university, so it's good practice. Thinking about it, when I leave university in about four years, I will [[5]] studying physics for over thirteen years, so I should be quite good at it by then!",
+    "items": [
+      {
+        "answers": ["have been"]
+      },
+      {
+        "answers": ["be"]
+      },
+      {
+        "answers": ["will not be", "won't be"]
+      },
+      {
+        "answers": ["be"]
+      },
+      {
+        "answers": ["have been"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete using the future perfect simple or future perfect continuous of the verbs in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "___ (**cook**) dinner by the time you get home.",
+        "answers": ["I will have cooked", "I'll have cooked"]
+      },
+      {
+        "prompt": "In a few minutes, ___ (**wait**) here for Craig for over two hours. Where can he be?",
+        "answers": ["I will have been waiting", "I'll have been waiting"]
+      },
+      {
+        "prompt": "We'll be halfway through the sponsored swim in one hour so we ___ (**swim**) for forty-eight hours non-stop by then.",
+        "answers": ["will have been swimming", "we'll have been swimming"]
+      },
+      {
+        "prompt": "They ___ (**not / finish**) painting the house by the time we get back from holiday.",
+        "answers": ["won't have finished", "will not have finished"]
+      },
+      {
+        "prompt": "If she's still on the phone at eight o'clock, ___ (**Jan / talk**) to Melissa for over two hours.",
+        "answers": ["Jan will have been talking"]
+      },
+      {
+        "prompt": "At six o'clock this evening, we ___ (**not / climb**) for five hours but for seven hours!",
+        "answers": ["won't have been climbing", "will not have been climbing"]
+      },
+      {
+        "prompt": "This time next month, you ___ (**probably / pass**) your driving test!",
+        "answers": [
+          "will probably have passed",
+          "'ll probably have passed",
+          "you'll probably have passed"
+        ]
+      },
+      {
+        "prompt": "___ (**you / do**) all your homework by bedtime?",
+        "answers": ["Will you have done"]
+      },
+      {
+        "prompt": "Tomorrow ___ (**Elaine / work**) on the project for ten days.",
+        "answers": ["Elaine will have been working"]
+      },
+      {
+        "prompt": "We ___ (**probably / not / leave**) by the time you get home.",
+        "answers": ["probably won't have left", "will probably not have left"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "We'll get home and then we'll have something to eat.\n**got**",
+        "prompt": "We'll have something to eat ___ home.",
+        "answers": [
+          "when we've got",
+          "when we have got",
+          "once we've got",
+          "once we have got",
+          "after we've got",
+          "after we have got"
+        ]
+      },
+      {
+        "stem": "I'll finish marking the exams and then I'll tell you your results.\n**soon**",
+        "prompt": "I'll tell you your results ___ marking the exams.",
+        "answers": ["as soon as I finish", "as soon as I've finished", "as soon as I have finished"]
+      },
+      {
+        "stem": "You'll be travelling across the Sahara next week so remember to wear lots of sunscreen!\n**while**",
+        "prompt": "Remember to wear lots of sunscreen ___ across the Sahara next week!",
+        "answers": ["while you travel", "while you're travelling", "while you are travelling"]
+      },
+      {
+        "stem": "They'll show *Titan* at the cinema and then they'll release the DVD.\n**before**",
+        "prompt": "They won't release the DVD ___ at the cinema.",
+        "answers": [
+          "before they show Titan",
+          "before they've shown Titan",
+          "before they have shown Titan"
+        ]
+      },
+      {
+        "stem": "My science exam starts at ten tomorrow morning.\n**taking**",
+        "prompt": "At ten past ten tomorrow ___ my science exam.",
+        "answers": ["I will be taking", "I'll be taking"]
+      },
+      {
+        "stem": "Let's watch the space documentary before we have supper.\n**watched**",
+        "prompt": "Let's have supper ___ the space documentary.",
+        "answers": ["after we have watched", "after we've watched"]
+      },
+      {
+        "stem": "I'll send out all the invitations before lunchtime.\n**have**",
+        "prompt": "By lunchtime, ___ all the invitations.",
+        "answers": ["I will have sent out", "I'll have sent out"]
+      },
+      {
+        "stem": "Do some revision and then I'll give you a test.\n**until**",
+        "prompt": "I won't give you a test ___ some revision.",
+        "answers": ["until you do", "until you've done", "until you have done"]
+      },
+      {
+        "stem": "When you visit us, we'll have moved into our new house.\n**by**",
+        "prompt": "We'll have moved into our new house ___ you visit us.",
+        "answers": ["by the time"]
+      },
+      {
+        "stem": "We'll get some more information and then we'll make a decision.\n**once**",
+        "prompt": "Let's make a decision ___ got some more information.",
+        "answers": ["once we've", "once we have"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Read the information and write a question for each answer given.",
+    "kind": "gaps",
+    "info": "Watkins Tours\nIsles of Scilly Day Trip – 22nd July\n\n5.30 am: coach departs from Plymouth Bretonside Bus Station\n8.15 am: arrive Penzance\n9.15 am: ferry (Scillonian III) departs\n12.00 noon: arrive St Mary's\n12–1.30 pm: walk round the town\n1.30–2.30 pm: picnic lunch (on Garrison overlooking harbour)\n2.30–4 pm: swimming or boat trip round island\n4.30 pm: ferry (Scillonian III) departs\n7.15 pm: arrive Penzance\n7.30 pm: coach departs\n10.15 pm: arrive Plymouth Bretonside Bus Station",
+    "example": "What time does the coach leave Plymouth?\nIt leaves at 5.30 am.",
+    "items": [
+      {
+        "stem": "**Answer:** He'll be driving the coach to Penzance.",
+        "prompt": "___",
+        "answers": [
+          "What will the coach driver be doing between 5.30 and 8 am?",
+          "What will the coach driver be doing between 5.30 and 8.00?",
+          "What will the coach driver be doing at 6.30 am?",
+          "What will the coach driver be doing at 7.30 am?",
+          "What will he be doing between 5.30 and 8 am?"
+        ]
+      },
+      {
+        "stem": "**Answer:** It'll arrive at 8.15 am.",
+        "prompt": "___",
+        "answers": [
+          "When will the coach arrive in Penzance?",
+          "What time will the coach arrive in Penzance?",
+          "When will it arrive in Penzance?",
+          "What time will it arrive in Penzance?"
+        ]
+      },
+      {
+        "stem": "**Answer:** It's going to set sail at 9.15 am.",
+        "prompt": "___",
+        "answers": [
+          "When is Scillonian III going to set sail?",
+          "What time is Scillonian III going to set sail?",
+          "When is the ferry going to set sail?",
+          "What time is the ferry going to set sail?",
+          "When will Scillonian III / the ferry be going to set sail?",
+          "What time will Scillonian III / the ferry be going to set sail?"
+        ]
+      },
+      {
+        "stem": "**Answer:** It will have been sailing for two hours.",
+        "prompt": "___",
+        "answers": [
+          "How long will Scillonian III have been sailing for at 11.25 am?",
+          "How long will the ferry have been sailing for at 11.25 am?",
+          "How long will Scillonian III / the ferry have been sailing for at 11.25 am?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They will just have arrived in St Mary's.",
+        "prompt": "___",
+        "answers": [
+          "What will the ferry passengers have done at 12 o'clock?",
+          "What will the ferry passengers have done just after 12 o'clock?",
+          "What will the tourists have done at 12 o'clock?",
+          "What will the day trippers have done at 12 o'clock?",
+          "What will they have done at 12 o'clock?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They'll be walking round the town.",
+        "prompt": "___",
+        "answers": [
+          "What will they be doing between 12 o'clock and 1.30 pm?",
+          "What will they be doing at 12.30?",
+          "What will they be doing at 1 pm?",
+          "What will they be doing between 12 and 1.30?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They'll be having a picnic lunch.",
+        "prompt": "___",
+        "answers": [
+          "What will they be doing between 1.30 and 2.30 pm?",
+          "What will they be doing at 2 pm?",
+          "What will they be doing between 1.30 and 2.30?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They'll be leaving the beach at 4 pm.",
+        "prompt": "___",
+        "answers": [
+          "When will the tourists who went swimming be leaving the beach?",
+          "What time will the tourists who went swimming be leaving the beach?",
+          "When will they be leaving the beach?",
+          "What time will they be leaving the beach?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They'll have just finished a boat trip round the island.",
+        "prompt": "___",
+        "answers": [
+          "What will the others have just finished?",
+          "What will they have just finished?"
+        ]
+      },
+      {
+        "stem": "**Answer:** It's leaving at 4.30 pm.",
+        "prompt": "___",
+        "answers": [
+          "When is Scillonian III leaving?",
+          "What time is Scillonian III leaving?",
+          "When is the ferry leaving?",
+          "What time is the ferry leaving?"
+        ]
+      },
+      {
+        "stem": "**Answer:** They get back at 10.15 pm.",
+        "prompt": "___",
+        "answers": [
+          "When do they get back to Plymouth?",
+          "What time do they get back to Plymouth?",
+          "When do they get back?",
+          "What time do they get back?"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Write *on*, *in* or *at* in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I'll be 100 years old ___ the year 2095!",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "Sasha's not going to have a party ___ her birthday this year.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "See you ___ August!",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "See you ___ Tuesday!",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "See you ___ eight o'clock!",
+        "answers": ["at"]
+      },
+      {
+        "prompt": "See you ___ the morning!",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "See you ___ a couple of hours!",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "It's difficult to sleep ___ night ___ the summer because of the heat.",
+        "answers": ["at", "in"]
+      },
+      {
+        "prompt": "My grandfather left home ___ the age of fourteen!",
+        "answers": ["at"]
+      },
+      {
+        "prompt": "We got there just ___ time for the movie.",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "He's never late, and he's never early; he always arrives right ___ time.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "My birthday's ___ April 1st.",
+        "answers": ["on"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Each of the words in bold is incorrect. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "My Australian cousins are coming **in** Greece next month!",
+        "prompt": "___",
+        "answers": ["to"]
+      },
+      {
+        "stem": "Turn left **on** the post office, then go straight on.",
+        "prompt": "___",
+        "answers": ["at"]
+      },
+      {
+        "stem": "There weren't any chairs, so we had to sit **at** the floor.",
+        "prompt": "___",
+        "answers": ["on"]
+      },
+      {
+        "stem": "The TV's **on** the corner of the room.",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "There's a photo of the author **at** the back cover of the book.",
+        "prompt": "___",
+        "answers": ["on"]
+      },
+      {
+        "stem": "We should arrive **at** Paris at six in the morning.",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "Could you go out **from** the room for a moment, please?",
+        "prompt": "___",
+        "answers": ["of"]
+      },
+      {
+        "stem": "Walk **in** the station, but turn left a couple of blocks before you get there.",
+        "prompt": "___",
+        "answers": ["towards"]
+      },
+      {
+        "stem": "I'll meet you **in** the corner of your street.",
+        "prompt": "___",
+        "answers": ["at", "on"]
+      },
+      {
+        "stem": "There should be a broom **on** the back of the cupboard, somewhere.",
+        "prompt": "___",
+        "answers": ["at"]
+      },
+      {
+        "stem": "They should arrive **in** the airport in about an hour.",
+        "prompt": "___",
+        "answers": ["at"]
+      },
+      {
+        "stem": "The CD should be next **from** the CD player.",
+        "prompt": "___",
+        "answers": ["to"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "Defining the Age",
+    "passage": "Ages, eras and wars will always be defined [[1]] they are over, or at least well after they [[2]] started. [[3]] the year 1914, for example, no one said: 'Tomorrow I'm going [[4]] go and fight in the First World War.' Why not? Because it wasn't generally called the First World War until the Second World War had started. Similarly, no one ever said: 'Next year [[5]] be the start of the Industrial Revolution.' The era now known as the Industrial Revolution only started being called that once it was well under way.\n\n[[6]] the time we are old, we will all [[7]] experienced enormous technological advances. We might even [[8]] walking round with computer chips implanted in our bodies, or perhaps computer chip technology will have [[9]] replaced by even more advanced technology. There's talk [[10]] the moment that human skin itself might make an excellent electronic circuit board. We can all make predictions, but nobody knows for sure. And nobody knows what the era we will live in [[11]] the near future will be called by future historians. If we already live in the Computer Age or the Information Age as some people suggest, the present-day era [[12]] be referred to by future historians, then who knows what era we're just [[13]] the beginning of right now?",
+    "items": [
+      {
+        "answers": ["after", "when", "once"]
+      },
+      {
+        "answers": ["have"]
+      },
+      {
+        "answers": ["In"]
+      },
+      {
+        "answers": ["to"]
+      },
+      {
+        "answers": ["will"]
+      },
+      {
+        "answers": ["By"]
+      },
+      {
+        "answers": ["have"]
+      },
+      {
+        "answers": ["be"]
+      },
+      {
+        "answers": ["been"]
+      },
+      {
+        "answers": ["at"]
+      },
+      {
+        "answers": ["in"]
+      },
+      {
+        "answers": ["will", "may", "might", "could"]
+      },
+      {
+        "answers": ["at"]
+      }
+    ]
+  }
+]

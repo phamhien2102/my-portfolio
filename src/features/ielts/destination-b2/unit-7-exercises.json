@@ -1,0 +1,527 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I love this time in ___ when the sun is going down.",
+        "choices": ["evening", "the evening"],
+        "answers": ["the evening"]
+      },
+      {
+        "prompt": "People play ___ in South Africa, Australia and Sri Lanka.",
+        "choices": ["cricket", "the cricket"],
+        "answers": ["cricket"]
+      },
+      {
+        "prompt": "It's too far to walk so I think I'll catch ___.",
+        "choices": ["bus", "the bus"],
+        "answers": ["the bus"]
+      },
+      {
+        "prompt": "Jane had to go home from school because she had ___.",
+        "choices": ["a headache", "the headache"],
+        "answers": ["a headache"]
+      },
+      {
+        "prompt": "The robber was sent to ___ for a total of three years.",
+        "choices": ["prison", "the prison"],
+        "answers": ["prison"]
+      },
+      {
+        "prompt": "My cousin works as ___ in a cafe near where we live.",
+        "choices": ["waiter", "a waiter"],
+        "answers": ["a waiter"]
+      },
+      {
+        "prompt": "The underground doesn't run this late so we'll have to take ___.",
+        "choices": ["a taxi", "the taxi"],
+        "answers": ["a taxi"]
+      },
+      {
+        "prompt": "I like to listen to ___ in my free time.",
+        "choices": ["music", "the music"],
+        "answers": ["music"]
+      },
+      {
+        "prompt": "My favourite subject at school is ___.",
+        "choices": ["chemistry", "the chemistry"],
+        "answers": ["chemistry"]
+      },
+      {
+        "prompt": "Jazz music appeared in America ___.",
+        "choices": ["in 1920s", "in the 1920s"],
+        "answers": ["in the 1920s"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Choose the correct answer. If no word is needed, choose 'D'.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Oh, I didn't tell you! We've got ___ new English teacher.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Here's ___ DVD you asked to borrow.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "We're out of ___ coffee, so could you get some from the supermarket?",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The prize is ___ unique opportunity to travel the world!",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "It looks like ___ glass in your bedroom window is cracked.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "It's ___ honour to be here this evening to speak to you.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "There's ___ good chance we'll be late for the meeting.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Reports are coming in of a major oil spill in ___ Mediterranean.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I went to see the doctor because I'm finding it difficult to sleep at ___ night.",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Do you think that they'll ever send a manned mission to ___ Venus?",
+        "choices": ["A a", "B an", "C the", "D no word"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Circle the extra word in each line.",
+    "kind": "gaps",
+    "title": "Being in the news",
+    "items": [
+      {
+        "prompt": "___ many people who appear in the news for the first time",
+        "answers": ["The", "the"]
+      },
+      {
+        "prompt": "find that ___ sudden fame has a negative effect on their lives.",
+        "answers": ["a"]
+      },
+      {
+        "prompt": "The national press can be ___ unforgiving and the loss of",
+        "answers": ["an"]
+      },
+      {
+        "prompt": "___ privacy that comes with fame is an extra problem at a",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "difficult time. This is especially the case when ___ someone is",
+        "answers": ["a"]
+      },
+      {
+        "prompt": "in the news because of a tragedy or ___ serious crime. Just",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "at the moment when you are under ___ most stress, you find",
+        "answers": ["a"]
+      },
+      {
+        "prompt": "microphones and ___ cameras in your face. The media have",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "a responsibility to inform the public, but ___ innocent people",
+        "answers": ["an"]
+      },
+      {
+        "prompt": "are often hurt by the demand for ___ scandal.",
+        "answers": ["the"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete using the correct form of the verb in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "The clothes you bought me for my birthday ___ (**be**) wonderful!",
+        "answers": ["are", "were"]
+      },
+      {
+        "prompt": "It turned out that the information we had received ___ (**be**) wrong.",
+        "answers": ["was"]
+      },
+      {
+        "prompt": "My new jeans ___ (**be**) in the wash and I wanted to wear them tonight.",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "The luggage on a plane ___ (**take**) up a lot of room.",
+        "answers": ["takes"]
+      },
+      {
+        "prompt": "Your hair ___ (**look**) really nice and shiny.",
+        "answers": ["looks"]
+      },
+      {
+        "prompt": "I could tell by the look on her face that the news ___ (**not / be**) good.",
+        "answers": ["was not", "wasn't"]
+      },
+      {
+        "prompt": "Oh, no! My money ___ (**be**) in my other jacket!",
+        "answers": ["is"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Find ten mistakes in this passage and correct them.",
+    "kind": "gaps",
+    "title": "Newsflash!",
+    "items": [
+      {
+        "stem": "'We interrupt your usual schedule to bring you **an** important news.",
+        "prompt": "___",
+        "answers": ["some"]
+      },
+      {
+        "stem": "We are receiving **informations** about a spaceship that has landed outside the White House.",
+        "prompt": "___",
+        "answers": ["information"]
+      },
+      {
+        "stem": "The large ship seems to be made of **glasses**.",
+        "prompt": "___",
+        "answers": ["glass"]
+      },
+      {
+        "stem": "Eye-witnesses described them as short and said their clothes **was** made of metal",
+        "prompt": "___",
+        "answers": ["were"]
+      },
+      {
+        "stem": "and their **hairs** was bright green.",
+        "prompt": "___",
+        "answers": ["hair"]
+      },
+      {
+        "stem": "Strangely, one of them appeared to be wearing **a jean**.",
+        "prompt": "___",
+        "answers": ["jeans"]
+      },
+      {
+        "stem": "**Much** people said that they seemed to be friendly.",
+        "prompt": "___",
+        "answers": ["Many"]
+      },
+      {
+        "stem": "The President of the United States is currently holding a meeting with the visitors in the hope that we can exchange **knowledges**.",
+        "prompt": "___",
+        "answers": ["knowledge"]
+      },
+      {
+        "stem": "Police advice **are** to stay indoors and under no circumstances approach the spaceship.",
+        "prompt": "___",
+        "answers": ["is"]
+      },
+      {
+        "stem": "We will be back with **another** news as soon as we can.",
+        "prompt": "___",
+        "answers": ["more"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Not many people came to the party.\n**only**",
+        "prompt": "There ___ people at the party.",
+        "answers": ["were only a few"]
+      },
+      {
+        "stem": "The witness described the mugger to the police.\n**a**",
+        "prompt": "The witness ___ of the mugger.",
+        "answers": ["gave the police a description"]
+      },
+      {
+        "stem": "There isn't much sugar left.\n**a**",
+        "prompt": "There ___ sugar left.",
+        "answers": ["is only a little", "is not a lot of", "isn't a lot of"]
+      },
+      {
+        "stem": "I am thinking of becoming a firefighter when I leave school.\n**brigade**",
+        "prompt": "I am thinking of ___ when I leave school.",
+        "answers": ["joining the fire brigade"]
+      },
+      {
+        "stem": "We were shocked by the news and didn't know what to do.\n**shocking**",
+        "prompt": "The news ___ didn't know what to do.",
+        "answers": ["was shocking and we", "was so shocking that we", "was so shocking (that) we"]
+      },
+      {
+        "stem": "There aren't many good films out at the moment.\n**only**",
+        "prompt": "There ___ good films out at the moment.",
+        "answers": ["are only a few"]
+      },
+      {
+        "stem": "I didn't eat much dessert because I'm on a diet.\n**only**",
+        "prompt": "I ___ dessert because I'm on a diet.",
+        "answers": ["only ate a little", "ate only a little"]
+      },
+      {
+        "stem": "You have lots of hats!\n**lot**",
+        "prompt": "What ___ you have!",
+        "answers": ["a lot of hats"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A a little time to talk to you now.",
+      "B a few people recycle their rubbish.",
+      "C a few complaints from hotel guests recently.",
+      "D little money for luxuries.",
+      "E few people recycle their rubbish.",
+      "F very few complaints from hotel guests recently.",
+      "G a little money for luxuries.",
+      "H very little time to talk to you now."
+    ],
+    "items": [
+      {
+        "matchLeft": "I'm quite busy so I've got ..........",
+        "answers": ["H"]
+      },
+      {
+        "matchLeft": "Happily, we have had ..........",
+        "answers": ["F"]
+      },
+      {
+        "matchLeft": "My dad just got a good job so we have ..........",
+        "answers": ["G"]
+      },
+      {
+        "matchLeft": "Pollution is improving now that ..........",
+        "answers": ["B"]
+      },
+      {
+        "matchLeft": "My mum has lost her job so we have ..........",
+        "answers": ["D"]
+      },
+      {
+        "matchLeft": "My lesson's been cancelled so I've got ..........",
+        "answers": ["A"]
+      },
+      {
+        "matchLeft": "It's a shame that ..........",
+        "answers": ["E"]
+      },
+      {
+        "matchLeft": "Unfortunately, we have had ..........",
+        "answers": ["C"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "If you have ___ time at the end of the exam, check your answers.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Give me ___ minutes and I'll be ready.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "We've only got ___ milk left so get some when you go shopping.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Just ___ practice every day and you'll soon be able to play the piano.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "We were disappointed that ___ of the members came to the youth club party.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Sprinkle ___ sugar on the strawberries.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I suppose now I'm 43, I have ___ hope of playing football for England.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Could you help me with ___ exercises I don't understand?",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "There's ___ coffee left, if anyone wants some.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Becoming an astronaut is so demanding that ___ people manage it.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I'll meet you in half an hour – I've got ___ e-mails to write first.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Many people feel there's ___ point in voting, even in a general election.",
+        "choices": ["A few", "B a few", "C little", "D a little"],
+        "answers": ["C"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Write an article in each gap where necessary. If an article is not necessary, write a dash (-).",
+    "kind": "passage",
+    "passage": "**Ray:** Hello?\n\n**Sandy:** Hi. Is that Ray? It's [[1]] Sandy.\n\n**Ray:** Oh, hi! How was [[2]] film?\n\n**Sandy:** Great! We took [[3]] taxi to [[4]] cinema and [[5]] taxi driver got lost, so we almost missed [[6]] start. What about you? What did you do [[7]] last night?\n\n**Ray:** Oh, I just stayed at [[8]] home. I listened to [[9]] music for a while and then watched [[10]] news.\n\n**Sandy:** Oh, yes? So what's happening in [[11]] world? Anything I should know about?\n\n**Ray:** Well, I know you don't like [[12]] politics, but there was [[13]] interesting report on [[14]] Asia. It gave me [[15]] few ideas for [[16]] geography essay we were talking about [[17]] other day.\n\n**Sandy:** Ah, right. Anything else?\n\n**Ray:** Nothing important. Just that [[18]] lead singer of your favourite band is getting married – to [[19]] actress, [[20]] one who was in that film …\n\n**Sandy:** What?! Why didn't you tell me? I have to check this out on [[21]] Internet! See you at [[22]] school tomorrow. Bye!\n\n**Ray:** Okay. Bye.",
+    "items": [
+      { "answers": ["-", "–"] },
+      { "answers": ["the"] },
+      { "answers": ["a"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["-", "–"] },
+      { "answers": ["-", "–"] },
+      { "answers": ["-", "–"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["-", "–"] },
+      { "answers": ["an"] },
+      { "answers": ["-", "–"] },
+      { "answers": ["a"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["an"] },
+      { "answers": ["the"] },
+      { "answers": ["the"] },
+      { "answers": ["-", "–"] }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Rewrite the sentences correctly, adding articles where necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "We went to theatre last night and saw great play, although some of acting was bit poor.",
+        "prompt": "___",
+        "answers": [
+          "We went to the theatre last night and saw a great play, although some of the acting was a bit poor."
+        ]
+      },
+      {
+        "stem": "Give me ring tomorrow before I go to work and we'll arrange to meet at office.",
+        "prompt": "___",
+        "answers": [
+          "Give me a ring tomorrow before I go to work and we'll arrange to meet at the office."
+        ]
+      },
+      {
+        "stem": "Prime minister told reporter that government wanted to pass law banning hunting.",
+        "prompt": "___",
+        "answers": [
+          "The prime minister told a reporter that the government wanted to pass a law banning hunting."
+        ]
+      },
+      {
+        "stem": "I asked hotel manager where pool was and she directed me to seventh floor.",
+        "prompt": "___",
+        "answers": [
+          "I asked the hotel manager where the pool was and she directed me to the seventh floor."
+        ]
+      },
+      {
+        "stem": "They said on news on radio that Mount Vesuvius, volcano that destroyed Pompeii, could erupt again.",
+        "prompt": "___",
+        "answers": [
+          "They said on the news on the radio that Mount Vesuvius, the volcano that destroyed Pompeii, could erupt again."
+        ]
+      },
+      {
+        "stem": "Car has revolutionised transport and is absolutely vital to economy of most countries.",
+        "prompt": "___",
+        "answers": [
+          "The car has revolutionised transport and is absolutely vital to the economy of most countries."
+        ]
+      },
+      {
+        "stem": "Judge read jury's verdict aloud and then sentenced accused to five years in prison.",
+        "prompt": "___",
+        "answers": [
+          "The judge read the jury's verdict aloud and then sentenced the accused to five years in prison."
+        ]
+      },
+      {
+        "stem": "Job in media can be quite stressful because of pressure you are under to do things on time.",
+        "prompt": "___",
+        "answers": [
+          "A job in the media can be quite stressful because of the pressure you are under to do things on time."
+        ]
+      },
+      {
+        "stem": "Very few people in 19th century went to school or university and most started work at very young age.",
+        "prompt": "___",
+        "answers": [
+          "Very few people in the 19th century went to school or university and most started work at a very young age."
+        ]
+      },
+      {
+        "stem": "I have little free time since I gave up karate, so I'm thinking of trying new hobby, like learning musical instrument.",
+        "prompt": "___",
+        "answers": [
+          "I have a little free time since I gave up karate, so I'm thinking of trying a new hobby, like learning a musical instrument."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "title": "Modern science",
+    "items": [
+      {
+        "prompt": "It seems entirely ___ to us that there are teams of scientists in universities and other institutions around the world, attempting to discover the way the world works.",
+        "choices": ["A physical", "B natural", "C typical", "D real"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "It seems entirely natural to us that there are teams of scientists in universities and other institutions around the world, attempting to ___ the way the world works.",
+        "choices": ["A create", "B invent", "C construct", "D discover"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "However, it hasn't always been that ___.",
+        "choices": ["A route", "B method", "C way", "D technique"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Although the scientific method is now four or five hundred years old, the ancient Greeks, for example, believed that they could work out the ___ of natural events just by the power of thought.",
+        "choices": ["A aims", "B reasons", "C causes", "D impulses"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "During the 17th century, more and more people began to realise that they could ___ their scientific ideas by designing a relevant experiment and seeing what happened.",
+        "choices": ["A calculate", "B estimate", "C measure", "D test"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "During the 17th century, more and more people began to realise that they could test their scientific ideas by designing a relevant ___ and seeing what happened.",
+        "choices": ["A experiment", "B research", "C attempt", "D analysis"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "A lot of ___ was made in this way by individual scientists.",
+        "choices": ["A development", "B movement", "C progress", "D evolution"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "These men and women often worked alone, carrying out ___ into many different areas of science, and they often received very little reward for their hard work.",
+        "choices": ["A research", "B experiment", "C discovery", "D education"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "These men and women often worked alone, carrying out research into many different areas of science, and they often received very little ___ for their hard work.",
+        "choices": ["A award", "B prize", "C gift", "D reward"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "At the start of the 20th century, though, it became ___ that science was becoming more complicated and more expensive.",
+        "choices": ["A clear", "B true", "C accurate", "D actual"],
+        "answers": ["A"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "Many materials have been used for ___ teeth, including wood.",
+        "choices": ["artificial", "false"],
+        "answers": ["false"]
+      },
+      {
+        "prompt": "Be careful! You might give yourself an ___ shock!",
+        "choices": ["electric", "electronic"],
+        "answers": ["electric"]
+      },
+      {
+        "prompt": "I'm afraid the problem with your washing machine is the ___.",
+        "choices": ["engine", "motor"],
+        "answers": ["motor"]
+      },
+      {
+        "prompt": "Many employers in the chemicals ___ object to the new law.",
+        "choices": ["industry", "factory"],
+        "answers": ["industry"]
+      },
+      {
+        "prompt": "My computing exam is ___ next week.",
+        "choices": ["taking place", "occurring"],
+        "answers": ["taking place"]
+      },
+      {
+        "prompt": "Technology is a fundamental part of ___ life.",
+        "choices": ["new", "modern"],
+        "answers": ["modern"]
+      },
+      {
+        "prompt": "We had our car serviced and it seems there's a problem with the ___.",
+        "choices": ["engine", "machine"],
+        "answers": ["engine"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": ["plug", "turn", "carry", "narrow", "put", "work", "come", "break"],
+    "items": [
+      {
+        "prompt": "A lorry had ___ down on the motorway and we had to wait for over an hour.",
+        "answers": ["broken"]
+      },
+      {
+        "prompt": "I have ___ it down to two computer games, but I still can't make up my mind.",
+        "answers": ["narrowed"]
+      },
+      {
+        "prompt": "I wish you would ___ the TV off and go outside and get some exercise.",
+        "answers": ["turn"]
+      },
+      {
+        "prompt": "Scientists are trying to ___ out ways to reduce pollution from aircraft.",
+        "answers": ["work"]
+      },
+      {
+        "prompt": "Tomorrow, we will be ___ out an experiment to test this theory.",
+        "answers": ["carrying"]
+      },
+      {
+        "prompt": "Who ___ up with the idea of the ball-point pen?",
+        "answers": ["came"]
+      },
+      {
+        "prompt": "I'll just ___ you through to our research department. Please hold on.",
+        "answers": ["put"]
+      },
+      {
+        "prompt": "No wonder the vacuum cleaner isn't working. You haven't ___ it in!",
+        "answers": ["plugged"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A off because she forgot to pay the bill.",
+      "B metals such as lead into gold.",
+      "C out who discovered penicillin.",
+      "D on in physics over the last year.",
+      "E off fumes that can be harmful.",
+      "F off and the experiment was a success."
+    ],
+    "items": [
+      { "matchLeft": "Alex's electricity was cut", "answers": ["A"] },
+      { "matchLeft": "Wear a mask because these chemicals give", "answers": ["E"] },
+      { "matchLeft": "I'm writing an essay and I need to find", "answers": ["C"] },
+      { "matchLeft": "I was pleased that our gamble came", "answers": ["F"] },
+      { "matchLeft": "Alchemists spent years trying to turn", "answers": ["B"] },
+      { "matchLeft": "Your teacher says you've really come", "answers": ["D"] }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "I don't think people should be allowed to perform experiments ___ animals.",
+        "choices": ["A for", "B over", "C on", "D to"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "There was an explosion in technology ___ the beginning of the 20th century.",
+        "choices": ["A in", "B at", "C through", "D on"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Let's face ___ – we are destroying the environment and we need to do something now.",
+        "choices": ["A truth", "B facts", "C things", "D information"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "The distance from the Earth to the Sun is, ___ average, about 149 million kilometres.",
+        "choices": ["A by", "B on", "C from", "D in"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "It's amazing that creatures survive ___ the bottom of the ocean.",
+        "choices": ["A in", "B by", "C at", "D to"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Fox Talbot ___ the first photograph in 1835.",
+        "choices": ["A gave", "B did", "C drew", "D took"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Researchers have ___ to the conclusion that your personality is affected by your genes.",
+        "choices": ["A come", "B got", "C reached", "D arrived"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Do you mind if I just ___ a quick phone call from here?",
+        "choices": ["A do", "B take", "C have", "D make"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Many lives were saved ___ the introduction of antibiotics.",
+        "choices": ["A into", "B at", "C with", "D in"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The ___ of the nuclear accident is still unknown.",
+        "choices": ["A reason", "B cause", "C base", "D motive"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "My father works at the university, doing research ___ weather control.",
+        "choices": ["A on", "B to", "C of", "D from"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "The telescope will photograph distant galaxies, ___ an attempt to understand their past.",
+        "choices": ["A on", "B for", "C with", "D in"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Find the extra word in each line.",
+    "kind": "gaps",
+    "title": "The future",
+    "items": [
+      {
+        "prompt": "We were discussing ___ the future in class today. Some people were",
+        "answers": ["about"]
+      },
+      {
+        "prompt": "wondering ___ whether we would have to live in space when we destroy",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "our own planet. I explained ___ that the answer lies in technology because",
+        "answers": ["them"]
+      },
+      {
+        "prompt": "scientists ___ intend to develop forms of energy that will not damage the",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "environment. The problems caused as ___ a result of technology will be",
+        "answers": ["being"]
+      },
+      {
+        "prompt": "solved by technology. I ___ look forward to our next discussion.",
+        "answers": ["am"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "The mistake by scientists caused a massive explosion.\n**in**",
+        "prompt": "The mistake by scientists ___ a massive explosion.",
+        "answers": ["resulted in"]
+      },
+      {
+        "stem": "Dr Atherton finally succeeded in discovering the secret formula.\n**managed**",
+        "prompt": "Dr Atherton finally ___ the secret formula.",
+        "answers": ["managed to discover"]
+      },
+      {
+        "stem": "Another name for iron oxide is 'fool's gold'.\n**as**",
+        "prompt": "Iron oxide ___ 'fool's gold'.",
+        "answers": ["is also known as"]
+      },
+      {
+        "stem": "Many local residents intend to protest about the nuclear power plant.\n**plan**",
+        "prompt": "Many local residents ___ about the nuclear power plant.",
+        "answers": ["plan to protest"]
+      },
+      {
+        "stem": "We are thinking of appointing Dr Knight to the position of Professor.\n**considering**",
+        "prompt": "We ___ the position of Professor.",
+        "answers": ["are considering Dr Knight for", "are considering Doctor Knight for"]
+      },
+      {
+        "stem": "We cannot live in outer space without special equipment.\n**us**",
+        "prompt": "It ___ to live in outer space without special equipment.",
+        "answers": ["is impossible for us", "is not possible for us"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "title": "Qualcomp Powertop",
+    "passage": "Qualcomp have just brought out their [[1]] new handheld computer, the Powertop. It's [[2]] not to love it, with its smooth, shiny [[3]] and its bright screen. It might not be the best [[4]] to handheld computing because it is quite advanced, but you'll find an [[5]] of all the features in the detailed manual. The Powertop has been [[6]] designed to fit a lot of computing power in your palm. The [[7]] of a unique wireless Internet connection means there's a world of [[8]] just waiting for you. We give the Powertop nine out of ten.",
+    "items": [
+      { "answers": ["revolutionary"], "cue": "REVOLUTION" },
+      { "answers": ["impossible"], "cue": "POSSIBLE" },
+      { "answers": ["appearance"], "cue": "APPEAR" },
+      { "answers": ["introduction"], "cue": "INTRODUCE" },
+      { "answers": ["explanation"], "cue": "EXPLAIN" },
+      { "answers": ["scientifically"], "cue": "SCIENCE" },
+      { "answers": ["invention"], "cue": "INVENT" },
+      { "answers": ["discovery"], "cue": "DISCOVER" }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Did you know that George Washington had ___ teeth?",
+        "cue": "WOOD",
+        "answers": ["wooden"]
+      },
+      {
+        "prompt": "The old astronomer patiently made his ___ and wrote down what he saw.",
+        "cue": "OBSERVE",
+        "answers": ["observation", "observations"]
+      },
+      {
+        "prompt": "___ have announced that a major breakthrough has been made.",
+        "cue": "RESEARCH",
+        "answers": ["Researchers"]
+      },
+      {
+        "prompt": "I'm planning to train as a ___ when I grow up.",
+        "cue": "PSYCHOLOGY",
+        "answers": ["psychologist"]
+      },
+      {
+        "prompt": "That red ___ over there is the Science Department.",
+        "cue": "BUILD",
+        "answers": ["building"]
+      },
+      {
+        "prompt": "The scientist said she had an announcement of international ___.",
+        "cue": "IMPORTANT",
+        "answers": ["importance"]
+      },
+      {
+        "prompt": "*Science Weekly* has a special ___ offer – the first issue is free!",
+        "cue": "INTRODUCE",
+        "answers": ["introductory"]
+      },
+      {
+        "prompt": "If there are aliens out there, do you think they are much more ___ advanced than we are?",
+        "cue": "TECHNOLOGY",
+        "answers": ["technologically"]
+      }
+    ]
+  }
+]

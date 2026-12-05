@@ -1,0 +1,567 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the comparative forms of the words in capitals.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Your brother is much ___ than mine.",
+        "cue": "TALL",
+        "answers": ["taller"]
+      },
+      {
+        "prompt": "This island used to be much ___ before the forest fires.",
+        "cue": "GREEN",
+        "answers": ["greener"]
+      },
+      {
+        "prompt": "Slow down! You're ___ than me and I can't keep up!",
+        "cue": "FIT",
+        "answers": ["fitter"]
+      },
+      {
+        "prompt": "Veronica seems ___ since she moved schools.",
+        "cue": "HAPPY",
+        "answers": ["happier"]
+      },
+      {
+        "prompt": "It's actually ___ to wear your hair up this year.",
+        "cue": "TRENDY",
+        "answers": ["trendier", "more trendy"]
+      },
+      {
+        "prompt": "As the time for the performance got nearer, I got ___.",
+        "cue": "NERVOUS",
+        "answers": ["more nervous"]
+      },
+      {
+        "prompt": "Old people are often ___ than young people.",
+        "cue": "WISE",
+        "answers": ["wiser"]
+      },
+      {
+        "prompt": "Why don't you try and find a ___ computer game and save some money?",
+        "cue": "CHEAP",
+        "answers": ["cheaper"]
+      },
+      {
+        "prompt": "Matt seems to have got even ___ than he used to be and almost never studies.",
+        "cue": "LAZY",
+        "answers": ["lazier"]
+      },
+      {
+        "prompt": "If the problem gets any ___, we may need to inform the manager about it.",
+        "cue": "SERIOUS",
+        "answers": ["more serious"]
+      },
+      {
+        "prompt": "If you work ___, you'll finish sooner and then you can go home earlier.",
+        "cue": "QUICKLY",
+        "answers": ["more quickly"]
+      },
+      {
+        "prompt": "Ben says he's feeling much ___ after his illness.",
+        "cue": "WELL",
+        "answers": ["better"]
+      },
+      {
+        "prompt": "I have even ___ free time this year than I did last year.",
+        "cue": "LITTLE",
+        "answers": ["less"]
+      },
+      {
+        "prompt": "The news was much ___ than anyone had feared.",
+        "cue": "BAD",
+        "answers": ["worse"]
+      },
+      {
+        "prompt": "You'll need to be able to run ___ than this if you're going to do the marathon.",
+        "cue": "FAR",
+        "answers": ["farther", "further"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete using the superlative forms of the words in capitals.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I think Mohammed Ali was the ___ boxer that ever lived.",
+        "cue": "GREAT",
+        "answers": ["greatest"]
+      },
+      {
+        "prompt": "It was the ___ film I had ever seen.",
+        "cue": "BORING",
+        "answers": ["most boring"]
+      },
+      {
+        "prompt": "Our teacher told us that the student with the ___ mark would get a prize.",
+        "cue": "HIGH",
+        "answers": ["highest"]
+      },
+      {
+        "prompt": "Ginger is one of the ___ cats alive – he's been hit by a car three times and has never been hurt!",
+        "cue": "LUCKY",
+        "answers": ["luckiest"]
+      },
+      {
+        "prompt": "Out of all the students in my music school, I practise ___.",
+        "cue": "OFTEN",
+        "answers": ["the most often", "most often"]
+      },
+      {
+        "prompt": "The Pacific is the ___ ocean in the world.",
+        "cue": "DEEP",
+        "answers": ["deepest"]
+      },
+      {
+        "prompt": "That's the ___ fish I've ever seen!",
+        "cue": "UGLY",
+        "answers": ["ugliest"]
+      },
+      {
+        "prompt": "I was ill before the exam and I did ___ out of the whole class.",
+        "cue": "BADLY",
+        "answers": ["the worst", "worst"]
+      },
+      {
+        "prompt": "The ___ I've run in one day is about ten kilometres.",
+        "cue": "FAR",
+        "answers": ["farthest", "furthest"]
+      },
+      {
+        "prompt": "Don't you think this would be the ___ spot for a picnic?",
+        "cue": "LOVELY",
+        "answers": ["loveliest"]
+      },
+      {
+        "prompt": "But that's the ___ idea I've ever heard!",
+        "cue": "CRAZY",
+        "answers": ["craziest"]
+      },
+      {
+        "prompt": "I asked the assistant to show me the ___ phone they had.",
+        "cue": "MODERN",
+        "answers": ["most modern"]
+      },
+      {
+        "prompt": "I told the manager that it was the ___ hotel I had ever stayed in.",
+        "cue": "BAD",
+        "answers": ["worst"]
+      },
+      {
+        "prompt": "Who do you think is the ___ talented actor to win an Oscar?",
+        "cue": "LITTLE",
+        "answers": ["least"]
+      },
+      {
+        "prompt": "Out of all the members of the choir, Jason sang ___.",
+        "cue": "WELL",
+        "answers": ["the best", "best"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "title": "FILM REVIEW",
+    "items": [
+      {
+        "prompt": "*Crime Does Pay*, the ___ comedy from director Sam Martin, has to be one of the",
+        "choices": ["later", "latest"],
+        "answers": ["latest"]
+      },
+      {
+        "prompt": "___ interesting films I have ever seen. The acting is terrible and the story is much",
+        "choices": ["little", "least"],
+        "answers": ["least"]
+      },
+      {
+        "prompt": "___ than Martin's other flop, *Escape*. *Crime Does Pay* was apparently",
+        "choices": ["worse", "worst"],
+        "answers": ["worse"]
+      },
+      {
+        "prompt": "___ expensive than any other film this year, but it's hard to see where the money went. The plot concerns a gang of burglars who decide to steal the",
+        "choices": ["more", "most"],
+        "answers": ["more"]
+      },
+      {
+        "prompt": "___ valuable painting in the world. Fine, except these criminals are far",
+        "choices": ["more", "most"],
+        "answers": ["most"]
+      },
+      {
+        "prompt": "___ amusing than they should be. There isn't a single real laugh in the whole movie. When I saw it, even",
+        "choices": ["less", "least"],
+        "answers": ["less"]
+      },
+      {
+        "prompt": "___ members of the audience thought it was stupidly childish. Dean Richards, playing Scarnose, does a slightly",
+        "choices": ["younger", "youngest"],
+        "answers": ["younger"]
+      },
+      {
+        "prompt": "___ job than the others, but there isn't much in it. When will Hollywood realise that as ticket prices get",
+        "choices": ["better", "best"],
+        "answers": ["better"]
+      },
+      {
+        "prompt": "___, more people are finding that the",
+        "choices": ["higher", "highest"],
+        "answers": ["higher"]
+      },
+      {
+        "prompt": "___ form of entertainment is to spend an evening at home with a DVD?",
+        "choices": ["well", "best"],
+        "answers": ["best"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "I have never read a better book than this one.\n**ever**",
+        "prompt": "This is the ___ read.",
+        "answers": ["best book I have ever"]
+      },
+      {
+        "stem": "Nobody has ever been this far into the jungle.\n**the**",
+        "prompt": "This is ___ has ever been into the jungle.",
+        "answers": [
+          "the farthest anybody",
+          "the furthest anybody",
+          "the farthest anyone",
+          "the furthest anyone"
+        ]
+      },
+      {
+        "stem": "I have never worked so hard in my whole life.\n**ever**",
+        "prompt": "It was the ___ in my whole life.",
+        "answers": ["hardest I have ever worked"]
+      },
+      {
+        "stem": "Liam is the tallest boy in the class.\n**than**",
+        "prompt": "Every other boy in the class ___ Liam.",
+        "answers": ["is shorter than"]
+      },
+      {
+        "stem": "This is the nicest beach along this part of the coast.\n**than**",
+        "prompt": "This ___ the others along this part of the coast.",
+        "answers": ["beach is nicer than"]
+      },
+      {
+        "stem": "I read that Mount Everest is the highest mountain.\n**no**",
+        "prompt": "I read that ___ Mount Everest.",
+        "answers": ["no mountain is higher than"]
+      },
+      {
+        "stem": "Has anyone ever been this far north before?\n**the**",
+        "prompt": "Is ___ has ever been?",
+        "answers": [
+          "the farthest anybody",
+          "the furthest anybody",
+          "the farthest anyone",
+          "the furthest anyone"
+        ]
+      },
+      {
+        "stem": "The painting Ed did is the ugliest one you can imagine.\n**than**",
+        "prompt": "You can't imagine ___ the one Ed did.",
+        "answers": ["an uglier painting than", "a painting uglier than"]
+      },
+      {
+        "stem": "This stamp is rarer than any other in my collection.\n**more**",
+        "prompt": "The other stamps in my collection ___ this one.",
+        "answers": ["are more common than", "are commoner than"]
+      },
+      {
+        "stem": "Nobody in the class runs as fast as Pedro.\n**runner**",
+        "prompt": "Pedro ___ in the class.",
+        "answers": ["is the fastest runner"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Rewrite each sentence using *so… that*.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "John can see over the wall because he is tall.",
+        "prompt": "___",
+        "answers": [
+          "John is so tall that he can see over the wall",
+          "John is so tall he can see over the wall"
+        ]
+      },
+      {
+        "stem": "I'm sure my sister will go to university because she is clever.",
+        "prompt": "___",
+        "answers": [
+          "My sister is so clever that I'm sure she will go to university",
+          "My sister is so clever I'm sure she will go to university"
+        ]
+      },
+      {
+        "stem": "I can't stop playing this computer game because it's good.",
+        "prompt": "___",
+        "answers": [
+          "This computer game is so good that I can't stop playing it",
+          "This computer game is so good I can't stop playing it"
+        ]
+      },
+      {
+        "stem": "Tim can't come out because he has a lot of work to do.",
+        "prompt": "___",
+        "answers": [
+          "Tim has so much work to do that he can't come out",
+          "Tim has so much work to do he can't come out"
+        ]
+      },
+      {
+        "stem": "It's hot, which means I can't sleep.",
+        "prompt": "___",
+        "answers": ["It's so hot that I can't sleep", "It's so hot I can't sleep"]
+      },
+      {
+        "stem": "Tina arrived late, which meant she missed the train.",
+        "prompt": "___",
+        "answers": [
+          "Tina arrived so late that she missed the train",
+          "Tina arrived so late she missed the train"
+        ]
+      },
+      {
+        "stem": "We don't have any money for luxuries because we have a lot of bills to pay.",
+        "prompt": "___",
+        "answers": [
+          "We have so many bills to pay that we don't have any money for luxuries",
+          "We have so many bills to pay we don't have any money for luxuries"
+        ]
+      },
+      {
+        "stem": "It takes a day to get to Australia because it's very far away.",
+        "prompt": "___",
+        "answers": [
+          "Australia is so far away that it takes a day to get there",
+          "Australia is so far away it takes a day to get there"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A many storms that we had floods.",
+      "B cold that the water in the pipes froze.",
+      "C a cold winter that I had to sleep with a hat on!",
+      "D suddenly that many people were taken by surprise.",
+      "E much snow that I skied nearly every day.",
+      "F snow that many wild animals died."
+    ],
+    "items": [
+      { "matchLeft": "Last year, winter started so ..........", "answers": ["D"] },
+      { "matchLeft": "Last winter, there were so ..........", "answers": ["A"] },
+      { "matchLeft": "Last year, we had such ..........", "answers": ["C"] },
+      { "matchLeft": "Last winter, there was so ..........", "answers": ["E"] },
+      { "matchLeft": "Last winter, there was such a lot of ..........", "answers": ["F"] },
+      { "matchLeft": "Last winter was so ..........", "answers": ["B"] }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I don't think there's ___ for everyone.",
+        "choices": ["enough pizza", "pizza enough"],
+        "answers": ["enough pizza"]
+      },
+      {
+        "prompt": "I'm afraid you're not ___ to see this film.",
+        "choices": ["enough old", "old enough"],
+        "answers": ["old enough"]
+      },
+      {
+        "prompt": "Luckily, we got to the box office ___ and got the tickets.",
+        "choices": ["enough early", "early enough"],
+        "answers": ["early enough"]
+      },
+      {
+        "prompt": "Anne's ___ to realise she needs to work hard this year.",
+        "choices": ["enough sensible", "sensible enough"],
+        "answers": ["sensible enough"]
+      },
+      {
+        "prompt": "If you don't train ___, you'll never win the race.",
+        "choices": ["enough hard", "hard enough"],
+        "answers": ["hard enough"]
+      },
+      {
+        "prompt": "Have you got ___ to call Yiota on your mobile?",
+        "choices": ["enough credits", "credits enough"],
+        "answers": ["enough credits"]
+      },
+      {
+        "prompt": "It should be ___ for a picnic this weekend.",
+        "choices": ["enough warm", "warm enough"],
+        "answers": ["warm enough"]
+      },
+      {
+        "prompt": "I don't think I'm good enough ___ into the swimming team.",
+        "choices": ["for getting", "to get"],
+        "answers": ["to get"]
+      },
+      {
+        "prompt": "Are you sure you've got enough chairs for ___?",
+        "choices": ["us all to sit down", "we all sit down"],
+        "answers": ["us all to sit down"]
+      },
+      {
+        "prompt": "In mountaineering, you have to be strong enough ___ yourself up with your fingers.",
+        "choices": ["for pull", "to pull"],
+        "answers": ["to pull"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Tick (✓) the correct sentences. If a sentence is incorrect, write another word to replace the word in bold.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "I wanted to get some new trainers but they were **too** expensive. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Japanese is a **too** difficult language for Westerners to learn. ___",
+        "answers": ["very", "really"]
+      },
+      {
+        "prompt": "Daniel's **too** good at art and he's starting art school next year. ___",
+        "answers": ["very", "really", "extremely"]
+      },
+      {
+        "prompt": "Don't invite **too** many people to the party or we won't have enough room. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "If you try to write your essay **too** quickly, you'll make mistakes. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "My new computer is **too** fast and can run all the latest programs. ___",
+        "answers": ["very", "really", "extremely"]
+      },
+      {
+        "prompt": "Joanne was fined for driving **too** fast. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Carol couldn't climb over the wall because it was **too** high. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Cornwall is **too** beautiful and we go there every year on holiday. ___",
+        "answers": ["very", "really", "extremely"]
+      },
+      {
+        "prompt": "My grandparents are **too** old to work now and have retired. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "It was **too** dark for me to see the map and I got lost. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "My best friend is **too** funny and always makes me laugh. ___",
+        "answers": ["very", "really", "extremely"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "It was ___ windy that I couldn't stand up!",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Everyone had ___ a good time when we went bowling that we agreed to go again.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Emma and Karen used to be ___ good friends that I'm surprised they don't get on now.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I hope I've got ___ money to pay for this meal!",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I'm sorry, but I've got ___ much work to do to come to the beach today.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "My mum was ___ angry that I knew I'd better disappear for a while.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "They were ___ beautiful shoes that I decided I had to get them.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "The earthquake was ___ powerful that the town was destroyed.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "The shot was ___ quick for the goalkeeper and the ball hit the back of the net.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I had ___ a bad headache that I went to lie down for a while.",
+        "choices": ["A so", "B such", "C enough", "D too"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "CRIMESTOPPERS",
+    "passage": "'Hello, and welcome to *Crimestoppers*, the show that lets you, the viewer, help the police. We've had [[1]] a lot of letters this week that it's difficult to know where to begin. We'll start with the story of Mrs Pat Williams, of Cambridge. Last Friday, Pat decided to go into town with her baby daughter. It's [[2]] far to walk so they went to the bus stop. They waited [[3]] a long time that baby Caroline started to cry. Pat picked the baby up out of the pram and she was [[4]] busy she didn't notice the man beside her until it was [[5]] late. He grabbed her handbag and ran off [[6]] quickly for her to catch him. It all happened [[7]] fast that there was nothing anyone could do. Police are appealing for witnesses. Maybe you were in the area. Maybe you think that what you saw is [[8]] unimportant that the police won't be interested. Remember that no detail is [[9]] small to be useful to the police. Call us here at *Crimestoppers* now.'",
+    "items": [
+      { "answers": ["such"] },
+      { "answers": ["too"] },
+      { "answers": ["such"] },
+      { "answers": ["so"] },
+      { "answers": ["too"] },
+      { "answers": ["too"] },
+      { "answers": ["so"] },
+      { "answers": ["so"] },
+      { "answers": ["too"] }
+    ]
+  }
+]

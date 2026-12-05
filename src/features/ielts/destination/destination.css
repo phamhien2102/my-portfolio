@@ -652,7 +652,8 @@
   margin-block: 0.5rem 1rem;
 }
 
-.d1-app .chapter .d1-workbook-list.d1-crossword-clues {
+.d1-app .chapter .d1-workbook-list.d1-crossword-clues,
+.d1-app .d1-workbook-list.d1-crossword-clues {
   padding-inline-start: 0;
   list-style: none;
 }

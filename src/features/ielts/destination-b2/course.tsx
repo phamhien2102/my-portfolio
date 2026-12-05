@@ -19,8 +19,27 @@ import { Unit3Overview } from "./unit-3-overview";
 import { Unit3Practice } from "./unit-3-practice";
 import { Unit4Overview } from "./unit-4-overview";
 import { Unit4Practice } from "./unit-4-practice";
+import { Unit5Overview } from "./unit-5-overview";
+import { Unit5Practice } from "./unit-5-practice";
+import { Unit6Overview } from "./unit-6-overview";
+import { Unit6Practice } from "./unit-6-practice";
+import { Unit7Overview } from "./unit-7-overview";
+import { Unit7Practice } from "./unit-7-practice";
+import { Unit8Overview } from "./unit-8-overview";
+import { Unit8Practice } from "./unit-8-practice";
+import { Unit9Overview } from "./unit-9-overview";
+import { Unit9Practice } from "./unit-9-practice";
+import { Unit10Overview } from "./unit-10-overview";
+import { Unit10Practice } from "./unit-10-practice";
+import { Unit11Overview } from "./unit-11-overview";
+import { Unit11Practice } from "./unit-11-practice";
+import { Unit12Overview } from "./unit-12-overview";
+import { Unit12Practice } from "./unit-12-practice";
 import { Review1 } from "./review-1";
 import { Review2 } from "./review-2";
+import { Review3 } from "./review-3";
+import { Review4 } from "./review-4";
+import { Review5 } from "./review-5";
 import "../ielts.css";
 import "../destination/destination.css";
 import "../destination-c1-c2/course.css";
@@ -32,8 +51,8 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type UnitId = 1 | 2 | 3 | 4;
-type ReviewId = 1 | 2;
+type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+type ReviewId = 1 | 2 | 3 | 4 | 5;
 type CourseSection = {
   unit: UnitId;
   view: View;
@@ -69,6 +88,54 @@ const unitMeta: Record<
     overviewMin: 10,
     practiceMin: 28,
   },
+  5: {
+    kicker: "Unit 5 · Grammar",
+    title: "Future time",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  6: {
+    kicker: "Unit 6 · Vocabulary",
+    title: "Science and technology",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  7: {
+    kicker: "Unit 7 · Grammar",
+    title: "Articles, countable nouns and quantifiers",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  8: {
+    kicker: "Unit 8 · Vocabulary",
+    title: "The media",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  9: {
+    kicker: "Unit 9 · Grammar",
+    title: "Conditionals",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  10: {
+    kicker: "Unit 10 · Vocabulary",
+    title: "People and society",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  11: {
+    kicker: "Unit 11 · Grammar",
+    title: "Comparatives, so, such, enough, too",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  12: {
+    kicker: "Unit 12 · Vocabulary",
+    title: "The law and crime",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
 };
 
 const reviewMeta: Record<
@@ -87,6 +154,24 @@ const reviewMeta: Record<
     unit: 4,
     minutes: 35,
   },
+  3: {
+    label: "Review 3 · Units 5 and 6",
+    crumb: "Review 3 / Units 5 and 6",
+    unit: 6,
+    minutes: 35,
+  },
+  4: {
+    label: "Review 4 · Units 7 and 8",
+    crumb: "Review 4 / Units 7 and 8",
+    unit: 8,
+    minutes: 35,
+  },
+  5: {
+    label: "Review 5 · Units 9 and 10",
+    crumb: "Review 5 / Units 9 and 10",
+    unit: 10,
+    minutes: 35,
+  },
 };
 
 const courseSections: CourseSection[] = [
@@ -100,6 +185,25 @@ const courseSections: CourseSection[] = [
   { unit: 4, view: "overview", label: "Overview" },
   { unit: 4, view: "practice", label: "Practice" },
   { unit: 4, view: "overview", label: "Review 2", review: 2 },
+  { unit: 5, view: "overview", label: "Overview" },
+  { unit: 5, view: "practice", label: "Practice" },
+  { unit: 6, view: "overview", label: "Overview" },
+  { unit: 6, view: "practice", label: "Practice" },
+  { unit: 6, view: "overview", label: "Review 3", review: 3 },
+  { unit: 7, view: "overview", label: "Overview" },
+  { unit: 7, view: "practice", label: "Practice" },
+  { unit: 8, view: "overview", label: "Overview" },
+  { unit: 8, view: "practice", label: "Practice" },
+  { unit: 8, view: "overview", label: "Review 4", review: 4 },
+  { unit: 9, view: "overview", label: "Overview" },
+  { unit: 9, view: "practice", label: "Practice" },
+  { unit: 10, view: "overview", label: "Overview" },
+  { unit: 10, view: "practice", label: "Practice" },
+  { unit: 10, view: "overview", label: "Review 5", review: 5 },
+  { unit: 11, view: "overview", label: "Overview" },
+  { unit: 11, view: "practice", label: "Practice" },
+  { unit: 12, view: "overview", label: "Overview" },
+  { unit: 12, view: "practice", label: "Practice" },
 ];
 
 const useProgress = createChecklist("destination-b2-read");
@@ -114,6 +218,25 @@ const lessonIds = [
   "b2-u4-overview",
   "b2-u4-practice",
   "b2-r2",
+  "b2-u5-overview",
+  "b2-u5-practice",
+  "b2-u6-overview",
+  "b2-u6-practice",
+  "b2-r3",
+  "b2-u7-overview",
+  "b2-u7-practice",
+  "b2-u8-overview",
+  "b2-u8-practice",
+  "b2-r4",
+  "b2-u9-overview",
+  "b2-u9-practice",
+  "b2-u10-overview",
+  "b2-u10-practice",
+  "b2-r5",
+  "b2-u11-overview",
+  "b2-u11-practice",
+  "b2-u12-overview",
+  "b2-u12-practice",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -127,6 +250,25 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "b2-u4-overview": "Unit 4 · Overview",
   "b2-u4-practice": "Unit 4 · Practice",
   "b2-r2": "Review 2",
+  "b2-u5-overview": "Unit 5 · Overview",
+  "b2-u5-practice": "Unit 5 · Practice",
+  "b2-u6-overview": "Unit 6 · Overview",
+  "b2-u6-practice": "Unit 6 · Practice",
+  "b2-r3": "Review 3",
+  "b2-u7-overview": "Unit 7 · Overview",
+  "b2-u7-practice": "Unit 7 · Practice",
+  "b2-u8-overview": "Unit 8 · Overview",
+  "b2-u8-practice": "Unit 8 · Practice",
+  "b2-r4": "Review 4",
+  "b2-u9-overview": "Unit 9 · Overview",
+  "b2-u9-practice": "Unit 9 · Practice",
+  "b2-u10-overview": "Unit 10 · Overview",
+  "b2-u10-practice": "Unit 10 · Practice",
+  "b2-r5": "Review 5",
+  "b2-u11-overview": "Unit 11 · Overview",
+  "b2-u11-practice": "Unit 11 · Practice",
+  "b2-u12-overview": "Unit 12 · Overview",
+  "b2-u12-practice": "Unit 12 · Practice",
 };
 
 function sectionHref(section: CourseSection) {
@@ -148,6 +290,17 @@ export function DestinationB2Course() {
     u3: true,
     u4: true,
     r2: true,
+    u5: true,
+    u6: true,
+    r3: true,
+    u7: true,
+    u8: true,
+    r4: true,
+    u9: true,
+    u10: true,
+    r5: true,
+    u11: true,
+    u12: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<string, () => void>>({});
@@ -374,32 +527,38 @@ export function DestinationB2Course() {
   function renderStage() {
     if (review === 1) return <Review1 onResetReady={registerReset("r1")} />;
     if (review === 2) return <Review2 onResetReady={registerReset("r2")} />;
-    if (unit === 1) {
-      return view === "overview" ? (
-        <Unit1Overview />
-      ) : (
-        <Unit1Practice onResetReady={registerReset("u1")} />
-      );
-    }
-    if (unit === 2) {
-      return view === "overview" ? (
-        <Unit2Overview />
-      ) : (
-        <Unit2Practice onResetReady={registerReset("u2")} />
-      );
-    }
-    if (unit === 3) {
-      return view === "overview" ? (
-        <Unit3Overview />
-      ) : (
-        <Unit3Practice onResetReady={registerReset("u3")} />
-      );
-    }
-    return view === "overview" ? (
-      <Unit4Overview />
-    ) : (
-      <Unit4Practice onResetReady={registerReset("u4")} />
-    );
+    if (review === 3) return <Review3 onResetReady={registerReset("r3")} />;
+    if (review === 4) return <Review4 onResetReady={registerReset("r4")} />;
+    if (review === 5) return <Review5 onResetReady={registerReset("r5")} />;
+    const overviews = {
+      1: <Unit1Overview />,
+      2: <Unit2Overview />,
+      3: <Unit3Overview />,
+      4: <Unit4Overview />,
+      5: <Unit5Overview />,
+      6: <Unit6Overview />,
+      7: <Unit7Overview />,
+      8: <Unit8Overview />,
+      9: <Unit9Overview />,
+      10: <Unit10Overview />,
+      11: <Unit11Overview />,
+      12: <Unit12Overview />,
+    } as const;
+    const practices = {
+      1: <Unit1Practice onResetReady={registerReset("u1")} />,
+      2: <Unit2Practice onResetReady={registerReset("u2")} />,
+      3: <Unit3Practice onResetReady={registerReset("u3")} />,
+      4: <Unit4Practice onResetReady={registerReset("u4")} />,
+      5: <Unit5Practice onResetReady={registerReset("u5")} />,
+      6: <Unit6Practice onResetReady={registerReset("u6")} />,
+      7: <Unit7Practice onResetReady={registerReset("u7")} />,
+      8: <Unit8Practice onResetReady={registerReset("u8")} />,
+      9: <Unit9Practice onResetReady={registerReset("u9")} />,
+      10: <Unit10Practice onResetReady={registerReset("u10")} />,
+      11: <Unit11Practice onResetReady={registerReset("u11")} />,
+      12: <Unit12Practice onResetReady={registerReset("u12")} />,
+    } as const;
+    return view === "overview" ? overviews[unit] : practices[unit];
   }
 
   const crumbs = review ? reviewMeta[review].crumb : `Unit ${unit} / ${unitMeta[unit].title}`;
@@ -457,7 +616,7 @@ export function DestinationB2Course() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">Units 1–4 published</span>
+          <span className="d1-top-hint">Units 1–12 published</span>
         </div>
       </header>
       {collapsed && <SideFloat onExpand={toggleSide} />}
@@ -495,9 +654,20 @@ export function DestinationB2Course() {
             {renderUnitFolder(3, "u3")}
             {renderUnitFolder(4, "u4")}
             {renderReviewFolder(2, "r2")}
+            {renderUnitFolder(5, "u5")}
+            {renderUnitFolder(6, "u6")}
+            {renderReviewFolder(3, "r3")}
+            {renderUnitFolder(7, "u7")}
+            {renderUnitFolder(8, "u8")}
+            {renderReviewFolder(4, "r4")}
+            {renderUnitFolder(9, "u9")}
+            {renderUnitFolder(10, "u10")}
+            {renderReviewFolder(5, "r5")}
+            {renderUnitFolder(11, "u11")}
+            {renderUnitFolder(12, "u12")}
           </ul>
           <p className="c1-reference-note" style={{ padding: "0.75rem 1rem", margin: 0 }}>
-            Coming soon: Units 5–28, Reviews 3–14, Progress Tests, Reference and Revision Tests.
+            Coming soon: Units 13–28, Reviews 6–14, Progress Tests, Reference and Revision Tests.
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>

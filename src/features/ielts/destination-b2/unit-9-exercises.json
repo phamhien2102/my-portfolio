@@ -1,0 +1,547 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Write Yes or No to answer the questions about each sentence.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "If Carl doesn't come to the party, I'll be really upset.",
+        "prompt": "Is it possible that Carl won't come to the party? ___",
+        "answers": ["Yes"]
+      },
+      {
+        "stem": "If my neighbour became prime minister, he'd give everyone a million euros.",
+        "prompt": "Is it likely that the neighbour will become prime minister? ___\nIs it possible that the neighbour will become prime minister? ___",
+        "answers": ["No", "Yes"]
+      },
+      {
+        "stem": "If Helen weren't here, I don't know what we'd do.",
+        "prompt": "Is Helen here now? ___",
+        "answers": ["Yes"]
+      },
+      {
+        "stem": "If Tarek had had enough money, he'd have bought a car.",
+        "prompt": "Did Tarek have enough money? ___\nDid he buy a car? ___",
+        "answers": ["No", "No"]
+      },
+      {
+        "stem": "If Debbie hadn't gone to the UK, she wouldn't have met Will.",
+        "prompt": "Did Debbie go to the UK? ___\nDid she meet Will? ___",
+        "answers": ["Yes", "Yes"]
+      },
+      {
+        "stem": "If the police had investigated the case thoroughly, they wouldn't have arrested Keren.",
+        "prompt": "Did the police investigate the case thoroughly? ___\nDid they arrest Keren? ___",
+        "answers": ["No", "Yes"]
+      },
+      {
+        "stem": "Had she not gone to university, she might not have started her own business.",
+        "prompt": "Did she go to university? ___\nDid she start her own business? ___",
+        "answers": ["Yes", "Yes"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete the definitions using your own ideas.",
+    "kind": "open",
+    "example": "If you trust someone, you believe that they won't let you down.",
+    "items": [
+      {
+        "prompt": "If you bully someone, ___",
+        "answers": ["you tease them or pick on them"]
+      },
+      {
+        "prompt": "If you accuse someone, ___",
+        "answers": ["you say they have done something wrong"]
+      },
+      {
+        "prompt": "If you are a liar, ___",
+        "answers": ["you don't tell the truth"]
+      },
+      {
+        "prompt": "If you are rich, ___",
+        "answers": ["you have lots of money"]
+      },
+      {
+        "prompt": "If you are lucky, ___",
+        "answers": ["good things happen to you"]
+      },
+      {
+        "prompt": "If you are lazy, ___",
+        "answers": ["you don't work hard"]
+      },
+      {
+        "prompt": "If you look up to someone, ___",
+        "answers": ["you respect them"]
+      },
+      {
+        "prompt": "If you look down on someone, ___",
+        "answers": ["you don't respect them"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the verbs in the box.",
+    "kind": "gaps",
+    "bank": ["be", "call", "find", "forget", "get", "leave", "see", "take", "want", "work"],
+    "items": [
+      {
+        "prompt": "If she ___ at five o'clock, she'll be there by half past seven.",
+        "answers": ["leaves"]
+      },
+      {
+        "prompt": "We ___ you if we have any problems.",
+        "answers": ["will call", "'ll call"]
+      },
+      {
+        "prompt": "It might not be a good idea to go out tonight if you ___ an important test in the morning.",
+        "answers": ["are taking"]
+      },
+      {
+        "prompt": "If you ___ ill all day, you shouldn't come to the club tonight.",
+        "answers": ["have been"]
+      },
+      {
+        "prompt": "If you should ___ my wallet, call me on my mobile immediately!",
+        "answers": ["find", "see"]
+      },
+      {
+        "prompt": "Let's get a different DVD if you ___ that one already.",
+        "answers": ["have seen", "have got"]
+      },
+      {
+        "prompt": "If Sean ___ so hard lately, he'll welcome the chance to have a few days off.",
+        "answers": ["has been working"]
+      },
+      {
+        "prompt": "If you're going into town, ___ a video for tonight while you're there!",
+        "answers": ["get"]
+      },
+      {
+        "prompt": "If you see Carol tonight, ___ to say hello from me!",
+        "answers": ["don't forget", "do not forget"]
+      },
+      {
+        "prompt": "Don't feel you have to come if you ___ to.",
+        "answers": ["don't want", "do not want"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "This time in six months I'll be at university ___ I decide to take a year off first.",
+        "choices": ["unless", "if"],
+        "answers": ["unless"]
+      },
+      {
+        "prompt": "We'd better leave early tomorrow ___ there's a lot of traffic when we get to Doncaster.",
+        "choices": ["unless", "in case"],
+        "answers": ["in case"]
+      },
+      {
+        "prompt": "You can watch the film ___ you promise to go straight to bed when it finishes.",
+        "choices": ["as long as", "in case"],
+        "answers": ["as long as"]
+      },
+      {
+        "prompt": "Let's go to *Mirabella's* tonight ___ you haven't been there before.",
+        "choices": ["unless", "if"],
+        "answers": ["if"]
+      },
+      {
+        "prompt": "___ I've still got my health, I don't mind how poor I am!",
+        "choices": ["Unless", "So long as"],
+        "answers": ["So long as"]
+      },
+      {
+        "prompt": "You'd better take a sweater with you now ___ it gets cold tonight.",
+        "choices": ["if", "in case"],
+        "answers": ["in case"]
+      },
+      {
+        "prompt": "Do what you like ___ you don't make any noise.",
+        "choices": ["provided", "unless"],
+        "answers": ["provided"]
+      },
+      {
+        "prompt": "I'm not going to worry ___ she hasn't called by midnight.",
+        "choices": ["unless", "as long as"],
+        "answers": ["unless"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write sentences using the second conditional.",
+    "kind": "gaps",
+    "example": "I don't want to buy that CD so I'm not going to.\nIf I wanted to buy that CD, I would.",
+    "items": [
+      {
+        "stem": "I don't live alone so I don't get lonely.",
+        "prompt": "___",
+        "answers": ["If I lived alone, I'd get lonely", "If I lived alone, I would get lonely"]
+      },
+      {
+        "stem": "Don's got such a lot of homework that he's not going to play football tonight.",
+        "prompt": "___",
+        "answers": [
+          "If Don didn't have so much homework, he'd play football tonight",
+          "If Don didn't have so much homework, he would play football tonight",
+          "If Don did not have so much homework, he'd play football tonight",
+          "If Don did not have so much homework, he would play football tonight"
+        ]
+      },
+      {
+        "stem": "I can't swim so I'm not going scuba diving with Terry.",
+        "prompt": "___",
+        "answers": [
+          "If I could swim, I'd go scuba diving with Terry",
+          "If I could swim, I would go scuba diving with Terry"
+        ]
+      },
+      {
+        "stem": "We're not going to order a pizza because we don't have enough money.",
+        "prompt": "___",
+        "answers": [
+          "We'd order pizza if we had enough money",
+          "We would order pizza if we had enough money",
+          "If we had enough money, we'd order pizza",
+          "If we had enough money, we would order pizza"
+        ]
+      },
+      {
+        "stem": "We're not staying in the same hotel, so we can't share a room.",
+        "prompt": "___",
+        "answers": [
+          "If we were staying in the same hotel, we could share a room",
+          "If we were staying in the same hotel, we'd be able to share a room",
+          "If we were staying in the same hotel, we would be able to share a room"
+        ]
+      },
+      {
+        "stem": "I'm not you, but I think you should call Antony right now!",
+        "prompt": "___",
+        "answers": [
+          "If I were you, I'd call Antony right now",
+          "If I were you, I would call Antony right now",
+          "If I was you, I'd call Antony right now",
+          "If I was you, I would call Antony right now"
+        ]
+      },
+      {
+        "stem": "I can't come because I have to help my dad with something.",
+        "prompt": "___",
+        "answers": [
+          "I'd come if I didn't have to help my dad with something",
+          "I would come if I didn't have to help my dad with something",
+          "I'd come if I did not have to help my dad with something",
+          "I would come if I did not have to help my dad with something"
+        ]
+      },
+      {
+        "stem": "I don't go to bed as late as you so I'm able to get up early in the morning.",
+        "prompt": "___",
+        "answers": [
+          "If I went to bed as late as you, I wouldn't be able to get up early in the morning",
+          "If I went to bed as late as you, I would not be able to get up early in the morning"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Read the text and complete the sentences using the third conditional.",
+    "kind": "gaps",
+    "info": "Some scientists, such as Stephen Hawking, believe it's possible that there are billions and billions of universes. Each universe has a different possible consequence for every action. In the universe we live in, for example, George Bush became President of the USA in January 2001, and Greece won the European Cup in July 2004. But in other universes different things happened. Imagine if that's true! In some universes, your parents didn't meet, so you weren't born. In another universe, a meteor didn't strike the Earth, so the dinosaurs didn't become extinct. In a different universe, your best friend won the lottery last summer and moved to a bigger house. In another parallel universe, you started learning English a year earlier, so you did this book last year! Somewhere else, Madonna wasn't discovered, and so didn't make any records. In another universe, Van Gogh was recognised as a great painter during his lifetime, and so didn't die in poverty. And perhaps in several universes, there were enough lifeboats on the Titanic and so everyone on board survived. It makes you think, doesn't it?",
+    "items": [
+      {
+        "prompt": "If I'd started learning English a year earlier, ___",
+        "answers": [
+          "I would have done this book last year",
+          "I'd have done this book last year",
+          "I would have done this book last year!"
+        ]
+      },
+      {
+        "prompt": "If a meteor hadn't struck the Earth, ___",
+        "answers": [
+          "the dinosaurs wouldn't have become extinct",
+          "the dinosaurs would not have become extinct"
+        ]
+      },
+      {
+        "prompt": "If my best friend had won the lottery last summer, ___",
+        "answers": [
+          "he would have moved to a bigger house",
+          "she would have moved to a bigger house",
+          "he/she would have moved to a bigger house",
+          "they'd have moved to a bigger house",
+          "they would have moved to a bigger house"
+        ]
+      },
+      {
+        "prompt": "If my parents ___,",
+        "answers": [
+          "hadn't met, I wouldn't have been born",
+          "had not met, I would not have been born",
+          "hadn't met, I would not have been born"
+        ]
+      },
+      {
+        "prompt": "Everyone on board the *Titanic* ___",
+        "answers": [
+          "would have survived if there had been enough lifeboats",
+          "would have survived if there'd been enough lifeboats"
+        ]
+      },
+      {
+        "prompt": "Van Gogh ___",
+        "answers": [
+          "wouldn't have died in poverty if he had been recognised as a great painter during his lifetime",
+          "would not have died in poverty if he had been recognised as a great painter during his lifetime",
+          "wouldn't have died in poverty if he had been recognized as a great painter during his lifetime"
+        ]
+      },
+      {
+        "prompt": "Madonna ___",
+        "answers": [
+          "wouldn't have made any records if she hadn't been discovered",
+          "would not have made any records if she had not been discovered",
+          "wouldn't have made any records if she had not been discovered"
+        ]
+      },
+      {
+        "prompt": "If George Bush ___,",
+        "answers": [
+          "hadn't become President of the USA in January 2001, lots of things would have been different",
+          "had not become President of the USA in January 2001, lots of things would have been different"
+        ]
+      },
+      {
+        "prompt": "If Greece ___,",
+        "answers": [
+          "hadn't won the European Cup in July 2004, I would have been very upset",
+          "had not won the European Cup in July 2004, I would have been very upset",
+          "hadn't won the European Cup in July 2004, I'd have been very upset"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Choose the correct answer.",
+    "kind": "passage-mc",
+    "passage": "If this theory about parallel universes [[1]] correct, it [[2]] that we're living in more than one universe at the same time. But if that [[3]] true – if I was doing different things in different universes – [[4]] about it. And if I [[5]] about it, how could it be me doing these things? If I [[6]] the lottery last year in a parallel universe, and decided to sail round the world, how is that 'me'? It doesn't make sense!\n\nAnd another thing. If I do something, it [[7]] consequences. For example, if I [[8]] study, I might not pass my exams. I can't start thinking about different universes where the consequences are different. If I just [[9]] about the universe I actually live in, then I'm sure [[10]] okay!",
+    "items": [
+      {
+        "choices": ["A will be", "B is", "C would have been", "D has been"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A has meant", "B meant", "C had meant", "D means"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A will be", "B was being", "C were", "D has been"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A I'd know", "B I'll know", "C I have known", "D I know"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A wouldn't know", "B don't know", "C won't know", "D didn't know"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A had won", "B was winning", "C have won", "D win"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A would have", "B would have had", "C will have", "D had had"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A won't", "B haven't", "C don't", "D hadn't"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A think", "B to think", "C am thinking", "D have thought"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A I'd be", "B I've been", "C I'd have been", "D I'll be"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete using the correct form of the verbs in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "If ___ (**you / do**) your homework last night, you'd know the answer to this question!",
+        "answers": ["you'd done", "you had done"]
+      },
+      {
+        "prompt": "We ___ (**not / stand**) by the side of the road at the moment trying to get a lift if ___ (**we / bring**) a spare tyre with us.",
+        "answers": ["wouldn't be standing|would not be standing", "we'd brought|we had brought"]
+      },
+      {
+        "prompt": "If I ___ (**not / stay up**) so late last night, I ___ (**not / feel**) so tired this morning!",
+        "answers": [
+          "hadn't stayed up|had not stayed up",
+          "wouldn't be feeling|would not be feeling|wouldn't feel|would not feel|wouldn't have felt|would not have felt"
+        ]
+      },
+      {
+        "prompt": "___ (**I / be**) in terrible trouble right now if you ___ (**not / help**) me.",
+        "answers": [
+          "I'd be|I would be",
+          "hadn't helped|had not helped|weren't helping|were not helping|you hadn't helped|you had not helped|you weren't helping|you were not helping"
+        ]
+      },
+      {
+        "prompt": "If I had a video recorder, ___ (**I / record**) the match last night.",
+        "answers": [
+          "I would have recorded",
+          "I'd have recorded",
+          "I would have recorded the match last night",
+          "I'd have recorded the match last night"
+        ]
+      },
+      {
+        "prompt": "___ (**I / ask**) for Andy's phone number when I met him if I ___ (**not / already / have**) a boyfriend!",
+        "answers": ["I'd have asked|I would have asked", "didn't already have|did not already have"]
+      },
+      {
+        "prompt": "If Cody ___ (**not / live**) so far away, he ___ (**not / be**) so late to the barbecue yesterday.",
+        "answers": ["didn't live|did not live", "wouldn't have been|would not have been"]
+      },
+      {
+        "prompt": "Tracy ___ (**not / need**) extra lessons last month if she ___ (**be**) as good at maths as you are.",
+        "answers": ["wouldn't have needed|would not have needed", "was|were"]
+      },
+      {
+        "prompt": "___ (**you / got**) a job when you left school if the university ___ (**not / offer**) you a place?",
+        "answers": ["Would you have got|Would you have gotten", "hadn't offered|had not offered"]
+      },
+      {
+        "prompt": "If you ___ (**have**) as much money as she does, ___ (**you / retire**) by now?",
+        "answers": ["had", "would you have retired"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the sentences so that the meaning remains the same.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "If her condition should improve, we'll inform you immediately.",
+        "prompt": "Should ___",
+        "answers": [
+          "her condition improve, we'll inform you immediately",
+          "her condition improve, we will inform you immediately"
+        ]
+      },
+      {
+        "stem": "Jade will ask lots of difficult questions if she gets to interview a famous politician.",
+        "prompt": "Should ___",
+        "answers": [
+          "Jade get to interview a famous politician, she will ask lots of difficult questions",
+          "Jade get to interview a famous politician, she'll ask lots of difficult questions"
+        ]
+      },
+      {
+        "stem": "If you were able to go abroad for the summer, where would you go?",
+        "prompt": "Were ___",
+        "answers": ["you able to go abroad for the summer, where would you go"]
+      },
+      {
+        "stem": "If I was to become a vet, I'd find putting animals down very difficult.",
+        "prompt": "Were ___",
+        "answers": [
+          "I to become a vet, I'd find putting animals down very difficult",
+          "I to become a vet, I would find putting animals down very difficult"
+        ]
+      },
+      {
+        "stem": "The world would be much better off if all environmental pollution stopped today.",
+        "prompt": "Were ___",
+        "answers": ["all environmental pollution to stop today, the world would be much better off"]
+      },
+      {
+        "stem": "If the hole in the ozone layer had been discovered sooner, fewer people would have got skin cancer.",
+        "prompt": "Had ___",
+        "answers": [
+          "the hole in the ozone layer been discovered sooner, fewer people would have got skin cancer",
+          "the hole in the ozone layer been discovered sooner, fewer people would have gotten skin cancer"
+        ]
+      },
+      {
+        "stem": "I wouldn't have become a teacher if I hadn't had such a good English teacher at school.",
+        "prompt": "Had ___",
+        "answers": [
+          "I not had such a good English teacher at school, I wouldn't have become a teacher",
+          "I not had such a good English teacher at school, I would not have become a teacher"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "If a line is correct, put a tick (✓) next to the number. If there is an extra word in a line, write it next to the number.",
+    "kind": "tick",
+    "title": "Being an only child",
+    "items": [
+      {
+        "prompt": "I'm an only child. People often say to me: 'Wouldn't you be a lot",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "happier if you have had brothers and sisters?' but I don't see it like that.",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "It's true that if I had had a brother or sister, I would have someone closer",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "to my own age to talk to and play with at home, but I don't think that's",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "very important provided for you have close friends, which I do. If my",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "parents would had more children, they wouldn't be able to spend so much",
+        "answers": ["would"]
+      },
+      {
+        "prompt": "time with me. And we have great fun together! Also, except if I had a",
+        "answers": ["except"]
+      },
+      {
+        "prompt": "brother or sister, I'd have it to share a bedroom with them. That might be",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "fun, but what would happen if I wanted to play my CDs and he or she had",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "to study? No – I don't want a brother or sister, unless it will happens, of course. In that case, I'll think it's the best thing in the world!",
+        "answers": ["will"]
+      }
+    ]
+  }
+]
