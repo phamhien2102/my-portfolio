@@ -95,6 +95,19 @@
   line-height: 1.3;
 }
 
+/* Notes / Flashcards share ielts.css chrome; keep the Contents button as the accent. */
+.cv-app .topbar-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 0.35rem;
+}
+
+@media (max-width: 52rem) {
+  .cv-app .d1-top-hint {
+    display: none;
+  }
+}
+
 .cv-app .cv-contents-btn {
   appearance: none;
   display: inline-flex;
@@ -1016,6 +1029,72 @@
   font-weight: 500;
   color: var(--cv-muted);
   letter-spacing: 0.02em;
+}
+
+/* Unit 2 · 1.1 — growth strip as a book picture prompt (not a stretched scan). */
+.cv-app .cv-growth {
+  margin: 0.75rem 0 1.05rem;
+  padding: 0.85rem 0.95rem 0.8rem;
+  background: linear-gradient(180deg, #f3f8f9 0%, #eef5f7 55%, #fff 100%);
+  border: 1px solid #c5d8de;
+}
+
+.cv-app .cv-growth-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.85rem;
+  background: #fff;
+  border: 1px solid #d5e2e6;
+  box-shadow: 0 1px 0 rgba(10, 107, 124, 0.06);
+}
+
+.cv-app .cv-growth-frame img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.cv-app .cv-growth-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.7rem;
+  padding: 0 0.15rem;
+}
+
+.cv-app .cv-growth-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.cv-app .cv-growth-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-growth-hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  line-height: 1.25;
+}
+
+@media (max-width: 480px) {
+  .cv-app .cv-growth-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.55rem;
+  }
 }
 
 /* Speaking mic — record / stop / play back locally. */

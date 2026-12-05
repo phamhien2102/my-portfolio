@@ -58,6 +58,40 @@ const SPEAKING_PANELS = [
   },
 ] as const;
 
+const GROWTH_STAGES = [
+  { label: "Infant", hint: "crawling" },
+  { label: "Toddler", hint: "first steps" },
+  { label: "Child", hint: "middle childhood" },
+  { label: "Adolescent", hint: "teenager" },
+] as const;
+
+/** Unit 2 · 1.1 — infancy → adolescence strip (book-style picture prompt). */
+export function GrowthStagesFigure() {
+  return (
+    <figure className="cv-growth" aria-label="Stages of growing up">
+      <div className="cv-growth-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/ielts/cambridge-vocab/unit-2/growth-stages.webp?v=2"
+          alt="Four stages of growing up: a crawling baby, a toddler, a school-age child walking, and a teenager"
+          loading="lazy"
+          decoding="async"
+          width={416}
+          height={249}
+        />
+      </div>
+      <figcaption className="cv-growth-stages">
+        {GROWTH_STAGES.map((stage) => (
+          <span key={stage.label} className="cv-growth-stage">
+            <span className="cv-growth-label">{stage.label}</span>
+            <span className="cv-growth-hint">{stage.hint}</span>
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Book speaking prompts for 3.2 / 3.4 — two comic panels side by side. */
 export function SpeakingFigures() {
   const v = "4";

@@ -15,7 +15,11 @@ import { FloatingAudioPlayer } from "@/components/ui/floating-audio-player";
 import { createChecklist } from "@/lib/checklist";
 import { cn } from "@/lib/cn";
 
-import { CourseBookIcon } from "../official/official-icons";
+import { FlashcardsPanel } from "../components/flashcards-panel";
+import { NotesPanel } from "../components/notes-panel";
+import { StudyTools } from "../components/study-tools";
+import { useFlashcards, useNotes, type Note } from "../lib/study-store";
+import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
 import "../ielts.css";
 import "./course.css";
 import { audioStore } from "./audio-store";
@@ -27,6 +31,9 @@ import { Unit1Test } from "./unit-1-test";
 import { Unit2Body } from "./unit-2-body";
 import { Unit2Mind } from "./unit-2-mind";
 import { Unit2Test } from "./unit-2-test";
+import { Unit3Diet } from "./unit-3-diet";
+import { Unit3Health } from "./unit-3-health";
+import { Unit3Test } from "./unit-3-test";
 
 const sans = Montserrat({
   subsets: ["latin", "vietnamese"],
@@ -85,10 +92,39 @@ export function CambridgeVocabCourse() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cardsOpen, setCardsOpen] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
   const progress = useProgress();
+  const flashcards = useFlashcards();
+  const notes = useNotes();
   const lessonIds = useMemo(() => unlocked.map(({ id }) => id), [unlocked]);
+  const chapterOrder = useMemo(() => flat.map(({ id }) => id), [flat]);
+  const chapterLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        flat.map((chapter) => [
+          chapter.id,
+          `${chapter.part.kind === "Test" ? chapter.part.number : `Unit ${chapter.part.number}`} · ${chapter.label}`,
+        ]),
+      ),
+    [flat],
+  );
   const doneTotal = lessonIds.filter(progress.isDone).length;
   const isDone = !active.locked && progress.isDone(active.id);
+
+  function openNote(note: Note) {
+    setNotesOpen(false);
+    if (window.location.hash !== `#${note.chapterId}`) {
+      window.location.hash = note.chapterId;
+    }
+    window.setTimeout(() => {
+      const target = document.querySelector<HTMLElement>(`[data-note-id="${CSS.escape(note.id)}"]`);
+      if (!target) return;
+      target.scrollIntoView({ block: "center" });
+      target.classList.add("note-flash");
+      window.setTimeout(() => target.classList.remove("note-flash"), 1800);
+    }, 250);
+  }
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -147,6 +183,28 @@ export function CambridgeVocabCourse() {
           </a>
         </div>
         <div className="topbar-right">
+          <button
+            type="button"
+            className="cards-btn notes-btn"
+            aria-label={notes.items.length ? `Notes, ${notes.items.length}` : "Notes"}
+            onClick={() => setNotesOpen(true)}
+          >
+            <CvNotesIcon />
+            <b className="btn-label">Notes</b>
+            {notes.items.length > 0 && <span>{notes.items.length}</span>}
+          </button>
+          <button
+            type="button"
+            className="cards-btn"
+            aria-label={
+              flashcards.items.length ? `Flashcards, ${flashcards.items.length}` : "Flashcards"
+            }
+            onClick={() => setCardsOpen(true)}
+          >
+            <FlashcardsStackIcon />
+            <span>Flashcards</span>
+            {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
+          </button>
           <span className="d1-top-hint">Units 1–25 · Tests 1–5</span>
           <button
             type="button"
@@ -252,7 +310,7 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <p className="d1-upcoming">
-          <strong>Coming soon</strong> · Units 3–25 keep topic sections + test practice from the Map
+          <strong>Coming soon</strong> · Units 4–25 keep topic sections + test practice from the Map
           of the book
         </p>
 
@@ -291,8 +349,14 @@ export function CambridgeVocabCourse() {
             <Unit2Body />
             <Unit2Mind />
             <Unit2Test />
+            <Unit3Diet />
+            <Unit3Health />
+            <Unit3Test />
             {outline
-              .filter((part) => part.id !== "cv-unit-1" && part.id !== "cv-unit-2")
+              .filter(
+                (part) =>
+                  part.id !== "cv-unit-1" && part.id !== "cv-unit-2" && part.id !== "cv-unit-3",
+              )
               .flatMap((part) =>
                 part.chapters.map((chapter) => (
                   <Fragment key={chapter.id}>
@@ -303,6 +367,10 @@ export function CambridgeVocabCourse() {
                 )),
               )}
           </div>
+
+          {!active.locked && (
+            <StudyTools key={active.id} stageRef={stageRef} chapterIds={[active.id]} />
+          )}
 
           <nav className="lesson-foot" aria-label="Chapters">
             {prevChapter ? (
@@ -336,9 +404,20 @@ export function CambridgeVocabCourse() {
         </main>
       </div>
 
+      {cardsOpen && <FlashcardsPanel onClose={() => setCardsOpen(false)} />}
+      {notesOpen && (
+        <NotesPanel
+          labels={chapterLabels}
+          order={chapterOrder}
+          canOpen={(note) => chapterOrder.includes(note.chapterId)}
+          onOpen={openNote}
+          onClose={() => setNotesOpen(false)}
+        />
+      )}
+
       <p className="colophon">
-        Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press). Units
-        1–2 are interactive in this build; later units unlock as content is added.
+        Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
+        Units 1–3 are interactive in this build; later units unlock as content is added.
       </p>
 
       <FloatingAudioPlayer
@@ -348,6 +427,21 @@ export function CambridgeVocabCourse() {
         regionLabel="Cambridge Vocab audio player"
       />
     </div>
+  );
+}
+
+function CvNotesIcon() {
+  return (
+    <svg className="notes-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

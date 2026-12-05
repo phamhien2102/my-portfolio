@@ -1,6 +1,7 @@
 "use client";
 
 import { CV_U2 } from "./data";
+import { GrowthStagesFigure } from "./exercise-figure";
 import { GapExercise } from "./practice-widgets";
 import {
   UNIT_2_EX_1_1,
@@ -25,6 +26,7 @@ export function Unit2Body() {
           <span className="cv-exercise-letter">1.1</span>
           <span className="cv-instruction">How old were you when you first learned to…</span>
         </h2>
+        <GrowthStagesFigure />
         <ol className="cv-list" type="A">
           {UNIT_2_EX_1_1.map((skill) => (
             <li key={skill}>
