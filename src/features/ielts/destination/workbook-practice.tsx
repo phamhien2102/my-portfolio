@@ -400,11 +400,16 @@ function WorkbookChoices({
           onChange={(event) => state.update(id, event.target.value)}
         >
           <option value="">{endingBank ? "—" : "Choose an ending"}</option>
-          {item.options.map((option, index) => (
-            <option key={option} value={index}>
-              {String.fromCharCode(65 + index)}. {option}
-            </option>
-          ))}
+          {item.options.map((option, index) => {
+            const letter = String.fromCharCode(65 + index);
+            // Options sometimes already include "A …" from the book bank.
+            const label = option.replace(new RegExp(`^${letter}[.)]?\\s+`), "");
+            return (
+              <option key={option} value={index}>
+                {letter}. {label}
+              </option>
+            );
+          })}
         </select>
       ) : (
         <span

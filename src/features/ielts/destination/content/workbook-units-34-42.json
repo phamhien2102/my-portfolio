@@ -612,7 +612,7 @@
     },
     {
       "letter": "D",
-      "instruction": "Match the picture prompt",
+      "instruction": "Match the pictures with the statements.",
       "items": [
         {
           "image": "/ielts/destination/unit-42/phrasal-1.jpg",
@@ -621,14 +621,14 @@
           "imageHeight": 208,
           "prompt": "Picture 1 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 2
         },
@@ -639,14 +639,14 @@
           "imageHeight": 208,
           "prompt": "Picture 2 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 3
         },
@@ -657,14 +657,14 @@
           "imageHeight": 208,
           "prompt": "Picture 3 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 6
         },
@@ -675,14 +675,14 @@
           "imageHeight": 208,
           "prompt": "Picture 4 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 5
         },
@@ -693,14 +693,14 @@
           "imageHeight": 208,
           "prompt": "Picture 5 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 0
         },
@@ -711,14 +711,14 @@
           "imageHeight": 208,
           "prompt": "Picture 6 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 1
         },
@@ -729,14 +729,14 @@
           "imageHeight": 208,
           "prompt": "Picture 7 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 7
         },
@@ -747,14 +747,14 @@
           "imageHeight": 208,
           "prompt": "Picture 8 {}",
           "options": [
-            "A Watch out!",
-            "B Let’s share this out.",
-            "C I’ll hang this up.",
-            "D I’d better pick this up.",
-            "E I can’t work this out.",
-            "F I think we’ve run out.",
-            "G I’ll just put this back.",
-            "H Thanks for sorting that out."
+            "Watch out!",
+            "Let’s share this out.",
+            "I’ll hang this up.",
+            "I’d better pick this up.",
+            "I can’t work this out.",
+            "I think we’ve run out.",
+            "I’ll just put this back.",
+            "Thanks for sorting that out."
           ],
           "correct": 4
         }
