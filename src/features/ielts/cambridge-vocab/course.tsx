@@ -19,6 +19,7 @@ import "../ielts.css";
 import "./course.css";
 import { ComingSoon } from "./coming-soon";
 import { CV_PARTS, CV_TITLE, cvUnitSubtitle, type CvChapterMeta, type CvPart } from "./data";
+import { FloatingPlayer } from "./floating-player";
 import { Unit1Families } from "./unit-1-families";
 import { Unit1Relationships } from "./unit-1-relationships";
 import { Unit1Test } from "./unit-1-test";
@@ -332,6 +333,8 @@ export function CambridgeVocabCourse() {
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press). Unit
         1 is interactive in this build; later units unlock as content is added.
       </p>
+
+      <FloatingPlayer />
     </div>
   );
 }
