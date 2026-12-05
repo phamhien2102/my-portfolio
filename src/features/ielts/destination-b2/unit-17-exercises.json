@@ -1,0 +1,498 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I really don't feel like ___ out tonight. Do you?",
+        "choices": ["going", "to go"],
+        "answers": ["going"]
+      },
+      {
+        "prompt": "Everyone expected his business ___ within the first few months.",
+        "choices": ["failing", "to fail"],
+        "answers": ["to fail"]
+      },
+      {
+        "prompt": "What would you like ___ this evening?",
+        "choices": ["doing", "to do"],
+        "answers": ["to do"]
+      },
+      {
+        "prompt": "We discussed ___ the attic into a spare bedroom with the architect.",
+        "choices": ["turning", "to turn"],
+        "answers": ["turning"]
+      },
+      {
+        "prompt": "She wasn't able ___ very clearly after her accident.",
+        "choices": ["speaking", "to speak"],
+        "answers": ["to speak"]
+      },
+      {
+        "prompt": "Do you mind ___ your car, please? You're blocking the road.",
+        "choices": ["moving", "to move"],
+        "answers": ["moving"]
+      },
+      {
+        "prompt": "They're going to postpone ___ a decision until next month.",
+        "choices": ["making", "to make"],
+        "answers": ["making"]
+      },
+      {
+        "prompt": "Are you planning ___ a new DVD player?",
+        "choices": ["of getting", "to get"],
+        "answers": ["to get"]
+      },
+      {
+        "prompt": "Are you thinking ___ a PlayStation?",
+        "choices": ["of getting", "to get"],
+        "answers": ["of getting"]
+      },
+      {
+        "prompt": "I'm very pleased ___ you that you've passed!",
+        "choices": ["telling", "to tell"],
+        "answers": ["to tell"]
+      },
+      {
+        "prompt": "Sarah's offered ___ us up for the weekend.",
+        "choices": ["putting", "to put"],
+        "answers": ["to put"]
+      },
+      {
+        "prompt": "I'm really looking forward ___ on the cruise.",
+        "choices": ["to going", "to go"],
+        "answers": ["to going"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete using the correct form (-ing form or full infinitive) of the verb in brackets. You may need to use the passive voice.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I'll never forgive June for ___ to me like that.",
+        "cue": "lie",
+        "answers": ["lying"]
+      },
+      {
+        "prompt": "Daniel's not very good at ___ friends.",
+        "cue": "make",
+        "answers": ["making"]
+      },
+      {
+        "prompt": "I can't resist ___ things when they're in the sales.",
+        "cue": "buy",
+        "answers": ["buying"]
+      },
+      {
+        "prompt": "We've got to encourage students ___, not blame them for not studying.",
+        "cue": "study",
+        "answers": ["to study"]
+      },
+      {
+        "prompt": "I don't know how you managed ___ the bank manager to lend you so much money!",
+        "cue": "persuade",
+        "answers": ["to persuade"]
+      },
+      {
+        "prompt": "Does Jessica dislike ___ so much that she's not going to come with us?",
+        "cue": "walk",
+        "answers": ["walking"]
+      },
+      {
+        "prompt": "Do you deny ___ the money? Yes or no?",
+        "cue": "steal",
+        "answers": ["stealing"]
+      },
+      {
+        "prompt": "The kids were pretending ___ asleep but they didn't fool me for a second.",
+        "cue": "be",
+        "answers": ["to be"]
+      },
+      {
+        "prompt": "I refuse ___ that there's no alternative.",
+        "cue": "accept",
+        "answers": ["to accept"]
+      },
+      {
+        "prompt": "No one understands how Jill can afford ___ on so many holidays each year.",
+        "cue": "go",
+        "answers": ["to go"]
+      },
+      {
+        "prompt": "He only just escaped ___ to prison. Next time, the judge won't be so forgiving.",
+        "cue": "send",
+        "answers": ["being sent"]
+      },
+      {
+        "prompt": "He expected ___ a brand new computer for Christmas, but all he got was a second-hand watch!",
+        "cue": "give",
+        "answers": ["to be given"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Decide whether each gap should be filled with the -ing form, a bare infinitive or a full infinitive. Write ing, BI or FI in each gap.",
+    "kind": "passage",
+    "title": "Report: William Watson",
+    "bank": ["ing = -ing form", "BI = bare infinitive", "FI = full infinitive"],
+    "passage": "William Watson sometimes seems to be afraid of [[1]] hard. He can't help [[2]] to avoid [[3]] anything that involves [[4]] his brain, particularly on Friday afternoons. He seems to detest [[5]] life seriously, and pretends he isn't capable of [[6]] anything of worth. This is unfortunate as, with a little more effort, William could succeed in [[7]] great progress.\n\nHowever, at present he frequently just wants [[8]] the fool. He enjoys [[9]] jokes. Presumably, he imagines this [[10]] the best way to make friends, but in fact he often just ends up preventing the other students from [[11]]. He has promised on several occasions [[12]] his behaviour in class, but then he just keeps on [[13]] in exactly the same way. Recently, I have had to beg him [[14]] and be quiet in the classroom, but it's difficult to know how to make him [[15]] to his senses. He just doesn't seem interested in [[16]] to my opinion. I'm tempted to give up even [[17]] that he might improve. Having said that though, Mr Watson is an extremely good maths teacher!\n\nJulie Cross – 5A",
+    "items": [
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["FI", "fi", "full infinitive"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["FI", "fi", "full infinitive"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["FI", "fi", "full infinitive"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["FI", "fi", "full infinitive"] },
+      { "answers": ["BI", "bi", "bare infinitive"] },
+      { "answers": ["ing", "-ing", "ING"] },
+      { "answers": ["ing", "-ing", "ING"] }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Now complete the same text using the correct form (-ing form, bare infinitive or full infinitive) of the verbs in the box. Use each verb only once.",
+    "kind": "passage",
+    "title": "Report: William Watson",
+    "bank": [
+      "achieve",
+      "be",
+      "behave",
+      "come",
+      "do",
+      "hope",
+      "improve",
+      "learn",
+      "listen",
+      "make",
+      "play",
+      "sit down",
+      "take",
+      "tell",
+      "try",
+      "use",
+      "work"
+    ],
+    "passage": "William Watson sometimes seems to be afraid of [[1]] hard. He can't help [[2]] to avoid [[3]] anything that involves [[4]] his brain, particularly on Friday afternoons. He seems to detest [[5]] life seriously, and pretends he isn't capable of [[6]] anything of worth. This is unfortunate as, with a little more effort, William could succeed in [[7]] great progress.\n\nHowever, at present he frequently just wants [[8]] the fool. He enjoys [[9]] jokes. Presumably, he imagines this [[10]] the best way to make friends, but in fact he often just ends up preventing the other students from [[11]]. He has promised on several occasions [[12]] his behaviour in class, but then he just keeps on [[13]] in exactly the same way. Recently, I have had to beg him [[14]] and be quiet in the classroom, but it's difficult to know how to make him [[15]] to his senses. He just doesn't seem interested in [[16]] to my opinion. I'm tempted to give up even [[17]] that he might improve. Having said that though, Mr Watson is an extremely good maths teacher!\n\nJulie Cross – 5A",
+    "items": [
+      { "answers": ["working"] },
+      { "answers": ["trying"] },
+      { "answers": ["doing"] },
+      { "answers": ["using"] },
+      { "answers": ["taking"] },
+      { "answers": ["achieving"] },
+      { "answers": ["making"] },
+      { "answers": ["to play"] },
+      { "answers": ["telling"] },
+      { "answers": ["to be"] },
+      { "answers": ["learning"] },
+      { "answers": ["to improve"] },
+      { "answers": ["behaving"] },
+      { "answers": ["to sit down"] },
+      { "answers": ["come"] },
+      { "answers": ["listening"] },
+      { "answers": ["hoping"] }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "For each pair of sentences, put a tick (✓) if both sentences mean the same thing. Put a cross (x) if they have different meanings.",
+    "kind": "ab",
+    "items": [
+      {
+        "a": "I can't bear being tickled!",
+        "b": "I can't bear to be tickled!",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "My boss went on saying that he was very proud of all of us.",
+        "b": "My boss went on to say that he was very proud of all of us.",
+        "answers": ["x", "✗", "✕", "cross", "no"]
+      },
+      {
+        "a": "Have you stopped having lunch yet?",
+        "b": "Have you stopped to have lunch yet?",
+        "answers": ["x", "✗", "✕", "cross", "no"]
+      },
+      {
+        "a": "Have you started having lunch yet?",
+        "b": "Have you started to have lunch yet?",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "They continued climbing the mountain.",
+        "b": "They continued to climb the mountain.",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "We all saw the reporter interviewing the witness.",
+        "b": "We all saw the reporter interview the witness.",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "I love playing practical jokes on my younger brother.",
+        "b": "I love to play practical jokes on my younger brother.",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "Why don't you try holding your breath for a minute or two?",
+        "b": "Why don't you try to hold your breath for a minute or two?",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "a": "I hate being cheated by taxi drivers.",
+        "b": "I hate to be cheated by taxi drivers.",
+        "answers": ["✓", "✔", "tick", "yes"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "I should have taken my medicine this morning but I didn't remember.\n**forgot**",
+        "prompt": "I ___ my medicine this morning.",
+        "answers": ["forgot to take"]
+      },
+      {
+        "stem": "I'll always remember the time when I went up Mont Blanc.\n**never**",
+        "prompt": "I'll ___ Mont Blanc.",
+        "answers": ["never forget going up"]
+      },
+      {
+        "stem": "I must hang up the washing later.\n**remember**",
+        "prompt": "I ___ up the washing later.",
+        "answers": ["must remember to hang"]
+      },
+      {
+        "stem": "Darren thinks that wearing a suit to work is appropriate.\n**likes**",
+        "prompt": "Darren ___ a suit to work.",
+        "answers": ["likes to wear"]
+      },
+      {
+        "stem": "Jackie wishes she hadn't said that to Allie.\n**regrets**",
+        "prompt": "Jackie ___ that to Allie.",
+        "answers": ["regrets saying", "regrets having said"]
+      },
+      {
+        "stem": "I'm sorry but your credit card has been cancelled by the bank.\n**regret**",
+        "prompt": "I ___ your credit card has been cancelled by the bank.",
+        "answers": [
+          "regret to tell you that",
+          "regret to tell you",
+          "regret to inform you that",
+          "regret to inform you"
+        ]
+      },
+      {
+        "stem": "Crashing the car wasn't my intention, you know!\n**mean**",
+        "prompt": "I ___ the car, you know!",
+        "answers": ["didn't mean to crash"]
+      },
+      {
+        "stem": "If I take that job, I'll have to do a lot more travelling.\n**mean**",
+        "prompt": "Taking that job ___ to do a lot more travelling.",
+        "answers": ["will mean having"]
+      },
+      {
+        "stem": "Jim's mum made him tidy his room before he could go and play in the park.\n**made**",
+        "prompt": "Jim ___ his room before he could go and play in the park.",
+        "answers": ["was made to tidy"]
+      },
+      {
+        "stem": "I don't suppose you watched that film last night on BBC2, did you?\n**happen**",
+        "prompt": "You ___ that film last night on BBC2, did you?",
+        "answers": ["didn't happen to watch"]
+      },
+      {
+        "stem": "People often think that learning Latin is a waste of time.\n**considered**",
+        "prompt": "Learning Latin ___ a waste of time.",
+        "answers": ["is often considered to be"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Each of the words or phrases in bold is incorrect. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I generally prefer coffee **from** tea. ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "Do you prefer watching a DVD at home **to go** to the cinema? ___",
+        "answers": ["going"]
+      },
+      {
+        "prompt": "I **had** prefer to meet you a bit later, if that's all right with you. ___",
+        "answers": ["would"]
+      },
+      {
+        "prompt": "He'd **prefer** not have to get up so early tomorrow, but he will if he has to. ___",
+        "answers": ["rather"]
+      },
+      {
+        "prompt": "I'd rather you **write** your essay in a notebook, to be honest. ___",
+        "answers": ["wrote"]
+      },
+      {
+        "prompt": "Would you prefer to get a pizza rather **from** go out tonight? ___",
+        "answers": ["than"]
+      },
+      {
+        "prompt": "You **would** better see a doctor if you're not feeling well. ___",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "I **had** rather be poor and happy than rich and lonely. ___",
+        "answers": ["would"]
+      },
+      {
+        "prompt": "I'd prefer **having** an early night tonight, if that's okay with you. ___",
+        "answers": ["to have"]
+      },
+      {
+        "prompt": "She'd **rather** start revising if she wants to do well in the exam next week. ___",
+        "answers": ["better"]
+      },
+      {
+        "prompt": "Shona prefers **to not** wear make-up to work. ___",
+        "answers": ["not to"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I prefer pop music ___ rock, to be honest.",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "I would prefer to go to the concert tomorrow ___ than on Saturday.",
+        "answers": ["rather"]
+      },
+      {
+        "prompt": "I ___ playing the piano on my own to performing.",
+        "answers": ["prefer"]
+      },
+      {
+        "prompt": "I'd rather ___ to that jazz club than a nightclub.",
+        "answers": ["go"]
+      },
+      {
+        "prompt": "I'd ___ you didn't practise playing the trumpet while I'm trying to study.",
+        "answers": ["rather"]
+      },
+      {
+        "prompt": "You'd ___ get tickets soon as they're running out.",
+        "answers": ["better"]
+      },
+      {
+        "prompt": "We queued up early in ___ to get good seats.",
+        "answers": ["order"]
+      },
+      {
+        "prompt": "We waited for hours so ___ not to miss the VIPs arriving.",
+        "answers": ["as"]
+      },
+      {
+        "prompt": "I called the theatre ___ find out what time the concert started.",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "I actually prefer ___ to listen to music through speakers; it sounds so much better through headphones.",
+        "answers": ["not"]
+      },
+      {
+        "prompt": "Don't you think we ___ better turn the music down a bit?",
+        "answers": ["had"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Choose the correct answer.",
+    "kind": "passage-mc",
+    "title": "Approaches to learning",
+    "passage": "People appear [[1]] in different ways. Some people expect [[2]] mistakes in their studies and are capable of [[3]] from their mistakes. They don't mind [[4]] by their teacher and indeed often ask [[5]] corrected.\n\nOthers, however, dislike [[6]] mistakes. They try to avoid [[7]] anything which they might do badly. They would rather [[8]] something in small steps and be sure they have got it right [[9]] attempt to do a task based on a subject they don't feel they have finished [[10]] yet.\n\nBoth ways of learning seem [[11]] equally valid, but a combination of the two may be the best solution. In [[12]] to learn effectively, students have to remember [[13]] risks sometimes. But they also have to feel comfortable and secure with what they're doing so [[14]] not to become demotivated. All students should at least think about [[15]] the way that they approach learning.",
+    "items": [
+      {
+        "choices": ["A learning", "B to learn", "C learn", "D having learnt"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A making", "B to make", "C make", "D having made"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A benefiting", "B to benefit", "C benefit", "D to have benefited"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A correcting", "B being corrected", "C to correct", "D to be corrected"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A being", "B be", "C to have been", "D to be"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A making", "B to make", "C to be making", "D make"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A doing", "B to do", "C having done", "D to have done"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A to perfect", "B perfecting", "C perfect", "D be perfected"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A to", "B from", "C that", "D than"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A explore", "B to explore", "C exploring", "D being explored"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A that", "B to be", "C as", "D being"],
+        "answers": ["B"]
+      },
+      {
+        "choices": ["A desire", "B demand", "C need", "D order"],
+        "answers": ["D"]
+      },
+      {
+        "choices": ["A to take", "B taking", "C to have taken", "D having taken"],
+        "answers": ["A"]
+      },
+      {
+        "choices": ["A that", "B much", "C as", "D many"],
+        "answers": ["C"]
+      },
+      {
+        "choices": ["A to question", "B questioning", "C question", "D to be questioned"],
+        "answers": ["B"]
+      }
+    ]
+  }
+]

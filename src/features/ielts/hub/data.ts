@@ -52,7 +52,7 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     eyebrow: "Upper-intermediate",
     title: "Destination B2",
     blurb:
-      "B2 grammar and vocabulary through Units 1–15, Reviews 1–7, and Progress Test 1; more coming soon.",
+      "B2 grammar and vocabulary through Units 1–19, Reviews 1–9, and Progress Test 1; more coming soon.",
     cta: "Open Destination",
     tone: "mint",
   },

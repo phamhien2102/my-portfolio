@@ -1,0 +1,334 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Write a verb from the box under each picture.",
+    "kind": "pictures",
+    "bank": [
+      "bake",
+      "boil",
+      "chop",
+      "fry",
+      "grate",
+      "grill",
+      "mix",
+      "roast",
+      "slice",
+      "stir",
+      "whisk"
+    ],
+    "items": [
+      {
+        "image": "cook-1",
+        "imageDescription": "An egg frying in a pan with steam rising.",
+        "answers": ["fry"]
+      },
+      {
+        "image": "cook-2",
+        "imageDescription": "Hands chopping food into small pieces on a board.",
+        "answers": ["chop"]
+      },
+      {
+        "image": "cook-3",
+        "imageDescription": "Hands putting a cake tin into an oven.",
+        "answers": ["bake"]
+      },
+      {
+        "image": "cook-4",
+        "imageDescription": "Hands grating cheese on a metal grater.",
+        "answers": ["grate"]
+      },
+      {
+        "image": "cook-5",
+        "imageDescription": "Hands whisking a mixture in a bowl.",
+        "answers": ["whisk"]
+      },
+      {
+        "image": "cook-6",
+        "imageDescription": "Hands slicing a loaf of bread.",
+        "answers": ["slice"]
+      },
+      {
+        "image": "cook-7",
+        "imageDescription": "Hands mixing dough in a bowl with flour and milk nearby.",
+        "answers": ["mix"]
+      },
+      {
+        "image": "cook-8",
+        "imageDescription": "A whole chicken roasting in an oven.",
+        "answers": ["roast"]
+      },
+      {
+        "image": "cook-9",
+        "imageDescription": "Sausages cooking on a grill with smoke rising.",
+        "answers": ["grill"]
+      },
+      {
+        "image": "cook-10",
+        "imageDescription": "A hand stirring food in a pan on the hob.",
+        "answers": ["stir"]
+      },
+      {
+        "image": "cook-11",
+        "imageDescription": "Two eggs boiling in a saucepan.",
+        "answers": ["boil"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I particularly like Mexican and Indian ___.",
+        "choices": ["kitchen", "cuisine"],
+        "answers": ["cuisine"]
+      },
+      {
+        "prompt": "___ fish is just as tasty as fresh fish.",
+        "choices": ["Frozen", "Freezing"],
+        "answers": ["Frozen"]
+      },
+      {
+        "prompt": "My mum's the best ___ in the world!",
+        "choices": ["cooker", "cook"],
+        "answers": ["cook"]
+      },
+      {
+        "prompt": "Once the ___ has boiled, pour the boiling water over the jelly cubes. They'll melt within seconds!",
+        "choices": ["kettle", "teapot"],
+        "answers": ["kettle"]
+      },
+      {
+        "prompt": "Excuse me. Could we have the ___, please? We'd like to see what you have for dessert.",
+        "choices": ["catalogue", "menu"],
+        "answers": ["menu"]
+      },
+      {
+        "prompt": "Boil the eggs for three minutes in a saucepan on the ___.",
+        "choices": ["grill", "hob", "oven"],
+        "answers": ["hob"]
+      },
+      {
+        "prompt": "Any meat that's kept in the ___ should be defrosted thoroughly before cooking.",
+        "choices": ["fridge", "freezer"],
+        "answers": ["freezer"]
+      },
+      {
+        "prompt": "Grandma's having her new ___ delivered next week. It's gas, so it will make cooking much easier for her.",
+        "choices": ["chef", "cooker"],
+        "answers": ["cooker"]
+      },
+      {
+        "prompt": "Chilli con carne is one of my favourite ___. It's delicious!",
+        "choices": ["plates", "bowls", "saucers", "dishes"],
+        "answers": ["dishes"]
+      },
+      {
+        "prompt": "Are you going to get your suit dry-cleaned for the Carlton's ___ party tomorrow night?",
+        "choices": ["dinner", "lunch"],
+        "answers": ["dinner"]
+      },
+      {
+        "prompt": "My friend Sally's a true ___, so she doesn't eat meat, fish or even any milk products like cheese!",
+        "choices": ["vegetable", "vegetarian", "vegan"],
+        "answers": ["vegan"]
+      },
+      {
+        "prompt": "Let's get a Chinese ___ tonight.",
+        "choices": ["takeaway", "fast food"],
+        "answers": ["takeaway"]
+      },
+      {
+        "prompt": "___ drinks are gassy because they've got carbon dioxide in them.",
+        "choices": ["Fizzy", "Soft"],
+        "answers": ["Fizzy"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "Restaurant review: La Clara, Kensington",
+    "passage": "*by Celia Clarke*\n\nI've taken [[1]] not booking a table in my real name for these restaurant reviews, as there's always the fear that I'll receive special attention if they know I'm a food critic. For Adam Carter's new restaurant, *La Clara*, on Kensington High Street, I took this one stage further by not booking a table at all.\n\nEarlier in the evening, some friends had come [[2]] for a chat and mentioned *La Clara*. We decided just to drop [[3]] to see if there was a free table. There wasn't — always a risk if you [[4]] up without booking, of course — but we decided to wait. And wait we did. Having arrived at about 9.30, it was getting [[5]] for eleven before we were finally seated. Incidentally, while we were having a drink at the bar, we ran [[6]] the food critic of a rival newspaper. She said this was one of her favourite restaurants at the moment. I'd like to be able to report that I now agree, but unfortunately our meal turned [[7]] to be far from wonderful.\n\nI ordered mushroom troubadour as a starter. The sauce tasted like the cream had [[8]] off. It was practically inedible. My friend Jane ordered salmon sentinale. Fifteen minutes after my mushrooms had arrived, the waiter came over to say that they had [[9]] out of salmon. He went [[10]] to say that they would be closing at midnight. It was already 11.30. The head chef of *La Clara* likes to try [[11]] one new dish every day. This is called the Chef's Special. I decided to have this — a not-particularly-exciting pasta dish — for the main course. It wasn't bad, but the waiter kept [[12]] coming over to see if we had finished. We hadn't. I'll leave [[13]] a description of the dessert. We had to eat it so quickly I can't even remember what it tasted like.\n\nI don't want to [[14]] anyone off trying *La Clara* — all new restaurants have problems at the start — but I for one shan't be going back any time soon.",
+    "items": [
+      { "answers": ["to"] },
+      { "answers": ["round", "over", "by"] },
+      { "answers": ["in", "by"] },
+      { "answers": ["turn"] },
+      { "answers": ["on"] },
+      { "answers": ["into"] },
+      { "answers": ["out"] },
+      { "answers": ["gone"] },
+      { "answers": ["run"] },
+      { "answers": ["on"] },
+      { "answers": ["out"] },
+      { "answers": ["on"] },
+      { "answers": ["out"] },
+      { "answers": ["put"] }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Read ten different ways of explaining things (what something is, how to do something, etc) and decide where these texts appear.",
+    "kind": "match",
+    "matchOptions": [
+      "A in the instructions for a dishwasher",
+      "B in the instructions for a washing machine",
+      "C in the instructions for an electric cooker",
+      "D in a recipe book",
+      "E on a sign in a health food shop",
+      "F on a menu",
+      "G in an advertisement for a restaurant",
+      "H in a toast at a celebration",
+      "I in an article on dieting",
+      "J in an article on organising a dinner party"
+    ],
+    "items": [
+      {
+        "matchLeft": "Only heat-resistant ceramic and glass dishes should be used for oven baking/roasting. ..........",
+        "answers": ["C"]
+      },
+      {
+        "matchLeft": "A homemade chunky and succulent beefburger, filled with mozzarella cheese and served with a side salad and baked potato. ..........",
+        "answers": ["F"]
+      },
+      {
+        "matchLeft": "Wash the carrots and slice. Set to one side. Boil the potatoes for six minutes or until slightly soft to the touch. ..........",
+        "answers": ["D"]
+      },
+      {
+        "matchLeft": "Open seven days a week. Ideal for wedding receptions, birthday parties and other special occasions. ..........",
+        "answers": ["G"]
+      },
+      {
+        "matchLeft": "Large plates, dishes and bowls should be loaded into the bottom rack (1). Glasses should be placed upside down on the top rack (2). Cutlery should be placed in the cutlery container (3). ..........",
+        "answers": ["A"]
+      },
+      {
+        "matchLeft": "Are you fed up with trying to lose weight and failing? Doreen Brown asks top nutritionists how we can lose that fat, and not put it back on again. ..........",
+        "answers": ["I"]
+      },
+      {
+        "matchLeft": "Make a note of all the things you have to do before your guests arrive (laying the table, getting changed, etc), and when you have to do them. If you're planning to cook the meal yourself (rather than having catering), make sure you choose a menu you know well. Do not experiment with new dishes on this kind of occasion! ..........",
+        "answers": ["J"]
+      },
+      {
+        "matchLeft": "Whites and delicate items should be washed separately. ..........",
+        "answers": ["B"]
+      },
+      {
+        "matchLeft": "I ask you all to raise your glasses so we can drink to my wonderful great-grandfather, ninety-seven years young today! ..........",
+        "answers": ["H"]
+      },
+      {
+        "matchLeft": "Vegetarian and Vegan Products. ..........",
+        "answers": ["E"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Everyone complimented her ___ the wonderful buffet she'd laid on.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "The problem with drinks like that is they're full ___ sugar.",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "I can't choose ___ Death by Chocolate or fruit salad.",
+        "answers": ["between"]
+      },
+      {
+        "prompt": "I'm not going to tell you what's for supper. You'll just have to wait ___ see.",
+        "answers": ["and"]
+      },
+      {
+        "prompt": "She's generally regarded ___ being the best cookery book writer of her generation.",
+        "answers": ["as"]
+      },
+      {
+        "prompt": "Most people associate English food ___ fish and chips and shepherd's pie.",
+        "answers": ["with"]
+      },
+      {
+        "prompt": "Karen's very careful ___ how much salt she has.",
+        "answers": ["about", "with"]
+      },
+      {
+        "prompt": "There's a lack ___ good restaurants round here.",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "The meat was well cooked, but the sauce was totally lacking ___ flavour.",
+        "answers": ["in"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete using the correct form of the verb in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I tend not ___ very often during the week as I don't have time.",
+        "cue": "cook",
+        "answers": ["to cook"]
+      },
+      {
+        "prompt": "Do you remember ___ to that wonderful little taverna on Skiathos last summer?",
+        "cue": "go",
+        "answers": ["going"]
+      },
+      {
+        "prompt": "I must remember ___ some bread on the way home.",
+        "cue": "buy",
+        "answers": ["to buy"]
+      },
+      {
+        "prompt": "Why don't you offer ___ with the washing-up?",
+        "cue": "help",
+        "answers": ["to help"]
+      },
+      {
+        "prompt": "I'd suggest ___ a takeaway rather than cooking.",
+        "cue": "get",
+        "answers": ["getting"]
+      },
+      {
+        "prompt": "Would you be willing ___ me a hand with the pudding?",
+        "cue": "lend",
+        "answers": ["to lend"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Use the word given in capitals at the end of each line to form a word that fits in the gap in the same line.",
+    "kind": "passage",
+    "title": "Creating your own dishes",
+    "passage": "Good cooking is always a strange [[1]] of science and art and you certainly have to be fairly [[2]] if you want to come up with your own recipes. All cooking also demands a fair amount of [[3]], and this is doubly true when you're producing [[4]] dishes. You also have to be thick-skinned. You'll be [[5]] by how honest people can be when it comes to food. I've had people tell me my latest dish is [[6]] and [[7]] inedible! Sometimes, they were right! But don't get upset. Just smile [[8]] and thank them for their valuable opinion. And never forget that when you're waiting [[9]] to hear whether or not your 'masterpiece' is a success and they suddenly show their [[10]], you'll realise it was all worth it. My tips: home-[[11]] vegetables are always the tastiest. Every good cook needs a top-quality [[12]]. It's an essential piece of kitchen equipment, not a luxury. Make sure you've got lots of good-quality food storage [[13]]. And, finally, remember that designing a new dish is not about [[14]]. It's about taking risks, and learning from your mistakes. Have fun in the kitchen!",
+    "items": [
+      { "cue": "MIX", "answers": ["mixture"] },
+      { "cue": "CREATE", "answers": ["creative"] },
+      { "cue": "PREPARE", "answers": ["preparation"] },
+      { "cue": "ORIGIN", "answers": ["original"] },
+      { "cue": "SURPRISE", "answers": ["surprised"] },
+      { "cue": "DISGUST", "answers": ["disgusting"] },
+      { "cue": "THOROUGH", "answers": ["thoroughly"] },
+      { "cue": "SWEET", "answers": ["sweetly"] },
+      { "cue": "ANXIOUS", "answers": ["anxiously"] },
+      { "cue": "APPRECIATE", "answers": ["appreciation"] },
+      { "cue": "GROW", "answers": ["grown"] },
+      { "cue": "MIX", "answers": ["mixer"] },
+      { "cue": "CONTAIN", "answers": ["containers"] },
+      { "cue": "SAFE", "answers": ["safety"] }
+    ]
+  }
+]

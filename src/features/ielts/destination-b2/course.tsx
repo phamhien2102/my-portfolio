@@ -41,6 +41,14 @@ import { Unit14Overview } from "./unit-14-overview";
 import { Unit14Practice } from "./unit-14-practice";
 import { Unit15Overview } from "./unit-15-overview";
 import { Unit15Practice } from "./unit-15-practice";
+import { Unit16Overview } from "./unit-16-overview";
+import { Unit16Practice } from "./unit-16-practice";
+import { Unit17Overview } from "./unit-17-overview";
+import { Unit17Practice } from "./unit-17-practice";
+import { Unit18Overview } from "./unit-18-overview";
+import { Unit18Practice } from "./unit-18-practice";
+import { Unit19Overview } from "./unit-19-overview";
+import { Unit19Practice } from "./unit-19-practice";
 import { Review1 } from "./review-1";
 import { Review2 } from "./review-2";
 import { Review3 } from "./review-3";
@@ -48,6 +56,8 @@ import { Review4 } from "./review-4";
 import { Review5 } from "./review-5";
 import { Review6 } from "./review-6";
 import { Review7 } from "./review-7";
+import { Review8 } from "./review-8";
+import { Review9 } from "./review-9";
 import { ProgressTest1 } from "./progress-test-1";
 import "../ielts.css";
 import "../destination/destination.css";
@@ -60,8 +70,8 @@ const mono = JetBrains_Mono({
 });
 
 type View = "overview" | "practice";
-type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
-type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type UnitId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
+type ReviewId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 type ProgressTestId = 1;
 type CourseSection = {
   unit: UnitId;
@@ -165,6 +175,30 @@ const unitMeta: Record<
     overviewMin: 14,
     practiceMin: 32,
   },
+  16: {
+    kicker: "Unit 16 · Vocabulary",
+    title: "Food and drink",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  17: {
+    kicker: "Unit 17 · Grammar",
+    title: "-ing form or infinitive / prefer / purpose",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
+  18: {
+    kicker: "Unit 18 · Vocabulary",
+    title: "Education and learning",
+    overviewMin: 10,
+    practiceMin: 28,
+  },
+  19: {
+    kicker: "Unit 19 · Grammar",
+    title: "Questions / question tags / indirect questions",
+    overviewMin: 14,
+    practiceMin: 32,
+  },
 };
 
 const reviewMeta: Record<
@@ -211,6 +245,18 @@ const reviewMeta: Record<
     label: "Review 7 · Units 13 and 14",
     crumb: "Review 7 / Units 13 and 14",
     unit: 14,
+    minutes: 35,
+  },
+  8: {
+    label: "Review 8 · Units 15 and 16",
+    crumb: "Review 8 / Units 15 and 16",
+    unit: 16,
+    minutes: 35,
+  },
+  9: {
+    label: "Review 9 · Units 17 and 18",
+    crumb: "Review 9 / Units 17 and 18",
+    unit: 18,
     minutes: 35,
   },
 };
@@ -266,6 +312,16 @@ const courseSections: CourseSection[] = [
   { unit: 14, view: "overview", label: "Progress Test 1", progressTest: 1 },
   { unit: 15, view: "overview", label: "Overview" },
   { unit: 15, view: "practice", label: "Practice" },
+  { unit: 16, view: "overview", label: "Overview" },
+  { unit: 16, view: "practice", label: "Practice" },
+  { unit: 16, view: "overview", label: "Review 8", review: 8 },
+  { unit: 17, view: "overview", label: "Overview" },
+  { unit: 17, view: "practice", label: "Practice" },
+  { unit: 18, view: "overview", label: "Overview" },
+  { unit: 18, view: "practice", label: "Practice" },
+  { unit: 18, view: "overview", label: "Review 9", review: 9 },
+  { unit: 19, view: "overview", label: "Overview" },
+  { unit: 19, view: "practice", label: "Practice" },
 ];
 
 const useProgress = createChecklist("destination-b2-read");
@@ -308,6 +364,16 @@ const lessonIds = [
   "b2-pt1",
   "b2-u15-overview",
   "b2-u15-practice",
+  "b2-u16-overview",
+  "b2-u16-practice",
+  "b2-r8",
+  "b2-u17-overview",
+  "b2-u17-practice",
+  "b2-u18-overview",
+  "b2-u18-practice",
+  "b2-r9",
+  "b2-u19-overview",
+  "b2-u19-practice",
 ] as const;
 
 const noteLabels: Record<(typeof lessonIds)[number], string> = {
@@ -349,6 +415,16 @@ const noteLabels: Record<(typeof lessonIds)[number], string> = {
   "b2-pt1": "Progress Test 1",
   "b2-u15-overview": "Unit 15 · Overview",
   "b2-u15-practice": "Unit 15 · Practice",
+  "b2-u16-overview": "Unit 16 · Overview",
+  "b2-u16-practice": "Unit 16 · Practice",
+  "b2-r8": "Review 8",
+  "b2-u17-overview": "Unit 17 · Overview",
+  "b2-u17-practice": "Unit 17 · Practice",
+  "b2-u18-overview": "Unit 18 · Overview",
+  "b2-u18-practice": "Unit 18 · Practice",
+  "b2-r9": "Review 9",
+  "b2-u19-overview": "Unit 19 · Overview",
+  "b2-u19-practice": "Unit 19 · Practice",
 };
 
 function sectionHref(section: CourseSection) {
@@ -389,6 +465,12 @@ export function DestinationB2Course() {
     r7: true,
     pt1: true,
     u15: true,
+    u16: true,
+    r8: true,
+    u17: true,
+    u18: true,
+    r9: true,
+    u19: true,
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<string, () => void>>({});
@@ -722,6 +804,8 @@ export function DestinationB2Course() {
     if (review === 5) return <Review5 onResetReady={registerReset("r5")} />;
     if (review === 6) return <Review6 onResetReady={registerReset("r6")} />;
     if (review === 7) return <Review7 onResetReady={registerReset("r7")} />;
+    if (review === 8) return <Review8 onResetReady={registerReset("r8")} />;
+    if (review === 9) return <Review9 onResetReady={registerReset("r9")} />;
     const overviews = {
       1: <Unit1Overview />,
       2: <Unit2Overview />,
@@ -738,6 +822,10 @@ export function DestinationB2Course() {
       13: <Unit13Overview />,
       14: <Unit14Overview />,
       15: <Unit15Overview />,
+      16: <Unit16Overview />,
+      17: <Unit17Overview />,
+      18: <Unit18Overview />,
+      19: <Unit19Overview />,
     } as const;
     const practices = {
       1: <Unit1Practice onResetReady={registerReset("u1")} />,
@@ -755,6 +843,10 @@ export function DestinationB2Course() {
       13: <Unit13Practice onResetReady={registerReset("u13")} />,
       14: <Unit14Practice onResetReady={registerReset("u14")} />,
       15: <Unit15Practice onResetReady={registerReset("u15")} />,
+      16: <Unit16Practice onResetReady={registerReset("u16")} />,
+      17: <Unit17Practice onResetReady={registerReset("u17")} />,
+      18: <Unit18Practice onResetReady={registerReset("u18")} />,
+      19: <Unit19Practice onResetReady={registerReset("u19")} />,
     } as const;
     return view === "overview" ? overviews[unit] : practices[unit];
   }
@@ -818,7 +910,7 @@ export function DestinationB2Course() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">Units 1–15 published</span>
+          <span className="d1-top-hint">Units 1–19 published</span>
         </div>
       </header>
       {collapsed && <SideFloat onExpand={toggleSide} />}
@@ -873,9 +965,15 @@ export function DestinationB2Course() {
             {renderReviewFolder(7, "r7")}
             {renderProgressTestFolder(1, "pt1")}
             {renderUnitFolder(15, "u15")}
+            {renderUnitFolder(16, "u16")}
+            {renderReviewFolder(8, "r8")}
+            {renderUnitFolder(17, "u17")}
+            {renderUnitFolder(18, "u18")}
+            {renderReviewFolder(9, "r9")}
+            {renderUnitFolder(19, "u19")}
           </ul>
           <p className="c1-reference-note" style={{ padding: "0.75rem 1rem", margin: 0 }}>
-            Coming soon: Units 16–28, Reviews 8–14, Progress Test 2, Reference and Revision Tests.
+            Coming soon: Units 20–28, Reviews 10–14, Progress Test 2, Reference and Revision Tests.
           </p>
           <div className="progress">
             <span>COURSE PROGRESS</span>

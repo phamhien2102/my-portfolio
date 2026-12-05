@@ -742,7 +742,8 @@
   width: min(100%, 14rem);
 }
 
-.d1-app .chapter .d1-workbook-picture-choices {
+.d1-app .chapter .d1-workbook-picture-choices,
+.d1-app .d1-workbook-picture-choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   column-gap: 1rem;

@@ -1,0 +1,404 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": [
+      "prefect",
+      "pupil",
+      "student",
+      "achieve",
+      "reach",
+      "teach",
+      "learn",
+      "high",
+      "primary",
+      "secondary",
+      "degree",
+      "certificate",
+      "results"
+    ],
+    "items": [
+      {
+        "prompt": "In our school, most classes have about 35 ___ in them.",
+        "answers": ["pupils"]
+      },
+      {
+        "prompt": "Every year, two new ___ are chosen from the best students in each class.",
+        "answers": ["prefects"]
+      },
+      {
+        "prompt": "The university accepts around 2000 new ___ every year.",
+        "answers": ["students"]
+      },
+      {
+        "prompt": "When he finally graduated, Victor felt he had ___ everything he set out to do.",
+        "answers": ["achieved"]
+      },
+      {
+        "prompt": "The work we're doing now will make more sense when you ___ the sixth form.",
+        "answers": ["reach"]
+      },
+      {
+        "prompt": "Who ___ you how to play the drums like that?",
+        "answers": ["taught"]
+      },
+      {
+        "prompt": "I would love to ___ a new language I don't know anything about, like Swedish.",
+        "answers": ["learn"]
+      },
+      {
+        "prompt": "Children in England go to ___ school from the ages of five to eleven.",
+        "answers": ["primary"]
+      },
+      {
+        "prompt": "In Britain, grammar schools, public schools and comprehensives are often referred to as ___ schools.",
+        "answers": ["secondary"]
+      },
+      {
+        "prompt": "Americans usually refer to their secondary school as a ___ school, and there are often separate junior and senior schools.",
+        "answers": ["high"]
+      },
+      {
+        "prompt": "The exam ___ come out today and I'm really nervous. I hope I've passed.",
+        "answers": ["results"]
+      },
+      {
+        "prompt": "I was so proud when my exam ___ finally arrived in the post.",
+        "answers": ["certificate"]
+      },
+      {
+        "prompt": "I would prefer to go to university and do a ___ in astronomy, rather than start work.",
+        "answers": ["degree"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I made a few mistakes in the exam and I don't think I ___ it.",
+        "choices": ["passed", "took"],
+        "answers": ["passed"]
+      },
+      {
+        "prompt": "It's not always easy to ___ how intelligent someone is.",
+        "choices": ["count", "measure"],
+        "answers": ["measure"]
+      },
+      {
+        "prompt": "Did you know that our French teacher can ___ four languages?",
+        "choices": ["speak", "talk"],
+        "answers": ["speak"]
+      },
+      {
+        "prompt": "My ___ include a degree and an MA in chemistry.",
+        "choices": ["qualifications", "qualities"],
+        "answers": ["qualifications"]
+      },
+      {
+        "prompt": "Our headteacher had had her hair cut and I didn't ___ her at first.",
+        "choices": ["know", "recognise"],
+        "answers": ["recognise"]
+      },
+      {
+        "prompt": "In design and technology, we were given the ___ of designing a stadium.",
+        "choices": ["effort", "task"],
+        "answers": ["task"]
+      },
+      {
+        "prompt": "You'll find plenty of books on the ___ of business studies in the library.",
+        "choices": ["subject", "lesson"],
+        "answers": ["subject"]
+      },
+      {
+        "prompt": "You have to ___ hard in order to do well at university.",
+        "choices": ["read", "study"],
+        "answers": ["study"]
+      },
+      {
+        "prompt": "Look at what we did in today's lesson and we'll have a quick ___ tomorrow morning.",
+        "choices": ["exam", "test"],
+        "answers": ["test"]
+      },
+      {
+        "prompt": "Our teacher asked us to choose one of our ___ to be our partner for the next exercise.",
+        "choices": ["colleagues", "classmates"],
+        "answers": ["classmates"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Just get ___ with Exercise C and I'll be back in a minute.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "My teacher says that I should sail ___ the exam, but I'm not so sure.",
+        "answers": ["through"]
+      },
+      {
+        "prompt": "Dave didn't understand what Miss Smith was getting ___ so he asked her to explain it again.",
+        "answers": ["at"]
+      },
+      {
+        "prompt": "We all tried to convince our teacher to change his mind about the school trip and he finally came ___.",
+        "answers": ["(a)round", "around", "round"]
+      },
+      {
+        "prompt": "If you make a mistake, just cross it ___ with a single line.",
+        "answers": ["out", "through"]
+      },
+      {
+        "prompt": "Belinda missed a few months of school because of illness and found it difficult to keep ___ with her classmates.",
+        "answers": ["up"]
+      },
+      {
+        "prompt": "The other kids were making fun of me, but I didn't catch ___ until I heard them laughing.",
+        "answers": ["on"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "The ideas in your essay need to be organised better.\n**set**",
+        "prompt": "You need to ___ in your essay better.",
+        "answers": ["set out the ideas"]
+      },
+      {
+        "stem": "Why don't you consider the college's offer for a few days and then call them?\n**over**",
+        "prompt": "Why don't you ___ for a few days and then call them?",
+        "answers": ["think the college's offer over", "think the college’s offer over"]
+      },
+      {
+        "stem": "You'll never pass the exam if you just stop trying like that.\n**in**",
+        "prompt": "You'll never pass the exam if you just ___ like that.",
+        "answers": ["give in"]
+      },
+      {
+        "stem": "When he was at university, Nick just couldn't handle all the work.\n**deal**",
+        "prompt": "Nick just couldn't ___ at university.",
+        "answers": ["deal with all the work"]
+      },
+      {
+        "stem": "I suddenly realised that I had left my homework at home.\n**dawned**",
+        "prompt": "It ___ that I had left my homework at home.",
+        "answers": ["suddenly dawned on me"]
+      },
+      {
+        "stem": "Ed was very lonely at university and he left after only one month.\n**out**",
+        "prompt": "Ed ___ after only one month because he was very lonely.",
+        "answers": ["dropped out of university"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "If you need to ___ the teacher's attention, just put your hand up.",
+        "choices": ["A pull", "B attract", "C capture", "D draw"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Make sure you ___ your homework before you go out.",
+        "choices": ["A make", "B solve", "C write", "D do"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Could I ___ a suggestion? Why not have piano lessons?",
+        "choices": ["A have", "B do", "C put", "D make"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I really don't ___ the point of taking the exam when you're not ready for it.",
+        "choices": ["A take", "B see", "C have", "D mind"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I'll meet you at the school gates during the lunch ___.",
+        "choices": ["A break", "B gap", "C interval", "D pause"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Do you think you could pass that book ___ to me, please?",
+        "choices": ["A under", "B through", "C over", "D in"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Mrs Dawson said that we are ___ our lesson in the library next Monday.",
+        "choices": ["A having", "B making", "C reading", "D going"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "In English yesterday, we had a discussion ___ different cultures.",
+        "choices": ["A around", "B about", "C for", "D from"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "___ my opinion, maths shouldn't be a compulsory subject.",
+        "choices": ["A From", "B To", "C At", "D In"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "When you ___ the exam tomorrow, try to stay calm and relaxed.",
+        "choices": ["A make", "B write", "C take", "D answer"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "My dad wants me to go to university, but I'm in ___ minds about it.",
+        "choices": ["A my", "B two", "C some", "D different"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I still have a lot ___ about the English language.",
+        "choices": ["A learning", "B to learn", "C for learning", "D of learning"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "If the examiner can't ___ sense of your writing, you'll get a low mark.",
+        "choices": ["A make", "B bring", "C take", "D understand"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I hadn't studied, so when the teacher asked me I had ___ idea.",
+        "choices": ["A none", "B no", "C even", "D not"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Each of the words in bold is incorrect. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I've always admired our music teacher **from** being so patient. ___",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "My new school is quite similar **with** my old one. ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "Mr Wilkins congratulated me **for** passing the exam. ___",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "I'd better go home and study **on** tomorrow's test. ___",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "Ian is capable **for** doing very well this year if he works hard. ___",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "This course is suitable **to** students who are considering a career in the media. ___",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "If you don't get into university, you'll have to settle **with** art college. ___",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "After six attempts, Bill finally succeeded **with** passing his driving test. ___",
+        "answers": ["in"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Water has damaged part of this text from a diary. Read it and decide what you think each of the original words was. Write the words in the blank spaces.",
+    "kind": "passage",
+    "title": "Dear Diary",
+    "passage": "Well, my first day at the new school is over. I was able [[1]] make a few friends, although I hope [[2]] I meet more people tomorrow. I met one girl I didn't like, who just boasted [[3]] her exam results and succeeded [[4]] annoying everyone. The teacher asked me what I'd been learning [[5]] at my other school and when I told her she said she failed [[6]] see how I would be able to catch up with the others. I'll show her! I'm just as capable [[7]] doing the work as the others. I'm really going to study hard [[8]] the test.",
+    "items": [
+      { "answers": ["to"] },
+      { "answers": ["that"] },
+      { "answers": ["about", "of"] },
+      { "answers": ["in"] },
+      { "answers": ["about"] },
+      { "answers": ["to"] },
+      { "answers": ["of"] },
+      { "answers": ["for"] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I wonder if you could tell me who was awarded the ___.",
+        "cue": "SCHOLAR",
+        "answers": ["scholarship"]
+      },
+      {
+        "prompt": "Do you think that you pay enough ___ in class?",
+        "cue": "ATTEND",
+        "answers": ["attention"]
+      },
+      {
+        "prompt": "Could you tell me what the ___ to number seven is?",
+        "cue": "SOLVE",
+        "answers": ["solution"]
+      },
+      {
+        "prompt": "My dad said I'd better spend more time on my ___.",
+        "cue": "STUDY",
+        "answers": ["studies"]
+      },
+      {
+        "prompt": "I would like to know what qualifications ___ require in your country.",
+        "cue": "TEACH",
+        "answers": ["teachers"]
+      },
+      {
+        "prompt": "Joshua was suspended from school for a week for bad ___.",
+        "cue": "BEHAVE",
+        "answers": ["behaviour"]
+      },
+      {
+        "prompt": "I did six hours of ___ for the test, and I still failed!",
+        "cue": "REVISE",
+        "answers": ["revision"]
+      },
+      {
+        "prompt": "Please send photocopies of all your ___ to us at the address below.",
+        "cue": "CERTIFY",
+        "answers": ["certificates"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the text by changing the form of the word in capitals.",
+    "kind": "passage",
+    "title": "Being unable to read",
+    "passage": "It seems [[1]] **(THINK)** today not to provide children with a decent [[2]] **(EDUCATE)**. There is such an emphasis on [[3]] **(ACADEMY)** achievement these days that it's easy to forget what a problem [[4]] **(LITERATE)** used to be. Being unable to read can be [[5]] **(INTENSE)** embarrassing and can make someone feel like a complete [[6]] **(FAIL)**. Someone who can't read is often [[7]] **(UNDERSTAND)** afraid of certain situations. The problem can seem [[8]] **(SOLVE)**. However, given the right teacher, a lot of hard work and a [[9]] **(REASON)** amount of time, anyone can learn. Being able to read can lead to an [[10]] **(IMPROVE)** quality of life.",
+    "items": [
+      { "answers": ["unthinkable"], "cue": "THINK" },
+      { "answers": ["education"], "cue": "EDUCATE" },
+      { "answers": ["academic"], "cue": "ACADEMY" },
+      { "answers": ["illiteracy"], "cue": "LITERATE" },
+      { "answers": ["intensely"], "cue": "INTENSE" },
+      { "answers": ["failure"], "cue": "FAIL" },
+      { "answers": ["understandably"], "cue": "UNDERSTAND" },
+      { "answers": ["unsolvable"], "cue": "SOLVE" },
+      { "answers": ["reasonable"], "cue": "REASON" },
+      { "answers": ["improved"], "cue": "IMPROVE" }
+    ]
+  }
+]

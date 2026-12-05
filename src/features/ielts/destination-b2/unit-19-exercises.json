@@ -1,0 +1,490 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Oh, I'm sorry! ___ disturbing you?",
+        "choices": ["A Do I", "B Have I", "C Should I", "D Am I"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Did Dorothy ___ you about the meeting on Friday?",
+        "choices": ["A told", "B tell", "C has told", "D tells"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "___ hot when you were in Spain?",
+        "choices": ["A Was it", "B It was", "C Did it", "D It made"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Tony, ___ got time to call Mrs Roberts?",
+        "choices": ["A do you have", "B you have", "C are you", "D have you"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "When your boss arrived, ___ finished the report?",
+        "choices": ["A you had", "B did you have", "C had you", "D were you"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I know Jane's pretty, but ___ seen someone spend so much time in front of the mirror?",
+        "choices": ["A do you ever", "B you have never", "C have you ever", "D ever have you"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "It's raining, so ___ cancel the concert?",
+        "choices": ["A will they", "B they will", "C do they will", "D are they"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "___ pass me the salt, please?",
+        "choices": ["A You could", "B Are you", "C You are", "D Could you"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Sir, ___ repeat what the homework is, please?",
+        "choices": ["A do you", "B are you", "C you", "D can you"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "___ the couple you met in France last year staying at the same hotel?",
+        "choices": ["A Did", "B Have", "C Were", "D Could"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I know how to pronounce 'controversy', but what ___ ?",
+        "choices": ["A does it mean", "B it means", "C is it mean", "D means it"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "It's a great idea, but ___ it will work?",
+        "choices": ["A are you think", "B do you think", "C you think", "D you do think"],
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Write questions.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "you / wash / your hair / when I rang?",
+        "prompt": "___",
+        "answers": ["Were you washing your hair when I rang?"]
+      },
+      {
+        "stem": "Julie / give / you / her e-mail address / yesterday?",
+        "prompt": "___",
+        "answers": ["Did Julie give you her e-mail address yesterday?"]
+      },
+      {
+        "stem": "you / always / have / lunch / this late?",
+        "prompt": "___",
+        "answers": ["Do you always have lunch this late?"]
+      },
+      {
+        "stem": "Jack and Tom / come / to the party / tonight?",
+        "prompt": "___",
+        "answers": ["Are Jack and Tom coming to the party tonight?"]
+      },
+      {
+        "stem": "you / can / give / me / a hand / later?",
+        "prompt": "___",
+        "answers": ["Can you give me a hand later?"]
+      },
+      {
+        "stem": "how / you / spell / your name?",
+        "prompt": "___",
+        "answers": ["How do you spell your name?"]
+      },
+      {
+        "stem": "why / the government / can't / do / something / about the situation?",
+        "prompt": "___",
+        "answers": ["Why can't the government do something about the situation?"]
+      },
+      {
+        "stem": "where / you / go / for your honeymoon / last year?",
+        "prompt": "___",
+        "answers": ["Where did you go for your honeymoon last year?"]
+      },
+      {
+        "stem": "what / your house / look like / when / it is finished?",
+        "prompt": "___",
+        "answers": ["What will your house look like when it is finished?"]
+      },
+      {
+        "stem": "which / flavour of ice cream / your favourite / be?",
+        "prompt": "___",
+        "answers": ["Which flavour of ice cream is your favourite?"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the words in the box. Use each word only once. There is one extra word you do not need to use.",
+    "kind": "passage",
+    "title": "HELP US HELP THE ENVIRONMENT",
+    "bank": ["who", "where", "which", "whose", "what", "whom", "how", "when", "why"],
+    "passage": "[[1]] responsibility is it to look after the environment? Yours! And [[2]] should you start? Right now is the answer! But [[3]] is going to help you? We are! We are GreenWarriors, the environmental protest group, and we know the answers to all your questions. We've put together this factsheet to get you started. [[4]] me? We all have a responsibility to the world around us. Ordinary people like you can make a big difference. But [[5]] can I make a difference? By recycling your paper, glass and plastic and by taking part in GreenWarrior demonstrations and protests in your area. [[6]] 's the first step? The first step is to come along to the GreenWarrior offices and speak to one of our officers. They will let you know about the next protest in your area. [[7]] other organisations are you connected to? GreenWarriors is a completely independent protest organisation. [[8]] is GreenWarriors based? We are a national organisation, with our headquarters in Northampton.",
+    "items": [
+      { "answers": ["Whose", "whose"] },
+      { "answers": ["when", "When"] },
+      { "answers": ["who", "Who"] },
+      { "answers": ["Why", "why"] },
+      { "answers": ["how", "How"] },
+      { "answers": ["What", "what"] },
+      { "answers": ["Which", "which"] },
+      { "answers": ["Where", "where"] }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Circle the correct phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "'Who ___ to the party?' 'Maria, but she told me she couldn't come.'",
+        "choices": ["asked you", "did you ask"],
+        "answers": ["did you ask"]
+      },
+      {
+        "prompt": "'Who ___ at the supermarket?' 'Just Ben, but I don't think he saw me.'",
+        "choices": ["saw you", "did you see"],
+        "answers": ["did you see"]
+      },
+      {
+        "prompt": "'What ___ the impression that Greg was depressed?' 'Oh, I don't know. He just seemed a bit down.'",
+        "choices": ["gave you", "did you give"],
+        "answers": ["gave you"]
+      },
+      {
+        "prompt": "'Who ___ had stolen the money?' 'Jenny, but she believed me when I told her I hadn't done it.'",
+        "choices": ["thought you", "did you think"],
+        "answers": ["thought you"]
+      },
+      {
+        "prompt": "'Which programme ___ the most?' 'Well, I learned a lot from Extreme History.'",
+        "choices": ["taught you", "did you teach"],
+        "answers": ["taught you"]
+      },
+      {
+        "prompt": "'Who ___ this book from?' 'Tracy, and I need to give it back to her tomorrow.'",
+        "choices": ["borrowed you", "did you borrow"],
+        "answers": ["did you borrow"]
+      },
+      {
+        "prompt": "'What ___ to this part of the world?' 'Work, really, and I've always loved this country.'",
+        "choices": ["brought you", "did you bring"],
+        "answers": ["brought you"]
+      },
+      {
+        "prompt": "'Who ___ of starting the fight?' 'He says that John started it by calling him names.'",
+        "choices": ["accused George", "did George accuse"],
+        "answers": ["did George accuse"]
+      },
+      {
+        "prompt": "'Which person ___ the most?' 'I think I would say my grandmother because she's worked hard all her life.'",
+        "choices": ["admires you", "do you admire"],
+        "answers": ["do you admire"]
+      },
+      {
+        "prompt": "'Who ___ your secret?' 'I'm not sure, but I think Simone probably told him.'",
+        "choices": ["told Dave", "did Dave tell"],
+        "answers": ["told Dave"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "Early humans and the weather",
+    "passage": "[[1]] you think you understand the weather? For early humans, the weather was a constant source of questions. [[2]] is it raining? What [[3]] this storm mean? Where [[4]] the wind go when it blows? People came up with many explanations for the weather, usually involving gods or ancestors. [[5]] you explain what a rainbow is? The Cherokee people of America believed that it was the hem of the sun god's coat. The weather has also been used to explain other things. What would you say if someone asked you [[6]] kangaroos come from? You'd probably say Australia, but [[7]] did the Aborigines explain these strange animals? They told a story about a great storm. A group of Aboriginal hunters watched in amazement as the wind blew large creatures over their heads. [[8]] could they be? Finally, the wind died down and the kangaroos landed on the ground. The storm had brought them a new animal to hunt.",
+    "items": [
+      { "answers": ["Do"] },
+      { "answers": ["Why"] },
+      { "answers": ["does", "might", "could"] },
+      { "answers": ["does"] },
+      { "answers": ["Can", "Could"] },
+      { "answers": ["where"] },
+      { "answers": ["how"] },
+      { "answers": ["What"] }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A don't you?",
+      "B didn't you?",
+      "C will you?",
+      "D haven't you?",
+      "E do you?",
+      "F did you?",
+      "G weren't you?",
+      "H aren't you?"
+    ],
+    "items": [
+      {
+        "matchLeft": "You've sent that letter I gave you, ............",
+        "answers": ["D"]
+      },
+      {
+        "matchLeft": "You catch the bus to school, ............",
+        "answers": ["A"]
+      },
+      {
+        "matchLeft": "You won't tell anyone about this, ............",
+        "answers": ["C"]
+      },
+      {
+        "matchLeft": "You're a friend of Charlie's, ............",
+        "answers": ["H"]
+      },
+      {
+        "matchLeft": "You were living in Hong Kong then, ............",
+        "answers": ["G"]
+      },
+      {
+        "matchLeft": "You never work more than you have to, ............",
+        "answers": ["E"]
+      },
+      {
+        "matchLeft": "You made no effort to make friends with Darren, ............",
+        "answers": ["F"]
+      },
+      {
+        "matchLeft": "You got Jimmy a cap for his birthday, ............",
+        "answers": ["B"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Complete the question tags.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Get me some chewing gum when you go to the shop, ___ you?",
+        "answers": ["will"]
+      },
+      {
+        "prompt": "Let's watch that new DVD you bought today, ___ we?",
+        "answers": ["shall"]
+      },
+      {
+        "prompt": "There's not really much point waiting, ___ there?",
+        "answers": ["is"]
+      },
+      {
+        "prompt": "Tonia will put us up for the weekend, ___ she?",
+        "answers": ["won't"]
+      },
+      {
+        "prompt": "Nobody seems to like Jessica, ___ they?",
+        "answers": ["do"]
+      },
+      {
+        "prompt": "I'm not making much sense now, ___ I?",
+        "answers": ["am"]
+      },
+      {
+        "prompt": "Let's go because it's getting late, ___ it?",
+        "answers": ["isn't"]
+      },
+      {
+        "prompt": "If you borrow my coat, don't get it dirty, ___ you?",
+        "answers": ["will"]
+      },
+      {
+        "prompt": "Bill should be here by now, ___ he?",
+        "answers": ["shouldn't"]
+      },
+      {
+        "prompt": "I'm making you feel uncomfortable, ___ I?",
+        "answers": ["aren't"]
+      },
+      {
+        "prompt": "Someone left the door open, ___ they?",
+        "answers": ["didn't"]
+      },
+      {
+        "prompt": "Nobody knows about this, ___ they?",
+        "answers": ["do"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Rewrite the sentences correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "I wonder if you could tell me what time does the plane from Frankfurt arrive?",
+        "prompt": "___",
+        "answers": [
+          "I wonder if you could tell me what time the plane from Frankfurt arrives.",
+          "I wonder if you could tell me what time the plane from Frankfurt arrives"
+        ]
+      },
+      {
+        "stem": "Could you let me know when would you like me to come for an interview.",
+        "prompt": "___",
+        "answers": [
+          "Could you let me know when you would like me to come for an interview?",
+          "Could you let me know when you would like me to come for an interview"
+        ]
+      },
+      {
+        "stem": "I wonder if you know what bus should I catch for the town centre.",
+        "prompt": "___",
+        "answers": [
+          "I wonder if you know which bus I should catch for the town centre.",
+          "I wonder if you know which bus I should catch for the town centre"
+        ]
+      },
+      {
+        "stem": "Do you think you could tell me how do you work this ticket machine?",
+        "prompt": "___",
+        "answers": [
+          "Do you think you could tell me how you work this ticket machine?",
+          "Do you think you could tell me how you work this ticket machine"
+        ]
+      },
+      {
+        "stem": "I wonder you have seen George?",
+        "prompt": "___",
+        "answers": [
+          "I wonder if you have seen George.",
+          "I wonder whether you have seen George.",
+          "I wonder if/whether you have seen George.",
+          "I wonder if you have seen George",
+          "I wonder whether you have seen George"
+        ]
+      },
+      {
+        "stem": "I would like to know do you have any double rooms?",
+        "prompt": "___",
+        "answers": [
+          "I would like to know if you have any double rooms.",
+          "I would like to know whether you have any double rooms.",
+          "I would like to know if/whether you have any double rooms.",
+          "I would like to know if you have any double rooms",
+          "I would like to know whether you have any double rooms"
+        ]
+      },
+      {
+        "stem": "Can you tell me what were you doing in my office?",
+        "prompt": "___",
+        "answers": [
+          "Can you tell me what you were doing in my office?",
+          "Can you tell me what you were doing in my office"
+        ]
+      },
+      {
+        "stem": "Do you know where is this address?",
+        "prompt": "___",
+        "answers": ["Do you know where this address is?", "Do you know where this address is"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "When does Tina get back from Berlin?\n**know**",
+        "prompt": "Do ___ back from Berlin?",
+        "answers": ["you know when Tina gets"]
+      },
+      {
+        "stem": "What time does the film start tonight?\n**starts**",
+        "prompt": "Could you tell me ___ tonight?",
+        "answers": ["what time the film starts", "when the film starts"]
+      },
+      {
+        "stem": "Is service included in the price?\n**know**",
+        "prompt": "I would like to ___ in the price.",
+        "answers": [
+          "know if service is included",
+          "know whether service is included",
+          "know if/whether service is included"
+        ]
+      },
+      {
+        "stem": "What is the salary?\n**let**",
+        "prompt": "Could you ___ the salary is?",
+        "answers": ["let me know what"]
+      },
+      {
+        "stem": "Have you been to Brussels before?\n**wonder**",
+        "prompt": "I ___ to Brussels before.",
+        "answers": [
+          "wonder if you have been",
+          "wonder whether you have been",
+          "wonder if/whether you have been"
+        ]
+      },
+      {
+        "stem": "Did Gail pass her exam?\n**passed**",
+        "prompt": "Do you know ___ her exam?",
+        "answers": ["if Gail passed", "whether Gail passed", "if/whether Gail passed"]
+      },
+      {
+        "stem": "I wonder if you know where Mary went after the party last night.\n**go**",
+        "prompt": "Where ___ after the party last night?",
+        "answers": ["did Mary go"]
+      },
+      {
+        "stem": "I would like to know how many days holiday we get each year.\n**given**",
+        "prompt": "How many days holiday ___ each year?",
+        "answers": ["are we given"]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Circle the extra word in each sentence.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Do you have much free time these days or are you be quite busy? ___",
+        "answers": ["be"]
+      },
+      {
+        "prompt": "I would like to know it when I can expect my order to be delivered. ___",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "Do you think whether you could possibly let me know how soon you will have the work finished? ___",
+        "answers": ["whether"]
+      },
+      {
+        "prompt": "I wonder if you know who it is responsible for cleaning the building. ___",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "Tell Roger who did you saw when you were at the police station the other day. ___",
+        "answers": ["did"]
+      },
+      {
+        "prompt": "Did Dad mention who he sold him the car to? ___",
+        "answers": ["him"]
+      },
+      {
+        "prompt": "You shouldn't leave your homework to the very last minute if you want to get a good mark, should not you? ___",
+        "answers": ["not"]
+      },
+      {
+        "prompt": "I wonder it if you know where I can buy something to eat. ___",
+        "answers": ["it"]
+      }
+    ]
+  }
+]
