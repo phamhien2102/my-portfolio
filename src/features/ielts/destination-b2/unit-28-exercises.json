@@ -1,0 +1,357 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "The ___ I'm a member of is calling for a nationwide strike next week.",
+        "choices": ["charity", "union"],
+        "answers": ["union"]
+      },
+      {
+        "prompt": "It's ___ policy not to allow the use of phones for personal calls during working hours.",
+        "choices": ["company", "firm", "business"],
+        "answers": ["company"]
+      },
+      {
+        "prompt": "The recent ___ in the cost of petrol has affected loads of small businesses round here.",
+        "choices": ["raise", "rise"],
+        "answers": ["rise"]
+      },
+      {
+        "prompt": "In some professions, you have to ___ when you're 60 or 65 years old.",
+        "choices": ["retire", "resign"],
+        "answers": ["retire"]
+      },
+      {
+        "prompt": "My grandfather gets a ___ from the company he used to work for.",
+        "choices": ["pension", "promotion"],
+        "answers": ["pension"]
+      },
+      {
+        "prompt": "Not only did we all have to work ___ this weekend, but we didn't get paid for it!",
+        "choices": ["overtime", "promotion"],
+        "answers": ["overtime"]
+      },
+      {
+        "prompt": "Have you had any news about that ___ you applied for yet?",
+        "choices": ["work", "job", "career"],
+        "answers": ["job"]
+      },
+      {
+        "prompt": "The starting ___ is €20 000 per year.",
+        "choices": ["salary", "wage"],
+        "answers": ["salary"]
+      },
+      {
+        "prompt": "You'll get a weekly ___ of about €300 before deductions.",
+        "choices": ["pay", "wage"],
+        "answers": ["wage"]
+      },
+      {
+        "prompt": "She became a full-time member of ___ last year.",
+        "choices": ["employees", "staff", "employers"],
+        "answers": ["staff"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": ["commute", "deliver", "earn", "gain", "make", "sack", "win"],
+    "items": [
+      {
+        "prompt": "No sooner had Denzil ___ the lottery than he decided to quit his job.",
+        "answers": ["won"]
+      },
+      {
+        "prompt": "How long does it take you to ___ to work every day?",
+        "answers": ["commute"]
+      },
+      {
+        "prompt": "How much does a state school teacher ___ each year?",
+        "answers": ["earn", "make"]
+      },
+      {
+        "prompt": "Over a hundred workers were ___ redundant when the factory closed.",
+        "answers": ["made"]
+      },
+      {
+        "prompt": "Our next-door neighbour was ___ for stealing company property.",
+        "answers": ["sacked"]
+      },
+      {
+        "prompt": "Does your local supermarket ___?",
+        "answers": ["deliver"]
+      },
+      {
+        "prompt": "Rarely have I ___ so much valuable experience in such a short space of time.",
+        "answers": ["gained"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "It just takes hard work and commitment",
+    "passage": "Entrepreneur Jane Dickson describes how she got started\n\nI was working as an IT Manager for a small publishing company (in fact, I was standing [[1]] for the actual manager while she was away on maternity leave) when the company was taken [[2]] by a large multinational media organisation. It was in the depths of the recession, and initially our new owners promised to see our small company [[3]] the hard times. Things got worse, though, and they finally backed [[4]] of their agreement. Our company closed [[5]] . We were all made redundant – it was horrible!\n\nI wasn't sure what I wanted to do next. I [[6]] down several offers of work as I didn't want to rush into anything. Then, one day, I woke up and thought: 'I'm going to set [[7]] my own business!' At first it was tough. I had to [[8]] to everything myself – I was the only employee! – but I set [[9]] it with dedication and refused to give up, whatever happened. Over the last five years, as the company's grown, I've taken [[10]] more and more staff. Dickson's now employs over five hundred people! I set [[11]] to be successful, and I've managed it. I feel very lucky, although, to be honest, luck has nothing to do with it. It just takes hard work and commitment. I don't feel satisfied yet, though. We're bringing [[12]] new products all the time, and I want to continue doing that. I also want to speed [[13]] our production process to make it more efficient. I'm not planning to slow [[14]] any time soon!",
+    "items": [
+      { "answers": ["in"] },
+      { "answers": ["over"] },
+      { "answers": ["through"] },
+      { "answers": ["out"] },
+      { "answers": ["down"] },
+      { "answers": ["turned"] },
+      { "answers": ["up"] },
+      { "answers": ["see"] },
+      { "answers": ["to"] },
+      { "answers": ["on"] },
+      { "answers": ["out"] },
+      { "answers": ["out"] },
+      { "answers": ["up"] },
+      { "answers": ["down"] }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A on hold for ages.",
+      "B about who's going to get promoted.",
+      "C of work for over two months now.",
+      "D into writing this report.",
+      "E business long.",
+      "F in your work.",
+      "G for that position.",
+      "H accept a pay cut.",
+      "I work, doesn't he?",
+      "J on this, aren't we?"
+    ],
+    "items": [
+      { "matchLeft": "I put a lot of effort ..........", "answers": ["D"] },
+      { "matchLeft": "They've made their decision ..........", "answers": ["B"] },
+      { "matchLeft": "It's not in your interest to ..........", "answers": ["H"] },
+      { "matchLeft": "The secretary's kept me ..........", "answers": ["A"] },
+      { "matchLeft": "I don't know why you didn't apply ..........", "answers": ["G"] },
+      { "matchLeft": "I think we're all in agreement ..........", "answers": ["J"] },
+      { "matchLeft": "Dean's been out ..........", "answers": ["C"] },
+      { "matchLeft": "The shop hasn't been in ..........", "answers": ["E"] },
+      {
+        "matchLeft": "I'm glad you're finally taking an interest ..........",
+        "answers": ["F"]
+      },
+      {
+        "matchLeft": "Jason lives fairly near his place of ..........",
+        "answers": ["I"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Maybe you should write a letter ___ complaint to the manager.",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "When was the last time you had a ___ off?",
+        "answers": ["day"]
+      },
+      {
+        "prompt": "Hardly had the police officer come ___ duty when he had to respond to an emergency.",
+        "answers": ["on"]
+      },
+      {
+        "prompt": "My dad's ___ work at the moment, I'm afraid. Can you call back later?",
+        "answers": ["at"]
+      },
+      {
+        "prompt": "I am available to ___ an interview at your convenience.",
+        "answers": ["attend"]
+      },
+      {
+        "prompt": "He's been ___ this job for over thirty years.",
+        "answers": ["doing", "in"]
+      },
+      {
+        "prompt": "Our company ___ a lot of business with Altech Industries.",
+        "answers": ["does"]
+      },
+      {
+        "prompt": "Sol's made an arrangement ___ the wholesalers to deliver more frequently in future.",
+        "answers": ["with", "for"]
+      },
+      {
+        "prompt": "June's got several years' experience ___ dealing with young children.",
+        "answers": ["of", "in"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "Who is responsible ........... dealing with complaints?",
+        "choices": ["A with", "B for", "C in", "D at"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "We began ........... looking round for advertising agencies which had experience of our market.",
+        "choices": ["A to", "B with", "C by", "D at"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "The covering letter wasn't attached ........... the CV.",
+        "choices": ["A to", "B with", "C from", "D by"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Don't you think you should apply for the job ........... writing?",
+        "choices": ["A with", "B for", "C at", "D in"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "I was only absent ........... the office for a few minutes!",
+        "choices": ["A for", "B from", "C in", "D about"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Success in this industry depends a lot ........... luck!",
+        "choices": ["A with", "B from", "C at", "D on"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Cross out the incorrect word in each sentence and write the correct word on the line.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "Sadie's quite good **in** typing.",
+        "prompt": "___",
+        "answers": ["at"]
+      },
+      {
+        "stem": "Jimmy qualified **at** a doctor a couple of years ago.",
+        "prompt": "___",
+        "answers": ["as"]
+      },
+      {
+        "stem": "You need to be good at languages to work **in** an interpreter.",
+        "prompt": "___",
+        "answers": ["as"]
+      },
+      {
+        "stem": "It'll be good **that** Rudy to get some work experience this summer.",
+        "prompt": "___",
+        "answers": ["for"]
+      },
+      {
+        "stem": "You've got to be experienced **from** dealing with difficult authors if you want to be an editor.",
+        "prompt": "___",
+        "answers": ["in", "with", "at"]
+      },
+      {
+        "stem": "We specialise **for** manufacturing tiles for the building industry.",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "After qualifying **as** veterinary medicine, she decided to move to Yorkshire.",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "I'd love to work **as** advertising.",
+        "prompt": "___",
+        "answers": ["in"]
+      },
+      {
+        "stem": "Joanne is training **for** become a trapeze artist at the moment!",
+        "prompt": "___",
+        "answers": ["to"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete the sentences by changing the form of the word in capitals when this is necessary.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "All the heavy ___ in the factory has been manufactured on site.",
+        "cue": "MACHINE",
+        "answers": ["machinery"]
+      },
+      {
+        "prompt": "Al is a manager at the local water ___.",
+        "cue": "WORK",
+        "answers": ["works"]
+      },
+      {
+        "prompt": "An ___ dispute is threatening to delay production of the new car.",
+        "cue": "INDUSTRY",
+        "answers": ["industrial"]
+      },
+      {
+        "prompt": "We work under close ___, so there's not much opportunity for initiative.",
+        "cue": "SUPERVISE",
+        "answers": ["supervision"]
+      },
+      {
+        "prompt": "Farm ___ in Belgium have accepted a 5% pay increase.",
+        "cue": "WORK",
+        "answers": ["workers"]
+      },
+      {
+        "prompt": "There'll be an ___ charge of €30 for delivery.",
+        "cue": "ADD",
+        "answers": ["additional"]
+      },
+      {
+        "prompt": "Supersonic planes have never been a ___ success.",
+        "cue": "COMMERCE",
+        "answers": ["commercial"]
+      },
+      {
+        "prompt": "We couldn't have built this new train without the ___ and expertise of the entire workforce.",
+        "cue": "DEDICATE",
+        "answers": ["dedication"]
+      },
+      {
+        "prompt": "The plan is completely ___. Let's just forget it!",
+        "cue": "WORK",
+        "answers": ["unworkable"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the text by changing the form of the word in brackets.",
+    "kind": "passage",
+    "title": "Job fairs",
+    "passage": "Although a certain percentage of graduates will still be [[1]] six months after leaving university, the majority will have found [[2]] by then. Many of these will even have been offered a job while at university, as a result of visiting a job fair.\n\nJob fairs are held at many universities each year. Companies come along to advertise jobs, which are usually in [[3]], and the career structures and benefit packages that go with them. Job fairs are an [[4]] way for undergraduates to find out what kind of job they might be interested in.\n\nIf you go to a job fair, dress [[5]]. Don't wear jeans and a T-shirt. Wear a suit! You don't want to look [[6]] when you have your first [[7]] with your potential [[8]]. If you're interested in a job on offer, you may have to fill out an [[9]] form, so it's [[10]] to take along relevant information with you. You'll also need proof of all your [[11]], so don't forget to take photocopies of all your certificates with you.",
+    "items": [
+      { "cue": "employ", "answers": ["unemployed"] },
+      { "cue": "employ", "answers": ["employment"] },
+      { "cue": "manage", "answers": ["management"] },
+      { "cue": "effect", "answers": ["effective"] },
+      { "cue": "profession", "answers": ["professionally"] },
+      { "cue": "responsible", "answers": ["irresponsible"] },
+      { "cue": "meet", "answers": ["meeting"] },
+      { "cue": "employ", "answers": ["employer", "employers"] },
+      { "cue": "apply", "answers": ["application"] },
+      { "cue": "help", "answers": ["helpful"] },
+      { "cue": "qualify", "answers": ["qualifications"] }
+    ]
+  }
+]

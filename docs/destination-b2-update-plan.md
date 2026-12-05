@@ -55,8 +55,8 @@ Printed **229–255** (Unit 1 starts at 229). Search headings within that range.
 
 1. **Course shell and Unit 1.** ✅ Feature folder `src/features/ielts/destination-b2/`, route `/ielts-hub/destination-b2`, hub + hide-pages entries. Hashes `#b2-u*`, `#b2-r*`, `#b2-pt*`, `#b2-ref-*`, `#b2-rt*`. Storage keys `destination-b2:…`. Publish Coming soon until the main course + reference + revision are complete.
 2. **Pilot.** ✅ Unit 1 Overview (printed 6–7) + Practice (8–11) with key 229.
-3. **Batch Units 2–4 + Reviews 1–2** ✅. **Batch Units 5–8 + Review 3** ✅. **Batch Review 4 + Units 9–12 + Review 5** ✅. **Batch Review 6 + Units 13–14 + Review 7 + Progress Test 1 + Unit 15** ✅. **Batch Units 16–19 + Reviews 8–9** ✅. Next: continue from Unit 20 / Review 10 in book order, then Progress Test 2.
-4. **Reference + Revision Tests**, then remove Coming soon.
+3. **Batch Units 2–4 + Reviews 1–2** ✅. **Batch Units 5–8 + Review 3** ✅. **Batch Review 4 + Units 9–12 + Review 5** ✅. **Batch Review 6 + Units 13–14 + Review 7 + Progress Test 1 + Unit 15** ✅. **Batch Units 16–19 + Reviews 8–9** ✅. **Batch Units 20–22 + Reviews 10–11** ✅. **Batch Units 23–26 + Review 12** ✅. **Batch Review 13 + Units 27–28 + Review 14 + Progress Test 2** ✅. Main course complete.
+4. **Reference + Revision Tests**, then remove Coming soon. ✅
 
 ## Conventions
 

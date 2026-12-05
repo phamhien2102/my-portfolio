@@ -1,0 +1,310 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "I've got a/an ___ for the school play tomorrow. I really hope I get a main part!",
+        "choices": ["A rehearsal", "B practice", "C audition", "D performance"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Did you read that ___ of the new Lloyd-Rice musical? It said it was awful!",
+        "choices": ["A review", "B criticism", "C report", "D summary"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I'm going to stay in and ___ TV tonight.",
+        "choices": ["A see", "B watch", "C look at", "D view"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "We really ___ ourselves at the party! Thanks so much for inviting us!",
+        "choices": ["A entertained", "B had fun", "C enjoyed", "D occupied"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Ellie does a/an ___ each week for the local newspaper. It's usually quite funny.",
+        "choices": ["A comic", "B comedian", "C animation", "D cartoon"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "The water park we went to yesterday was fantastic, but the entrance ___ was a bit expensive.",
+        "choices": ["A ticket", "B fee", "C charge", "D cost"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "*Vanilla Sky* ___ Tom Cruise, Penélope Cruz and Cameron Diaz.",
+        "choices": ["A acts", "B plays", "C stars", "D contains"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "When you're learning to play a musical instrument, it's important to ___ for an hour or two every day.",
+        "choices": ["A rehearse", "B practise", "C perform", "D train"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "The play wasn't supposed to be a comedy, but everyone started laughing when some of the ___ fell over and hit one of the actors.",
+        "choices": ["A scenery", "B scenes", "C stages", "D acts"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Louis de Bernières' ___ *Captain Corelli's Mandolin*, which is set on the Greek island of Cephallonia during the Second World War, was an international bestseller.",
+        "choices": ["A fiction", "B account", "C anecdote", "D novel"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Have you ___ the joke about the guy who fell off a 20-metre-high ladder? He was fine – he fell off the bottom rung!",
+        "choices": ["A listened to", "B overheard", "C heard", "D paid attention to"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Being the conductor of a large ___ is an extremely demanding job. You have to make sure about a hundred musicians are playing in time.",
+        "choices": ["A group", "B band", "C company", "D orchestra"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "A future pop star?",
+    "passage": "My little brother, Carl, takes [[1]] our dad in that they both like to sing. The difference is that Dad's got quite a good voice. Carl can't sing at all! This doesn't stop him, though. He's always singing. He starts as soon as he wakes up, and doesn't stop until he drops [[2]] at night. I usually get along very well [[3]] Carl, but he can be a bit annoying when he starts showing [[4]]. You can count [[5]] him to do this whenever we have guests. My mum and dad will be talking to some friends, and then suddenly the conversation will be completely drowned [[6]] by Carl singing at the top of his lungs. The other day, I told him he should be on the radio. For a second he fell [[7]] it, until I told him that if he was on the radio, we could turn it off!",
+    "items": [
+      { "answers": ["after"] },
+      { "answers": ["off"] },
+      { "answers": ["with"] },
+      { "answers": ["off"] },
+      { "answers": ["on"] },
+      { "answers": ["out"] },
+      { "answers": ["for"] }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Complete using the correct form of the phrasal verbs in the box.",
+    "kind": "gaps",
+    "bank": ["come (a)round", "go down", "grow on", "let down", "name after", "put on", "take off"],
+    "items": [
+      {
+        "prompt": "Marlon Brando will ___ in history as one of the greatest actors of all time.",
+        "answers": ["go down"]
+      },
+      {
+        "prompt": "Our class is going to ___ a play at the end of term.",
+        "answers": ["put on"]
+      },
+      {
+        "prompt": "I didn't really like Madonna's new single when it came out, but it's starting to ___ me now.",
+        "answers": ["grow on"]
+      },
+      {
+        "prompt": "Did you know that the sandwich is ___ the Earl of Sandwich?",
+        "answers": ["named after"]
+      },
+      {
+        "prompt": "The band have really ___ since appearing on the Video Music Awards show last month.",
+        "answers": ["taken off"]
+      },
+      {
+        "prompt": "The Eurovision Song Contest is ___ again soon. Shall we organise a Eurovision party?",
+        "answers": ["coming around", "coming round", "coming (a)round"]
+      },
+      {
+        "prompt": "I felt completely ___ when he refused to give me his autograph. I'm never going to buy another one of his CDs!",
+        "answers": ["let down"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "I hope you're joking ___ quitting your job!",
+        "choices": ["with", "about"],
+        "answers": ["about"]
+      },
+      {
+        "prompt": "Come in! ___ yourself at home.",
+        "choices": ["Make", "Have"],
+        "answers": ["Make"]
+      },
+      {
+        "prompt": "Having taken part ___ several amateur karaoke competitions, Daniel was determined to get himself a recording contract.",
+        "choices": ["in", "of"],
+        "answers": ["in"]
+      },
+      {
+        "prompt": "Have ___ at the concert tonight, won't you?",
+        "choices": ["fun", "funny"],
+        "answers": ["fun"]
+      },
+      {
+        "prompt": "What's wrong with boys playing ___ dolls?",
+        "choices": ["with", "in"],
+        "answers": ["with"]
+      },
+      {
+        "prompt": "The audience ___ their appreciation for the cast by giving them a standing ovation.",
+        "choices": ["gave", "showed"],
+        "answers": ["showed"]
+      },
+      {
+        "prompt": "We're thinking of ___ Dad a surprise 40th birthday party.",
+        "choices": ["having", "giving"],
+        "answers": ["giving"]
+      },
+      {
+        "prompt": "___ your opinion on a live TV or radio discussion programme is not as easy as it sounds.",
+        "choices": ["Voicing", "Speaking"],
+        "answers": ["Voicing"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Circle the extra word in each sentence.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "What time did you get to home last night? ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "You shouldn't make the fun of Tim just because he's smaller than you. ___",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "A number of contemporary art installations are on the show at the moment at the Zwyborg Gallery. ___",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "Didn't you find out that joke funny? ___",
+        "answers": ["out"]
+      },
+      {
+        "prompt": "I guess we'll have to join up the queue. ___",
+        "answers": ["up"]
+      },
+      {
+        "prompt": "Everyone sat there in the silence as the comedian stumbled through his routine. ___",
+        "answers": ["the"]
+      },
+      {
+        "prompt": "It's not often I laugh out loud during a movie, but *There's Something About Mary* had me roaring out with laughter the whole time. ___",
+        "answers": ["out"]
+      },
+      {
+        "prompt": "I'm never going to be part with this first edition of Dickens's *Great Expectations*. ___",
+        "answers": ["be"]
+      },
+      {
+        "prompt": "I have the impression of Sasha's thinking about giving up ballet classes. ___",
+        "answers": ["of"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Was the concert fun?\n**yourself**",
+        "prompt": "Did ___ the concert?",
+        "answers": ["you enjoy yourself at"]
+      },
+      {
+        "stem": "I'm sure Kelly will do well in the talent contest.\n**bound**",
+        "prompt": "Kelly ___ well in the talent contest.",
+        "answers": ["is bound to do"]
+      },
+      {
+        "stem": "Don't worry about your costume; concentrate on learning your lines!\n**instead**",
+        "prompt": "Concentrate on learning your lines ___ about your costume!",
+        "answers": ["instead of worrying"]
+      },
+      {
+        "stem": "We got there early and so we didn't have to queue.\n**avoid**",
+        "prompt": "We managed to ___ there early.",
+        "answers": [
+          "avoid queuing by getting",
+          "avoid queueing by getting",
+          "avoid the queue by getting"
+        ]
+      },
+      {
+        "stem": "Jason said he was sorry that he hadn't invited us to his party.\n**apologised**",
+        "prompt": "Jason ___ us to his party.",
+        "answers": ["apologised for not inviting", "apologised for not having invited"]
+      },
+      {
+        "stem": "I don't mind if you give me the money for the tickets later.\n**happy**",
+        "prompt": "I ___ give me the money for the tickets later.",
+        "answers": ["am happy for you to"]
+      },
+      {
+        "stem": "Doug isn't usually late.\n**like**",
+        "prompt": "It ___ be late.",
+        "answers": ["isn't like Doug to"]
+      },
+      {
+        "stem": "Sean plays the guitar very well.\n**talented**",
+        "prompt": "Sean ___ the guitar.",
+        "answers": ["is talented at playing", "is very talented at playing"]
+      },
+      {
+        "stem": "You shouldn't go backstage without a pass.\n**supposed**",
+        "prompt": "You ___ backstage without a pass.",
+        "answers": ["are not supposed to go", "aren't supposed to go"]
+      },
+      {
+        "stem": "'I'll meet you outside the theatre at eight whatever happens,' said Dan to Kyle.\n**promised**",
+        "prompt": "Dan ___ outside the theatre at eight.",
+        "answers": ["promised to meet Kyle"]
+      },
+      {
+        "stem": "I can't understand why he won the award for best video.\n**deserved**",
+        "prompt": "I don't think ___ the award for best video.",
+        "answers": ["he deserved to win"]
+      },
+      {
+        "stem": "In the end, it was a thoroughly enjoyable evening.\n**proved**",
+        "prompt": "In the end, it ___ a thoroughly enjoyable evening.",
+        "answers": ["proved to be"]
+      },
+      {
+        "stem": "I can't remember who you said had won.\n**say**",
+        "prompt": "Who ___ the winner?",
+        "answers": ["did you say was"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Complete the text by changing the form of the word in capitals.",
+    "kind": "passage",
+    "title": "Reality shows",
+    "passage": "Despite the [[1]] by many critics that reality TV would be a very short-lived phenomenon, it is still increasing in [[2]]. Several reality shows are [[3]] watched by millions of viewers each night, and it's clearly a form of [[4]] that's here to stay. Indeed, a number of people have become [[5]] because of their [[6]] in reality TV shows, and have gone on to have successful careers as singers, [[7]] or TV presenters. We can watch with [[8]] each night the 'goings-on' in the house (or jungle, or bar, or school of arts). The [[9]] between the contestants are interesting so we don't get [[10]] and there are frequently [[11]] conflicts, which provide further [[12]]. If the contestants have to give some kind of [[13]] at the end of the week, that's even more appealing. But there's a [[14]] in the TV industry: 'it's all in the editing' and this is especially true of reality shows.",
+    "items": [
+      { "answers": ["suggestion", "suggestions"], "cue": "SUGGEST" },
+      { "answers": ["popularity"], "cue": "POPULAR" },
+      { "answers": ["currently"], "cue": "CURRENT" },
+      { "answers": ["entertainment"], "cue": "ENTERTAIN" },
+      { "answers": ["famous"], "cue": "FAME" },
+      { "answers": ["involvement"], "cue": "INVOLVE" },
+      { "answers": ["actors"], "cue": "ACT" },
+      { "answers": ["excitement"], "cue": "EXCITE" },
+      { "answers": ["conversations"], "cue": "CONVERSE" },
+      { "answers": ["bored"], "cue": "BORE" },
+      { "answers": ["various"], "cue": "VARY" },
+      { "answers": ["amusement"], "cue": "AMUSE" },
+      { "answers": ["performance"], "cue": "PERFORM" },
+      { "answers": ["saying"], "cue": "SAY" }
+    ]
+  }
+]

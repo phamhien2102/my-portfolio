@@ -1,0 +1,484 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Write *when* or *than* in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Hardly had we started ___ the fire alarm went.",
+        "answers": ["when"]
+      },
+      {
+        "prompt": "No sooner had we set off ___ my brother needed the toilet.",
+        "answers": ["than"]
+      },
+      {
+        "prompt": "No sooner were the animals caught ___ they escaped again.",
+        "answers": ["than"]
+      },
+      {
+        "prompt": "Hardly had I closed my eyes ___ I dropped off to sleep.",
+        "answers": ["when"]
+      },
+      {
+        "prompt": "No sooner do I do the washing ___ there's another pile to be done.",
+        "answers": ["than"]
+      },
+      {
+        "prompt": "Hardly were we in position ___ the bomb went off.",
+        "answers": ["when"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "No sooner ___ down than the phone rang.",
+        "choices": ["A I had sat", "B do I sit", "C had I sat", "D was I sitting"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Never ___ a greater day in the history of mankind.",
+        "choices": ["A did there be", "B was there", "C there was", "D there has been"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "At no time ___ that he was the killer.",
+        "choices": [
+          "A I didn't suspect",
+          "B was I suspect",
+          "C I had suspected",
+          "D did I suspect"
+        ],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Little ___ that I knew his secret.",
+        "choices": ["A did John know", "B John did know", "C was John know", "D John knew"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Not until ___ her did I realise how beautiful she was.",
+        "choices": ["A I saw", "B did I see", "C was I saw", "D saw I"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Not only ___ my keys, I've lost my wallet, too.",
+        "choices": ["A I have lost", "B are I lost", "C I did lose", "D have I lost"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Rarely ___ about the environment enough to give up their car.",
+        "choices": ["A do people care", "B people care", "C are people care", "D care people"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Only when ___ may vehicles cross the train tracks.",
+        "choices": [
+          "A is the green light on",
+          "B the green light is on",
+          "C did the green light be on",
+          "D on is the green light"
+        ],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Seldom ___ such a rude person!",
+        "choices": ["A have I met", "B I have met", "C did I met", "D am I meeting"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Only after doing his chores ___ to go to meet his friends.",
+        "choices": [
+          "A Jason was allowed",
+          "B did Jason allow",
+          "C was allowed Jason",
+          "D was Jason allowed"
+        ],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "If a word or phrase in bold is correct, put a tick (✓). If it is incorrect, rewrite it correctly.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "Hardly **Tom had opened** the door when the dog ran out into the street. ___",
+        "answers": ["had Tom opened"]
+      },
+      {
+        "prompt": "Only when **I read** the book did I realise why it was so special. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Not only **you passed** the exam, but you also got an A! ___",
+        "answers": ["did you pass", "have you passed"]
+      },
+      {
+        "prompt": "Not until **do I see** Greg next week will I know whether he got the job. ___",
+        "answers": ["I see"]
+      },
+      {
+        "prompt": "No sooner **had we found** our seats than the film began. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "At no point while the race is taking place **members of the public are not allowed** onto the track. ___",
+        "answers": ["are members of the public allowed"]
+      },
+      {
+        "prompt": "Under no circumstances **do the equipment to be used** without supervision. ___",
+        "answers": ["is the equipment to be used"]
+      },
+      {
+        "prompt": "Little **I thought** that one day my best friend would become prime minister. ___",
+        "answers": ["did I think"]
+      },
+      {
+        "prompt": "Never **did I be** so pleased to see someone else succeed. ___",
+        "answers": ["was I", "have I been"]
+      },
+      {
+        "prompt": "Hardly **I had put** the baby to bed when she started crying. ___",
+        "answers": ["had I put"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete using the correct form of the words in brackets.",
+    "kind": "passage",
+    "title": "Hacker!",
+    "passage": "No sooner [[1]] working at Taylforth Nielsen, the computer company, than I realised it was the perfect opportunity for my hobby: hacking! Don't get me wrong. At no point [[2]] ever stolen anything. I do it for the challenge. Not only [[3]] proving I can do it, but sometimes [[4]] a company to build a better security system. Rarely [[5]] it like that, of course. I decided I would see if I could break into the Grand Bank system. Little [[6]] what was waiting for me.\n\nThe second day of working there, hardly [[7]] when I started to try simple passwords. Seldom [[8]] enough, though. You usually have to work much harder than that. Not until midnight [[9]] access to the Grand Bank system. Hardly [[10]] time to look around the system when the door to my office flew open and three men rushed in. Only when [[11]] me their ID [[12]] that it was the police. They had been expecting something like this and had traced my computer! Not only [[13]], but [[14]] all my computer records, too. Maybe it's time to find another hobby.",
+    "items": [
+      { "answers": ["had I started"], "cue": "I / start" },
+      { "answers": ["have I"], "cue": "I / have" },
+      { "answers": ["do I like"], "cue": "I / like" },
+      { "answers": ["it helps"], "cue": "it / help" },
+      { "answers": ["do they see"], "cue": "they / see" },
+      { "answers": ["did I realise"], "cue": "I / realise" },
+      { "answers": ["had everyone else left"], "cue": "everyone else / leave" },
+      { "answers": ["is this"], "cue": "this / is" },
+      { "answers": ["did I get"], "cue": "I / get" },
+      { "answers": ["had I had"], "cue": "I / have" },
+      { "answers": ["they showed"], "cue": "they / show" },
+      { "answers": ["did I realise"], "cue": "I / realise" },
+      { "answers": ["was I fired"], "cue": "I / be fired" },
+      { "answers": ["they kept"], "cue": "they / keep" }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Complete the sentences so that the meaning remains the same.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "Photographs are not permitted under any circumstances.",
+        "prompt": "Under ___",
+        "answers": [
+          "no circumstances are photographs permitted",
+          "no circumstances are photographs permitted."
+        ]
+      },
+      {
+        "stem": "We've never faced such a serious problem as this.",
+        "prompt": "Never ___",
+        "answers": [
+          "before have we faced such a serious problem as this",
+          "before have we faced such a serious problem as this."
+        ]
+      },
+      {
+        "stem": "I only realised it was Vanessa when she removed her hat.",
+        "prompt": "Only ___",
+        "answers": [
+          "when Vanessa removed her hat did I realise it was her",
+          "when Vanessa removed her hat did I realise it was her."
+        ]
+      },
+      {
+        "stem": "The audience didn't laugh at any point during the show.",
+        "prompt": "At ___",
+        "answers": [
+          "no point during the show did the audience laugh",
+          "no point during the show did the audience laugh."
+        ]
+      },
+      {
+        "stem": "As soon as Patrick had finished the e-mail, he sent it.",
+        "prompt": "No ___",
+        "answers": [
+          "sooner had Patrick finished the e-mail than he sent it",
+          "sooner had Patrick finished the e-mail than he sent it."
+        ]
+      },
+      {
+        "stem": "It wasn't clear who was going to win the match until the last few minutes.",
+        "prompt": "Not ___",
+        "answers": [
+          "until the last few minutes was it clear who was going to win the match",
+          "until the last few minutes was it clear who was going to win the match."
+        ]
+      },
+      {
+        "stem": "Dennis passed his driving test and had an accident almost immediately afterwards.",
+        "prompt": "Hardly ___",
+        "answers": [
+          "had Dennis passed his driving test when he had an accident",
+          "had Dennis passed his driving test when he had an accident."
+        ]
+      },
+      {
+        "stem": "I didn't learn the result of the match until I read the evening paper.",
+        "prompt": "Only ___",
+        "answers": [
+          "when I read the evening paper did I learn the result of the match",
+          "when I read the evening paper did I learn the result of the match."
+        ]
+      },
+      {
+        "stem": "The president will not resign under any circumstances.",
+        "prompt": "Under ___",
+        "answers": [
+          "no circumstances will the president resign",
+          "no circumstances will the president resign."
+        ]
+      },
+      {
+        "stem": "The accused showed no emotion at any time during the trial.",
+        "prompt": "At ___",
+        "answers": [
+          "no time during the trial did the accused show any emotion",
+          "no time during the trial did the accused show any emotion."
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete the responses to these statements.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "'I wish I had more money.'",
+        "prompt": "'So ___'",
+        "answers": ["do I", "do I."]
+      },
+      {
+        "stem": "'We never seem to spend much time together in my family.'",
+        "prompt": "'Neither ___'",
+        "answers": ["do we", "do we."]
+      },
+      {
+        "stem": "'I'm not going to Jacob's party next Sunday.'",
+        "prompt": "'Nor ___'",
+        "answers": ["am I", "am I."]
+      },
+      {
+        "stem": "'I didn't do my homework last night.'",
+        "prompt": "'Nor ___'",
+        "answers": ["did I", "did I."]
+      },
+      {
+        "stem": "'I'll be on holiday this time next week.'",
+        "prompt": "'So ___'",
+        "answers": ["will I", "will I."]
+      },
+      {
+        "stem": "'I had no idea Chris was getting married.'",
+        "prompt": "'Neither ___'",
+        "answers": ["had I", "had I.", "did I", "did I."]
+      },
+      {
+        "stem": "'I should really get more exercise.'",
+        "prompt": "'So ___'",
+        "answers": ["should I", "should I."]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Such a long way ___ it that we decided to go by train.",
+        "answers": ["was"]
+      },
+      {
+        "prompt": "So badly ___ I play chess that I almost never agree to have a game.",
+        "answers": ["do"]
+      },
+      {
+        "prompt": "Pupils are expected to behave politely, as ___ members of staff.",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "So tired ___ I that I decided to lie down for a while.",
+        "answers": ["was"]
+      },
+      {
+        "prompt": "Such a threat to society ___ you that I have no choice but to send you to prison.",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "So cold ___ it last winter that all our pipes froze.",
+        "answers": ["was"]
+      },
+      {
+        "prompt": "Calculators are banned from the examining room, as ___ dictionaries and handheld computers.",
+        "answers": ["are"]
+      },
+      {
+        "prompt": "I have been having very strange dreams lately, as ___ my twin sister.",
+        "answers": ["has"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Form possessives from the nouns given.",
+    "kind": "gaps",
+    "example": "(Billy): Billy's opinion",
+    "start": 2,
+    "items": [
+      {
+        "prompt": "(my mum): ___ cooking",
+        "answers": ["my mum's", "my mum’s"]
+      },
+      {
+        "prompt": "(our next door neighbours): ___ cat",
+        "answers": ["our next door neighbours'", "our next door neighbours’"]
+      },
+      {
+        "prompt": "(George the Fifth): ___ daughter",
+        "answers": ["George the Fifth's", "George the Fifth’s"]
+      },
+      {
+        "prompt": "(people): ___ prejudices",
+        "answers": ["people's", "people’s"]
+      },
+      {
+        "prompt": "(the Greenes): ___ holiday home",
+        "answers": ["the Greenes'", "the Greenes’"]
+      },
+      {
+        "prompt": "(women): ___ magazines",
+        "answers": ["women's", "women’s"]
+      },
+      {
+        "prompt": "(the boss): ___ car",
+        "answers": ["the boss's", "the boss’s", "the boss'"]
+      },
+      {
+        "prompt": "(Jack and Jill): ___ wedding",
+        "answers": ["Jack and Jill's", "Jack and Jill’s"]
+      },
+      {
+        "prompt": "(students): ___ marks",
+        "answers": ["students'", "students’"]
+      },
+      {
+        "prompt": "(children): ___ shoes",
+        "answers": ["children's", "children’s"]
+      },
+      {
+        "prompt": "(politicians): ___ promises",
+        "answers": ["politicians'", "politicians’"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete using the words in the box. Use each word only once.",
+    "kind": "gaps",
+    "bank": ["her", "hers", "it's", "its", "mine", "my", "their", "theirs"],
+    "items": [
+      {
+        "prompt": "Tell Michelle that it's my problem, not ___.",
+        "answers": ["hers"]
+      },
+      {
+        "prompt": "Are you sure this isn't ___, because it looks just like the one I was given for Christmas?",
+        "answers": ["mine"]
+      },
+      {
+        "prompt": "Thanks for the offer, but I think I'll use ___ own money.",
+        "answers": ["my"]
+      },
+      {
+        "prompt": "I saw a wallet on the floor next to a couple of tourists and asked them if it was ___.",
+        "answers": ["theirs"]
+      },
+      {
+        "prompt": "Remind your sister to bring ___ book to the lesson tomorrow.",
+        "answers": ["her"]
+      },
+      {
+        "prompt": "I'm not sure, but I think ___ Mark's bag, isn't it?",
+        "answers": ["it's"]
+      },
+      {
+        "prompt": "Could you make sure that your children don't leave ___ toys in my garden again, please?",
+        "answers": ["their"]
+      },
+      {
+        "prompt": "What secrets do you think the Moon might be hiding within ___ craters?",
+        "answers": ["its"]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "If a line is correct, put a tick (✓) next to the number. If there is an extra word in a line, write it next to the number.",
+    "kind": "tick",
+    "title": "FIRST DAY AT WORK",
+    "items": [
+      {
+        "prompt": "___ Well, Trisha, that's my own first day at my new job out of the way. I wasn't",
+        "answers": ["own"]
+      },
+      {
+        "prompt": "___ sure what to expect, but it turned out okay. My manager was really nice,",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "___ much nicer than yours boss sounds from your letter. No sooner had I arrived",
+        "answers": ["boss"]
+      },
+      {
+        "prompt": "___ at work than did he made me a cup of tea! It was a really pleasant surprise.",
+        "answers": ["did"]
+      },
+      {
+        "prompt": "___ Not only did he do that, but he was also kind enough to explain to me how",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "___ everything worked. The office is really modern and its comfortable. The other",
+        "answers": ["its"]
+      },
+      {
+        "prompt": "___ people all have their own desks, but mine desk still hasn't been delivered, so",
+        "answers": ["desk"]
+      },
+      {
+        "prompt": "___ I am sharing with someone else for now. Little did I not realise when I took",
+        "answers": ["not"]
+      },
+      {
+        "prompt": "___ the job that I was going to enjoy it so much. I have finally found a job that I",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "___ am happy in, and so will you have, I'm sure. Hope tomorrow's as much fun!",
+        "answers": ["have"]
+      }
+    ]
+  }
+]

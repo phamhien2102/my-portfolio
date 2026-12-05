@@ -1,0 +1,421 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the verb in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Don't you think it's time you ___ (**tell**) Andrea the truth?",
+        "answers": ["told"]
+      },
+      {
+        "prompt": "What if we ___ (**rent**) a villa by the sea for the summer?",
+        "answers": ["rent", "rented"]
+      },
+      {
+        "prompt": "I'd rather people ___ (**send**) me e-mails than ___ (**phone**) me.",
+        "answers": ["sent", "phoned"]
+      },
+      {
+        "prompt": "Suppose you ___ (**be going to**) open a clothes shop. What kind of clothes would you stock?",
+        "answers": ["were going to"]
+      },
+      {
+        "prompt": "It's time to ___ (**go**) now.",
+        "answers": ["go"]
+      },
+      {
+        "prompt": "If you ___ (**have**) a time machine, which era would you want to go back to?",
+        "answers": ["had"]
+      },
+      {
+        "prompt": "Shelia would come with us if she ___ (**not have to**) work tomorrow.",
+        "answers": ["didn't have to", "did not have to"]
+      },
+      {
+        "prompt": "We'd rather you ___ (**not lend**) Brenda any more money – she's got to learn not to spend what she doesn't have.",
+        "answers": ["didn't lend", "did not lend"]
+      },
+      {
+        "prompt": "It's high time I ___ (**leave**).",
+        "answers": ["left", "was leaving"]
+      },
+      {
+        "prompt": "What if we ___ (**get**) married? Would that make you happy?",
+        "answers": ["got", "get"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Each of the words or phrases in bold is incorrect. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "I wish I **know** how to set the timer on this video. Where are the instructions? ___",
+        "answers": ["knew"]
+      },
+      {
+        "prompt": "'If only I **listened** to Hilary,' said Warren sadly. 'Now it's too late.' ___",
+        "answers": ["had listened"]
+      },
+      {
+        "prompt": "I wish you **did** shut up for five minutes! ___",
+        "answers": ["would", "could"]
+      },
+      {
+        "prompt": "If only Charlie **can** get tomorrow off work. ___",
+        "answers": ["could"]
+      },
+      {
+        "prompt": "Do you wish you **went** with Jack to the concert tomorrow night? ___",
+        "answers": ["were going", "could go"]
+      },
+      {
+        "prompt": "Excuse me. I wish **speaking** with the manager of this establishment immediately. ___",
+        "answers": ["to speak"]
+      },
+      {
+        "prompt": "Albert wishes like anything that he **was driving** more slowly that night. ___",
+        "answers": ["had driven", "had been driving"]
+      },
+      {
+        "prompt": "I wish I **would feel** well enough to eat something. ___",
+        "answers": ["felt", "was feeling"]
+      },
+      {
+        "prompt": "I **wish** I'll get my exam results sooner rather than later. ___",
+        "answers": ["hope"]
+      },
+      {
+        "prompt": "If only you **to listen** to what your teachers tell you! ___",
+        "answers": ["listened", "would listen"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "It's about time you ___ thinking about setting up your own business.",
+        "choices": ["A start", "B have started", "C started", "D to start"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "I'd really rather you ___ the kids drop bits of pizza all over my new sofa.",
+        "choices": ["A don't let", "B aren't letting", "C won't let", "D didn't let"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "___ anything particular in mind or are you just browsing?",
+        "choices": ["A Did you have", "B Are you having", "C Can you have", "D Had you had"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "I wish Karen ___ that we're not trying to interfere in her life.",
+        "choices": [
+          "A understands",
+          "B would understand",
+          "C has understood",
+          "D is going to understand"
+        ],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "I'd have been able to say goodbye to Trish if only ___ to the airport in time.",
+        "choices": ["A I get", "B I got", "C I have got", "D I had got"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "Don't you sometimes wish you ___ invisible?",
+        "choices": ["A could be", "B would be", "C will be", "D are"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "Suppose we ___ we could go and live on another planet. Would you want to go?",
+        "choices": ["A to hear", "B hearing", "C heard", "D having heard"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Do you wish ___ an official complaint?",
+        "choices": ["A making", "B to make", "C you made", "D you make"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "Adrian was ___ enough money to buy a new computer for the school.",
+        "choices": [
+          "A wishing to have raised",
+          "B wishing he will raise",
+          "C hoping to have raised",
+          "D hoping he will raise"
+        ],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "Don't you wish we ___ the exam a week on Monday and not tomorrow?",
+        "choices": ["A take", "B will take", "C would take", "D were taking"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete the sentences so that the meaning remains the same.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "I don't like your criticising me all the time.",
+        "prompt": "I wish ___",
+        "answers": [
+          "you wouldn't criticise me all the time",
+          "you would not criticise me all the time"
+        ]
+      },
+      {
+        "stem": "It's awful – Sam doesn't know how I feel about him!",
+        "prompt": "If only ___",
+        "answers": ["Sam knew how I felt about him"]
+      },
+      {
+        "stem": "I'd love to be with you in Switzerland right now.",
+        "prompt": "I wish ___",
+        "answers": [
+          "I was with you in Switzerland right now",
+          "I were with you in Switzerland right now"
+        ]
+      },
+      {
+        "stem": "Frank regrets not taking the job when he had the chance.",
+        "prompt": "Frank wishes ___",
+        "answers": ["he had taken the job when he had the chance"]
+      },
+      {
+        "stem": "Wouldn't you like us to be standing in the middle of Times Square right now?",
+        "prompt": "Don't you wish ___",
+        "answers": ["we were standing in the middle of Times Square right now"]
+      },
+      {
+        "stem": "It's a shame I can't play chess as well as Steve.",
+        "prompt": "I wish ___",
+        "answers": [
+          "I was able to play chess as well as Steve",
+          "I could play chess as well as Steve"
+        ]
+      },
+      {
+        "stem": "What would you do if you had a million euros?",
+        "prompt": "Suppose ___",
+        "answers": [
+          "you had a million euros, what would you do",
+          "you had a million euros what would you do"
+        ]
+      },
+      {
+        "stem": "I don't really want you to smoke in here.",
+        "prompt": "I'd rather ___",
+        "answers": ["you didn't smoke in here", "you did not smoke in here"]
+      },
+      {
+        "stem": "It's time for them to go to bed.",
+        "prompt": "It's high time ___",
+        "answers": ["they went to bed"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Match to make sentences.",
+    "kind": "match",
+    "matchOptions": [
+      "A of being a vegetarian, Aesop does occasionally eat fish.",
+      "B does occasionally eat fish.",
+      "C Aesop does occasionally eat fish.",
+      "D being a vegetarian, Aesop does occasionally eat fish.",
+      "E occasionally eat fish, however.",
+      "F Aesop's a vegetarian, he does occasionally eat fish.",
+      "G been a vegetarian for years, Aesop does occasionally eat fish.",
+      "H fact that Aesop is a vegetarian, he does occasionally eat fish.",
+      "I although he does occasionally eat fish."
+    ],
+    "items": [
+      { "matchLeft": "Although ...........", "answers": ["F"] },
+      { "matchLeft": "Despite ...........", "answers": ["D"] },
+      { "matchLeft": "Despite the ...........", "answers": ["H"] },
+      { "matchLeft": "Aesop is a vegetarian, ...........", "answers": ["I"] },
+      { "matchLeft": "Despite his vegetarianism, ...........", "answers": ["C"] },
+      { "matchLeft": "In spite ...........", "answers": ["A"] },
+      { "matchLeft": "Despite having ...........", "answers": ["G"] },
+      { "matchLeft": "Aesop is a vegetarian. However, he ...........", "answers": ["B"] },
+      { "matchLeft": "Aesop is a vegetarian. He does ...........", "answers": ["E"] }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Complete using although, despite, however or while.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "___ the storm, over ten thousand people took part in the marathon.",
+        "answers": ["Despite", "despite"]
+      },
+      {
+        "prompt": "___ I wrote myself a note to remind me, I still forgot to call George tonight.",
+        "answers": ["Although", "although"]
+      },
+      {
+        "prompt": "Most Egyptologists believe that the Sphinx is about 4000 years old. Some geologists, ___, argue that it must be at least 14,000 years old.",
+        "answers": ["however"]
+      },
+      {
+        "prompt": "___ having taken two aspirin, I had such a bad headache that I had to go home.",
+        "answers": ["Despite", "despite"]
+      },
+      {
+        "prompt": "I've never seen a UFO. ___, that doesn't mean that I don't believe in them.",
+        "answers": ["However", "however"]
+      },
+      {
+        "prompt": "There are still two million people unemployed ___ the fact that we're in the middle of an economic boom.",
+        "answers": ["despite"]
+      },
+      {
+        "prompt": "___ no European country carries out capital punishment, it is widely used throughout the United States.",
+        "answers": ["Although", "although"]
+      },
+      {
+        "prompt": "Technology has benefited humankind enormously. There are drawbacks with our reliance on technology, ___.",
+        "answers": ["however"]
+      },
+      {
+        "prompt": "I couldn't find my keys ___ searching for them everywhere.",
+        "answers": ["despite"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Although he was exhausted, Mike kept on climbing.\n**fact**",
+        "prompt": "In ___ he was exhausted, Mike kept on climbing.",
+        "answers": ["spite of the fact that", "spite of the fact"]
+      },
+      {
+        "stem": "Sally had been sure she would win the music competition. She came third, however.\n**been**",
+        "prompt": "Despite ___ would win the music competition, Sally came third.",
+        "answers": ["having been sure that she", "having been sure she"]
+      },
+      {
+        "stem": "Doug wasn't shortlisted for the job even though he had a great CV.\n**spite**",
+        "prompt": "Doug wasn't shortlisted for the job ___ a great CV.",
+        "answers": ["in spite of his having", "in spite of having"]
+      },
+      {
+        "stem": "Planes can still take off and land but ferries have been cancelled.\n**whereas**",
+        "prompt": "Ferries have been cancelled, ___ able to take off and land.",
+        "answers": ["whereas planes are still"]
+      },
+      {
+        "stem": "Despite having got a good degree, Sandra couldn't find a well-paid job.\n**even**",
+        "prompt": "Sandra couldn't find a well-paid job ___ a good degree.",
+        "answers": ["even though she had got"]
+      },
+      {
+        "stem": "Even though he'd been robbed twice, Red still enjoyed living in the city.\n**having**",
+        "prompt": "Red still enjoyed living in the city ___ twice.",
+        "answers": ["despite having been robbed"]
+      },
+      {
+        "stem": "It's a great film despite the plot being a little complicated.\n**though**",
+        "prompt": "It's a great film, ___ a little complicated.",
+        "answers": ["even though the plot is", "though the plot is"]
+      },
+      {
+        "stem": "Despite looking everywhere, the kids failed to find the tennis ball.\n**although**",
+        "prompt": "The kids failed to find the tennis ball ___ everywhere.",
+        "answers": ["although they had looked", "although they looked"]
+      },
+      {
+        "stem": "Pat really enjoyed the match even though she was beaten.\n**of**",
+        "prompt": "In ___, Pat really enjoyed the match.",
+        "answers": ["spite of being beaten"]
+      },
+      {
+        "stem": "Despite their thorough investigation of the case, the police didn't manage to catch the culprit.\n**investigated**",
+        "prompt": "Despite ___, the police didn't manage to catch the culprit.",
+        "answers": ["having investigated the case thoroughly"]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "If a line is correct, put a tick (✓) next to the number. If there is an extra word in a line, write it next to the number.",
+    "kind": "tick",
+    "title": "The school dance",
+    "items": [
+      {
+        "prompt": "I went to my first school dance last Saturday night and it was a disaster! If ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "only that I'd thought about what I was going to wear a bit more carefully. Although ___",
+        "answers": ["that"]
+      },
+      {
+        "prompt": "being my best friend Jenny had told me it wasn't that kind of event, I'd decided ___",
+        "answers": ["being"]
+      },
+      {
+        "prompt": "to look really grown-up and wear a dress and high-heeled shoes. When I got ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "there, I looked totally ridiculous and some people started laughing. Despite of ___",
+        "answers": ["of"]
+      },
+      {
+        "prompt": "this slight setback, I thought I'd hit the dance floor. If I could have survive that, ___",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "I could survive anything. But even though that went wrong! One of my heels ___",
+        "answers": ["though"]
+      },
+      {
+        "prompt": "snapped – even if though my shoes were brand new – and I had to carry them ___",
+        "answers": ["if"]
+      },
+      {
+        "prompt": "to the side of the room. It was very embarrassing! Still, despite the disastrous ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "start was, Craig Fielding came up to me and asked me if I wanted to go out with him next Saturday. Of course I said no, but he is cute! We'll see what happens! ___",
+        "answers": ["was"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "On the Catwalk with Sunny Magenta",
+    "passage": "[[1]] the fact that I try to be as upbeat as possible in this column, I have to say Milan has disappointed me. If only we [[2]] possibly go back to the glory days of fashion (ie last year) when skirts were short and pink was the new black. Pink is still in this year, interestingly enough. [[3]], it's only being used in accessories such as buckles, belts, braces and beads. Brown – the must-have colour of the season – has never been my favourite colour, [[4]] I have to say that Belinda Steven's all-brown paper beachwear was quite stunning. That's in [[5]] of its complete impracticality, of course. It really is [[6]] time that haute couture entered the real world just a tiny bit. I know it's supposed to be more art than clothing, but suppose you actually [[7]] the mistake of buying a Diego Fernandez baseball cap made of candle wax. That's one walk in the sunshine and five thousand euros is dripping down your face! Now, I'm not saying I wish I [[8]] stayed back in dull and grey London – the after-show parties were tremendous, as always. But I do hope that next season I [[9]] be able to report that the fashion world's got a grip on itself once more, and then – [[10]] though none of us will ever be able to afford any of the items I describe in this column – at least we'll have something to dream about once more.",
+    "items": [
+      { "answers": ["Despite", "despite"] },
+      { "answers": ["could"] },
+      { "answers": ["However", "however"] },
+      { "answers": ["although", "though", "but"] },
+      { "answers": ["spite"] },
+      { "answers": ["high", "about"] },
+      { "answers": ["made"] },
+      { "answers": ["had"] },
+      { "answers": ["will"] },
+      { "answers": ["even"] }
+    ]
+  }
+]

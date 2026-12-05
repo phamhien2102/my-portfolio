@@ -1,0 +1,550 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "The minister, ___ was appointed just last week, made no comment on the situation.",
+        "choices": ["which", "who"],
+        "answers": ["who"]
+      },
+      {
+        "prompt": "Isn't that the spot ___ the accident happened last night?",
+        "choices": ["which", "where"],
+        "answers": ["where"]
+      },
+      {
+        "prompt": "The human brain, ___ weighs about 1400 grammes, is ten times the size of a baboon's.",
+        "choices": ["which", "who"],
+        "answers": ["which"]
+      },
+      {
+        "prompt": "There are several reasons ___ I don't want to see Michael tonight.",
+        "choices": ["which", "why"],
+        "answers": ["why"]
+      },
+      {
+        "prompt": "This is the office ___ I work.",
+        "choices": ["which", "where"],
+        "answers": ["where"]
+      },
+      {
+        "prompt": "The new girl in our class, ___ name is Alexandra, seems really nice.",
+        "choices": ["who's", "whose"],
+        "answers": ["whose"]
+      },
+      {
+        "prompt": "The *Titanic*, ___ people said was unsinkable, sank on her maiden voyage.",
+        "choices": ["which", "that"],
+        "answers": ["which"]
+      },
+      {
+        "prompt": "All the people to ___ the e-mail was sent replied.",
+        "choices": ["who", "whom"],
+        "answers": ["whom"]
+      },
+      {
+        "prompt": "April 1st, ___ we play tricks on people, is known as April Fools' Day.",
+        "choices": ["which", "when"],
+        "answers": ["when"]
+      },
+      {
+        "prompt": "Harry Hill, ___ new series starts next week, is one of my favourite comedians.",
+        "choices": ["who", "whose"],
+        "answers": ["whose"]
+      },
+      {
+        "prompt": "A very popular breed of dog is the German Shepherd, ___ is often used as a guard dog.",
+        "choices": ["which", "who"],
+        "answers": ["which"]
+      },
+      {
+        "prompt": "Blackpool Tower, ___ was modelled on the Eiffel Tower, is a very well-known landmark.",
+        "choices": ["which", "that"],
+        "answers": ["which"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "If a word in bold is correct, put a tick (✓). If it is incorrect, rewrite it correctly.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "November 5th was the day **which** Guy Fawkes tried to blow up Parliament. ___",
+        "answers": ["when"]
+      },
+      {
+        "prompt": "There were none of my favourite biscuits left when I had a cup of tea, **that** was really annoying. ___",
+        "answers": ["which"]
+      },
+      {
+        "prompt": "I've just got a new webcam **that** takes really clear pictures. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "*The Godfather* was made by Francis Ford Coppola, **who's** daughter is also a film director. ___",
+        "answers": ["whose"]
+      },
+      {
+        "prompt": "Can you think of any reason **which** Cathy should be angry with me? ___",
+        "answers": ["why"]
+      },
+      {
+        "prompt": "Here's a photo of the hotel **where** we stayed in when we were in Beijing. ___",
+        "answers": ["which"]
+      },
+      {
+        "prompt": "How do you think the first man **whom** walked on the moon felt? ___",
+        "answers": ["who"]
+      },
+      {
+        "prompt": "This is the first occasion on **which** the leaders of these two countries have met. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "He is a person for **who** very few people feel much sympathy. ___",
+        "answers": ["whom"]
+      },
+      {
+        "prompt": "The moment **which** the hero suddenly appears from behind a tree is the best moment in the whole film. ___",
+        "answers": ["when"]
+      },
+      {
+        "prompt": "I met a man **which** had a dog with only three legs. ___",
+        "answers": ["who"]
+      },
+      {
+        "prompt": "My new school, **who** I moved to about a month ago, seems like quite a friendly place. ___",
+        "answers": ["which"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Rewrite as one sentence using a relative clause.",
+    "kind": "transform",
+    "example": "My friend, Simon, plays the guitar. He has just released a CD.\nMy friend, Simon, who has just released a CD, plays the guitar.",
+    "start": 2,
+    "items": [
+      {
+        "stem": "Prince Charles is heir to the throne of England. His wife was Princess Diana.",
+        "prompt": "___",
+        "answers": [
+          "Prince Charles, whose wife was Princess Diana, is heir to the throne of England.",
+          "Prince Charles, whose wife was Princess Diana, is heir to the throne of England"
+        ]
+      },
+      {
+        "stem": "Microsoft has a lot of power in the world of computers. That annoys some people.",
+        "prompt": "___",
+        "answers": [
+          "Microsoft has a lot of power in the world of computers, which annoys some people.",
+          "Microsoft has a lot of power in the world of computers, which annoys some people"
+        ]
+      },
+      {
+        "stem": "The euro replaced a number of national currencies. It was introduced in January 2002.",
+        "prompt": "___",
+        "answers": [
+          "The euro, which was introduced in January 2002, replaced a number of national currencies.",
+          "The euro, which was introduced in January 2002, replaced a number of national currencies"
+        ]
+      },
+      {
+        "stem": "*Friends* ran for ten years. It is one of my favourite series.",
+        "prompt": "___",
+        "answers": [
+          "Friends, which is one of my favourite series, ran for ten years.",
+          "*Friends*, which is one of my favourite series, ran for ten years.",
+          "Friends, which is one of my favourite series, ran for ten years",
+          "*Friends*, which is one of my favourite series, ran for ten years"
+        ]
+      },
+      {
+        "stem": "Venus is a very hot place. It is much closer to the Sun than the Earth is.",
+        "prompt": "___",
+        "answers": [
+          "Venus, which is much closer to the Sun than the Earth is, is a very hot place.",
+          "Venus, which is much closer to the Sun than the Earth is, is a very hot place"
+        ]
+      },
+      {
+        "stem": "Cricket is popular in many countries around the world. It is played between two teams of eleven.",
+        "prompt": "___",
+        "answers": [
+          "Cricket, which is played between two teams of eleven, is popular in many countries around the world.",
+          "Cricket, which is played between two teams of eleven, is popular in many countries of the world.",
+          "Cricket, which is played between two teams of eleven, is popular in many countries around the world",
+          "Cricket, which is played between two teams of eleven, is popular in many countries of the world"
+        ]
+      },
+      {
+        "stem": "Parts of Buckingham Palace are open to the public. It is where the queen lives.",
+        "prompt": "___",
+        "answers": [
+          "Parts of Buckingham Palace, where the queen lives, are open to the public.",
+          "Parts of Buckingham Palace, where the queen lives, are open to the public"
+        ]
+      },
+      {
+        "stem": "The greyhound is the fastest dog. It can reach speeds of over 65 kilometres an hour.",
+        "prompt": "___",
+        "answers": [
+          "The greyhound, which can reach speeds of over 65 kilometres an hour, is the fastest dog.",
+          "The greyhound, which can reach speeds of over 65 kilometres an hour, is the fastest dog"
+        ]
+      },
+      {
+        "stem": "*1984* was written by George Orwell. His real name was Eric Blair.",
+        "prompt": "___",
+        "answers": [
+          "1984 was written by George Orwell, whose real name was Eric Blair.",
+          "*1984* was written by George Orwell, whose real name was Eric Blair.",
+          "1984 was written by George Orwell, whose real name was Eric Blair",
+          "*1984* was written by George Orwell, whose real name was Eric Blair"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Write one word in each gap. Do not write *that* and do not leave any gaps blank.",
+    "kind": "passage",
+    "title": "Find me a show that works",
+    "passage": "I'm sure there was a reason [[1]] I became a TV reviewer. Maybe it was my love of classic shows [[2]] kept me entertained as a child. Or maybe it was the presenters [[3]] seemed to promise an exciting world of glamour and showbiz. To be honest, I've watched so many shows lately [[4]] have bored me to tears that I've forgotten. Take *Kid Swap*, for example, the new show [[5]] Channel 7 hopes will revive their viewing figures. The show takes kids [[6]] parents have had enough and swaps them with kids from other families for two weeks. The problem with this show is that I'm just not sure at [[7]] it's aimed – parents or teenagers. Parents [[8]] watch this show will find it childish, particularly at the moment [[9]] one of the teenagers does nothing but complain. Teenage viewers [[10]] watch more than the first five minutes will soon get bored of the parents, [[11]] blame anybody but themselves for the situation. This is definitely one idea [[12]] should be put exactly where it belongs – in the bin!",
+    "items": [
+      { "answers": ["why"] },
+      { "answers": ["which"] },
+      { "answers": ["who"] },
+      { "answers": ["which"] },
+      { "answers": ["which"] },
+      { "answers": ["whose"] },
+      { "answers": ["whom"] },
+      { "answers": ["who"] },
+      { "answers": ["when"] },
+      { "answers": ["who"] },
+      { "answers": ["who"] },
+      { "answers": ["which"] }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Tick (✓) the gaps in Exercise D which could be completed using *that*. Put a cross (x) where *that* could not be used.",
+    "kind": "tick-cross",
+    "items": [
+      { "prompt": "1", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "2", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "3", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "4", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "5", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "6", "answers": ["x", "✗", "✕", "cross", "no"] },
+      { "prompt": "7", "answers": ["x", "✗", "✕", "cross", "no"] },
+      { "prompt": "8", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "9", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "10", "answers": ["✓", "✔", "tick", "yes"] },
+      { "prompt": "11", "answers": ["x", "✗", "✕", "cross", "no"] },
+      { "prompt": "12", "answers": ["✓", "✔", "tick", "yes"] }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Choose the correct answer.",
+    "kind": "mc",
+    "items": [
+      {
+        "prompt": "'Who's that over there?'\n'Oh, it's our new teacher, ___ just started work today.'",
+        "choices": ["A that", "B who he", "C which he", "D who"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "'Which CD did you get Marcus in the end?'\n'I got him the one ___ said he really wanted to hear.'",
+        "choices": ["A that", "B who he", "C which", "D which he"],
+        "answers": ["D"]
+      },
+      {
+        "prompt": "'Who did you send a Valentine's card to?'\n'I'm not telling you, but it was someone ___ name begins with \"B\".'",
+        "choices": ["A which", "B who her", "C whose", "D whose her"],
+        "answers": ["C"]
+      },
+      {
+        "prompt": "'Have you seen Jason Green's latest film?'\n'Is that the one in ___ joins the FBI?'",
+        "choices": ["A which he", "B that he", "C whom he", "D which"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "'Why do you like Tania so much?'\n'Well, she's one of the few people to ___ I can really talk.'",
+        "choices": ["A which", "B whom", "C that", "D who"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "'Why don't we go to Lionel's for dinner tonight?'\n'Is that the new restaurant ___ has just opened on the other side of town?'",
+        "choices": ["A which", "B that it", "C where", "D which it"],
+        "answers": ["A"]
+      },
+      {
+        "prompt": "'Could you lend me some money?'\n'I'd like you to give me one good reason ___ I should.'",
+        "choices": ["A that", "B why", "C which", "D who"],
+        "answers": ["B"]
+      },
+      {
+        "prompt": "'What do you want to do this summer?'\n'I think we should go somewhere ___ has plenty of sun and sand.'",
+        "choices": ["A who", "B where", "C when", "D that"],
+        "answers": ["D"]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Circle the words in bold which are not necessary.",
+    "kind": "omit",
+    "passage": "The number of options **(1) that** are available to us with **(2) which** to fill our leisure time is increasing all the time. While previous generations, **(3) who** lived before the electronic age, had musical instruments and card games **(4) that** they played to pass the time, we have PlayStations, computers, televisions and stereos. Although parents **(5) whose** teenagers spend a lot of time on these activities might worry about the effect **(6) which** it is having on them, for most of us they provide harmless fun, **(7) which** is becoming more important as life becomes more stressful. The television programmes **(8) which** we watch and the computer games **(9) that** we play all entertain us and, although there will always be people to **(10) whom** they seem a complete waste of time, the effect **(11) that** they have on society cannot be ignored. Entertainment is something **(12) which** we all need and, as long as we're willing to pay, there will always be someone **(13) who** is willing to provide it.",
+    "items": [
+      { "prompt": "(1) **that**", "omit": false, "answers": [] },
+      { "prompt": "(2) **which**", "omit": false, "answers": [] },
+      { "prompt": "(3) **who**", "omit": false, "answers": [] },
+      { "prompt": "(4) **that**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "that"] },
+      { "prompt": "(5) **whose**", "omit": false, "answers": [] },
+      { "prompt": "(6) **which**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "which"] },
+      { "prompt": "(7) **which**", "omit": false, "answers": [] },
+      { "prompt": "(8) **which**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "which"] },
+      { "prompt": "(9) **that**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "that"] },
+      { "prompt": "(10) **whom**", "omit": false, "answers": [] },
+      { "prompt": "(11) **that**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "that"] },
+      { "prompt": "(12) **which**", "omit": true, "answers": ["✓", "✔", "tick", "yes", "which"] },
+      { "prompt": "(13) **who**", "omit": false, "answers": [] }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Circle the correct word or phrase.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "Before ___ Harriet, I never knew what real love was.",
+        "choices": ["meeting", "met"],
+        "answers": ["meeting"]
+      },
+      {
+        "prompt": "I'm sure that after ___ your exam, you'll feel a lot better.",
+        "choices": ["passing", "passed"],
+        "answers": ["passing"]
+      },
+      {
+        "prompt": "Having ___ the letter, Peter printed it out.",
+        "choices": ["finishing", "finished"],
+        "answers": ["finished"]
+      },
+      {
+        "prompt": "___ through the window, I saw a strange man at the door.",
+        "choices": ["Looking", "Looked"],
+        "answers": ["Looking"]
+      },
+      {
+        "prompt": "I cooked dinner and, ___ that, I sat down to watch TV.",
+        "choices": ["doing", "having done"],
+        "answers": ["having done"]
+      },
+      {
+        "prompt": "___ a noise outside, Janice went to investigate.",
+        "choices": ["Hearing", "Heard"],
+        "answers": ["Hearing"]
+      },
+      {
+        "prompt": "___ my notes, I couldn't revise properly for the test.",
+        "choices": ["Having lost", "Losing"],
+        "answers": ["Having lost"]
+      },
+      {
+        "prompt": "___ quite intelligent, Matt hopes to get into a good university.",
+        "choices": ["Having been", "Being"],
+        "answers": ["Being"]
+      },
+      {
+        "prompt": "___ the start of the film, I decided not to bother watching the rest of it.",
+        "choices": ["Having missed", "Missing"],
+        "answers": ["Having missed"]
+      },
+      {
+        "prompt": "After ___ her bed, Cherie had a shower.",
+        "choices": ["making", "made"],
+        "answers": ["making"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Complete the sentences so that the meaning remains the same.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "I suddenly remembered where I'd left my keys when I was waiting for the bus.",
+        "prompt": "Waiting ___",
+        "answers": [
+          "for the bus, I suddenly remembered where I'd left my keys",
+          "for the bus, I suddenly remembered where I'd left my keys.",
+          "for the bus, I suddenly remembered where I had left my keys",
+          "for the bus, I suddenly remembered where I had left my keys."
+        ]
+      },
+      {
+        "stem": "I slipped because I was trying to run in the rain.",
+        "prompt": "Trying ___",
+        "answers": ["to run in the rain, I slipped", "to run in the rain, I slipped."]
+      },
+      {
+        "stem": "I felt quite sorry for Tim when I saw him cry.",
+        "prompt": "Seeing ___",
+        "answers": [
+          "Tim cry, I felt quite sorry for him",
+          "Tim cry, I felt quite sorry for him.",
+          "him cry, I felt quite sorry for Tim",
+          "him cry, I felt quite sorry for Tim."
+        ]
+      },
+      {
+        "stem": "John was depressed because he knew he was going to fail the exam.",
+        "prompt": "Knowing ___",
+        "answers": [
+          "(that) he was going to fail the exam, John was depressed",
+          "that he was going to fail the exam, John was depressed",
+          "he was going to fail the exam, John was depressed",
+          "(that) he was going to fail the exam, John was depressed.",
+          "that he was going to fail the exam, John was depressed.",
+          "he was going to fail the exam, John was depressed."
+        ]
+      },
+      {
+        "stem": "The reason I'm quite good at basketball is that I'm quite tall.",
+        "prompt": "Being ___",
+        "answers": [
+          "quite tall, I'm quite good at basketball",
+          "quite tall, I'm quite good at basketball.",
+          "quite tall, I am quite good at basketball",
+          "quite tall, I am quite good at basketball."
+        ]
+      },
+      {
+        "stem": "Georgia didn't know any Japanese so she used a phrase book when she was there.",
+        "prompt": "Not ___",
+        "answers": [
+          "knowing any Japanese, Georgia used a phrase book when she was there",
+          "knowing any Japanese, Georgia used a phrase book when she was there."
+        ]
+      },
+      {
+        "stem": "Ed can afford three holidays abroad each year because he has a lot of money.",
+        "prompt": "Having ___",
+        "answers": [
+          "a lot of money, Ed can afford three holidays abroad each year",
+          "a lot of money, Ed can afford three holidays abroad each year.",
+          "a lot of money, Ed can afford three holidays abroad every year",
+          "a lot of money, Ed can afford three holidays abroad every year."
+        ]
+      },
+      {
+        "stem": "Maria began to worry when she realised she was lost.",
+        "prompt": "Realising ___",
+        "answers": [
+          "(that) she was lost, Maria began to worry",
+          "that she was lost, Maria began to worry",
+          "she was lost, Maria began to worry",
+          "(that) she was lost, Maria began to worry.",
+          "that she was lost, Maria began to worry.",
+          "she was lost, Maria began to worry."
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "J",
+    "instruction": "Tick (✓) the correct sentences. If a sentence is incorrect, rewrite it correctly.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "Looking through the window, a plane was passing overhead. ___",
+        "answers": [
+          "Looking through the window, I saw a plane passing overhead.",
+          "Looking through the window, I saw a plane passing overhead",
+          "Looking through the window, I saw a plane was passing overhead.",
+          "Looking through the window, I saw a plane was passing overhead"
+        ]
+      },
+      {
+        "prompt": "Realising that it was late, I ran all the way home. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Having examined me, I was given a prescription by the doctor. ___",
+        "answers": [
+          "Having examined me, the doctor gave me a prescription.",
+          "Having examined me, the doctor gave me a prescription"
+        ]
+      },
+      {
+        "prompt": "Turning on the television, the newsreader said there had been an explosion. ___",
+        "answers": [
+          "Turning on the television, I heard the newsreader say there had been an explosion.",
+          "Turning on the television, I heard the newsreader say there had been an explosion"
+        ]
+      },
+      {
+        "prompt": "Dropping the shopping bags on the kitchen floor, Mrs Moorcroft sighed and sat down heavily. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Having practised the piano, I decided to call one of my friends. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      }
+    ]
+  },
+  {
+    "letter": "K",
+    "instruction": "If a line is correct, put a tick (✓) next to the number. If there is an extra word in a line, write it next to the number.",
+    "kind": "tick",
+    "title": "Easy Money",
+    "items": [
+      {
+        "prompt": "'Hello, viewers, and welcome to *Easy Money*, the game show who you ___",
+        "answers": ["who"]
+      },
+      {
+        "prompt": "voted the best on TV! Now, remember yesterday when our current champion, ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Pat Barber, having been won ten thousand euros, decided to carry on? Well, ___",
+        "answers": ["been"]
+      },
+      {
+        "prompt": "she's here tonight and she's going for the star prize, which it is a brand new ___",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "sports car! That's right. Having got her this far, if Pat can answer three more ___",
+        "answers": ["her"]
+      },
+      {
+        "prompt": "questions correctly, then she could be driving home in this car, ladies and ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "gentlemen. Having not seen the programme before, you will know just how ___",
+        "answers": ["not"]
+      },
+      {
+        "prompt": "difficult which it can be. I know Pat's a little nervous, but I'm sure she'll be ___",
+        "answers": ["which"]
+      },
+      {
+        "prompt": "fine and there's one person for whom tonight is very special and that's Pat's ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "husband, Frank, who he is sitting in the audience. So, let's play *Easy Money*! ___",
+        "answers": ["he"]
+      }
+    ]
+  }
+]

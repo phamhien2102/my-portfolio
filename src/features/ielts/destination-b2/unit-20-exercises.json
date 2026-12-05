@@ -1,0 +1,361 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "title": "Local news in brief",
+    "items": [
+      {
+        "prompt": "**Thresham Valley under water?** Plans to turn much of the Thresham Valley into a large ___ to provide drinking water for the local area have received mixed reactions. Local councillors have praised the scheme, arguing that the environmental and economic benefits of",
+        "choices": ["puddle", "reservoir"],
+        "answers": ["reservoir"]
+      },
+      {
+        "prompt": "___ the valley will far outweigh the disadvantages. Several small",
+        "choices": ["flooding", "pouring"],
+        "answers": ["flooding"]
+      },
+      {
+        "prompt": "___ communities — two villages, three hamlets and two farms — in the valley will disappear, however.",
+        "choices": ["rural", "urban"],
+        "answers": ["rural"]
+      },
+      {
+        "prompt": "**Lucky escape for farmer** A farmer was struck by ___ on Thursday evening, while mending a fence in one of his",
+        "choices": ["lightning", "thunder"],
+        "answers": ["lightning"]
+      },
+      {
+        "prompt": "___. The farmer, Jack Dobson, received treatment for slight burns at Meldew Hospital. Talking about the incident later, he said: 'It was",
+        "choices": ["plains", "fields"],
+        "answers": ["fields"]
+      },
+      {
+        "prompt": "___ slightly when I went out, but I'd checked the weather",
+        "choices": ["drizzling", "showering"],
+        "answers": ["drizzling"]
+      },
+      {
+        "prompt": "___ and it hadn't said there was going to be a thunderstorm. It was lucky I was wearing my wellington boots!'",
+        "choices": ["prediction", "forecast"],
+        "answers": ["forecast"]
+      },
+      {
+        "prompt": "**Save bags and save money** Shoppers at a local supermarket are being urged not to throw away the supermarket's plastic shopping bags. A spokesperson for Asdo said: 'For every new bag we make, the factory has to pump out industrial ___ and that's increasing pollution in the",
+        "choices": ["waste", "litter"],
+        "answers": ["waste"]
+      },
+      {
+        "prompt": "___. We want to reduce the number of bags we make each year. We're offering a financial incentive to our customers to",
+        "choices": ["suburban", "surrounding"],
+        "answers": ["surrounding"]
+      },
+      {
+        "prompt": "___ their bags by bringing them with them every time they shop with us rather than getting new ones each time.'",
+        "choices": ["reuse", "repeat"],
+        "answers": ["reuse"]
+      },
+      {
+        "prompt": "**Local academic causes a stir** An academic from Davington University has caused controversy by claiming that ___ warming is not caused by human disregard for the",
+        "choices": ["global", "worldwide"],
+        "answers": ["global"]
+      },
+      {
+        "prompt": "___. In her new book entitled *Are We to Blame?*, Professor Angela Lucini argues that large-scale changes in the Mediterranean",
+        "choices": ["weather", "environment"],
+        "answers": ["environment"]
+      },
+      {
+        "prompt": "___, for example, have taken place ever since the world was formed. 'People weren't responsible for the Ice Ages, or their coming to an end, and we certainly weren't responsible for the fact the dinosaurs became",
+        "choices": ["land", "climate"],
+        "answers": ["climate"]
+      },
+      {
+        "prompt": "___ so it's a bit presumptuous of us to think we're responsible for all the problems we're facing now, isn't it?' she said.",
+        "choices": ["extinct", "endangered"],
+        "answers": ["extinct"]
+      },
+      {
+        "prompt": "**Councillor calls for an end to the fireplace** Local councillor Davina Forrest is calling for a ban on the use of coal fires at home. 'There's no doubt that if domestic chimneys stopped pumping out ___ into the atmosphere, the",
+        "choices": ["smoke", "fog"],
+        "answers": ["smoke"]
+      },
+      {
+        "prompt": "___ we'd all be breathing would be much",
+        "choices": ["air", "wind"],
+        "answers": ["air"]
+      },
+      {
+        "prompt": "___,' she said.",
+        "choices": ["cleaner", "clearer"],
+        "answers": ["cleaner"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "Complete using the correct form of the phrasal verbs in the box.",
+    "kind": "gaps",
+    "bank": [
+      "call for",
+      "call off",
+      "clear up",
+      "cut off",
+      "die down",
+      "do up",
+      "face up to",
+      "put out"
+    ],
+    "items": [
+      {
+        "prompt": "The weather should have ___ by this evening, shouldn't it?",
+        "answers": ["cleared up"]
+      },
+      {
+        "prompt": "Do you think the wind has ___ enough for us to go sailing without any danger?",
+        "answers": ["died down"]
+      },
+      {
+        "prompt": "Environmentalists are ___ stricter controls on the use of leaded petrol.",
+        "answers": ["calling for"]
+      },
+      {
+        "prompt": "Why can't they ___ the fact that their products are bad for the environment?",
+        "answers": ["face up to"]
+      },
+      {
+        "prompt": "Firefighters managed to ___ the forest fire before it destroyed any houses.",
+        "answers": ["put out"]
+      },
+      {
+        "prompt": "We'll have to ___ the demonstration if the weather's really bad, won't we?",
+        "answers": ["call off"]
+      },
+      {
+        "prompt": "The town was totally ___ for three days because of the floods.",
+        "answers": ["cut off"]
+      },
+      {
+        "prompt": "It didn't take us long to ___ the old barn, did it?",
+        "answers": ["do up"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Don't throw those batteries ___. They're not biodegradable!",
+        "answers": ["away", "out"]
+      },
+      {
+        "prompt": "Rainy days always ___ me down.",
+        "answers": ["get", "bring"]
+      },
+      {
+        "prompt": "Could you tell me what the letters 'CJD' stand ___?",
+        "answers": ["for"]
+      },
+      {
+        "prompt": "They're planning to tear ___ the old cinema and build a new shopping centre on the land.",
+        "answers": ["down"]
+      },
+      {
+        "prompt": "I think the rain's set ___ for the day, don't you?",
+        "answers": ["in"]
+      },
+      {
+        "prompt": "Some scientists put the extinction of the dinosaurs down ___ changes in the world's climate.",
+        "answers": ["to"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "transform",
+    "items": [
+      {
+        "stem": "Josh isn't feeling very well today.\n**weather**",
+        "prompt": "Josh is feeling a bit ___ today.",
+        "answers": ["under the weather"]
+      },
+      {
+        "stem": "CFC's have badly affected the ozone layer.\n**effect**",
+        "prompt": "CFC's have ___ the ozone layer.",
+        "answers": ["had a bad effect on"]
+      },
+      {
+        "stem": "Would you mind quickly looking at the engine?\n**look**",
+        "prompt": "Would you mind ___ the engine?",
+        "answers": ["taking a quick look at", "having a quick look at"]
+      },
+      {
+        "stem": "Cleaning the beach took ages.\n**long**",
+        "prompt": "It ___ clean the beach.",
+        "answers": ["took a long time to"]
+      },
+      {
+        "stem": "It's Carl's job to read the barometer every morning.\n**responsibility**",
+        "prompt": "Carl ___ the barometer every morning.",
+        "answers": ["has the responsibility for reading", "has responsibility for reading"]
+      },
+      {
+        "stem": "There's no point trying to persuade him to recycle bottles and paper.\n**waste**",
+        "prompt": "It ___ trying to persuade him to recycle bottles and paper.",
+        "answers": ["is a waste of time"]
+      },
+      {
+        "stem": "We'll soon be able to see land, won't we?\n**sight**",
+        "prompt": "We'll soon be ___ land, won't we?",
+        "answers": ["in sight of"]
+      },
+      {
+        "stem": "I couldn't steer the boat because the waves were so high.\n**control**",
+        "prompt": "I ___ the boat because the waves were so high.",
+        "answers": ["lost control of"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Circle the correct word.",
+    "kind": "circle",
+    "items": [
+      {
+        "prompt": "The days of Athens being one of the most polluted cities in the world have ___ to an end.",
+        "choices": ["come", "gone"],
+        "answers": ["come"]
+      },
+      {
+        "prompt": "Their office is ___ the fifteenth floor.",
+        "choices": ["at", "on"],
+        "answers": ["on"]
+      },
+      {
+        "prompt": "The government's ___ a complete mess of its environmental policy.",
+        "choices": ["made", "done"],
+        "answers": ["made"]
+      },
+      {
+        "prompt": "It's so hot, I think I'm going to ___ a cold shower to cool down.",
+        "choices": ["do", "have"],
+        "answers": ["have"]
+      },
+      {
+        "prompt": "As usual, so-called nature lovers are ___ a fuss about nothing.",
+        "choices": ["making", "taking"],
+        "answers": ["making"]
+      },
+      {
+        "prompt": "I can't believe there's anyone in the ___ world who wants the hole in the ozone layer to get any bigger.",
+        "choices": ["complete", "whole"],
+        "answers": ["whole"]
+      },
+      {
+        "prompt": "It looks ___ a large number of species will become extinct over the next decade.",
+        "choices": ["like", "as"],
+        "answers": ["like"]
+      },
+      {
+        "prompt": "You used to believe there really was a pot of gold ___ the end of every rainbow, didn't you?",
+        "choices": ["at", "in"],
+        "answers": ["at"]
+      }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "SAN FRANCISCO",
+    "passage": "Tourists to San Francisco are rarely disappointed [[1]] the famous range of cultural and artistic attractions the city has to offer. But San Francisco is more famous [[2]] being on the San Andreas fault, a notorious source of earthquakes. Over seven hundred people died in San Francisco in the great earthquake of 1906, and more than 70 perished in another large quake in 1989. It's hard [[3]] imagine why anyone would want to live in such a dangerous area, but millions of people choose to do so. They are all familiar [[4]] the faultline, and are aware [[5]] the potential danger if there's another powerful quake. Yet nothing, it seems, will prevent people [[6]] building in San Francisco. A quick glance [[7]] a photo of the city shows a large number of modern skyscrapers, many of them completely covered [[8]] glass.\n\nSeismologists are constantly warning residents [[9]] the possibility of 'the next big quake'. They expect it [[10]] happen sooner rather than later. But San Franciscans are not short [[11]] courage. Except [[12]] making doubly sure that their buildings are built to the highest safety standards, they carry on with their daily lives as if nothing could ever disrupt them.",
+    "items": [
+      { "answers": ["with", "by"] },
+      { "answers": ["for"] },
+      { "answers": ["to"] },
+      { "answers": ["with"] },
+      { "answers": ["of"] },
+      { "answers": ["from"] },
+      { "answers": ["at"] },
+      { "answers": ["with", "in"] },
+      { "answers": ["about", "of"] },
+      { "answers": ["to", "will"] },
+      { "answers": ["of", "on"] },
+      { "answers": ["for"] }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Each of the words in bold is in the wrong form. Rewrite them correctly.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Most scientists accept that **globe** warming is a reality. ___",
+        "answers": ["global"]
+      },
+      {
+        "prompt": "The weather was **freeze**. I was wearing two pairs of gloves and my fingers were still cold! ___",
+        "answers": ["freezing"]
+      },
+      {
+        "prompt": "What can we do to protect **danger** species like the giant panda? ___",
+        "answers": ["endangered"]
+      },
+      {
+        "prompt": "Meteorologists can forecast tomorrow's weather with incredible **accurate** these days. ___",
+        "answers": ["accuracy"]
+      },
+      {
+        "prompt": "**Develop** are planning to build a water park on the site of the old airport. ___",
+        "answers": ["Developers"]
+      },
+      {
+        "prompt": "All our products are **environment** friendly. ___",
+        "answers": ["environmentally"]
+      },
+      {
+        "prompt": "Everyone should be **extreme** worried about the hole in the ozone layer. ___",
+        "answers": ["extremely"]
+      },
+      {
+        "prompt": "We live in a **resident** area about twenty minutes from the town centre. ___",
+        "answers": ["residential"]
+      },
+      {
+        "prompt": "There's not much **likely** of environmental groups stopping the building of the new factory, is there? ___",
+        "answers": ["likelihood"]
+      },
+      {
+        "prompt": "Don't worry! This snake is completely **harm**. ___",
+        "answers": ["harmless"]
+      },
+      {
+        "prompt": "Let's go outside and enjoy the **sunny** while it lasts. ___",
+        "answers": ["sunshine", "sun"]
+      },
+      {
+        "prompt": "What kind of **neighbour** did you grow up in? ___",
+        "answers": ["neighbourhood"]
+      },
+      {
+        "prompt": "I hope they don't **low** the price of petrol. ___",
+        "answers": ["lower"]
+      },
+      {
+        "prompt": "The **great** of solar power lies in its simplicity. ___",
+        "answers": ["greatness"]
+      },
+      {
+        "prompt": "A number of different **pollute** in the river have caused the death of all the fish. ___",
+        "answers": ["pollutants"]
+      },
+      {
+        "prompt": "It's **nature** dark for this time of day. They didn't say there was going to be an eclipse, did they? ___",
+        "answers": ["unnaturally"]
+      }
+    ]
+  }
+]

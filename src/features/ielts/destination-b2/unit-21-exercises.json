@@ -1,0 +1,470 @@
+[
+  {
+    "letter": "A",
+    "instruction": "Complete using the correct form of the verb in brackets.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Stewart said he ___ (**not / want**) any dessert as he was full.",
+        "answers": ["didn't want", "did not want"]
+      },
+      {
+        "prompt": "Derek said that he and Belinda ___ (**see**) Adam recently.",
+        "answers": ["had seen"]
+      },
+      {
+        "prompt": "When I called, Susie said she ___ (**give**) the dog a bath so she asked me to phone back in half an hour.",
+        "answers": ["was giving"]
+      },
+      {
+        "prompt": "Marcus said he ___ (**try**) to find a flat for ages before he finally found one he liked.",
+        "answers": ["had been trying", "had tried"]
+      },
+      {
+        "prompt": "Debbie says she ___ (**decide**) to quit her job but I don't believe her.",
+        "answers": ["has decided"]
+      },
+      {
+        "prompt": "Our English teacher said that Shakespeare ___ (**be**) probably the greatest writer in the English language ever.",
+        "answers": ["is", "was"]
+      },
+      {
+        "prompt": "Richard said he and Patricia ___ (**be going to**) invite her parents for the weekend, but I don't know if they went or not.",
+        "answers": ["were going to"]
+      },
+      {
+        "prompt": "Charlotte said last night that she really ___ (**love**) me, even if she doesn't always show it.",
+        "answers": ["loves", "loved", "does love"]
+      },
+      {
+        "prompt": "Ollie said to Linda that he ___ (**ask**) me to be his best man on Monday but in fact he asked Grant.",
+        "answers": ["had asked", "was going to ask", "would ask"]
+      },
+      {
+        "prompt": "Pete told Francis he ___ (**bring up**) by his grandparents but in fact he hadn't at all.",
+        "answers": ["had been brought up"]
+      }
+    ]
+  },
+  {
+    "letter": "B",
+    "instruction": "If a word or phrase in bold is correct, put a tick (✓). If it is incorrect, rewrite it correctly.",
+    "kind": "tick",
+    "items": [
+      {
+        "prompt": "On Monday, my boss said I **can** take Wednesday off, but he changed his mind today for some reason. ___",
+        "answers": ["could"]
+      },
+      {
+        "prompt": "The receptionist said that if I wanted to have breakfast, I **will** have to pay extra. ___",
+        "answers": ["would"]
+      },
+      {
+        "prompt": "A lot of people at school have said that Andrew **may** get the lead in the school play. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Colin said **he'd been planning** to ask Rich to move in with him for ages. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Lucy says she **would** let us know as soon as she gets the tickets. ___",
+        "answers": ["will"]
+      },
+      {
+        "prompt": "Jordan said that she **has to** get up at five thirty every morning. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Before he got his results, Philip said that he **may** have to retake some exams, but now he knows he doesn't have to. ___",
+        "answers": ["might"]
+      },
+      {
+        "prompt": "Did Mrs Morgan say why **she'd called**? ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Paul said he **should** be here tomorrow night at about nine. ___",
+        "answers": ["✓", "✔", "tick", "yes"]
+      },
+      {
+        "prompt": "Dan said he **must** drive to Liverpool that night, but apparently he didn't go in the end. ___",
+        "answers": ["had to"]
+      }
+    ]
+  },
+  {
+    "letter": "C",
+    "instruction": "Write one word in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "prompt": "Tonya said ___ TV was broken and asked if she could come around to watch the football with us.",
+        "answers": ["her"]
+      },
+      {
+        "prompt": "Your father said that ___ old newspapers in the garage might be collector's items.",
+        "answers": ["the", "those"]
+      },
+      {
+        "prompt": "Dana told the kids she had no option but to punish ___.",
+        "answers": ["them"]
+      },
+      {
+        "prompt": "Wendy said to thank you for the tomatoes and that ___ were the tastiest ones she'd ever eaten.",
+        "answers": ["they"]
+      },
+      {
+        "prompt": "Before he left, Carsen told his hosts that ___ had been a lovely evening.",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "As soon as he saw the jeans, Bob told us that he had to have ___.",
+        "answers": ["them"]
+      },
+      {
+        "prompt": "The Pattersons said that ___ eldest daughter has just got a job working at the White House.",
+        "answers": ["their"]
+      },
+      {
+        "prompt": "Grandpa said that ___ picture over there was painted by his great-grandfather.",
+        "answers": ["the", "that"]
+      }
+    ]
+  },
+  {
+    "letter": "D",
+    "instruction": "Complete each second sentence using the word given, so that it has a similar meaning to the first sentence. Write between two and five words in each gap.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "'We'll be travelling round Europe next month,' said Jerry.\n**following**",
+        "prompt": "Jerry said that ___ be travelling round Europe.",
+        "answers": ["the following month they would"]
+      },
+      {
+        "stem": "'I had Evan and Christie over for dinner last night,' said Liz.\n**before**",
+        "prompt": "Liz said that ___ had Evan and Christie over for dinner.",
+        "answers": ["the night before she had"]
+      },
+      {
+        "stem": "'Daz came here two days ago and then suddenly left,' said Barry.\n**gone**",
+        "prompt": "Barry said that Daz had ___ and then suddenly left.",
+        "answers": ["gone there two days before", "gone there two days previously"]
+      },
+      {
+        "stem": "'We're going on our yearly diet tomorrow,' said Jessie and Sandy together.\n**starting**",
+        "prompt": "Jessie and Sandy said together that ___ yearly diet the next day.",
+        "answers": ["they were starting their"]
+      },
+      {
+        "stem": "'I can pick you two boys up from school this afternoon,' said their father to George and Kevin.\n**that**",
+        "prompt": "George and Kevin's father told his sons ___ up from school that afternoon.",
+        "answers": ["that he could pick them"]
+      },
+      {
+        "stem": "'I'll buy these as they're so cheap!' said Toby.\n**going**",
+        "prompt": "Toby said he ___ as they were so cheap.",
+        "answers": ["was going to buy them"]
+      },
+      {
+        "stem": "'You must study harder, Dave,' said Dave's mum.\n**him**",
+        "prompt": "Dave's mum ___ study harder.",
+        "answers": ["told him he had to"]
+      },
+      {
+        "stem": "'I think you may be coming down with flu,' Greg said to me.\n**thought**",
+        "prompt": "Greg said that ___ be coming down with flu.",
+        "answers": ["he thought I might"]
+      },
+      {
+        "stem": "'I don't know why they haven't contacted me recently,' said Tine.\n**been**",
+        "prompt": "Tine said she didn't know why ___ recently.",
+        "answers": ["she hadn't been contacted", "she hasn't been contacted"]
+      },
+      {
+        "stem": "'Everything was different yesterday,' said Ben.\n**been**",
+        "prompt": "Ben said everything ___ before.",
+        "answers": ["had been different the day"]
+      }
+    ]
+  },
+  {
+    "letter": "E",
+    "instruction": "Write one word in each gap.",
+    "kind": "passage",
+    "title": "The Excuses",
+    "passage": "The office was silent. 'So, let me get this right,' [[1]] Alison calmly. 'Not one of you is willing to donate some money towards Mr Bartlett's leaving present.' There was silence again for a moment, then Deidre [[2]] up, saying that she [[3]] love to give a donation, but unfortunately her house [[4]] being painted that week and she [[5]] not have any spare cash at all. Alec was next. He was very apologetic and said that he [[6]] meant to bring some money to work [[7]] morning, but had forgotten. Perhaps tomorrow? Betty said she [[8]] completely broke at [[9]] moment in time, and said she [[10]] not give anything until she [[11]] her pay cheque at the end of the week. Alison stared at them all. She [[12]] them how disappointed she [[13]] with all of them, and that she [[14]] remember their excuses when it was time for [[15]] to retire. She slammed the door behind her as she left the room.",
+    "items": [
+      { "answers": ["said"] },
+      { "answers": ["stood", "spoke"] },
+      { "answers": ["would"] },
+      { "answers": ["was"] },
+      { "answers": ["did"] },
+      { "answers": ["had"] },
+      { "answers": ["that"] },
+      { "answers": ["was"] },
+      { "answers": ["that"] },
+      { "answers": ["could", "would"] },
+      { "answers": ["got", "received"] },
+      { "answers": ["told"] },
+      { "answers": ["was"] },
+      { "answers": ["would"] },
+      { "answers": ["them"] }
+    ]
+  },
+  {
+    "letter": "F",
+    "instruction": "Rewrite as reported questions, beginning with the words given.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "'Have you had your ear pierced?'",
+        "prompt": "My mum asked me if ___",
+        "answers": ["I had had my ear pierced"]
+      },
+      {
+        "stem": "'Can I meet you there at six o'clock tonight, Doug?'",
+        "prompt": "Julian wanted to know whether ___",
+        "answers": ["he could meet Doug there at six o'clock that night"]
+      },
+      {
+        "stem": "'Are you still moving to Blackpool next week?'",
+        "prompt": "Fiona asked Rod and Jenny whether ___",
+        "answers": [
+          "they were still moving to Blackpool the following week",
+          "they were still moving to Blackpool the next week"
+        ]
+      },
+      {
+        "stem": "'Does Graham have to wear a suit to work?'",
+        "prompt": "I asked Mrs Daley if Graham ___",
+        "answers": ["has to wear a suit to work", "had to wear a suit to work"]
+      },
+      {
+        "stem": "'Do you want someone to feed your cat while you're away?'",
+        "prompt": "Jan asked me if ___",
+        "answers": [
+          "I wanted someone to feed my cat while I was away",
+          "I wanted someone to feed my cat while I am away"
+        ]
+      },
+      {
+        "stem": "'Can you guess what I've given Lindsay for her birthday?'",
+        "prompt": "Daisy asked Wendy if ___",
+        "answers": [
+          "she could guess what she'd given Lindsay for her birthday",
+          "she could guess what she's given Lindsay for her birthday",
+          "she could guess what she had given Lindsay for her birthday",
+          "she could guess what she has given Lindsay for her birthday"
+        ]
+      },
+      {
+        "stem": "'Do you love me or not, Gloria?'",
+        "prompt": "Fred asked Gloria whether ___",
+        "answers": ["she loves him or not", "she loved him or not"]
+      },
+      {
+        "stem": "'Will Simon be coming to the party tomorrow night?'",
+        "prompt": "Adrian wondered whether ___",
+        "answers": [
+          "Simon would be coming to the party the following night",
+          "Simon would be coming to the party the next night"
+        ]
+      },
+      {
+        "stem": "'Tell me if you were anywhere near 34 Aylesford Street last night!'",
+        "prompt": "The police officer demanded to know whether Sykes ___",
+        "answers": [
+          "had been anywhere near 34 Aylesford Street the previous night",
+          "had been anywhere near 34 Aylesford Street the night before"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "G",
+    "instruction": "Rewrite as direct questions.",
+    "kind": "gaps",
+    "items": [
+      {
+        "stem": "She asked me why I was thinking of quitting the gym.",
+        "prompt": "___",
+        "answers": ["Why are you thinking of quitting the gym?"]
+      },
+      {
+        "stem": "He asked her what the difference was between a refugee and an asylum seeker.",
+        "prompt": "___",
+        "answers": [
+          "What's the difference between a refugee and an asylum seeker?",
+          "What is the difference between a refugee and an asylum seeker?"
+        ]
+      },
+      {
+        "stem": "They asked us how we had got on with Peter three days before.",
+        "prompt": "___",
+        "answers": ["How did you get on with Peter three days ago?"]
+      },
+      {
+        "stem": "I asked them when they had last been on holiday.",
+        "prompt": "___",
+        "answers": ["When did you last go on holiday?"]
+      },
+      {
+        "stem": "She asked him which of them he preferred.",
+        "prompt": "___",
+        "answers": ["Which of them do you prefer?", "Which of these do you prefer?"]
+      },
+      {
+        "stem": "I asked you how you were going to get to Manchester tomorrow.",
+        "prompt": "___",
+        "answers": ["How are you going to get to Manchester tomorrow?"]
+      },
+      {
+        "stem": "Carl asked Megan who she had been out with the weekend before.",
+        "prompt": "___",
+        "answers": ["Who did you go out with last weekend?"]
+      },
+      {
+        "stem": "Megan asked Carl what gave him the right to ask questions like that.",
+        "prompt": "___",
+        "answers": [
+          "What gives you the right to ask questions like that?",
+          "What gives you the right to ask questions like this?"
+        ]
+      }
+    ]
+  },
+  {
+    "letter": "H",
+    "instruction": "Complete using the correct form of the words in the box.",
+    "kind": "gaps",
+    "bank": [
+      "agree",
+      "apologise",
+      "ask",
+      "claim",
+      "deny",
+      "order",
+      "refuse",
+      "state",
+      "suggest",
+      "tell"
+    ],
+    "items": [
+      {
+        "prompt": "If you want ___ me a question, put your hand up.",
+        "answers": ["to ask"]
+      },
+      {
+        "prompt": "I ___ very clearly several times already that this government is not going to be blackmailed by terrorists.",
+        "answers": ["have stated"]
+      },
+      {
+        "prompt": "The general ___ the soldiers to retreat, which they did as quickly as they could!",
+        "answers": ["ordered"]
+      },
+      {
+        "prompt": "Isabelle, ___ that story about the giraffe. I love that story!",
+        "answers": ["tell"]
+      },
+      {
+        "prompt": "Glenda still ___ to me for losing my CD player.",
+        "answers": [
+          "hasn't apologised",
+          "hasn't apologized",
+          "has not apologised",
+          "has not apologized"
+        ]
+      },
+      {
+        "prompt": "If you ___ to cooperate with the police, you would have been in big trouble!",
+        "answers": ["had refused"]
+      },
+      {
+        "prompt": "I'd like ___ waiting a few more days before we make a final decision.",
+        "answers": ["to suggest"]
+      },
+      {
+        "prompt": "The politician ___ having done anything wrong, despite the evidence against him.",
+        "answers": ["denied", "denies"]
+      },
+      {
+        "prompt": "I ___ to help you with your homework, not do it all for you!",
+        "answers": ["agreed"]
+      },
+      {
+        "prompt": "Some thieves ___ to be electricity meter readers so they can gain access to people's houses.",
+        "answers": ["claim"]
+      }
+    ]
+  },
+  {
+    "letter": "I",
+    "instruction": "Circle the extra word in each line.",
+    "kind": "gaps",
+    "title": "Getting a mortgage",
+    "items": [
+      {
+        "prompt": "Someone told to me a few months ago that getting a mortgage would be easy. How ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "wrong they were! When I first went into the bank, I asked if them how much I could ___",
+        "answers": ["if"]
+      },
+      {
+        "prompt": "borrow. They refused that to answer even such a simple question, saying that I had to ___",
+        "answers": ["that"]
+      },
+      {
+        "prompt": "actually find a house before they could tell me whether they would have lend me the ___",
+        "answers": ["have"]
+      },
+      {
+        "prompt": "money or not. I thought this was ridiculous and so told it a white lie, saying that ___",
+        "answers": ["it"]
+      },
+      {
+        "prompt": "I had been already found a house. They finally said they would lend me the money, so ___",
+        "answers": ["been"]
+      },
+      {
+        "prompt": "that was great. Then the problems started. A few weeks later a friend told me that about ___",
+        "answers": ["that"]
+      },
+      {
+        "prompt": "a wonderful flat that was for sale. He suggested to our buying it together because it was ___",
+        "answers": ["to"]
+      },
+      {
+        "prompt": "so large and I agreed. When I went back to the bank and said so I was planning to ___",
+        "answers": ["so"]
+      },
+      {
+        "prompt": "buy a flat with a friend, the bank manager denied doing that he had ever said the bank ___",
+        "answers": ["doing"]
+      },
+      {
+        "prompt": "would give me a mortgage and claimed that he has had looked at my finances and knew ___",
+        "answers": ["has"]
+      },
+      {
+        "prompt": "I wasn't earning enough to borrow money. I begged with him to have another look at my ___",
+        "answers": ["with"]
+      },
+      {
+        "prompt": "records as I knew he was wrong. Finally, he agreed me to reconsider my case and ___",
+        "answers": ["me"]
+      },
+      {
+        "prompt": "eventually sent me a letter which stated that the bank would was quite happy to give me ___",
+        "answers": ["would"]
+      },
+      {
+        "prompt": "a mortgage. By then, though, it was said too late as someone else had bought the flat! ___",
+        "answers": ["said"]
+      }
+    ]
+  }
+]
