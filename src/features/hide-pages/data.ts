@@ -117,12 +117,22 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
       { label: "Destination B1", href: "/ielts-hub/destination-b1" },
       { label: "Destination B2", href: "/ielts-hub/destination-b2" },
       { label: "Destination C1 & C2", href: "/ielts-hub/destination-c1-c2" },
+      { label: "Cambridge Vocabulary", href: "/ielts-hub/cambridge-vocab" },
     ],
   },
   {
     path: "/ielts-hub/destination-b1",
     title: "Destination B1",
     blurb: "Destination B1 grammar and vocabulary practice for Units 1–42 and Reviews 1–14.",
+    group: "Learning",
+    access: "Hub card on /ielts-hub or direct URL (password gate)",
+    noindex: true,
+  },
+  {
+    path: "/ielts-hub/cambridge-vocab",
+    title: "Cambridge Vocabulary for IELTS",
+    blurb:
+      "Topic vocabulary course (Pauline Cullen); Unit 1 Growing up interactive, Units 2–25 coming soon.",
     group: "Learning",
     access: "Hub card on /ielts-hub or direct URL (password gate)",
     noindex: true,

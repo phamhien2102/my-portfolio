@@ -12,3 +12,4 @@ export {
 export { PracticeStudio } from "./practice/practice-book";
 export { DestinationC1C2Course } from "./destination-c1-c2/course";
 export { DestinationB2Course } from "./destination-b2/course";
+export { CambridgeVocabCourse } from "./cambridge-vocab/course";

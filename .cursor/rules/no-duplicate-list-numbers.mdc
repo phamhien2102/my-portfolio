@@ -1,0 +1,29 @@
+---
+description: Never double-number ordered lists in IELTS / Cambridge Vocab UI
+globs: src/features/ielts/**/*.{tsx,ts,jsx,js}
+alwaysApply: false
+---
+
+# No duplicate list numbers
+
+When rendering answer keys, questions, or show-answer lists:
+
+- If the parent is `<ol>` (or CSS `list-style` already numbers items), **do not** also print `1.`, `{index + 1}.`, `(1)`, etc. inside each `<li>`.
+- Use either browser/`<ol>` numbering **or** manual numbers — never both.
+- Same for test practice keys, GapExercise feedback, MatchExercise lists, and Destination-style answer panels.
+
+Bad:
+
+```tsx
+<ol>
+  <li><strong>{index + 1}.</strong> {answer}</li>
+</ol>
+```
+
+Good:
+
+```tsx
+<ol>
+  <li>{answer}</li>
+</ol>
+```

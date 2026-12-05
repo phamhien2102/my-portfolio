@@ -64,4 +64,13 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     cta: "Open Destination",
     tone: "lavender",
   },
+  {
+    path: "/ielts-hub/cambridge-vocab",
+    eyebrow: "Topic vocabulary",
+    title: "Cambridge Vocabulary for IELTS",
+    blurb:
+      "Topic vocabulary and exam practice from Pauline Cullen — Unit 1 Growing up is live; more units unlock next.",
+    cta: "Open Vocabulary",
+    tone: "yellow",
+  },
 ];

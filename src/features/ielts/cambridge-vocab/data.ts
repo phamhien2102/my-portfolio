@@ -1,0 +1,256 @@
+export type CvChapterMeta = {
+  id: string;
+  label: string;
+  locked: boolean;
+  hasExercises?: boolean;
+  isPractice?: boolean;
+  /** Topic section vs end-of-unit test practice. */
+  kind?: "topic" | "test";
+};
+
+export type CvPart = {
+  id: string;
+  number: string;
+  name: string;
+  kind: "Unit" | "Test";
+  chapters: readonly CvChapterMeta[];
+};
+
+/** Pauline Cullen — Cambridge Vocabulary for IELTS (with answers). */
+/** Titles from the book Map of the book. */
+export const CV_UNIT_TITLES: readonly string[] = [
+  "Growing up",
+  "Mental and physical development",
+  "Keeping fit",
+  "Lifestyles",
+  "Student life",
+  "Effective communication",
+  "On the move",
+  "Through the ages",
+  "The natural world",
+  "Reaching for the skies",
+  "Design and innovation",
+  "Information technology",
+  "The modern city",
+  "Architecture and housing",
+  "The green revolution",
+  "The energy crisis",
+  "Talking business",
+  "The law",
+  "The media",
+  "The arts",
+  "Language building 1",
+  "Language building 2",
+  "Academic Writing Task 1",
+  "Academic Writing Task 2",
+  "General Training Writing",
+];
+
+type UnitMap = {
+  topics: readonly string[];
+  /** Optional Map-of-the-book Topics line (when it differs from joining `topics`). */
+  subtitle?: string;
+  testPractice?: string;
+};
+
+/**
+ * Map of the book — each topic becomes its own sidebar section;
+ * test practice (when present) is a final section.
+ */
+export const CV_UNIT_MAP: readonly UnitMap[] = [
+  {
+    topics: ["Relationships", "Families and early learning"],
+    subtitle: "Relationships, families and early learning",
+    testPractice: "Listening Section 1",
+  },
+  {
+    topics: ["The body", "The mind"],
+    testPractice: "Speaking Part 2 · GT Writing Task 1",
+  },
+  {
+    topics: ["Diet", "Health and exercise"],
+    testPractice: "Academic Reading",
+  },
+  {
+    topics: ["Life", "Leisure"],
+    testPractice: "Listening Section 2",
+  },
+  {
+    topics: ["Study", "Education", "Research"],
+    testPractice: "GT Reading Section 2",
+  },
+  {
+    topics: ["Language", "Linguistics"],
+    testPractice: "Academic Reading",
+  },
+  {
+    topics: ["Tourism", "Travel"],
+    testPractice: "GT Reading Section 1",
+  },
+  {
+    topics: ["Time", "History"],
+    testPractice: "Listening Section 4",
+  },
+  {
+    topics: ["Flora and fauna", "Agriculture"],
+    testPractice: "Academic / GT Reading Section 3",
+  },
+  {
+    topics: ["Space", "The planets"],
+    testPractice: "Listening Section 3",
+  },
+  {
+    topics: ["Building", "Engineering"],
+    testPractice: "Academic Reading",
+  },
+  {
+    topics: ["Telecommunications", "Computers and technology"],
+    testPractice: "Speaking Parts 1–3",
+  },
+  {
+    topics: ["Cities and solutions", "Big cities"],
+    testPractice: "Academic Writing Task 1 (chart)",
+  },
+  {
+    topics: ["Urbanisation", "Architecture"],
+    testPractice: "Academic / GT Reading Section 3",
+  },
+  {
+    topics: ["The environment", "Climate change and pollution"],
+    testPractice: "Academic Writing Task 1 (process)",
+  },
+  {
+    topics: ["Natural resources", "Alternative fuels"],
+    testPractice: "Academic Reading",
+  },
+  {
+    topics: ["Employment", "Management and marketing"],
+    testPractice: "GT Writing Task 1 · Academic Writing Task 2",
+  },
+  {
+    topics: ["Crime", "Punishment"],
+    testPractice: "GT Writing Task 2",
+  },
+  {
+    topics: ["The news", "Fame"],
+    testPractice: "Academic Writing Task 2",
+  },
+  {
+    topics: ["Art appreciation", "The performing arts"],
+    testPractice: "Academic Reading",
+  },
+  { topics: ["Using a dictionary", "Word families"] },
+  { topics: ["Learning vocabulary", "Collocation"] },
+  { topics: ["Data, graphs and tables", "Diagrams and processes"] },
+  { topics: ["Linking words", "Opinion words", "Register"] },
+  { topics: ["Vocabulary for Writing Tasks 1 and 2"] },
+];
+
+function slugify(label: string) {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function unitPart(n: number, locked: boolean): CvPart {
+  const map = CV_UNIT_MAP[n - 1] ?? { topics: ["Practice"] };
+  const chapters: CvChapterMeta[] = map.topics.map((label, index) => ({
+    id: `cv-u${n}-${slugify(label) || `topic-${index + 1}`}`,
+    label,
+    locked,
+    hasExercises: !locked,
+    isPractice: true,
+    kind: "topic",
+  }));
+  if (map.testPractice) {
+    chapters.push({
+      id: `cv-u${n}-test`,
+      label: `Test practice · ${map.testPractice}`,
+      locked,
+      hasExercises: !locked,
+      isPractice: true,
+      kind: "test",
+    });
+  }
+  return {
+    id: `cv-unit-${n}`,
+    number: String(n),
+    name: CV_UNIT_TITLES[n - 1] ?? `Unit ${n}`,
+    kind: "Unit",
+    chapters,
+  };
+}
+
+function testPart(n: number, locked: boolean): CvPart {
+  return {
+    id: `cv-test-${n}`,
+    number: `T${n}`,
+    name: `Test ${n}`,
+    kind: "Test",
+    chapters: [
+      {
+        id: `cv-t${n}`,
+        label: "Test practice",
+        locked,
+        hasExercises: !locked,
+        isPractice: true,
+        kind: "test",
+      },
+    ],
+  };
+}
+
+/** Units 1–25 with a progress test after every five units. Only Unit 1 is unlocked in V1. */
+export const CV_PARTS: readonly CvPart[] = [
+  unitPart(1, false),
+  unitPart(2, true),
+  unitPart(3, true),
+  unitPart(4, true),
+  unitPart(5, true),
+  testPart(1, true),
+  unitPart(6, true),
+  unitPart(7, true),
+  unitPart(8, true),
+  unitPart(9, true),
+  unitPart(10, true),
+  testPart(2, true),
+  unitPart(11, true),
+  unitPart(12, true),
+  unitPart(13, true),
+  unitPart(14, true),
+  unitPart(15, true),
+  testPart(3, true),
+  unitPart(16, true),
+  unitPart(17, true),
+  unitPart(18, true),
+  unitPart(19, true),
+  unitPart(20, true),
+  testPart(4, true),
+  unitPart(21, true),
+  unitPart(22, true),
+  unitPart(23, true),
+  unitPart(24, true),
+  unitPart(25, true),
+  testPart(5, true),
+];
+
+export const CV_TITLE = "Cambridge Vocabulary for IELTS";
+
+/** Stable ids for Unit 1 sections (used by chapter components). */
+export const CV_U1 = {
+  relationships: "cv-u1-relationships",
+  families: "cv-u1-families-and-early-learning",
+  test: "cv-u1-test",
+} as const;
+
+/** Book Map subtitle under the unit title (topics joined, or test practice label). */
+export function cvUnitSubtitle(unitNumber: string | number): string {
+  const n = typeof unitNumber === "string" ? Number(unitNumber) : unitNumber;
+  if (!Number.isFinite(n) || n < 1) return "";
+  const map = CV_UNIT_MAP[n - 1];
+  if (!map) return "";
+  if (map.subtitle) return map.subtitle;
+  if (map.topics.length) return map.topics.join(", ");
+  return map.testPractice ?? "";
+}

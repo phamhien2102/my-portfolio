@@ -1,0 +1,1044 @@
+/* Cambridge Vocabulary for IELTS — book page + right Contents drawer. */
+
+.cv-app {
+  --cv-maroon: #7a1f2b;
+  --cv-teal: #0a6b7c;
+  --cv-ink: #2c2c2c;
+  --cv-muted: #6b6b6b;
+  --cv-sheet: #f7f5f1;
+  --cv-line: #d9d4cc;
+  --cv-wash-mint: #d8efe4;
+  --cv-wash-sky: #d6e8f7;
+  --cv-wash-blush: #f3d9e0;
+  --cv-grid: rgba(90, 80, 70, 0.08);
+  --cv-drawer-w: min(22rem, 92vw);
+  --cv-drawer-motion: 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-jbm: var(--font-cv), ui-sans-serif, system-ui, sans-serif;
+  --sheet: var(--cv-sheet);
+  --ink: var(--cv-ink);
+  --muted: var(--cv-muted);
+  --line: var(--cv-line);
+  color: var(--cv-ink);
+  font-family: var(--font-cv), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  background-color: var(--cv-sheet);
+  background-image:
+    linear-gradient(var(--cv-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cv-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  min-height: 100dvh;
+}
+
+/* Hide shared left-sidebar chrome — this course uses a right drawer only. */
+.cv-app .menu-btn,
+.cv-app .side-collapse,
+.cv-app .side-float {
+  display: none !important;
+}
+
+.cv-app .shell.cv-shell {
+  display: block;
+  /* Wider page sheet so the two-column book spread + table breathe. */
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+  grid-template-columns: none;
+}
+
+.cv-app .cv-page {
+  background: #fff;
+  border: 1px solid #cfd6da;
+  box-shadow: none;
+  padding: 0 1.35rem 1.75rem;
+  border-radius: 0;
+}
+
+.cv-app .cv-page-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.85rem;
+  row-gap: 0.15rem;
+  align-items: end;
+  margin: 0 -1.35rem 1rem;
+  padding: 1rem 1.35rem 0.85rem;
+  /* Book unit opener: muted blue-grey fade into the page. */
+  background: linear-gradient(90deg, #5f7380 0%, #7d8f99 42%, #d5dde2 78%, #fff 100%);
+  color: #fff;
+}
+
+.cv-app .cv-page-number {
+  grid-row: 1 / span 2;
+  font-size: clamp(2.6rem, 5.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.cv-app .cv-page-title {
+  grid-column: 2;
+  padding-bottom: 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #fff;
+}
+
+.cv-app .cv-page-subtitle {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2a353c;
+  line-height: 1.3;
+}
+
+.cv-app .cv-contents-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--cv-maroon);
+  background: #fff;
+  color: var(--cv-maroon);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(122, 31, 43, 0.12);
+}
+
+.cv-app .cv-contents-btn:hover {
+  background: var(--cv-maroon);
+  color: #fff;
+}
+
+.cv-app .cv-contents-btn .menu-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.cv-app .cv-drawer-backdrop {
+  position: fixed;
+  inset: var(--topbar-h, 3.5rem) 0 0;
+  z-index: 45;
+  padding: 0;
+  border: 0;
+  background: rgba(18, 32, 44, 0.35);
+  cursor: pointer;
+}
+
+.cv-app .cv-drawer {
+  position: fixed;
+  top: var(--topbar-h, 3.5rem);
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: var(--cv-drawer-w);
+  max-height: none;
+  padding: 0.9rem 0.85rem 1.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(255, 255, 255, 0.98);
+  border-left: 1px solid var(--cv-line);
+  box-shadow: -10px 0 30px -18px rgba(18, 32, 44, 0.55);
+  visibility: hidden;
+  transform: translateX(105%);
+  transition:
+    transform var(--cv-drawer-motion),
+    visibility 0s linear var(--cv-drawer-motion);
+}
+
+.cv-app .cv-drawer.is-open {
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.cv-app .cv-drawer .side-head {
+  position: sticky;
+  top: -0.9rem;
+  z-index: 1;
+  margin: -0.9rem -0.85rem 0.55rem;
+  padding: 0.85rem 0.85rem 0.7rem;
+  background: #fff;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.cv-app .cv-drawer-close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--cv-line);
+  background: #fff;
+  color: var(--cv-ink);
+  cursor: pointer;
+}
+
+.cv-app .cv-drawer-close .menu-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.cv-app .cv-drawer .parts,
+.cv-app .cv-drawer .tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 40rem) {
+  .cv-app .d1-top-hint {
+    display: none;
+  }
+
+  .cv-app .shell.cv-shell {
+    padding-inline: 0.65rem;
+  }
+
+  .cv-app .cv-page {
+    padding-inline: 0.95rem;
+  }
+
+  .cv-app .cv-page-banner {
+    margin-inline: -0.95rem;
+    padding-inline: 0.95rem;
+  }
+}
+
+.cv-app .brand-name {
+  color: var(--cv-maroon);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cv-app .brand-name > span {
+  color: var(--cv-maroon);
+}
+
+.cv-app h1 {
+  color: var(--cv-ink);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-size: clamp(1.15rem, 2.1vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.cv-app .lesson-head {
+  display: none;
+}
+
+.cv-app .cv-page-crumb {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  letter-spacing: 0.02em;
+}
+
+.cv-app h2 {
+  font-weight: 700;
+  color: #111;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.cv-app .chapter > .lead {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.cv-app .chapter > .lead .cv-wash {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem 0.45rem 0.55rem;
+  border-radius: 0;
+  background: #e8eef0 !important;
+  color: var(--cv-ink);
+}
+
+.cv-app .chapter > .lead .cv-wash::before {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--cv-teal);
+}
+
+.cv-app .cv-wash {
+  display: inline;
+  padding: 0.1em 0.28em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 0.15em;
+}
+
+.cv-app .cv-wash-mint {
+  background: var(--cv-wash-mint);
+}
+
+.cv-app .cv-wash-sky {
+  background: var(--cv-wash-sky);
+}
+
+.cv-app .cv-wash-blush {
+  background: var(--cv-wash-blush);
+}
+
+.cv-app .lead,
+.cv-app .chapter p,
+.cv-app .cv-body {
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--cv-ink);
+}
+
+.cv-app .lesson.cv-page {
+  /* Book sheet — overrides shared .lesson card chrome. */
+  border-radius: 2px;
+}
+
+.cv-app .stage > .chapter[hidden] {
+  display: none;
+}
+
+.cv-app .cv-vocab-grid {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 0.75rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-vocab-grid li {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.cv-app .cv-vocab-grid em {
+  color: var(--cv-muted);
+  font-style: normal;
+  font-weight: 300;
+}
+
+.cv-app .cv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.92rem;
+}
+
+.cv-app .cv-table th,
+.cv-app .cv-table td {
+  border: 1px solid var(--cv-line);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  background: #fff;
+}
+
+.cv-app .cv-table th[scope="row"] {
+  font-weight: 700;
+  width: 32%;
+}
+
+.cv-app .cv-exercise {
+  margin: 1.1rem 0 1.35rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.cv-app .cv-exercise-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.35rem;
+  margin-inline-end: 0.4rem;
+  padding: 0 0.28rem;
+  border: none;
+  border-radius: 0.2rem;
+  background: #c5e0e8;
+  color: var(--cv-teal);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.cv-app .cv-note {
+  margin: 0.85rem 0 1.1rem;
+  border: 1px solid #b7d0d6;
+  background: #f3f8f9;
+  box-shadow: 2px 2px 0 rgba(10, 107, 124, 0.08);
+}
+
+/* Beat `.cv-app .chapter p { color: ink }` so the teal bar stays readable. */
+.cv-app .chapter p.cv-note-title,
+.cv-app .cv-note-title {
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  background: var(--cv-teal);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.cv-app .cv-note-title::before {
+  content: "V ";
+  font-style: normal;
+  font-weight: 800;
+}
+
+.cv-app .cv-note[data-kind="error"] .cv-note-title::before {
+  content: "! ";
+}
+
+.cv-app .cv-note[data-kind="tip"] .cv-note-title::before {
+  content: "i ";
+}
+
+.cv-app .cv-note .cv-body {
+  margin: 0;
+  padding: 0.65rem 0.7rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.cv-app .cv-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 12rem);
+  gap: 1rem 1.15rem;
+  align-items: start;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.cv-app .cv-spread-main {
+  min-width: 0;
+}
+
+.cv-app .cv-spread-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cv-app .cv-figure-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cv-app .cv-figure-stack .cv-figure {
+  margin: 0;
+  padding: 0.35rem;
+  border: none;
+  background: transparent;
+}
+
+.cv-app .cv-figure-stack .cv-figure img {
+  max-width: 100%;
+  aspect-ratio: auto;
+  max-height: 7.5rem;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-spread {
+    grid-template-columns: 1fr;
+  }
+
+  /* Margin figures sit under 1.1–1.2 (book stacks illustrations after the opener). */
+  .cv-app .cv-figure-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cv-app .cv-figure-stack .cv-figure {
+    flex: 1 1 6.5rem;
+  }
+}
+
+.cv-app .cv-instruction {
+  display: inline;
+  font-weight: 700;
+}
+
+.cv-app .cv-exercise > h2 {
+  display: block;
+  line-height: 1.45;
+}
+
+.cv-app .cv-exercise > h2 .cv-exercise-letter,
+.cv-app .cv-exercise > h2 .cv-track,
+.cv-app .cv-exercise > h2 .cv-instruction {
+  vertical-align: middle;
+}
+
+/* Book: one pill grouping headphone disc + track id (1.2 → [🎧 1a] → text). */
+.cv-app .cv-track {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex: none;
+  margin: 0 0.4rem 0 0.2rem;
+  padding: 0.18rem 0.4rem 0.18rem 0.22rem;
+  border: none;
+  border-radius: 0.45rem;
+  background: #cfe8ee;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.cv-app .cv-track-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--cv-teal);
+  color: #fff;
+}
+
+.cv-app .cv-track-disc svg {
+  display: block;
+  width: 0.72rem;
+  height: 0.72rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-app .cv-track-disc svg rect {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cv-app .cv-track-id {
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cv-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cv-app .cv-track[data-playing="true"] {
+  background: #b5dce5;
+}
+
+.cv-app .cv-track[data-playing="true"] .cv-track-disc {
+  background: #085564;
+}
+
+.cv-app .cv-track:hover:not(:disabled) {
+  background: #b9dde6;
+}
+
+.cv-app .cv-track:focus-visible {
+  outline: 2px solid var(--cv-teal);
+  outline-offset: 2px;
+}
+
+.cv-app .cv-track:disabled,
+.cv-app .cv-track[data-missing="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Test practice: same grouped pill, own line under LISTENING (book p.11). */
+.cv-app .cv-track-block {
+  margin: 0.15rem 0 0.85rem;
+  padding: 0.28rem 0.55rem 0.28rem 0.28rem;
+  background: #cfe8ee;
+}
+
+.cv-app .cv-track-block .cv-track-id {
+  font-size: 0.9rem;
+}
+
+.cv-app .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cv-app .cv-list {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.cv-app .cv-list li {
+  margin: 0.55rem 0;
+}
+
+.cv-app .cv-gap {
+  display: inline-block;
+  min-width: 7rem;
+  margin: 0 0.15rem;
+  padding: 0.2rem 0.4rem;
+  border: none;
+  border-bottom: 1.5px solid var(--cv-teal);
+  background: #eef5f7;
+  font: inherit;
+  font-weight: 400;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-gap[data-result="correct"] {
+  background: #e5f6ea;
+  border-bottom-color: #1f7a3d;
+}
+
+.cv-app .cv-gap[data-result="wrong"] {
+  background: #fde8ea;
+  border-bottom-color: #b4232f;
+}
+
+.cv-app .cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.cv-app .cv-action {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--cv-teal);
+  background: #fff;
+  color: var(--cv-teal);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cv-app .cv-action svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-app .cv-action:hover {
+  background: var(--cv-teal);
+  color: #fff;
+}
+
+.cv-app .cv-action[data-active="true"] {
+  background: var(--cv-wash-mint);
+  border-color: #1f7a3d;
+  color: #1f7a3d;
+}
+
+.cv-app .cv-action[data-active="true"]:hover {
+  background: #1f7a3d;
+  color: #fff;
+}
+
+.cv-app .cv-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.cv-app .cv-feedback {
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.cv-app .cv-feedback[data-tone="ok"] {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-feedback[data-tone="bad"] {
+  color: var(--cv-maroon);
+}
+
+.cv-app .cv-coming {
+  padding: 1.5rem 0;
+}
+
+.cv-app .cv-coming p {
+  font-weight: 300;
+  max-width: 36rem;
+}
+
+.cv-app .cv-how {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px dashed var(--cv-maroon);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.cv-app .cv-how h2 {
+  margin: 0 0 0.65rem;
+  color: var(--cv-maroon);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+
+.cv-app .cv-how ol {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.cv-app .cv-how li {
+  margin: 0.55rem 0;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.cv-app .cv-how li strong {
+  font-weight: 700;
+}
+
+.cv-app .cv-figure {
+  margin: 0.85rem 0 1rem;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--cv-line);
+  text-align: center;
+}
+
+.cv-app .cv-figure img {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  margin-inline: auto;
+  image-rendering: auto;
+}
+
+.cv-app .cv-figure-wide img {
+  max-width: min(36rem, 100%);
+}
+
+.cv-app .cv-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Speaking 3.2 / 3.4 — two book comic panels as picture prompts. */
+.cv-app .cv-speaking {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.1rem;
+  margin: 0.9rem 0 1.15rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  background: linear-gradient(180deg, #f3f8f9 0%, #eef5f7 55%, #fff 100%);
+  border: 1px solid #c5d8de;
+}
+
+.cv-app .cv-speaking-panel {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cv-app .cv-speaking-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8.5rem;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+  border: 1px solid #d5e2e6;
+  box-shadow: 0 1px 0 rgba(10, 107, 124, 0.06);
+}
+
+.cv-app .cv-speaking-frame img {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.cv-app .cv-speaking-panel figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 0.1rem;
+}
+
+.cv-app .cv-speaking-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-speaking-hint {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--cv-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-speaking {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+/* —— IELTS Listening form (Unit Test practice) —— */
+.cv-app .cv-exam-head {
+  margin: 1.1rem 0 0.55rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111;
+  text-transform: none;
+}
+
+.cv-app .cv-exam-qs {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.cv-app .cv-exam-rubric {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-exam {
+  margin: 0 0 1.25rem;
+}
+
+.cv-app .cv-exam-paper {
+  margin: 0 0 1rem;
+  padding: 1.25rem 1.4rem 1.45rem;
+  border: 1.5px solid #2c2c2c;
+  background: #fffef9;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  color: #1a1a1a;
+}
+
+.cv-app .cv-exam-form-title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+/* Beat shared `.ielts-app h4` (uppercase + left accent bar + huge margin). */
+.cv-app .cv-exam-paper h4.cv-exam-section {
+  margin: 1.15rem 0 0.55rem;
+  padding: 0;
+  border: none;
+  border-left: none;
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+}
+
+.cv-app .cv-exam-line,
+.cv-app .cv-exam-bullets {
+  margin: 0.45rem 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.cv-app .chapter p.cv-exam-line {
+  font-weight: 400;
+  color: #1a1a1a;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+}
+
+.cv-app .cv-exam-label {
+  font-weight: 700;
+}
+
+.cv-app .cv-exam-example {
+  display: inline-block;
+  min-width: 7rem;
+  padding: 0 0.2rem;
+  border-bottom: 1.5px dotted #3b6ea5;
+  color: #2a5f9e;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Beat shared `.chapter ul` chevron bullets + padding. */
+.cv-app .chapter ul.cv-exam-bullets {
+  margin: 0.45rem 0;
+  padding: 0 0 0 1.25rem;
+  list-style: disc;
+}
+
+.cv-app .chapter ul.cv-exam-bullets > li {
+  position: static;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-exam-bullets > li::before {
+  content: none;
+}
+
+.cv-app .cv-exam-slot {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  vertical-align: baseline;
+}
+
+.cv-app .cv-exam-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--font-cv), ui-sans-serif, system-ui, sans-serif;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-exam-gap {
+  appearance: none;
+  margin: 0 0.1rem;
+  padding: 0.1rem 0.35rem 0.15rem;
+  border: none;
+  border-bottom: 1.5px dotted #444;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.cv-app .cv-exam-gap-sm {
+  width: 4.5rem;
+}
+
+.cv-app .cv-exam-gap-md {
+  width: 9rem;
+}
+
+.cv-app .cv-exam-gap-lg {
+  width: min(16rem, 55vw);
+}
+
+.cv-app .cv-exam-gap:focus {
+  outline: none;
+  border-bottom-color: var(--cv-teal);
+  background: #f0f7f9;
+}
+
+.cv-app .cv-exam-gap[data-result="correct"] {
+  border-bottom-color: #1f7a3d;
+  background: #e8f6ec;
+}
+
+.cv-app .cv-exam-gap[data-result="wrong"],
+.cv-app .cv-exam-gap[data-result="over"] {
+  border-bottom-color: #b4232f;
+  background: #fde8ea;
+}
+
+.cv-app .cv-exam-score {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cv-app .cv-exam-score[data-tone="ok"] {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-exam-score[data-tone="warn"] {
+  color: #8a4b00;
+}
+
+/* Beat shared `.chapter ol { padding-left }` so markers aren't flush to the border. */
+.cv-app .chapter ol.cv-exam-key {
+  margin: 0 0 0.85rem;
+  padding: 0.85rem 1rem 0.85rem 2.35rem;
+  border: 1px solid #c5e0e8;
+  background: #f3f8f9;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  list-style: decimal;
+  list-style-position: outside;
+}
+
+.cv-app .chapter ol.cv-exam-key > li {
+  margin: 0.3rem 0;
+  padding: 0;
+}
+
+.cv-app .chapter ol.cv-exam-key > li::marker {
+  font-weight: 700;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-exam-alt {
+  color: var(--cv-muted);
+  font-weight: 400;
+}
