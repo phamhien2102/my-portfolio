@@ -233,6 +233,11 @@
   margin: 0;
 }
 
+.cv-app .cv-drawer .count.has-done {
+  color: #1a7f74;
+  font-weight: 700;
+}
+
 .cv-app .cv-reset-all {
   appearance: none;
   display: block;

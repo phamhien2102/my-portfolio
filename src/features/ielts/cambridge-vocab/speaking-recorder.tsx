@@ -2,7 +2,12 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-import { deleteCvRecording, getCvRecording, putCvRecording } from "./recordings-store";
+import {
+  deleteCvRecording,
+  getCvRecording,
+  putCvRecording,
+  subscribeCvRecordings,
+} from "./recordings-store";
 
 type MicState = "idle" | "recording" | "ready" | "blocked" | "empty";
 
@@ -115,7 +120,8 @@ export function SpeakingRecorder({
   useEffect(() => {
     if (!persistKey) return;
     let cancelled = false;
-    void (async () => {
+
+    const hydrate = async () => {
       const saved = await getCvRecording(persistKey);
       if (cancelled) return;
       if (saved) {
@@ -123,11 +129,25 @@ export function SpeakingRecorder({
         elapsedRef.current = saved.durationSec;
         setElapsedSec(saved.durationSec);
         setState("ready");
+      } else {
+        // Store emptied (Reset all / delete) — drop the in-memory clip too.
+        audioRef.current?.pause();
+        setPlaying(false);
+        replaceUrl("");
+        elapsedRef.current = 0;
+        setElapsedSec(0);
+        setState("idle");
       }
       setHydrated(true);
-    })();
+    };
+
+    void hydrate();
+    const unsub = subscribeCvRecordings(() => {
+      void hydrate();
+    });
     return () => {
       cancelled = true;
+      unsub();
     };
   }, [persistKey]);
 

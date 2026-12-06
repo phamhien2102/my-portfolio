@@ -343,9 +343,11 @@ export function CambridgeVocabCourse() {
 
         <ul className="parts">
           {outline.map((part) => {
-            const open = expanded[part.id] ?? part.id === active.part.id;
             const readable = part.chapters.filter((chapter) => !chapter.locked);
             const done = readable.filter((chapter) => progress.isDone(chapter.id)).length;
+            // Keep units with a ✓ expanded so Course Progress is findable in the tree.
+            const open =
+              expanded[part.id] ?? (part.id === active.part.id || done > 0);
             return (
               <li key={part.id}>
                 <button
@@ -362,7 +364,7 @@ export function CambridgeVocabCourse() {
                     </span>
                     <span>{part.name}</span>
                   </span>
-                  <span className="count">
+                  <span className={cn("count", done > 0 && "has-done")}>
                     {done}/{Math.max(readable.length, 1)}
                   </span>
                 </button>
@@ -409,14 +411,14 @@ export function CambridgeVocabCourse() {
           </p>
 
           <div className="progress">
-            <span>COURSE PROGRESS</span>
+            <span>MARKED AS READ</span>
             <strong>
               {doneTotal} / {lessonIds.length}
             </strong>
           </div>
 
           <button type="button" className="cv-reset-all" onClick={() => setResetOpen(true)}>
-            Reset all answers
+            Reset all
           </button>
         </div>
       </aside>
@@ -507,10 +509,11 @@ export function CambridgeVocabCourse() {
             aria-labelledby="cv-reset-title"
             aria-describedby="cv-reset-desc"
           >
-            <h2 id="cv-reset-title">Reset all answers?</h2>
+            <h2 id="cv-reset-title">Reset all progress?</h2>
             <p id="cv-reset-desc">
-              This clears every saved exercise answer and voice recording in Cambridge Vocabulary
-              for IELTS. Marked as read, notes, and flashcards are kept. This cannot be undone.
+              This clears every saved exercise answer, voice recording, and marked-as-read chapter
+              in Cambridge Vocabulary for IELTS. Notes and flashcards are kept. This cannot be
+              undone.
             </p>
             <div className="cv-reset-actions">
               <button type="button" className="btn" onClick={() => setResetOpen(false)}>
@@ -521,11 +524,11 @@ export function CambridgeVocabCourse() {
                 className="btn primary"
                 onClick={() => {
                   clearAllCvAnswers();
-                  void clearAllCvRecordings().then(() => {
-                    setAnswersEpoch((value) => value + 1);
-                    setResetOpen(false);
-                    setMenuOpen(false);
-                  });
+                  void clearAllCvRecordings();
+                  progress.clear();
+                  setAnswersEpoch((value) => value + 1);
+                  setResetOpen(false);
+                  setMenuOpen(false);
                 }}
               >
                 Reset all
