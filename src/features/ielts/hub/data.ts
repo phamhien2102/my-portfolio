@@ -77,7 +77,7 @@ export const HUB_ENTRIES: readonly HubEntry[] = [
     path: "/ielts-hub/cambridge-vocab",
     title: "Cambridge Vocab",
     blurb:
-      "Topic vocabulary and exam practice from Pauline Cullen — Units 1–5 are interactive in this build.",
+      "Topic vocabulary and exam practice from Pauline Cullen — Units 1–7 are interactive in this build.",
     cta: "Open Vocabulary",
     tone: "yellow",
     logo: "cambridge-vocab",

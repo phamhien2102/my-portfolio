@@ -41,6 +41,12 @@ import { Unit5Education } from "./unit-5-education";
 import { Unit5Research } from "./unit-5-research";
 import { Unit5Study } from "./unit-5-study";
 import { Unit5Test } from "./unit-5-test";
+import { Unit6Language } from "./unit-6-language";
+import { Unit6Linguistics } from "./unit-6-linguistics";
+import { Unit6Test } from "./unit-6-test";
+import { Unit7Tourism } from "./unit-7-tourism";
+import { Unit7Travel } from "./unit-7-travel";
+import { Unit7Test } from "./unit-7-test";
 
 const sans = Montserrat({
   subsets: ["latin", "vietnamese"],
@@ -317,7 +323,7 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <p className="d1-upcoming">
-          <strong>Coming soon</strong> · Units 6–25 keep topic sections + test practice from the Map
+          <strong>Coming soon</strong> · Units 8–25 keep topic sections + test practice from the Map
           of the book
         </p>
 
@@ -366,6 +372,12 @@ export function CambridgeVocabCourse() {
             <Unit5Education />
             <Unit5Research />
             <Unit5Test />
+            <Unit6Language />
+            <Unit6Linguistics />
+            <Unit6Test />
+            <Unit7Tourism />
+            <Unit7Travel />
+            <Unit7Test />
             {outline
               .filter(
                 (part) =>
@@ -373,7 +385,9 @@ export function CambridgeVocabCourse() {
                   part.id !== "cv-unit-2" &&
                   part.id !== "cv-unit-3" &&
                   part.id !== "cv-unit-4" &&
-                  part.id !== "cv-unit-5",
+                  part.id !== "cv-unit-5" &&
+                  part.id !== "cv-unit-6" &&
+                  part.id !== "cv-unit-7",
               )
               .flatMap((part) =>
                 part.chapters.map((chapter) => (
@@ -435,7 +449,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–5 are interactive in this build; later units unlock as content is added.
+        Units 1–7 are interactive in this build; later units unlock as content is added.
       </p>
 
       <FloatingAudioPlayer

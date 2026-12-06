@@ -201,7 +201,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–5 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–7 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -209,8 +209,8 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(4, false),
   unitPart(5, false),
   testPart(1, true),
-  unitPart(6, true),
-  unitPart(7, true),
+  unitPart(6, false),
+  unitPart(7, false),
   unitPart(8, true),
   unitPart(9, true),
   unitPart(10, true),
@@ -271,6 +271,20 @@ export const CV_U5 = {
   education: "cv-u5-education",
   research: "cv-u5-research",
   test: "cv-u5-test",
+} as const;
+
+/** Stable ids for Unit 6 sections (used by chapter components). */
+export const CV_U6 = {
+  language: "cv-u6-language",
+  linguistics: "cv-u6-linguistics",
+  test: "cv-u6-test",
+} as const;
+
+/** Stable ids for Unit 7 sections (used by chapter components). */
+export const CV_U7 = {
+  tourism: "cv-u7-tourism",
+  travel: "cv-u7-travel",
+  test: "cv-u7-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */
