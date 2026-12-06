@@ -39,11 +39,14 @@ export function McqExercise({
   instruction,
   items,
   start = 1,
+  hideHeader = false,
 }: {
   letter: string;
   instruction: string;
   items: readonly McqItem[];
   start?: number;
+  /** When the parent already prints Questions N–M + rubric (exam pages). */
+  hideHeader?: boolean;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
@@ -51,10 +54,12 @@ export function McqExercise({
 
   return (
     <div className="cv-exercise">
-      <h2>
-        <span className="cv-exercise-letter">{letter}</span>
-        <span className="cv-instruction">{instruction}</span>
-      </h2>
+      {!hideHeader ? (
+        <h2>
+          <span className="cv-exercise-letter">{letter}</span>
+          <span className="cv-instruction">{instruction}</span>
+        </h2>
+      ) : null}
       <ol className="cv-list" start={start}>
         {items.map((item, index) => {
           const value = answers[item.id] ?? "";

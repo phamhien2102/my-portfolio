@@ -500,6 +500,163 @@
   margin-right: 0.2rem;
 }
 
+/* Unit 6 · Test — List of people box under matching statements (book p. 37). */
+.cv-app .cv-u6-people {
+  max-width: 16rem;
+  margin-top: 0.85rem;
+}
+
+.cv-app .cv-u6-people .cv-match-heading {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* Unit 7 · Tourism / Travel / Test */
+.cv-app .cv-u7-helper-gap {
+  width: 100%;
+  min-width: 0;
+}
+
+.cv-app .cv-u7-access {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.cv-app .cv-u7-access-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.cv-app .cv-u7-access select.cv-choice {
+  min-width: 3.35rem;
+  width: 3.35rem;
+  text-align: center;
+}
+
+.cv-app .cv-u7-chart {
+  margin: 0.35rem 0 0.85rem;
+  padding: 0.45rem 0.55rem 0.65rem;
+  border: 1px solid #c5d8de;
+  background: #fff;
+}
+
+.cv-app .cv-u7-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 28rem;
+}
+
+.cv-app .cv-u7-chart-title {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #222;
+}
+
+.cv-app .cv-u7-chart-axis {
+  font-size: 10px;
+  fill: #555;
+}
+
+.cv-app .cv-u7-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #333;
+}
+
+.cv-app .chapter ul.cv-u7-chart-legend > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u7-chart-legend > li::before {
+  content: none;
+}
+
+.cv-app .cv-u7-chart-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid #666;
+  flex: 0 0 auto;
+}
+
+.cv-app .cv-u7-ou-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u7-ou-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-app .cv-u7-ou-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-app .cv-u7-ads {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.35rem 0 1.1rem;
+}
+
+.cv-app .cv-u7-ad {
+  padding: 0.7rem 0.85rem 0.85rem;
+  border: 1px solid #c5d8de;
+  background: #eef4f5;
+}
+
+.cv-app .cv-u7-ad-letter {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Unit 7 · 2.2 — Travel advice panel with bold answer words (book p. 40). */
+.cv-app .cv-u7-advice {
+  margin: 0.35rem 0 1rem;
+  padding: 0.65rem 0.85rem 0.85rem;
+  border: 1px solid #c5d8de;
+  background: #f7fafb;
+}
+
+.cv-app .cv-u7-advice .cv-advice-title {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.cv-app .chapter p.cv-u7-advice-body,
+.cv-app .cv-u7-advice-body {
+  margin: 0;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.cv-app .cv-u7-advice-body strong {
+  font-weight: 700;
+  color: #111;
+}
+
 .cv-app .cv-u5-summary {
   margin-top: 0.15rem;
 }
@@ -689,6 +846,12 @@
   text-align: left;
   vertical-align: top;
   background: #fff;
+}
+
+/* Beat `.ielts-app .chapter tr:last-child td { border-bottom: 0 }` — book tables keep a closed frame. */
+.cv-app .cv-table tr:last-child th,
+.cv-app .cv-table tr:last-child td {
+  border-bottom: 1px solid var(--cv-line);
 }
 
 .cv-app .cv-table-bullets {
@@ -1129,6 +1292,11 @@
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   color: var(--cv-ink);
+}
+
+/* Worked-example mistake left unmarked (Unit 6 · 2.2 print does not strike Q1). */
+.cv-app .cv-keep {
+  text-decoration: none;
 }
 
 .cv-app .cv-fix-grid {
@@ -2939,6 +3107,406 @@
 .cv-app .cv-reading-gt .cv-reading-p {
   text-align: left;
   hyphens: manual;
+}
+
+/* Unit 6 · NSL article — title + dek, bold vocab in body. */
+.cv-app .cv-reading-article {
+  border-color: #d5e2e6;
+  background: #fffefb;
+}
+
+.cv-app .cv-reading-dek {
+  margin: -0.35rem 0 0.85rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.cv-app .cv-reading-article .cv-reading-p strong {
+  font-weight: 700;
+  color: #111;
+}
+
+/* Unit 8 · Time opener — clocks float top-right like the book (p. 42). */
+.cv-app .cv-u8-time-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 20rem);
+  align-items: start;
+  column-gap: 1.25rem;
+  row-gap: 0.55rem;
+  margin: 0 0 0.15rem;
+}
+
+.cv-app .cv-u8-time-copy .lead {
+  margin: 0 0 0.55rem;
+}
+
+.cv-app .cv-u8-time-11 {
+  margin: 0;
+}
+
+.cv-app .cv-u8-time-11 h2 {
+  margin-bottom: 0;
+}
+
+.cv-app .cv-time-clocks {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  justify-self: end;
+}
+
+.cv-app .chapter .cv-time-clocks img {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin: 0;
+  padding: 0.15rem 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u8-time-opener {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-time-clocks {
+    justify-self: start;
+    margin: 0.15rem 0 0.35rem;
+  }
+
+  .cv-app .chapter .cv-time-clocks img {
+    max-width: min(100%, 18rem);
+  }
+}
+
+/* Unit 8 · 1.2 — A/B/C labels then Speaker 1–3 gaps in a row (book p. 42). */
+.cv-app .cv-u8-abc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  margin: 0.35rem 0 0.55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u8-abc > li {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-u8-abc > li::before {
+  content: none;
+}
+
+.cv-app .cv-u8-speakers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u8-speakers > li {
+  margin: 0;
+  padding: 0.1rem 0;
+}
+
+.cv-app .chapter ul.cv-u8-speakers > li::before {
+  content: none;
+}
+
+.cv-app .cv-u8-speakers .cv-speaker-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.cv-app .cv-u8-speakers .cv-gap {
+  flex: 1 1 auto;
+  min-width: 3.5rem;
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .cv-app .cv-u8-speakers {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Unit 8 · Time — 1.3 / 1.4 side-by-side like the book. */
+.cv-app .cv-u8-time-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.15rem 1.5rem;
+  align-items: start;
+  margin: 0.35rem 0 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .cv-app .cv-u8-time-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-app .cv-u8-defs {
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+.cv-app .cv-u8-defs > li {
+  break-inside: avoid;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-u8-defs {
+    columns: 1;
+  }
+}
+
+/* Unit 8 · Stonehenge photo + timeline. */
+.cv-app .cv-stonehenge-figure {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .chapter .cv-stonehenge-figure img {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+/* Unit 8 · 2.1 — book timeline scan (Ice age / postholes / Phases 1–3). */
+.cv-app .cv-u8-timeline {
+  margin: 0.85rem 0 1.1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .chapter .cv-u8-timeline img {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.cv-app .cv-u8-timeline-caption {
+  margin: 0.45rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-u8-fix-text {
+  margin: 0;
+}
+
+.cv-app .cv-u8-32-answers {
+  margin-bottom: 0.85rem;
+}
+
+.cv-app .cv-u8-32-answers .cv-u8-fix-text em {
+  font-style: italic;
+}
+
+/* Book p. 44 — three numbered correction columns under the paragraphs. */
+.cv-app .cv-u8-32-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.35rem;
+  margin: 0.25rem 0 0.55rem;
+  max-width: 36rem;
+}
+
+.cv-app .cv-u8-32-col {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.4rem;
+}
+
+.cv-app .cv-u8-32-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u8-32-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u8-32-gap {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.05rem 0.15rem;
+  border-bottom: 1.5px dotted #6a828c;
+  background: transparent;
+}
+
+.cv-app .cv-u8-32-col .cv-form-example {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-u8-32-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+/* Unit 6 · Language layout helpers. */
+.cv-app .cv-funky-figure {
+  margin: 0.15rem 0 0;
+  padding: 0.35rem;
+  border: none;
+  background: transparent;
+}
+
+.cv-app .cv-funky-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.15rem;
+}
+
+.cv-app .cv-skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.85rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.cv-app .cv-skill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-app .cv-skill-label strong {
+  min-width: 1rem;
+}
+
+.cv-app .cv-u6-triple {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.cv-app .cv-u6-triple select.cv-gap,
+.cv-app .cv-u6-triple select.cv-choice {
+  min-width: 3.35rem;
+  width: 3.35rem;
+  border-bottom: 1.5px dotted #444;
+  text-align: center;
+}
+
+.cv-app .cv-idiom-tag {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.15rem;
+  background: color-mix(in srgb, var(--cv-teal) 18%, #fff);
+  color: var(--cv-teal);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cv-app .cv-u6-idioms > li {
+  margin-bottom: 0.7rem;
+}
+
+.cv-app .cv-odd-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.cv-app .cv-odd-table th,
+.cv-app .cv-odd-table td {
+  width: auto;
+}
+
+.cv-app .cv-odd-table thead th:first-child,
+.cv-app .cv-odd-table th[scope="row"] {
+  width: 28%;
+}
+
+.cv-app .cv-odd-table thead th:last-child,
+.cv-app .cv-odd-table td {
+  width: 72%;
+}
+
+.cv-app .cv-odd-table th[scope="row"] {
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cv-app .cv-odd-num {
+  display: inline-block;
+  min-width: 1.15rem;
+  margin-right: 0.35rem;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.cv-app .cv-odd-opts {
+  display: inline;
+  line-height: 1.55;
+}
+
+.cv-app .cv-odd-sep {
+  color: #666;
+}
+
+.cv-app .cv-u6-answers > li {
+  margin-bottom: 0.85rem;
+}
+
+.cv-app .cv-u6-answers .cv-summary {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-skill-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cv-app .cv-reading-title {

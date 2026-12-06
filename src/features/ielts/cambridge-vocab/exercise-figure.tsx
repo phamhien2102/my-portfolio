@@ -116,6 +116,57 @@ export function SchoolyardFigure() {
   );
 }
 
+/** Unit 8 · Time — clocks strip top-right of 1.1 (book p. 42). */
+export function TimeClocksFigure() {
+  return (
+    <figure className="cv-time-clocks">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-8/time-clocks.webp?v=1"
+        alt="Five timepieces: an ornate mantel clock, a pocket watch, a digital travel alarm, a digital wristwatch, and a minimalist desk clock"
+        loading="lazy"
+        decoding="async"
+        width={442}
+        height={155}
+      />
+    </figure>
+  );
+}
+
+/** Unit 8 · History — Stonehenge photo beside 2.1 (book p. 43). */
+export function StonehengeFigure() {
+  return (
+    <figure className="cv-stonehenge-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-8/stonehenge.webp?v=1"
+        alt="Aerial black-and-white photograph of Stonehenge"
+        loading="lazy"
+        decoding="async"
+        width={302}
+        height={162}
+      />
+    </figure>
+  );
+}
+
+/** Unit 6 · Language — Funky Burger communication cartoon (book p. 32 margin). */
+export function FunkyBurgerFigure() {
+  return (
+    <figure className="cv-funky-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-6/funky-burger.webp?v=2"
+        alt="Funky Burger counter: confused staff and customers while a multi-eyed alien in a 'just visiting this planet' shirt tries to order from a menu covered in icons and a question mark"
+        loading="lazy"
+        decoding="async"
+        width={260}
+        height={332}
+      />
+    </figure>
+  );
+}
+
 /** Unit 2 · 1.1 — infancy → adolescence strip (book-style picture prompt). */
 export function GrowthStagesFigure() {
   return (

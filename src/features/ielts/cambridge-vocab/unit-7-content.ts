@@ -1,127 +1,133 @@
-/** Unit 7 · On the move — Tourism, Travel, GT Reading Section 1. */
+/** Unit 7 · On the move — Tourism, Travel, GT Reading Section 1 (book pp. 38–41). */
 
-export const UNIT_7_PLACE_TYPES = ["coastal", "mountainous", "rural", "urban"] as const;
+export const UNIT_7_PLACE_TYPES = [
+  { id: "A", label: "coastal" },
+  { id: "B", label: "mountainous" },
+  { id: "C", label: "rural" },
+  { id: "D", label: "urban" },
+] as const;
 
 export const UNIT_7_EX_1_2 = [
   {
-    speaker: "Speaker 1",
+    speaker: "1",
     answers: ["rural"],
-    helpers: "quaint, village, countryside, scenic, peaceful, fresh air, sleepy, local produce",
+    helpers:
+      "quaint, village, countryside, scenic, peaceful, fresh air, sleepy, local produce",
   },
   {
-    speaker: "Speaker 2",
+    speaker: "2",
     answers: ["coastal"],
     helpers:
       "beach, sand, water, crystal clear, sea, surf, water sports, snorkelling, scuba diving, deep-sea fishing",
   },
   {
-    speaker: "Speaker 3",
+    speaker: "3",
     answers: ["urban"],
     helpers:
       "skyscrapers, shopping malls, cosmopolitan, traffic jams, public transport, sports stadium, polluted",
   },
   {
-    speaker: "Speaker 4",
+    speaker: "4",
     answers: ["mountainous"],
     helpers: "above sea level, overlook, valley, picturesque, crisp air, steep, breathtaking",
   },
 ] as const;
 
 export const UNIT_7_EX_1_3 = [
-  { prompt: "A by air", answers: ["3", "Speaker 3"] },
-  { prompt: "B by rail", answers: ["4", "Speaker 4"] },
-  { prompt: "C by road", answers: ["1", "Speaker 1"] },
-  { prompt: "D by sea", answers: ["2", "Speaker 2"] },
+  { id: "A", label: "by air", answers: ["3"] },
+  { id: "B", label: "by rail", answers: ["4"] },
+  { id: "C", label: "by road", answers: ["1"] },
+  { id: "D", label: "by sea", answers: ["2"] },
 ] as const;
 
-export const UNIT_7_EX_1_4_BANK = "at · low · of · peak · reach · trend · travel · trough";
+export const UNIT_7_EX_1_4_BANK = [
+  "at",
+  "low",
+  "of",
+  "peak",
+  "reach",
+  "trend",
+  "travel",
+  "trough",
+] as const;
 
+/** Book §1.4 — eight sentences; some have two gaps. Gap ids are global across the exercise. */
 export const UNIT_7_EX_1_4 = [
   {
-    before: "The chart shows the ",
-    after: " in tourism in Harbour City in 1970, 1985 and 2000.",
-    answers: ["trends", "trend"],
+    n: 1,
+    gaps: [{ id: "1", answers: ["trends", "trend"] as const }],
   },
   {
-    before: "Adventure tourism rose from a low ",
-    after: " 20 per cent in 1970 to a peak ",
-    answers: ["of"],
+    n: 2,
+    gaps: [
+      { id: "2a", answers: ["of"] as const },
+      { id: "2b", answers: ["of"] as const },
+    ],
   },
   {
-    before: "",
-    after: " 50 per cent in 2000.",
-    answers: ["of"],
+    n: 3,
+    gaps: [{ id: "3", answers: ["peaked"] as const }],
   },
   {
-    before: "The occupancy of coastal hotels ",
-    after: " at close to 90 per cent in 1985.",
-    answers: ["peaked"],
+    n: 4,
+    gaps: [
+      { id: "4a", answers: ["travelling", "traveling"] as const },
+      { id: "4b", answers: ["reached"] as const },
+    ],
   },
   {
-    before: "In 2000 the number of passengers ",
-    after: " by air ",
-    answers: ["travelling", "traveling"],
+    n: 5,
+    gaps: [{ id: "5", answers: ["low"] as const }],
   },
   {
-    before: "",
-    after: " a peak of 80 per cent.",
-    answers: ["reached"],
+    n: 6,
+    gaps: [{ id: "6", answers: ["lows", "troughs"] as const }],
   },
   {
-    before: "The number of train passengers fell to a ",
-    after: " of approximately 25 per cent in 2000.",
-    answers: ["low"],
+    n: 7,
+    gaps: [
+      { id: "7a", answers: ["peaks"] as const },
+      { id: "7b", answers: ["troughs"] as const },
+    ],
   },
   {
-    before: "The two greatest ",
-    after: " occurred in adventure tourism in 1970 and rail travel in 2000.",
-    answers: ["lows", "troughs"],
-  },
-  {
-    before: "The percentage of coastal hotel occupancy experienced the greatest ",
-    after: " and ",
-    answers: ["peaks"],
-  },
-  {
-    before: "",
-    after: ".",
-    answers: ["troughs"],
-  },
-  {
-    before: "City hotel occupancy peaked ",
-    after: " almost 80 per cent in 1985.",
-    answers: ["at"],
+    n: 8,
+    gaps: [{ id: "8", answers: ["at"] as const }],
   },
 ] as const;
 
+/**
+ * Book §2.1 — continuous paragraph; `[[word]]` is the printed worked example (struck + answer 1).
+ * Seven mistakes in book order.
+ */
+export const UNIT_7_EX_2_1_TEXT = `Thanks to modern transport people can now [[journey]] a lot more easily than in the past. However, modern-day trip also has its problems: airports can be very crowded and there are often long queues of people waiting to collect their luggages. One way to make this job easier is to tie a colourful ribbon around each of your luggage so they are easier to spot on the conveyor belt. If you are going away on a short journey of only a few days then you may be able to limit yourself to hand luggage and save even more time. For longer travels, make sure you take plenty of snacks and drinks, especially if you are trip with small children.`;
+
 export const UNIT_7_EX_2_1 = [
+  { n: 1, answers: ["travel"], example: true },
+  { n: 2, answers: ["travel"] },
+  { n: 3, answers: ["luggage", "suitcases"] },
+  { n: 4, answers: ["suitcases", "pieces of luggage"] },
+  { n: 5, answers: ["trip"] },
+  { n: 6, answers: ["journeys", "trips"] },
+  { n: 7, answers: ["travelling", "traveling"] },
+] as const;
+
+export const UNIT_7_TRAVEL_VOCAB = [
   {
-    wrong: "Thanks to modern transport people can now journey a lot more easily than in the past.",
-    answers: ["travel"],
+    term: "Travel",
+    body: "a verb and an uncountable noun used to talk about travelling in a general way: Air travel has become cheaper than rail travel in some places.",
   },
   {
-    wrong: "However, modern-day trip also has its problems…",
-    answers: ["travel"],
+    term: "Trip",
+    body: "short holiday or time away: I have to go on a business trip to Japan. Trip can also be used to refer to a journey: The bus trip was really long.",
   },
   {
-    wrong: "…long queues of people waiting to collect their luggages.",
-    answers: ["luggage", "suitcases"],
+    term: "Journey",
+    body: "getting from A to B: When driving a long way it is best to break your journey up into two-hour blocks.",
   },
   {
-    wrong: "…tie a colourful ribbon around each of your luggage so they are easier to spot…",
-    answers: ["suitcases", "pieces of luggage"],
-  },
-  {
-    wrong: "If you are going away on a short journey of only a few days…",
-    answers: ["trip"],
-  },
-  {
-    wrong: "For longer travels, make sure you take plenty of snacks and drinks…",
-    answers: ["journeys", "trips"],
-  },
-  {
-    wrong: "…especially if you are trip with small children.",
-    answers: ["travelling", "traveling"],
+    term: "Tourism",
+    body: "the industry or business of providing holiday transport, accommodation and entertainment.",
   },
 ] as const;
 
@@ -168,62 +174,46 @@ export const UNIT_7_EX_2_2 = [
   },
 ] as const;
 
-export const UNIT_7_TRAVEL_ADVICE = `The price of holidays can fluctuate a great deal throughout the year so try to be flexible with your travel dates and avoid peak holiday times. It can also be cheaper if you book well in advance. Before your departure, make sure you do as much research about your destination as you can. Find out if you require any special visas or permits to travel there. Think about currency as well. Will you be able to access your own money easily enough or will you need to take cash with you? Think about eating larger lunches and smaller evening meals to help make your spending money go further, as lunch is generally cheaper. Make sure that you keep sufficient identification with you at all times. It may also help to email a copy of your passport details to yourself in case it is lost or stolen. Label your suitcases clearly so that they can be easily identified as yours.
+/** Book p. 40 — answers from §2.2 are printed in bold (`[[…]]`). */
+export const UNIT_7_TRAVEL_ADVICE = `The price of holidays can [[fluctuate]] a great deal throughout the year so try to be flexible with your travel dates and avoid [[peak]] holiday times. It can also be cheaper if you book well [[in advance]]. Before your departure, make sure you do as much research about your [[destination]] as you can. Find out if you require any special visas or permits to travel there. Think about currency as well. Will you be able to [[access]] your own money easily enough or will you need to take cash with you? Think about eating larger lunches and smaller evening meals to help make your spending money go further, as lunch is generally cheaper. Make sure that you keep sufficient [[identification]] with you at all times. It may also help to email a copy of your passport details to yourself in case it is lost or stolen. Label your suitcases clearly so that they can be easily identified as yours. It can be useful to store a copy of your [[itinerary]] in a prominent place in your suitcase so that the airline will know where to find you if your luggage gets lost. Be sure to pack any medication or other [[essential]] items in your hand luggage. If your flight is delayed or your luggage is lost these can be difficult to obtain in an airport or foreign country.`;
 
-It can be useful to store a copy of your itinerary in a prominent place in your suitcase so that the airline will know where to find you if your luggage gets lost. Be sure to pack any medication or other essential items in your hand luggage. If your flight is delayed or your luggage is lost these can be difficult to obtain in an airport or foreign country.`;
+export const UNIT_7_EX_2_3_BANK = [
+  "affects",
+  "effect",
+  "eco-tourism",
+  "remote",
+  "transport",
+  "trend",
+  "tourism",
+  "tourists",
+] as const;
 
-export const UNIT_7_EX_2_3_BANK =
-  "affects · effect · eco-tourism · remote · transport · trend · tourism · tourists";
+export const UNIT_7_EX_2_3_LEAD = "What are the advantages and disadvantages of tourism?";
+
+/** Full essay with [[n]] markers for numbered gaps (1–8). */
+export const UNIT_7_EX_2_3_ESSAY = `Since the aeroplane became a common form of [[1]], people have become more adventurous in their choice of holiday destination and expect to be able to fly to even the most [[2]] parts of the world. But what [[3]] do tourists have on their surrounding environment?
+
+The arrival of a group of [[4]] in a small community can mean the end of peace and quiet as they indulge in one long party. When on holiday, away from parents, young people can sometimes change their normal standards of behaviour. Fuelled by alcohol and too much sun they can do damage to themselves as well as the community around them. This invasion [[5]] the local people in many ways, disrupting their normal routine and increasing their working hours.
+
+However, [[6]] can also be of benefit to a small community, bringing jobs and a source of income that may not have existed before. This may mean that younger people are encouraged to stay in the community rather than seeking work in the city. There is also a growing [[7]] towards different types of holidays. Nowadays we hear a great deal about the popularity of [[8]], which I think indicates that people are more aware of the environment and wish to protect it rather than harm it.`;
 
 export const UNIT_7_EX_2_3 = [
-  {
-    before: "Since the aeroplane became a common form of ",
-    after: ", people have become more adventurous…",
-    answers: ["transport"],
-  },
-  {
-    before: "…and expect to be able to fly to even the most ",
-    after: " parts of the world.",
-    answers: ["remote"],
-  },
-  {
-    before: "But what ",
-    after: " do tourists have on their surrounding environment?",
-    answers: ["effect"],
-  },
-  {
-    before: "The arrival of a group of ",
-    after: " in a small community can mean the end of peace and quiet…",
-    answers: ["tourists"],
-  },
-  {
-    before: "This invasion ",
-    after: " the local people in many ways…",
-    answers: ["affects"],
-  },
-  {
-    before: "However, ",
-    after: " can also be of benefit to a small community…",
-    answers: ["tourism"],
-  },
-  {
-    before: "There is also a growing ",
-    after: " towards different types of holidays.",
-    answers: ["trend"],
-  },
-  {
-    before: "Nowadays we hear a great deal about the popularity of ",
-    after: "…",
-    answers: ["eco-tourism", "ecotourism"],
-  },
+  { id: "1", answers: ["transport"] },
+  { id: "2", answers: ["remote"] },
+  { id: "3", answers: ["effect"] },
+  { id: "4", answers: ["tourists"] },
+  { id: "5", answers: ["affects"] },
+  { id: "6", answers: ["tourism"] },
+  { id: "7", answers: ["trend"] },
+  { id: "8", answers: ["eco-tourism", "ecotourism"] },
 ] as const;
 
 export const UNIT_7_OU_WORDS = [
   "boundary",
   "bought",
   "cough",
-  "country",
   "course",
+  "country",
   "double",
   "doubt",
   "drought",
@@ -240,20 +230,28 @@ export const UNIT_7_OU_WORDS = [
   "trough",
 ] as const;
 
-export type OuSound = "er" | "cup" | "cow" | "not" | "ball";
+export type OuSound = "er" | "pure" | "cup" | "cow" | "not" | "ball";
 
-export const UNIT_7_OU_BOXES: readonly { id: OuSound; label: string; words: readonly string[] }[] =
-  [
-    { id: "er", label: "/ɜː/ (as in bird)", words: ["journey", "tourism", "tourist", "journal"] },
-    {
-      id: "cup",
-      label: "/ʌ/ (as in cup)",
-      words: ["country", "double", "enough", "rough", "trouble", "southern"],
-    },
-    { id: "cow", label: "/aʊ/ (as in cow)", words: ["boundary", "doubt", "drought", "south"] },
-    { id: "not", label: "/ɒ/ (as in not)", words: ["cough", "trough"] },
-    { id: "ball", label: "/ɔː/ (as in ball)", words: ["bought", "course", "nought"] },
-  ];
+/** Book §3 — six pronunciation boxes; journey is the printed seed in /ɜː/. */
+export const UNIT_7_OU_BOXES: readonly {
+  id: OuSound;
+  ipa: string;
+  example: string;
+  seed?: string;
+  words: readonly string[];
+}[] = [
+  { id: "er", ipa: "ɜː", example: "bird", seed: "journey", words: ["journal"] },
+  { id: "pure", ipa: "ʊə", example: "pure", words: ["tourism", "tourist"] },
+  {
+    id: "cup",
+    ipa: "ʌ",
+    example: "cup",
+    words: ["country", "double", "enough", "rough", "southern", "trouble"],
+  },
+  { id: "cow", ipa: "aʊ", example: "cow", words: ["boundary", "doubt", "drought", "south"] },
+  { id: "not", ipa: "ɒ", example: "not", words: ["cough", "trough"] },
+  { id: "ball", ipa: "ɔː", example: "ball", words: ["bought", "course", "nought"] },
+];
 
 export const UNIT_7_ADS = [
   {

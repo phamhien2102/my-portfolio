@@ -1,11 +1,30 @@
 "use client";
 
+import { useState } from "react";
+
 import { CV_U7 } from "./data";
-import { MatchExercise } from "./unit-1-widgets";
+import { ExerciseActions } from "./exercise-actions";
+import { ChoiceGap } from "./unit-1-widgets";
 import { UNIT_7_ADS, UNIT_7_MATCH } from "./unit-7-content";
 
-/** Unit 7 · Test practice — GT Reading Section 1. */
+function norm(value: string) {
+  return value.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
+}
+
+function matches(value: string, answers: readonly string[]) {
+  const n = norm(value);
+  if (!n) return false;
+  return answers.some((answer) => norm(answer) === n);
+}
+
+const AD_LETTERS = UNIT_7_ADS.map((ad) => ad.id);
+
+/** Unit 7 · Test practice — GT Reading Section 1 (book p. 41). */
 export function Unit7Test() {
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [checked, setChecked] = useState(false);
+  const [show, setShow] = useState(false);
+
   return (
     <section id={CV_U7.test} className="chapter">
       <p className="lead">
@@ -13,30 +32,65 @@ export function Unit7Test() {
       </p>
 
       <h2 className="cv-exam-head">General Training Reading Section 1</h2>
-      <p className="cv-exam-rubric">Look at the five holiday advertisements, A–E.</p>
 
-      {UNIT_7_ADS.map((ad) => (
-        <div key={ad.id} className="cv-cue-card">
-          <p className="cv-cue-title">{ad.id}</p>
-          <p className="cv-body">{ad.text}</p>
-        </div>
-      ))}
+      <div className="cv-u7-ads">
+        {UNIT_7_ADS.map((ad) => (
+          <article key={ad.id} className="cv-u7-ad">
+            <h3 className="cv-u7-ad-letter">{ad.id}</h3>
+            <p className="cv-body">{ad.text}</p>
+          </article>
+        ))}
+      </div>
 
-      <h3 className="cv-exam-qs">Questions 1–8</h3>
-      <p className="cv-exam-rubric">
-        For which holiday are the following statements true? Write the correct letter A–E next to
-        questions 1–8. You may use any letter more than once.
-      </p>
-      <MatchExercise
-        letter="1–8"
-        instruction="Write the correct letter A–E."
-        placeholder="A–E"
-        items={UNIT_7_MATCH.map((item, index) => ({
-          id: `u7-t-${index + 1}`,
-          prompt: item.prompt,
-          answers: item.answers,
-        }))}
-      />
+      <div className="cv-exercise">
+        <h3 className="cv-exam-qs">Questions 1–8</h3>
+        <p className="cv-exam-rubric">
+          Look at the five holiday advertisements, <strong>A–E</strong>.
+          <br />
+          For which holiday are the following statements true? Write the correct letter{" "}
+          <strong>A–E</strong> next to questions 1–8.
+          <br />
+          <strong>NB</strong> You may use any letter more than once.
+        </p>
+
+        <ol className="cv-list cv-ending-stems">
+          {UNIT_7_MATCH.map((item, index) => {
+            const n = index + 1;
+            const value = answers[n] ?? "";
+            const ok = matches(value, item.answers);
+            return (
+              <li key={item.prompt}>
+                <span className="cv-body cv-ending-stem">
+                  {item.prompt}{" "}
+                  <ChoiceGap
+                    aria-label={`Question ${n}`}
+                    value={value}
+                    choices={AD_LETTERS}
+                    result={checked ? (ok ? "correct" : "wrong") : undefined}
+                    onChange={(next) => {
+                      setChecked(false);
+                      setAnswers((current) => ({ ...current, [n]: next }));
+                    }}
+                  />
+                </span>
+                {show && (
+                  <p className="cv-feedback" data-tone="ok">
+                    Answer: {item.answers[0]}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        <ExerciseActions
+          letter="1–8"
+          checked={checked}
+          show={show}
+          onToggleCheck={() => setChecked((value) => !value)}
+          onToggleShow={() => setShow((value) => !value)}
+        />
+      </div>
     </section>
   );
 }

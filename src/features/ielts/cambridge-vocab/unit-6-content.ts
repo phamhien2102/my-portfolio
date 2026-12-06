@@ -89,108 +89,139 @@ export const UNIT_6_EX_2_1 = [
   },
 ] as const;
 
+/** Book §2.2 — mistake stays in the sentence; correction on the trailing blank. Q1 is the worked example (answer filled; mistake not struck in the print). */
 export const UNIT_6_EX_2_2 = [
   {
-    wrong: "The chart talks us how many students were studying in the college in 1990.",
-    answers: ["shows", "tells", "shows us", "tells us"],
+    before: "The chart ",
+    mistake: "talks",
+    after: " us how many students were studying in the college in 1990.",
+    answers: ["tells", "shows", "tells us", "shows us"],
+    example: "tells",
   },
   {
-    wrong: "I can't understand what he is speaking. He's almost incoherent.",
+    before: "I can't understand what he is ",
+    mistake: "speaking",
+    after: ". He's almost incoherent.",
     answers: ["saying"],
   },
   {
-    wrong: "Today I'm going to tell about my last holiday in America.",
+    before: "Today I'm going to ",
+    mistake: "tell about",
+    after: " my last holiday in America.",
     answers: ["talk about", "tell you about"],
   },
   {
-    wrong: "I can talk three languages fluently, but Italian is my mother tongue.",
+    before: "I can ",
+    mistake: "talk",
+    after: " three languages fluently, but Italian is my mother tongue.",
     answers: ["speak"],
   },
   {
-    wrong: "I learned English from a textbook, so I don't really understand it when it is said.",
+    before: "I learned English from a textbook, so I don't really understand it when it is ",
+    mistake: "said",
+    after: ".",
     answers: ["spoken"],
   },
   {
-    wrong: "The table says the percentage of people moving into urban areas between 1960 and 1990.",
+    before: "The table ",
+    mistake: "says",
+    after: " the percentage of people moving into urban areas between 1960 and 1990.",
     answers: ["shows"],
   },
 ] as const;
 
-export const UNIT_6_EX_2_3 = [
+/** 2.3 — column A headword + column B group; cross out the odd word. */
+export type Unit6OddRow = {
+  prompt: string;
+  options: readonly string[];
+  answers: readonly string[];
+  example?: string;
+};
+
+export const UNIT_6_EX_2_3_EXAMPLE: Unit6OddRow = {
+  prompt: "communicate",
+  options: ["contact", "correspond", "indicate", "interact"],
+  answers: ["indicate"],
+  example: "indicate",
+};
+
+export const UNIT_6_EX_2_3: readonly Unit6OddRow[] = [
   {
     prompt: "conclude",
-    options: "close · summarise · recap · recall",
+    options: ["close", "summarise", "recap", "recall"],
     answers: ["recall"],
   },
   {
     prompt: "explain",
-    options: "clarify · define · express · illustrate",
+    options: ["clarify", "define", "express", "illustrate"],
     answers: ["express"],
   },
   {
     prompt: "mean",
-    options: "indicate · intend · signify · stutter",
+    options: ["indicate", "intend", "signify", "stutter"],
     answers: ["stutter"],
   },
   {
     prompt: "meaning",
-    options: "conjecture · connotation · significance · sense",
+    options: ["conjecture", "connotation", "significance", "sense"],
     answers: ["conjecture"],
   },
   {
     prompt: "say",
-    options: "demonstrate · express · speak · verbalise",
+    options: ["demonstrate", "express", "speak", "verbalise"],
     answers: ["demonstrate"],
   },
   {
     prompt: "suggest",
-    options: "imply · intimate · propose · state",
+    options: ["imply", "intimate", "propose", "state"],
     answers: ["state"],
   },
   {
     prompt: "tell",
-    options: "gesture · narrate · recount · relate",
+    options: ["gesture", "narrate", "recount", "relate"],
     answers: ["gesture"],
   },
   {
     prompt: "understand",
-    options: "appreciate · comprehend · contradict · follow",
+    options: ["appreciate", "comprehend", "contradict", "follow"],
     answers: ["contradict"],
   },
-] as const;
+];
 
 export const UNIT_6_NSL_TITLE = "Signs of success";
 export const UNIT_6_NSL_SUB =
   "Deaf people are making a profound contribution to the study of language";
 
-export const UNIT_6_NSL_READING = `Just as biologists rarely see a new species arise, linguists rarely get to discover an unknown dialect or, even better, to see a new language being born. But the past few decades have seen an exception. Academics have been able to follow the formation of a new language in Nicaragua. The catch is that it is not a spoken language but, rather, a sign language which arose spontaneously in deaf children.
+/** Bold markers (**word**) match the book vocabulary highlights. */
+export const UNIT_6_NSL_READING = `Just as biologists rarely see a new species arise, **linguists** rarely get to discover an unknown **dialect** or, even better, to see a new language being born. But the past few decades have seen an exception. Academics have been able to follow the formation of a new language in Nicaragua. The catch is that it is not a spoken language but, rather, a sign language which arose **spontaneously** in deaf children.
 
-The thing that makes language different from other means of communication is that it is made of units that can be combined in different ways to create different meanings. In a spoken language these units are words; in a sign language these units are gestures. Ann Senghas, of Columbia University, in New York, is one of the linguists who have been studying the way these have gradually evolved in Nicaraguan Sign Language (NSL).
+The thing that makes language different from other **means** of communication is that it is made of units that can be combined in different ways to create different **meanings**. In a spoken language these units are words; in a sign language these units are **gestures**. Ann Senghas, of Columbia University, in New York, is one of the linguists who have been studying the way these have gradually **evolved** in Nicaraguan Sign Language (NSL).
 
-The language emerged in the late 1970s, at a new school for deaf children. Initially, the children were instructed by teachers who could hear. No one taught them how to sign; they simply worked it out for themselves. By conducting experiments on people who attended the school at various points in its history, Dr Senghas has shown how NSL has become more sophisticated over time. For example, concepts that an older signer uses a single sign for, such as rolling and falling, have been unpacked into separate signs by youngsters. Early users, too, did not develop a way of distinguishing left from right. Dr Senghas showed this by asking signers of different ages to converse about a set of photographs that each could see. One signer had to pick a photograph and describe it. The other had to guess which photograph he was referring to.
+The language **emerged** in the late 1970s, at a new school for deaf children. Initially, the children were instructed by teachers who could hear. No one taught them how to sign; they simply worked it out for themselves. By conducting experiments on people who attended the school at various points in its history, Dr Senghas has shown how NSL has become more **sophisticated** over time. For example, **concepts** that an older signer uses a single sign for, such as rolling and falling, have been unpacked into separate signs by youngsters. Early users, too, did not develop a way of **distinguishing** left from right. Dr Senghas showed this by asking signers of different ages to **converse** about a set of photographs that each could see. One signer had to pick a photograph and **describe** it. The other had to guess which photograph he was **referring** to.
 
-When all the photographs contained the same elements, merely arranged differently, older people, who had learned the early form of the language, could neither signal which photo they meant, nor understand the signals of their younger partners. Nor could their younger partners teach them the signs that indicate left and right. The older people clearly understood the concept of left and right, they just could not express it. What intrigues the linguists is that, for a sign language to emerge spontaneously, deaf children must have some inherent tendency to link gestures to meaning.`;
+When all the photographs contained the same elements, merely arranged differently, older people, who had learned the early form of the language, could neither signal which photo they meant, nor understand the signals of their younger partners. Nor could their younger partners teach them the signs that indicate left and right. The older people clearly understood the concept of left and right, they just could not **express** it. What intrigues the linguists is that, for a sign language to emerge spontaneously, deaf children must have some **inherent** tendency to link gestures to meaning.`;
 
 export const UNIT_6_EX_3_2 = [
   {
     prompt: "Ann Senghas studies languages.",
     answers: ["True", "T", "true"],
-    note: "True — she is a linguist.",
+    note: "True — she's a linguist.",
+    example: "True — she's a linguist.",
   },
   {
     prompt: "Teachers taught the Nicaraguan deaf children how to use sign language.",
     answers: ["False", "F", "false"],
-    note: "False — it was spontaneous.",
+    note: "False — No one taught them how to sign; they simply worked it out for themselves.",
   },
   {
     prompt: "The earliest form of the sign language was very basic.",
     answers: ["True", "T", "true"],
-    note: "True — it became more sophisticated.",
+    note: "True — NSL has become more sophisticated over time.",
   },
   {
     prompt: "The older signers were able to show the difference between left and right.",
     answers: ["False", "F", "false"],
-    note: "False — they did not develop a way of distinguishing left from right.",
+    note: "False — Early users did not develop a way of distinguishing left from right.",
   },
   {
     prompt:
@@ -267,9 +298,7 @@ export const UNIT_6_READING_LEAD =
 
 export const UNIT_6_READING = `Pinpointing the origin of language might seem like idle speculation, because sound does not fossilise. However, music, chit-chat and even humour may have been driving forces in the evolution of language, and gossip possibly freed our ancestors from sitting around wondering what to say next.
 
-There are over 6,000 different languages today, and the main language families are thought to have arisen as modern humans wandered about the globe in four great migrations beginning 100,000 years ago. But how did language evolve in the first place? Potential indicators of early language are written in our genetic code, behaviour and culture. The genetic evidence is a gene called FOXP2, in which mutations appear to be responsible for speech defects. FOXP2 in humans differs only slightly from the gene in chimpanzees, and may be about 200,000 years old, slightly older than the earliest modern humans. Such a recent origin for language seems at first rather silly.
-
-How could our speechless Homo sapiens ancestors colonise the ancient world, spreading from Africa to Asia, and perhaps making a short sea-crossing to Indonesia, without language? Well, language can have two meanings: the infinite variety of sentences that we string together, and the pointing and grunting communication that we share with other animals.
+There are over 6,000 different languages today, and the main language families are thought to have arisen as modern humans wandered about the globe in four great migrations beginning 100,000 years ago. But how did language evolve in the first place? Potential indicators of early language are written in our genetic code, behaviour and culture. The genetic evidence is a gene called FOXP2, in which mutations appear to be responsible for speech defects. FOXP2 in humans differs only slightly from the gene in chimpanzees, and may be about 200,000 years old, slightly older than the earliest modern humans. Such a recent origin for language seems at first rather silly. How could our speechless Homo sapiens ancestors colonise the ancient world, spreading from Africa to Asia, and perhaps making a short sea-crossing to Indonesia, without language? Well, language can have two meanings: the infinite variety of sentences that we string together, and the pointing and grunting communication that we share with other animals.
 
 Marc Hauser (Harvard University) and colleagues argue that the study of animal behaviour and communication can teach us how the faculty of language in the narrow human sense evolved. Other animals don't come close to understanding our sophisticated thought processes. Nevertheless, the complexity of human expression may have started off as simple stages in animal 'thinking' or problem-solving. For example, number processing (how many lions are we up against?), navigation (time to fly south for the winter), or social relations (we need teamwork to build this shelter). In other words, we can potentially track language by looking at the behaviour of other animals.
 
