@@ -7,6 +7,7 @@ import { ExerciseActions } from "./exercise-actions";
 import { GapExercise } from "./practice-widgets";
 import { SpeakingPromptList } from "./speaking-recorder";
 import { TrackAudio } from "./track-audio";
+import { ChoiceGap, TRUE_FALSE_CHOICES } from "./unit-1-widgets";
 import {
   UNIT_6_EX_3_2,
   UNIT_6_EX_4_1,
@@ -68,15 +69,14 @@ export function Unit6Linguistics() {
               <li key={id}>
                 <span className="cv-body">
                   {item.prompt}{" "}
-                  <input
-                    className="cv-gap"
+                  <ChoiceGap
                     aria-label={`True/False ${index + 1}`}
-                    placeholder="True / False"
                     value={value}
-                    data-result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
-                    onChange={(event) => {
+                    choices={TRUE_FALSE_CHOICES}
+                    result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
+                    onChange={(next) => {
                       setTfChecked(false);
-                      setTf((current) => ({ ...current, [id]: event.target.value }));
+                      setTf((current) => ({ ...current, [id]: next }));
                     }}
                   />
                 </span>

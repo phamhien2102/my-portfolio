@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
-
 import { CV_U6 } from "./data";
-import { ExerciseActions } from "./exercise-actions";
+import { McqExercise } from "./mcq-exercise";
 import { MatchExercise } from "./unit-1-widgets";
 import {
   UNIT_6_MATCH,
@@ -14,21 +12,8 @@ import {
   UNIT_6_READING_TITLE,
 } from "./unit-6-content";
 
-function norm(value: string) {
-  return value.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
-}
-
-function matches(value: string, answers: readonly string[]) {
-  const n = norm(value);
-  return answers.some((answer) => norm(answer) === n);
-}
-
 /** Unit 6 · Test practice — Academic Reading. */
 export function Unit6Test() {
-  const [mcq, setMcq] = useState<Record<string, string>>({});
-  const [mcqChecked, setMcqChecked] = useState(false);
-  const [mcqShow, setMcqShow] = useState(false);
-
   return (
     <section id={CV_U6.test} className="chapter">
       <p className="lead">
@@ -44,57 +29,16 @@ export function Unit6Test() {
         </p>
       ))}
 
-      <div className="cv-exercise">
-        <h2>
-          <span className="cv-exercise-letter">1–5</span>
-          <span className="cv-instruction">Choose the correct answer A, B, C or D.</span>
-        </h2>
-        <ol className="cv-list">
-          {UNIT_6_MCQ.map((item, index) => {
-            const id = `u6-mcq-${index + 1}`;
-            const value = mcq[id] ?? "";
-            const ok = matches(value, item.answers);
-            return (
-              <li key={id}>
-                <p className="cv-body">{item.prompt}</p>
-                <ul className="cv-list" style={{ listStyle: "none", paddingLeft: 0 }}>
-                  {item.options.map((option) => (
-                    <li key={option}>
-                      <span className="cv-body">{option}</span>
-                    </li>
-                  ))}
-                </ul>
-                <span className="cv-body">
-                  Answer:{" "}
-                  <input
-                    className="cv-gap"
-                    aria-label={`Question ${index + 1}`}
-                    placeholder="A–D"
-                    value={value}
-                    data-result={mcqChecked ? (ok ? "correct" : "wrong") : undefined}
-                    onChange={(event) => {
-                      setMcqChecked(false);
-                      setMcq((current) => ({ ...current, [id]: event.target.value }));
-                    }}
-                  />
-                </span>
-                {mcqShow && (
-                  <p className="cv-feedback" data-tone="ok">
-                    Answer: {item.answers[0]}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        <ExerciseActions
-          letter="1–5"
-          checked={mcqChecked}
-          show={mcqShow}
-          onToggleCheck={() => setMcqChecked((value) => !value)}
-          onToggleShow={() => setMcqShow((value) => !value)}
-        />
-      </div>
+      <McqExercise
+        letter="1–5"
+        instruction="Choose the correct answer A, B, C or D."
+        items={UNIT_6_MCQ.map((item, index) => ({
+          id: `u6-mcq-${index + 1}`,
+          prompt: item.prompt,
+          options: item.options,
+          answers: item.answers,
+        }))}
+      />
 
       <aside className="cv-note" data-kind="tip">
         <p className="cv-note-title">Test tip</p>

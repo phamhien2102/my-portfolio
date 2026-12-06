@@ -5,7 +5,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import { CV_U4 } from "./data";
 import { LeisureArticleFigure } from "./exercise-figure";
 import { ExerciseActions } from "./exercise-actions";
-import { MatchExercise } from "./unit-1-widgets";
+import { ChoiceGap, MatchExercise, TRUE_FALSE_CHOICES } from "./unit-1-widgets";
 import {
   UNIT_4_EX_3_1,
   UNIT_4_EX_3_2,
@@ -138,15 +138,14 @@ export function Unit4Leisure() {
                       <Fragment key={partIndex}>{part.text}</Fragment>
                     ),
                   )}{" "}
-                  <input
-                    className="cv-gap"
+                  <ChoiceGap
                     aria-label={`True/False ${index + 1}`}
-                    placeholder="True / False"
                     value={value}
-                    data-result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
-                    onChange={(event) => {
+                    choices={TRUE_FALSE_CHOICES}
+                    result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
+                    onChange={(next) => {
                       setTfChecked(false);
-                      setTf((current) => ({ ...current, [id]: event.target.value }));
+                      setTf((current) => ({ ...current, [id]: next }));
                     }}
                   />
                 </span>

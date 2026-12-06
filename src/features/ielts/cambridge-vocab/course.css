@@ -326,6 +326,14 @@
   color: var(--cv-ink);
 }
 
+.cv-app .cv-article-title {
+  margin: 1.1rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--cv-ink);
+}
+
 .cv-app .lesson.cv-page {
   /* Book sheet — overrides shared .lesson card chrome. */
   border-radius: 2px;
@@ -362,6 +370,43 @@
   font-size: 0.92rem;
 }
 
+.cv-app .cv-table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Unit 3 · 2.2.3 word-building — stretch columns + gaps to the full sheet. */
+.cv-app .cv-word-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 42rem;
+}
+
+.cv-app .cv-word-table th,
+.cv-app .cv-word-table td {
+  width: 33.33%;
+}
+
+.cv-app .cv-word-table .cv-gap {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.cv-app .cv-word-table .cv-gap-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+}
+
+.cv-app .cv-word-table .cv-gap-pair .cv-gap {
+  width: auto;
+  flex: 1 1 7.5rem;
+  min-width: 6.5rem;
+}
+
 .cv-app .cv-table th,
 .cv-app .cv-table td {
   border: 1px solid var(--cv-line);
@@ -390,6 +435,103 @@
   padding: 0.55rem 0.7rem;
   border: 1px dashed #c5d8de;
   background: #f7fbfc;
+}
+
+/* Book-style scan / word bank (Cambridge Vocab shaded panel). */
+.cv-app .cv-word-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.85rem;
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.7rem 0.9rem;
+  background: #d9ebf0;
+  border: 1px solid color-mix(in srgb, var(--cv-teal) 28%, #b8d4dc);
+  border-radius: 0.15rem;
+}
+
+.cv-app .cv-word-box[data-label]::before {
+  content: attr(data-label);
+  flex: 0 0 auto;
+  margin-right: 0.15rem;
+  color: var(--cv-teal);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.cv-app .cv-word-box-item {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-skill {
+  display: inline;
+  margin-right: 0.35rem;
+  color: var(--cv-teal);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cv-app .cv-compound {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 1.15fr);
+  gap: 0.85rem 1.25rem;
+  align-items: start;
+  margin: 0.35rem 0 0.25rem;
+}
+
+.cv-app .cv-compound-banks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.cv-app .cv-compound-banks .cv-word-box {
+  margin: 0;
+}
+
+.cv-app .cv-compound-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.85rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: compound;
+}
+
+.cv-app .cv-compound-answers > li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  counter-increment: compound;
+}
+
+.cv-app .cv-compound-answers > li::before {
+  content: counter(compound);
+  flex: 0 0 1.1rem;
+  color: var(--cv-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.cv-app .cv-compound-answers .cv-gap {
+  flex: 1 1 auto;
+  min-width: 8.5rem;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-compound {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Unit 4 · 4.1 — book-style verb branches + noun box */
@@ -631,23 +773,96 @@
 .cv-app .cv-sort-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
+  gap: 0.85rem 1.25rem;
   margin: 0.75rem 0;
 }
 
+.cv-app .cv-sort-col {
+  min-width: 0;
+  padding: 0.65rem 0.75rem 0.75rem;
+  border: 1px solid #9eb8c0;
+  background: #f7fbfc;
+}
+
+/* Beat `.cv-app .chapter p { font-weight: 300 }` so column headers stay bold. */
+.cv-app .chapter p.cv-sort-title,
 .cv-app .cv-sort-title {
-  margin: 0 0 0.35rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--cv-teal);
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #c5d8de;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-sort-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-sort-list > li {
+  margin: 0.35rem 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-sort-list > li::before {
+  content: none;
+}
+
+.cv-app .cv-sort-seed {
+  min-height: 1.7rem;
+  padding: 0.2rem 0.4rem;
+  border-bottom: 1.5px dotted #8aa3ad;
+  color: var(--cv-ink);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.cv-app .cv-sort-list .cv-gap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
 .cv-app .cv-match-cols {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 1rem;
+  gap: 1.25rem 1.5rem;
+  margin: 0.65rem 0 0.25rem;
+}
+
+.cv-app .cv-match-col {
+  min-width: 0;
+}
+
+/* Beat `.chapter p { font-weight: 300 }` — book prints A / B as bold column labels. */
+.cv-app .chapter p.cv-match-heading,
+.cv-app .cv-match-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-match-cols .cv-list {
+  margin-top: 0;
+}
+
+/* Beat `.ielts-app .chapter ol { list-style: decimal }` so column B stays A–H. */
+.cv-app .chapter ol.cv-defs {
+  list-style: upper-alpha;
+}
+
+.cv-app .cv-match-cols .cv-exam-example,
+.cv-app .cv-match-cols select.cv-gap {
+  min-width: 3.25rem;
+  text-align: center;
 }
 
 @media (max-width: 720px) {
@@ -746,47 +961,105 @@
 
 .cv-app .cv-note {
   margin: 0.85rem 0 1.1rem;
-  border: 1px solid #b7d0d6;
-  background: #f3f8f9;
-  box-shadow: 2px 2px 0 rgba(10, 107, 124, 0.08);
+  border: 1px solid #6f8a92;
+  background: #fff;
+  box-shadow: 3px 3px 0 rgba(20, 40, 48, 0.18);
 }
 
-/* Beat `.cv-app .chapter p { color: ink }` so the teal bar stays readable. */
+/* Book Error warning uses the same white panel as Vocabulary note; ! badge carries the cue. */
+.cv-app .cv-note[data-kind="error"] {
+  border-color: #6f8a92;
+  background: #fff;
+}
+
+.cv-app .cv-note[data-kind="tip"] {
+  border-color: #8aabb8;
+  background: #f3f8fb;
+}
+
+/* Book tab: teal pill + white circular badge (V / ! / i). */
 .cv-app .chapter p.cv-note-title,
 .cv-app .cv-note-title {
-  margin: 0;
-  padding: 0.35rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0 0.45rem;
+  padding: 0.22rem 0.55rem 0.22rem 0.28rem;
+  border-radius: 0.15rem;
   background: var(--cv-teal);
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   font-style: italic;
+  line-height: 1.2;
 }
 
 .cv-app .cv-note-title::before {
-  content: "V ";
+  content: "V";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: -0.12rem 0 -0.12rem -0.2rem;
+  border: 1.5px solid var(--cv-teal);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cv-teal);
   font-style: normal;
   font-weight: 800;
+  font-size: 0.7rem;
+  line-height: 1;
+  box-shadow: 0 0 0 1px #fff;
 }
 
 .cv-app .cv-note[data-kind="error"] .cv-note-title::before {
-  content: "! ";
+  content: "!";
+  color: var(--cv-maroon, #8b1e2d);
+  border-color: var(--cv-maroon, #8b1e2d);
 }
 
 .cv-app .cv-note[data-kind="tip"] .cv-note-title::before {
-  content: "i ";
+  content: "i";
+  color: #1f6f8f;
+  border-color: #1f6f8f;
 }
 
 .cv-app .cv-note .cv-body {
   margin: 0;
-  padding: 0.65rem 0.7rem 0.75rem;
-  font-size: 0.9rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.cv-app .cv-note .cv-body:first-of-type {
+  padding-top: 0.5rem;
+}
+
+.cv-app .cv-note .cv-body:last-of-type {
+  padding-bottom: 0.75rem;
+}
+
+.cv-app .cv-note .cv-body u {
+  text-underline-offset: 0.12em;
+}
+
+.cv-app .cv-note .cv-body .cv-strike {
+  color: inherit;
+}
+
+.cv-app .cv-spread-note {
+  margin-top: 0.35rem;
+}
+
+.cv-app .cv-spread-note .cv-note {
+  margin-top: 0.15rem;
 }
 
 .cv-app .cv-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 12rem);
-  gap: 1rem 1.15rem;
+  grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 15.5rem);
+  gap: 1rem 1.25rem;
   align-items: start;
   margin: 0.5rem 0 1.25rem;
 }
@@ -1124,6 +1397,30 @@
   color: var(--cv-ink);
 }
 
+.cv-app select.cv-gap,
+.cv-app select.cv-choice {
+  appearance: none;
+  cursor: pointer;
+  min-width: 5.5rem;
+  padding-right: 1.35rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--cv-teal) 50%),
+    linear-gradient(135deg, var(--cv-teal) 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.75rem) 55%,
+    calc(100% - 0.45rem) 55%;
+  background-size:
+    0.3rem 0.3rem,
+    0.3rem 0.3rem;
+  background-repeat: no-repeat;
+}
+
+.cv-app select.cv-gap:invalid,
+.cv-app select.cv-choice:invalid,
+.cv-app select.cv-gap option[value=""],
+.cv-app select.cv-choice option[value=""] {
+  color: var(--cv-muted);
+}
+
 .cv-app .cv-gap:focus,
 .cv-app .cv-gap:focus-visible {
   outline: none;
@@ -1198,6 +1495,94 @@
 .cv-app .cv-action:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.cv-app .cv-mcq-options {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* Kill shared `.chapter ul > li::before` chevron (›) on pressable options. */
+.cv-app .chapter ul.cv-mcq-options > li {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-mcq-options > li::before {
+  content: none;
+}
+
+.cv-app .cv-mcq-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--cv-ink) 14%, transparent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--cv-paper, #fff) 88%, #eef5f7);
+  font: inherit;
+  font-weight: 400;
+  color: var(--cv-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cv-app .cv-mcq-option:hover {
+  border-color: color-mix(in srgb, var(--cv-teal) 55%, transparent);
+  background: #eef5f7;
+}
+
+.cv-app .cv-mcq-option:focus-visible {
+  outline: 2px solid var(--cv-teal);
+  outline-offset: 2px;
+}
+
+.cv-app .cv-mcq-option[aria-pressed="true"] {
+  border-color: var(--cv-teal);
+  background: #e4f1f4;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cv-teal) 35%, transparent);
+}
+
+.cv-app .cv-mcq-option[data-result="correct"] {
+  border-color: #1f7a3d;
+  background: #e5f6ea;
+  box-shadow: none;
+}
+
+.cv-app .cv-mcq-option[data-result="wrong"] {
+  border-color: #b4232f;
+  background: #fde8ea;
+  box-shadow: none;
+}
+
+.cv-app .cv-mcq-letter {
+  flex: 0 0 auto;
+  min-width: 1.35rem;
+  font-weight: 700;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-mcq-option[data-result="correct"] .cv-mcq-letter {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-mcq-option[data-result="wrong"] .cv-mcq-letter {
+  color: #b4232f;
+}
+
+.cv-app .cv-mcq-text {
+  flex: 1 1 auto;
+  line-height: 1.45;
 }
 
 .cv-app .cv-feedback {
@@ -1384,6 +1769,29 @@
   .cv-app .cv-lifestyle-hint {
     font-size: 0.72rem;
   }
+}
+
+/* Unit 3 · Diet — margin scales illustration beside 1.1. */
+.cv-app .cv-diet-figure {
+  margin: 0.15rem 0 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Beat `.ielts-app .chapter img { border … }` — book drawing has no frame. */
+.cv-app .chapter .cv-diet-figure img {
+  display: block;
+  width: 100%;
+  max-width: 15.5rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
 }
 
 /* Unit 2 · 1.1 — growth strip as a book picture prompt (not a stretched scan). */
@@ -1790,6 +2198,7 @@
 .cv-app .cv-exam-example {
   display: inline-block;
   min-width: 7rem;
+  margin: 0 0.15rem;
   padding: 0 0.2rem;
   border-bottom: 1.5px dotted #3b6ea5;
   color: #2a5f9e;

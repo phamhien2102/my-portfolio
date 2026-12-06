@@ -57,61 +57,117 @@ export function Unit2Body() {
 
       <WordBuildingTable />
 
-      <div className="cv-exercise">
-        <h2>
-          <span className="cv-exercise-letter">2.1</span>
-          <span className="cv-instruction">
-            Read this text about development in adolescence. Then complete the following sentences
-            with words from the text.
-          </span>
-        </h2>
-        {UNIT_2_READING.split("\n\n").map((paragraph) => (
+      <GapExercise
+        letter="2.1"
+        instruction="Read this text about development in adolescence. Then complete the following sentences with words from the text."
+        lead={UNIT_2_READING.split("\n\n").map((paragraph) => (
           <p key={paragraph.slice(0, 32)} className="cv-body">
             {paragraph}
           </p>
         ))}
-      </div>
-
-      <p className="cv-body">
-        <em>Example:</em> First-year students often struggle with the{" "}
-        <strong>transition</strong> from high school to university.
-      </p>
-      <GapExercise
-        letter="2.1"
-        instruction="Complete the sentences with words from the text."
-        start={2}
-        items={UNIT_2_EX_2_1.filter((item) => !("example" in item && item.example)).map(
-          (item, index) => ({
-            id: `u2-21-${index + 2}`,
-            before: item.before,
-            after: item.after,
-            answers: item.answers,
-          }),
-        )}
+        items={UNIT_2_EX_2_1.map((item, index) => ({
+          id: `u2-21-${index + 1}`,
+          before: item.before,
+          after: item.after,
+          answers: item.answers,
+          example: "example" in item && item.example,
+        }))}
       />
 
-      <div className="cv-note">
-        <p className="cv-note-title">Vocabulary note</p>
-        <p className="cv-body">
-          The prefix <strong>im-</strong> is often in front of adjectives beginning with{" "}
-          <em>b</em>, <em>m</em> or <em>p</em> (immature, impossible). Similarly{" "}
-          <strong>ir-</strong> before <em>r</em>, <strong>il-</strong> before <em>l</em>, and{" "}
-          <strong>in-</strong> elsewhere — with exceptions like <em>unbelievable</em>. The prefix{" "}
-          <strong>over-</strong> can mean too much: overdeveloped, overdue, overcrowded,
-          oversensitive.
-        </p>
+      <div className="cv-spread cv-spread-note">
+        <div className="cv-spread-main">
+          <StageSort />
+        </div>
+        <aside className="cv-spread-margin" aria-label="Vocabulary note and error warning">
+          <div className="cv-note">
+            <p className="cv-note-title">Vocabulary note</p>
+            <p className="cv-body">
+              The prefix <em>im-</em> is often in front of adjectives beginning with <em>b</em>,{" "}
+              <em>m</em> or <em>p</em> to form the opposite or to show that something is lacking:{" "}
+              <em>
+                <strong>
+                  <u>im</u>
+                </strong>
+                mature
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>im</u>
+                </strong>
+                possible
+              </em>
+              . Similarly, <em>ir-</em> often comes in front of words beginning with <em>r</em>,{" "}
+              <em>il-</em> often comes in front of words beginning with <em>l</em> and <em>in-</em> in
+              front of other words:{" "}
+              <em>
+                <strong>
+                  <u>ir</u>
+                </strong>
+                responsible
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>il</u>
+                </strong>
+                legal
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>in</u>
+                </strong>
+                sensitive
+              </em>
+              . However, there are exceptions: <em>unbelievable</em>, <em>displeased</em>,{" "}
+              <em>unlikely</em>, <em>unpopular</em> etc. The prefix <em>over-</em> can also be
+              negative, meaning too much:{" "}
+              <em>
+                <strong>
+                  <u>over</u>
+                </strong>
+                developed
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>over</u>
+                </strong>
+                due
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>over</u>
+                </strong>
+                crowded
+              </em>
+              ,{" "}
+              <em>
+                <strong>
+                  <u>over</u>
+                </strong>
+                sensitive
+              </em>
+              .
+            </p>
+          </div>
+          <div className="cv-note" data-kind="error">
+            <p className="cv-note-title">Error warning</p>
+            <p className="cv-body">
+              <em>Grow</em> can be used with plants: <em>We could grow flowers and trees here.</em>{" "}
+              Or with things: <em>The business is growing rapidly.</em> But <em>grow up</em> can only
+              be used with people or cities:{" "}
+              <em>The city grew up from a small group of houses near the river.</em>{" "}
+              <em>Grow up</em> is intransitive, which means you can’t use it with an object. NOT{" "}
+              <em>
+                <s className="cv-strike">The government grew up the city.</s>
+              </em>
+            </p>
+          </div>
+        </aside>
       </div>
-
-      <StageSort />
-
-      <aside className="cv-note" data-kind="warn">
-        <p className="cv-note-title">Error warning</p>
-        <p className="cv-body">
-          <strong>Grow</strong> can be used with plants or things. <strong>Grow up</strong> is only
-          for people or cities and is intransitive — you can’t use it with an object (
-          <em>NOT</em> The government grew up the city).
-        </p>
-      </aside>
 
       <GapExercise
         letter="2.3"

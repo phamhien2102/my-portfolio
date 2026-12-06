@@ -80,8 +80,8 @@ export function Unit3WordBuilding() {
           areas. Write the opposites where indicated (opp.).
         </span>
       </h2>
-      <div style={{ overflowX: "auto" }}>
-        <table className="cv-table">
+      <div className="cv-table-scroll">
+        <table className="cv-table cv-word-table">
           <thead>
             <tr>
               <th scope="col">Noun</th>
@@ -120,8 +120,8 @@ export function Unit3WordBuilding() {
                       <span className="cv-muted-hint">—</span>
                     ) : row.verbFixed ? (
                       verbAnswers[0]
-                    ) : (
-                      <>
+                    ) : row.verbOpp ? (
+                      <span className="cv-gap-pair">
                         <GapCell
                           id={verbKey}
                           answers={verbAnswers}
@@ -129,43 +129,45 @@ export function Unit3WordBuilding() {
                           checked={checked}
                           onChange={(value) => set(verbKey, value)}
                         />
-                        {row.verbOpp ? (
-                          <>
-                            {" "}
-                            <span className="cv-muted-hint">opp.=</span>{" "}
-                            <GapCell
-                              id={verbOppKey}
-                              answers={row.verbOpp}
-                              value={answers[verbOppKey] ?? ""}
-                              checked={checked}
-                              onChange={(value) => set(verbOppKey, value)}
-                              placeholder="opp."
-                            />
-                          </>
-                        ) : null}
-                      </>
+                        <span className="cv-muted-hint">opp.=</span>
+                        <GapCell
+                          id={verbOppKey}
+                          answers={row.verbOpp}
+                          value={answers[verbOppKey] ?? ""}
+                          checked={checked}
+                          onChange={(value) => set(verbOppKey, value)}
+                          placeholder="opp."
+                        />
+                      </span>
+                    ) : (
+                      <GapCell
+                        id={verbKey}
+                        answers={verbAnswers}
+                        value={answers[verbKey] ?? ""}
+                        checked={checked}
+                        onChange={(value) => set(verbKey, value)}
+                      />
                     )}
                   </td>
                   <td>
                     {row.adjFixed ? (
-                      <>
-                        {adjAnswers[0]}
-                        {row.adjOpp ? (
-                          <>
-                            {" "}
-                            <span className="cv-muted-hint">opp.=</span>{" "}
-                            <GapCell
-                              id={adjOppKey}
-                              answers={row.adjOpp}
-                              value={answers[adjOppKey] ?? ""}
-                              checked={checked}
-                              onChange={(value) => set(adjOppKey, value)}
-                            />
-                          </>
-                        ) : null}
-                      </>
-                    ) : (
-                      <>
+                      row.adjOpp ? (
+                        <span className="cv-gap-pair">
+                          {adjAnswers[0]}
+                          <span className="cv-muted-hint">opp.=</span>
+                          <GapCell
+                            id={adjOppKey}
+                            answers={row.adjOpp}
+                            value={answers[adjOppKey] ?? ""}
+                            checked={checked}
+                            onChange={(value) => set(adjOppKey, value)}
+                          />
+                        </span>
+                      ) : (
+                        adjAnswers[0]
+                      )
+                    ) : row.adjOpp ? (
+                      <span className="cv-gap-pair">
                         <GapCell
                           id={adjKey}
                           answers={adjAnswers}
@@ -173,20 +175,23 @@ export function Unit3WordBuilding() {
                           checked={checked}
                           onChange={(value) => set(adjKey, value)}
                         />
-                        {row.adjOpp ? (
-                          <>
-                            {" "}
-                            <span className="cv-muted-hint">opp.=</span>{" "}
-                            <GapCell
-                              id={adjOppKey}
-                              answers={row.adjOpp}
-                              value={answers[adjOppKey] ?? ""}
-                              checked={checked}
-                              onChange={(value) => set(adjOppKey, value)}
-                            />
-                          </>
-                        ) : null}
-                      </>
+                        <span className="cv-muted-hint">opp.=</span>
+                        <GapCell
+                          id={adjOppKey}
+                          answers={row.adjOpp}
+                          value={answers[adjOppKey] ?? ""}
+                          checked={checked}
+                          onChange={(value) => set(adjOppKey, value)}
+                        />
+                      </span>
+                    ) : (
+                      <GapCell
+                        id={adjKey}
+                        answers={adjAnswers}
+                        value={answers[adjKey] ?? ""}
+                        checked={checked}
+                        onChange={(value) => set(adjKey, value)}
+                      />
                     )}
                   </td>
                 </tr>

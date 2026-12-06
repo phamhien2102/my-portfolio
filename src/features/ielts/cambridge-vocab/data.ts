@@ -201,20 +201,20 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–7 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–10 + Tests 1–2 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
   unitPart(3, false),
   unitPart(4, false),
   unitPart(5, false),
-  testPart(1, true),
+  testPart(1, false),
   unitPart(6, false),
   unitPart(7, false),
-  unitPart(8, true),
-  unitPart(9, true),
-  unitPart(10, true),
-  testPart(2, true),
+  unitPart(8, false),
+  unitPart(9, false),
+  unitPart(10, false),
+  testPart(2, false),
   unitPart(11, true),
   unitPart(12, true),
   unitPart(13, true),
@@ -285,6 +285,27 @@ export const CV_U7 = {
   tourism: "cv-u7-tourism",
   travel: "cv-u7-travel",
   test: "cv-u7-test",
+} as const;
+
+/** Stable ids for Unit 8 sections (used by chapter components). */
+export const CV_U8 = {
+  time: "cv-u8-time",
+  history: "cv-u8-history",
+  test: "cv-u8-test",
+} as const;
+
+/** Stable ids for Unit 9 sections (used by chapter components). */
+export const CV_U9 = {
+  flora: "cv-u9-flora-and-fauna",
+  agriculture: "cv-u9-agriculture",
+  test: "cv-u9-test",
+} as const;
+
+/** Stable ids for Unit 10 sections (used by chapter components). */
+export const CV_U10 = {
+  space: "cv-u10-space",
+  planets: "cv-u10-the-planets",
+  test: "cv-u10-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

@@ -9,16 +9,16 @@ import {
   UNIT_1_EX_2_2,
   UNIT_1_EX_2_3,
   UNIT_1_EX_2_4,
-  UNIT_1_EX_2_4_BANK,
+  UNIT_1_EX_2_4_WORDS,
   UNIT_1_EX_3_1,
-  UNIT_1_EX_3_1_A,
-  UNIT_1_EX_3_1_B,
+  UNIT_1_EX_3_1_A_WORDS,
+  UNIT_1_EX_3_1_B_WORDS,
   UNIT_1_EX_3_3,
   UNIT_1_READING,
   UNIT_1_READING_TITLE,
   UNIT_1_SCAN_WORDS,
 } from "./unit-1-content";
-import { MatchExercise, TfExercise } from "./unit-1-widgets";
+import { CompoundNounExercise, MatchExercise, TfExercise } from "./unit-1-widgets";
 
 /** Unit 1 · Families and early learning (book §2.1–3.4). */
 export function Unit1Families() {
@@ -33,41 +33,79 @@ export function Unit1Families() {
           <span className="cv-exercise-letter">2.1</span>
           <span className="cv-instruction">Scan the text below and underline these words:</span>
         </h2>
-        <p className="cv-body">
-          {UNIT_1_SCAN_WORDS.map((word, index) => (
-            <span key={word}>
-              {index > 0 ? " · " : ""}
-              <strong>{word}</strong>
+        <div className="cv-word-box" role="list" aria-label="Words to underline">
+          {UNIT_1_SCAN_WORDS.map((word) => (
+            <span key={word} className="cv-word-box-item" role="listitem">
+              {word}
             </span>
           ))}
-        </p>
+        </div>
       </div>
 
-      <h3>{UNIT_1_READING_TITLE}</h3>
+      <h3 className="cv-article-title">{UNIT_1_READING_TITLE}</h3>
       {UNIT_1_READING.split("\n\n").map((paragraph) => (
         <p key={paragraph.slice(0, 24)} className="cv-body">
           {paragraph}
         </p>
       ))}
 
-      <div className="cv-note">
-        <p className="cv-note-title">Vocabulary note</p>
-        <p className="cv-body">
-          Look for prefixes in longer words: <strong>co-</strong> (with / together) as in{" "}
-          <em>correlation</em>, <em>cooperate</em>; <strong>inter-</strong> (between) as in{" "}
-          <em>interaction</em>, <em>interrelated</em>.
-        </p>
+      <div className="cv-spread cv-spread-note">
+        <div className="cv-spread-main">
+          <MatchExercise
+            letter="2.2"
+            instruction="Read the text and match the words you have underlined to the following definitions."
+            items={UNIT_1_EX_2_2.map((item, index) => ({
+              id: `u1-22-${index + 1}`,
+              prompt: item.prompt,
+              answers: item.answers,
+            }))}
+          />
+        </div>
+        <aside className="cv-spread-margin" aria-label="Vocabulary note">
+          <div className="cv-note">
+            <p className="cv-note-title">Vocabulary note</p>
+            <p className="cv-body">
+              Look for familiar words in longer words to work out their meaning, e.g.{" "}
+              <em>
+                cor<strong>relation</strong>
+              </em>{" "}
+              (one thing is linked with another);{" "}
+              <em>
+                inter<strong>related</strong>
+              </em>{" "}
+              (the relationship between two or more things). NB The prefix <em>co-</em>, (
+              <em>
+                <strong>
+                  <u>co</u>
+                </strong>
+                rrelation
+              </em>{" "}
+              or{" "}
+              <em>
+                <strong>
+                  <u>co</u>
+                </strong>
+                operate
+              </em>
+              ) often means <em>with</em> or <em>together</em>. The prefix <em>inter-</em> (
+              <em>
+                <strong>
+                  <u>inter</u>
+                </strong>
+                act
+              </em>{" "}
+              or{" "}
+              <em>
+                <strong>
+                  <u>inter</u>
+                </strong>
+                city
+              </em>
+              ) often means <em>between</em>.
+            </p>
+          </div>
+        </aside>
       </div>
-
-      <MatchExercise
-        letter="2.2"
-        instruction="Match the underlined words from the text to these definitions."
-        items={UNIT_1_EX_2_2.map((item, index) => ({
-          id: `u1-22-${index + 1}`,
-          prompt: item.prompt,
-          answers: item.answers,
-        }))}
-      />
 
       <TfExercise
         letter="2.3"
@@ -79,31 +117,114 @@ export function Unit1Families() {
         }))}
       />
 
-      <GapExercise
-        letter="2.4"
-        instruction={`Complete the sentences with a word from the box: ${UNIT_1_EX_2_4_BANK}`}
-        items={UNIT_1_EX_2_4.map((item, index) => ({
-          id: `u1-24-${index + 1}`,
-          before: item.before,
-          after: item.after,
-          answers: item.answers,
-        }))}
-      />
-
-      <div className="cv-note" data-kind="error">
-        <p className="cv-note-title">Error warning</p>
-        <p className="cv-body">
-          Use <em>in relation to</em> (not <em>in relation of</em>). Use{" "}
-          <em>a relationship with</em> someone.
-        </p>
+      <div className="cv-spread cv-spread-note">
+        <div className="cv-spread-main">
+          <GapExercise
+            letter="2.4"
+            instruction="A lot of words connected with families and relationships can also be used in a different context. Complete the sentences with a word from the box."
+            bank={UNIT_1_EX_2_4_WORDS}
+            items={UNIT_1_EX_2_4.map((item, index) => ({
+              id: `u1-24-${index + 1}`,
+              before: item.before,
+              after: item.after,
+              answers: item.answers,
+            }))}
+          />
+        </div>
+        <aside className="cv-spread-margin" aria-label="Error warning and vocabulary note">
+          <div className="cv-note" data-kind="error">
+            <p className="cv-note-title">Error warning</p>
+            <p className="cv-body">
+              Note the following common errors:{" "}
+              <em>
+                I am writing <strong>in relation to/with</strong> your job advertisement.
+              </em>{" "}
+              NOT{" "}
+              <em>
+                <s className="cv-strike">in relation of …</s>
+              </em>
+              .{" "}
+              <em>
+                My <strong>relationship with</strong> my parents is very strong.
+              </em>{" "}
+              NOT{" "}
+              <em>
+                <s className="cv-strike">My relation with my parents …</s>
+              </em>
+            </p>
+          </div>
+          <div className="cv-note">
+            <p className="cv-note-title">Vocabulary note</p>
+            <p className="cv-body">
+              Note these collocations with the word <em>relationship</em>.
+            </p>
+            <p className="cv-body">
+              <strong>Verbs:</strong>{" "}
+              <em>
+                <strong>build</strong> a relationship
+              </em>
+              ,{" "}
+              <em>
+                <strong>develop</strong> a relationship
+              </em>
+              ,{" "}
+              <em>
+                <strong>establish</strong> a relationship
+              </em>
+              ,{" "}
+              <em>
+                <strong>form</strong> a relationship
+              </em>
+              ,{" "}
+              <em>
+                <strong>have</strong> a relationship
+              </em>
+            </p>
+            <p className="cv-body">
+              <strong>Adjectives:</strong>{" "}
+              <em>
+                a <strong>close</strong> relationship
+              </em>
+              ,{" "}
+              <em>
+                a <strong>long-standing</strong> relationship
+              </em>
+              ,{" "}
+              <em>
+                a <strong>working</strong> relationship
+              </em>
+              ,{" "}
+              <em>
+                a <strong>successful</strong> relationship
+              </em>
+            </p>
+            <p className="cv-body">
+              <strong>Prepositions:</strong>{" "}
+              <em>
+                a relationship <strong>with</strong> someone
+              </em>
+              ,{" "}
+              <em>
+                a relationship <strong>between</strong> two things or people
+              </em>{" "}
+              (NOT{" "}
+              <em>
+                <s className="cv-strike">relationship to someone</s>
+              </em>
+              )
+            </p>
+          </div>
+        </aside>
       </div>
 
-      <MatchExercise
+      <CompoundNounExercise
         letter="3.1"
-        instruction={`Match words from box A with box B to make compound nouns. A: ${UNIT_1_EX_3_1_A}. B: ${UNIT_1_EX_3_1_B}.`}
+        skill="Compound nouns"
+        instruction="Match the words in box A with the words in box B to make 10 compound nouns. You will need to use some words more than once."
+        boxA={UNIT_1_EX_3_1_A_WORDS}
+        boxB={UNIT_1_EX_3_1_B_WORDS}
         items={UNIT_1_EX_3_1.map((item, index) => ({
           id: `u1-31-${index + 1}`,
-          prompt: "",
           answers: item.answers,
         }))}
       />

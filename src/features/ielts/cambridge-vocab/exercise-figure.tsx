@@ -65,6 +65,23 @@ const GROWTH_STAGES = [
   { label: "Adolescent", hint: "teenager" },
 ] as const;
 
+/** Unit 3 · Diet — balance scales beside 1.1 (book margin illustration). */
+export function DietBalanceFigure() {
+  return (
+    <figure className="cv-diet-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-3/diet-balance.webp?v=1"
+        alt="Balance scales weighing healthy fruit and vegetables against burgers, fries and other junk food"
+        loading="lazy"
+        decoding="async"
+        width={1024}
+        height={597}
+      />
+    </figure>
+  );
+}
+
 /** Unit 2 · 1.1 — infancy → adolescence strip (book-style picture prompt). */
 export function GrowthStagesFigure() {
   return (

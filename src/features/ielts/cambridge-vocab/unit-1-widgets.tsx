@@ -177,17 +177,56 @@ export function SpeakerTable({
   );
 }
 
+export const TF_CHOICES = ["T", "F"] as const;
+export const TRUE_FALSE_CHOICES = ["True", "False"] as const;
+export const TFNG_CHOICES = ["True", "False", "Not Given"] as const;
+
+/** Fixed-option blank (T/F, True/False/NG, etc.) — same chrome as `.cv-gap` inputs. */
+export function ChoiceGap({
+  value,
+  choices,
+  onChange,
+  "aria-label": ariaLabel,
+  result,
+}: {
+  value: string;
+  choices: readonly string[];
+  onChange: (value: string) => void;
+  "aria-label": string;
+  result?: "correct" | "wrong";
+}) {
+  return (
+    <select
+      className="cv-gap cv-choice"
+      aria-label={ariaLabel}
+      value={value}
+      data-result={result}
+      onChange={(event) => onChange(event.target.value)}
+    >
+      <option value="">—</option>
+      {choices.map((choice) => (
+        <option key={choice} value={choice}>
+          {choice}
+        </option>
+      ))}
+    </select>
+  );
+}
+
 export function MatchExercise({
   letter,
   instruction,
   items,
   placeholder = "Answer",
+  choices,
   track,
 }: {
   letter: string;
   instruction: string;
   items: readonly { id: string; prompt: string; answers: readonly string[] }[];
   placeholder?: string;
+  /** When set, answer is a dropdown of these labels instead of a free-text gap. */
+  choices?: readonly string[];
   /** Listening track id from the CD (e.g. `1a`) — shows a headphone play chip. */
   track?: string;
 }) {
@@ -206,21 +245,36 @@ export function MatchExercise({
         {items.map((item, index) => {
           const value = answers[item.id] ?? "";
           const ok = matches(value, item.answers);
+          const result = checked ? (ok ? "correct" : "wrong") : undefined;
+          const label = `${letter} question ${index + 1}`;
           return (
             <li key={item.id}>
               <span className="cv-body">
                 {item.prompt}{" "}
-                <input
-                  className="cv-gap"
-                  aria-label={`${letter} question ${index + 1}`}
-                  placeholder={placeholder}
-                  value={value}
-                  data-result={checked ? (ok ? "correct" : "wrong") : undefined}
-                  onChange={(event) => {
-                    setChecked(false);
-                    setAnswers((current) => ({ ...current, [item.id]: event.target.value }));
-                  }}
-                />
+                {choices ? (
+                  <ChoiceGap
+                    aria-label={label}
+                    value={value}
+                    choices={choices}
+                    result={result}
+                    onChange={(next) => {
+                      setChecked(false);
+                      setAnswers((current) => ({ ...current, [item.id]: next }));
+                    }}
+                  />
+                ) : (
+                  <input
+                    className="cv-gap"
+                    aria-label={label}
+                    placeholder={placeholder}
+                    value={value}
+                    data-result={result}
+                    onChange={(event) => {
+                      setChecked(false);
+                      setAnswers((current) => ({ ...current, [item.id]: event.target.value }));
+                    }}
+                  />
+                )}
               </span>
               {show && (
                 <p className="cv-feedback" data-tone="ok">
@@ -253,6 +307,111 @@ export function TfExercise({
   items: readonly { id: string; prompt: string; answers: readonly string[] }[];
 }) {
   return (
-    <MatchExercise letter={letter} instruction={instruction} items={items} placeholder="T / F" />
+    <MatchExercise letter={letter} instruction={instruction} items={items} choices={TF_CHOICES} />
+  );
+}
+
+/** Unit 1 · 3.1 — compound nouns from box A + box B (order-free blanks). */
+export function CompoundNounExercise({
+  letter,
+  skill,
+  instruction,
+  boxA,
+  boxB,
+  items,
+}: {
+  letter: string;
+  skill?: string;
+  instruction: string;
+  boxA: readonly string[];
+  boxB: readonly string[];
+  items: readonly { id: string; answers: readonly string[] }[];
+}) {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const [show, setShow] = useState(false);
+
+  const results = (() => {
+    if (!checked) return {} as Record<string, "correct" | "wrong">;
+    const remaining = items.map((item) => item.answers.map((answer) => norm(answer)));
+    const map: Record<string, "correct" | "wrong"> = {};
+    for (const item of items) {
+      const value = norm(answers[item.id] ?? "");
+      if (!value) {
+        map[item.id] = "wrong";
+        continue;
+      }
+      const hit = remaining.findIndex((opts) => opts.includes(value));
+      if (hit >= 0) {
+        remaining.splice(hit, 1);
+        map[item.id] = "correct";
+      } else {
+        map[item.id] = "wrong";
+      }
+    }
+    return map;
+  })();
+
+  return (
+    <div className="cv-exercise">
+      <h2>
+        <span className="cv-exercise-letter">{letter}</span>
+        {skill ? <span className="cv-skill">{skill}</span> : null}
+        <span className="cv-instruction">{instruction}</span>
+      </h2>
+      <div className="cv-compound">
+        <div className="cv-compound-banks">
+          <div className="cv-word-box" role="list" aria-label="Box A" data-label="A">
+            {boxA.map((word) => (
+              <span key={`a-${word}`} className="cv-word-box-item" role="listitem">
+                {word}
+              </span>
+            ))}
+          </div>
+          <div className="cv-word-box" role="list" aria-label="Box B" data-label="B">
+            {boxB.map((word) => (
+              <span key={`b-${word}`} className="cv-word-box-item" role="listitem">
+                {word}
+              </span>
+            ))}
+          </div>
+        </div>
+        <ol className="cv-compound-answers">
+          {items.map((item, index) => {
+            const value = answers[item.id] ?? "";
+            return (
+              <li key={item.id}>
+                <input
+                  className="cv-gap"
+                  aria-label={`${letter} question ${index + 1}`}
+                  value={value}
+                  data-result={results[item.id]}
+                  onChange={(event) => {
+                    setChecked(false);
+                    setAnswers((current) => ({ ...current, [item.id]: event.target.value }));
+                  }}
+                />
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      {show && (
+        <ul className="cv-list">
+          {items.map((item) => (
+            <li key={`ans-${item.id}`} className="cv-feedback" data-tone="ok">
+              {item.answers[0]}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ExerciseActions
+        letter={letter}
+        checked={checked}
+        show={show}
+        onToggleCheck={() => setChecked((value) => !value)}
+        onToggleShow={() => setShow((value) => !value)}
+      />
+    </div>
   );
 }

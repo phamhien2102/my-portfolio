@@ -3,11 +3,11 @@
 import {
   Fragment,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactNode,
 } from "react";
 import { Montserrat } from "next/font/google";
 
@@ -24,7 +24,23 @@ import "../ielts.css";
 import "./course.css";
 import { audioStore } from "./audio-store";
 import { ComingSoon } from "./coming-soon";
-import { CV_PARTS, CV_TITLE, cvUnitSubtitle, type CvChapterMeta, type CvPart } from "./data";
+import {
+  CV_PARTS,
+  CV_TITLE,
+  CV_U1,
+  CV_U10,
+  CV_U2,
+  CV_U3,
+  CV_U4,
+  CV_U5,
+  CV_U6,
+  CV_U7,
+  CV_U8,
+  CV_U9,
+  cvUnitSubtitle,
+  type CvChapterMeta,
+  type CvPart,
+} from "./data";
 import { Unit1Families } from "./unit-1-families";
 import { Unit1Relationships } from "./unit-1-relationships";
 import { Unit1Test } from "./unit-1-test";
@@ -47,6 +63,54 @@ import { Unit6Test } from "./unit-6-test";
 import { Unit7Tourism } from "./unit-7-tourism";
 import { Unit7Travel } from "./unit-7-travel";
 import { Unit7Test } from "./unit-7-test";
+import { Unit8Time } from "./unit-8-time";
+import { Unit8History } from "./unit-8-history";
+import { Unit8Test } from "./unit-8-test";
+import { Unit9Flora } from "./unit-9-flora";
+import { Unit9Agriculture } from "./unit-9-agriculture";
+import { Unit9Test } from "./unit-9-test";
+import { Unit10Space } from "./unit-10-space";
+import { Unit10Planets } from "./unit-10-planets";
+import { Unit10Test } from "./unit-10-test";
+import { Test1 } from "./test-1";
+import { Test2 } from "./test-2";
+
+/** Only the active chapter mounts — keeps other sections out of the DOM. */
+const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
+  [CV_U1.relationships]: () => <Unit1Relationships />,
+  [CV_U1.families]: () => <Unit1Families />,
+  [CV_U1.test]: () => <Unit1Test />,
+  [CV_U2.body]: () => <Unit2Body />,
+  [CV_U2.mind]: () => <Unit2Mind />,
+  [CV_U2.test]: () => <Unit2Test />,
+  [CV_U3.diet]: () => <Unit3Diet />,
+  [CV_U3.health]: () => <Unit3Health />,
+  [CV_U3.test]: () => <Unit3Test />,
+  [CV_U4.life]: () => <Unit4Life />,
+  [CV_U4.leisure]: () => <Unit4Leisure />,
+  [CV_U4.test]: () => <Unit4Test />,
+  [CV_U5.study]: () => <Unit5Study />,
+  [CV_U5.education]: () => <Unit5Education />,
+  [CV_U5.research]: () => <Unit5Research />,
+  [CV_U5.test]: () => <Unit5Test />,
+  "cv-t1": () => <Test1 />,
+  [CV_U6.language]: () => <Unit6Language />,
+  [CV_U6.linguistics]: () => <Unit6Linguistics />,
+  [CV_U6.test]: () => <Unit6Test />,
+  [CV_U7.tourism]: () => <Unit7Tourism />,
+  [CV_U7.travel]: () => <Unit7Travel />,
+  [CV_U7.test]: () => <Unit7Test />,
+  [CV_U8.time]: () => <Unit8Time />,
+  [CV_U8.history]: () => <Unit8History />,
+  [CV_U8.test]: () => <Unit8Test />,
+  [CV_U9.flora]: () => <Unit9Flora />,
+  [CV_U9.agriculture]: () => <Unit9Agriculture />,
+  [CV_U9.test]: () => <Unit9Test />,
+  [CV_U10.space]: () => <Unit10Space />,
+  [CV_U10.planets]: () => <Unit10Planets />,
+  [CV_U10.test]: () => <Unit10Test />,
+  "cv-t2": () => <Test2 />,
+};
 
 const sans = Montserrat({
   subsets: ["latin", "vietnamese"],
@@ -139,18 +203,12 @@ export function CambridgeVocabCourse() {
     }, 250);
   }
 
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    for (const el of stage.querySelectorAll<HTMLElement>(":scope > section.chapter")) {
-      el.hidden = el.id !== active.id;
-    }
-  }, [active.id]);
-
   useEffect(() => {
     if (active.locked) return;
     document.getElementById(active.id)?.scrollIntoView({ block: "start" });
   }, [active.id, active.locked]);
+
+  const activeView = CHAPTER_VIEWS[active.id];
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -323,8 +381,8 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <p className="d1-upcoming">
-          <strong>Coming soon</strong> · Units 8–25 keep topic sections + test practice from the Map
-          of the book
+          <strong>Coming soon</strong> · Units 11–25 keep topic sections + test practice from the
+          Map of the book
         </p>
 
         <div className="progress">
@@ -356,48 +414,13 @@ export function CambridgeVocabCourse() {
           </p>
 
           <div ref={stageRef} className="stage">
-            <Unit1Relationships />
-            <Unit1Families />
-            <Unit1Test />
-            <Unit2Body />
-            <Unit2Mind />
-            <Unit2Test />
-            <Unit3Diet />
-            <Unit3Health />
-            <Unit3Test />
-            <Unit4Life />
-            <Unit4Leisure />
-            <Unit4Test />
-            <Unit5Study />
-            <Unit5Education />
-            <Unit5Research />
-            <Unit5Test />
-            <Unit6Language />
-            <Unit6Linguistics />
-            <Unit6Test />
-            <Unit7Tourism />
-            <Unit7Travel />
-            <Unit7Test />
-            {outline
-              .filter(
-                (part) =>
-                  part.id !== "cv-unit-1" &&
-                  part.id !== "cv-unit-2" &&
-                  part.id !== "cv-unit-3" &&
-                  part.id !== "cv-unit-4" &&
-                  part.id !== "cv-unit-5" &&
-                  part.id !== "cv-unit-6" &&
-                  part.id !== "cv-unit-7",
-              )
-              .flatMap((part) =>
-                part.chapters.map((chapter) => (
-                  <Fragment key={chapter.id}>
-                    <section id={chapter.id} className="chapter" hidden>
-                      <ComingSoon title={`${part.name} · ${chapter.label}`} />
-                    </section>
-                  </Fragment>
-                )),
-              )}
+            {activeView ? (
+              <Fragment key={active.id}>{activeView()}</Fragment>
+            ) : (
+              <section id={active.id} className="chapter" key={active.id}>
+                <ComingSoon title={`${active.part.name} · ${active.label}`} />
+              </section>
+            )}
           </div>
 
           {!active.locked && (
@@ -449,7 +472,8 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–7 are interactive in this build; later units unlock as content is added.
+        Units 1–10 and Tests 1–2 are interactive in this build; later units unlock as content is
+        added.
       </p>
 
       <FloatingAudioPlayer

@@ -157,8 +157,18 @@ export const UNIT_1_EX_2_3 = [
   },
 ] as const;
 
-export const UNIT_1_EX_2_4_BANK =
-  "adopt · conflict · family · nurture · related · relation · relationship · relative";
+export const UNIT_1_EX_2_4_WORDS = [
+  "adopt",
+  "conflict",
+  "family",
+  "nurture",
+  "related",
+  "relation",
+  "relationship",
+  "relative",
+] as const;
+
+export const UNIT_1_EX_2_4_BANK = UNIT_1_EX_2_4_WORDS.join(" · ");
 
 export const UNIT_1_EX_2_4 = [
   {
@@ -203,22 +213,43 @@ export const UNIT_1_EX_2_4 = [
   },
 ] as const;
 
-export const UNIT_1_EX_3_1_A =
-  "active · extended · family · immediate · maternal · physical · sibling · striking · stable";
-export const UNIT_1_EX_3_1_B =
-  "family · gatherings · instinct · resemblance · rivalry · role · upbringing";
+export const UNIT_1_EX_3_1_A_WORDS = [
+  "active",
+  "family",
+  "maternal",
+  "sibling",
+  "stable",
+  "extended",
+  "immediate",
+  "physical",
+  "striking",
+] as const;
 
+export const UNIT_1_EX_3_1_B_WORDS = [
+  "family",
+  "instinct",
+  "rivalry",
+  "upbringing",
+  "gatherings",
+  "resemblance",
+  "role",
+] as const;
+
+export const UNIT_1_EX_3_1_A = UNIT_1_EX_3_1_A_WORDS.join(" · ");
+export const UNIT_1_EX_3_1_B = UNIT_1_EX_3_1_B_WORDS.join(" · ");
+
+/** Book answer key — order free; students fill 10 blank lines. */
 export const UNIT_1_EX_3_1 = [
   { answers: ["immediate family"] },
   { answers: ["extended family"] },
   { answers: ["family gatherings"] },
-  { answers: ["maternal instinct"] },
-  { answers: ["physical resemblance", "striking resemblance"] },
   { answers: ["sibling rivalry"] },
-  { answers: ["striking resemblance", "physical resemblance"] },
   { answers: ["stable upbringing"] },
   { answers: ["active role"] },
-  { answers: ["family role", "active role"] },
+  { answers: ["family resemblance"] },
+  { answers: ["physical resemblance"] },
+  { answers: ["striking resemblance"] },
+  { answers: ["maternal instinct"] },
 ] as const;
 
 export const UNIT_1_EX_3_3 = [

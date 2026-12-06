@@ -316,14 +316,30 @@ export function WordBuildingTable() {
 
 /** Sort words into Childhood / Parenthood columns (Unit 2 · 2.2). */
 export function StageSort() {
-  const [placement, setPlacement] = useState<Record<string, "childhood" | "parenthood" | "">>(
-    () => Object.fromEntries(UNIT_2_EX_2_2_BANK.map((word) => [word, "" as const])),
-  );
+  const childhoodSlots = UNIT_2_EX_2_2.childhood.length;
+  const parenthoodSlots = UNIT_2_EX_2_2.parenthood.length;
+  const [childhood, setChildhood] = useState<string[]>(() => Array(childhoodSlots).fill(""));
+  const [parenthood, setParenthood] = useState<string[]>(() => Array(parenthoodSlots).fill(""));
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
-  const childhoodSet = new Set(UNIT_2_EX_2_2.childhood.map((w) => w.toLowerCase()));
-  const parenthoodSet = new Set(UNIT_2_EX_2_2.parenthood.map((w) => w.toLowerCase()));
+  function columnResults(values: readonly string[], expected: readonly string[]) {
+    if (!checked) return values.map(() => undefined as "correct" | "wrong" | undefined);
+    const remaining = expected.map((word) => norm(word));
+    return values.map((value) => {
+      const n = norm(value);
+      if (!n) return "wrong" as const;
+      const hit = remaining.indexOf(n);
+      if (hit >= 0) {
+        remaining.splice(hit, 1);
+        return "correct" as const;
+      }
+      return "wrong" as const;
+    });
+  }
+
+  const childhoodResults = columnResults(childhood, UNIT_2_EX_2_2.childhood);
+  const parenthoodResults = columnResults(parenthood, UNIT_2_EX_2_2.parenthood);
 
   return (
     <div className="cv-exercise">
@@ -334,63 +350,74 @@ export function StageSort() {
           the correct column below.
         </span>
       </h2>
-      <p className="cv-body cv-bank">{UNIT_2_EX_2_2_BANK.join(" · ")}</p>
+      <div className="cv-word-box" role="list" aria-label="Words and phrases">
+        {UNIT_2_EX_2_2_BANK.map((word) => (
+          <span key={word} className="cv-word-box-item" role="listitem">
+            {word}
+          </span>
+        ))}
+      </div>
       <div className="cv-sort-grid">
-        <div>
+        <div className="cv-sort-col">
           <p className="cv-sort-title">Childhood</p>
-          <ul className="cv-list">
+          <ul className="cv-sort-list">
             {UNIT_2_EX_2_2.seeded.childhood.map((word) => (
-              <li key={word}>{word}</li>
+              <li key={`seed-c-${word}`} className="cv-sort-seed">
+                {word}
+              </li>
+            ))}
+            {childhood.map((value, index) => (
+              <li key={`c-${index}`}>
+                <input
+                  className="cv-gap"
+                  aria-label={`Childhood word ${index + 1}`}
+                  value={value}
+                  data-result={childhoodResults[index]}
+                  onChange={(event) => {
+                    setChecked(false);
+                    const next = event.target.value;
+                    setChildhood((current) =>
+                      current.map((entry, i) => (i === index ? next : entry)),
+                    );
+                  }}
+                />
+              </li>
             ))}
           </ul>
         </div>
-        <div>
+        <div className="cv-sort-col">
           <p className="cv-sort-title">Parenthood</p>
-          <ul className="cv-list">
+          <ul className="cv-sort-list">
             {UNIT_2_EX_2_2.seeded.parenthood.map((word) => (
-              <li key={word}>{word}</li>
+              <li key={`seed-p-${word}`} className="cv-sort-seed">
+                {word}
+              </li>
+            ))}
+            {parenthood.map((value, index) => (
+              <li key={`p-${index}`}>
+                <input
+                  className="cv-gap"
+                  aria-label={`Parenthood word ${index + 1}`}
+                  value={value}
+                  data-result={parenthoodResults[index]}
+                  onChange={(event) => {
+                    setChecked(false);
+                    const next = event.target.value;
+                    setParenthood((current) =>
+                      current.map((entry, i) => (i === index ? next : entry)),
+                    );
+                  }}
+                />
+              </li>
             ))}
           </ul>
         </div>
       </div>
-      <ol className="cv-list">
-        {UNIT_2_EX_2_2_BANK.map((word) => {
-          const value = placement[word] ?? "";
-          const expected = childhoodSet.has(word.toLowerCase())
-            ? "childhood"
-            : parenthoodSet.has(word.toLowerCase())
-              ? "parenthood"
-              : "";
-          const ok = value === expected;
-          return (
-            <li key={word}>
-              <span className="cv-body">
-                {word}{" "}
-                <select
-                  className="cv-gap"
-                  aria-label={`Stage for ${word}`}
-                  value={value}
-                  data-result={checked ? (ok ? "correct" : "wrong") : undefined}
-                  onChange={(event) => {
-                    setChecked(false);
-                    const next = event.target.value as "childhood" | "parenthood" | "";
-                    setPlacement((current) => ({ ...current, [word]: next }));
-                  }}
-                >
-                  <option value="">—</option>
-                  <option value="childhood">Childhood</option>
-                  <option value="parenthood">Parenthood</option>
-                </select>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
       {show && (
         <div className="cv-sort-grid">
-          <div>
+          <div className="cv-sort-col">
             <p className="cv-sort-title">Childhood</p>
-            <ul className="cv-list">
+            <ul className="cv-sort-list">
               {[...UNIT_2_EX_2_2.seeded.childhood, ...UNIT_2_EX_2_2.childhood].map((word) => (
                 <li key={`ans-c-${word}`} className="cv-feedback" data-tone="ok">
                   {word}
@@ -398,9 +425,9 @@ export function StageSort() {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="cv-sort-col">
             <p className="cv-sort-title">Parenthood</p>
-            <ul className="cv-list">
+            <ul className="cv-sort-list">
               {[...UNIT_2_EX_2_2.seeded.parenthood, ...UNIT_2_EX_2_2.parenthood].map((word) => (
                 <li key={`ans-p-${word}`} className="cv-feedback" data-tone="ok">
                   {word}

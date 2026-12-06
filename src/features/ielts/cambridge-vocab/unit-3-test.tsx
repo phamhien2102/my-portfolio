@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
-
 import { CV_U3 } from "./data";
-import { ExerciseActions } from "./exercise-actions";
-import { MatchExercise } from "./unit-1-widgets";
+import { McqExercise } from "./mcq-exercise";
+import { MatchExercise, TFNG_CHOICES } from "./unit-1-widgets";
 import {
   UNIT_3_CLASSIFY_GENDER,
   UNIT_3_CLASSIFY_TOPIC,
@@ -14,21 +12,8 @@ import {
   UNIT_3_TFNG,
 } from "./unit-3-content";
 
-function norm(value: string) {
-  return value.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
-}
-
-function matches(value: string, answers: readonly string[]) {
-  const n = norm(value);
-  return answers.some((answer) => norm(answer) === n);
-}
-
 /** Unit 3 · Test practice — Academic Reading. */
 export function Unit3Test() {
-  const [mcq, setMcq] = useState<Record<string, string>>({});
-  const [mcqChecked, setMcqChecked] = useState(false);
-  const [mcqShow, setMcqShow] = useState(false);
-
   return (
     <section id={CV_U3.test} className="chapter">
       <p className="lead">
@@ -74,7 +59,7 @@ export function Unit3Test() {
       <MatchExercise
         letter="1–4"
         instruction="Do the following statements agree with the information given in the passage? Write True / False / Not Given."
-        placeholder="True / False / NG"
+        choices={TFNG_CHOICES}
         items={UNIT_3_TFNG.map((item, index) => ({
           id: `u3-tf-${index + 1}`,
           prompt: item.prompt,
@@ -83,60 +68,17 @@ export function Unit3Test() {
       />
 
       <h3 className="cv-exam-qs">Questions 5–6</h3>
-      <div className="cv-exercise">
-        <h2>
-          <span className="cv-exercise-letter">5–6</span>
-          <span className="cv-instruction">Choose the correct answer A, B, C or D.</span>
-        </h2>
-        <ol className="cv-list" start={5}>
-          {UNIT_3_MCQ.map((item, index) => {
-            const id = `u3-mcq-${index + 5}`;
-            const value = mcq[id] ?? "";
-            const ok = matches(value, item.answers);
-            return (
-              <li key={id}>
-                <p className="cv-body">{item.prompt}</p>
-                <ul className="cv-list" style={{ listStyle: "none", paddingLeft: 0 }}>
-                  {item.options.map((option) => (
-                    <li key={option.id}>
-                      <label className="cv-body">
-                        <input
-                          type="radio"
-                          name={id}
-                          value={option.id}
-                          checked={value === option.id}
-                          onChange={() => {
-                            setMcqChecked(false);
-                            setMcq((current) => ({ ...current, [id]: option.id }));
-                          }}
-                        />{" "}
-                        <strong>{option.id}</strong> {option.label}
-                      </label>
-                    </li>
-                  ))}
-                </ul>
-                {mcqChecked && (
-                  <p className="cv-feedback" data-tone={ok ? "ok" : undefined}>
-                    {ok ? "Correct" : "Not quite — try again or show the answer."}
-                  </p>
-                )}
-                {mcqShow && (
-                  <p className="cv-feedback" data-tone="ok">
-                    Answer: {item.answers[0]}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        <ExerciseActions
-          letter="5–6"
-          checked={mcqChecked}
-          show={mcqShow}
-          onToggleCheck={() => setMcqChecked((value) => !value)}
-          onToggleShow={() => setMcqShow((value) => !value)}
-        />
-      </div>
+      <McqExercise
+        letter="5–6"
+        instruction="Choose the correct answer A, B, C or D."
+        start={5}
+        items={UNIT_3_MCQ.map((item, index) => ({
+          id: `u3-mcq-${index + 5}`,
+          prompt: item.prompt,
+          options: item.options,
+          answers: item.answers,
+        }))}
+      />
 
       <aside className="cv-note" data-kind="tip">
         <p className="cv-note-title">Test tip</p>
@@ -147,37 +89,34 @@ export function Unit3Test() {
         </p>
       </aside>
 
-      <h3 className="cv-exam-qs">Questions 7–9</h3>
-      <p className="cv-exam-rubric">
-        Classify the following characteristics as being associated with
-        <br />
-        <strong>A</strong> only men &nbsp; <strong>B</strong> only women &nbsp; <strong>C</strong>{" "}
-        both men and women
-      </p>
-      <MatchExercise
+      <McqExercise
         letter="7–9"
-        instruction="Write the correct letter A, B or C."
-        placeholder="A / B / C"
+        instruction="Classify the following characteristics as being associated with A–C."
+        start={7}
         items={UNIT_3_CLASSIFY_GENDER.map((item, index) => ({
           id: `u3-cg-${index + 7}`,
           prompt: item.prompt,
+          options: [
+            { id: "A", label: "only men" },
+            { id: "B", label: "only women" },
+            { id: "C", label: "both men and women" },
+          ],
           answers: item.answers,
         }))}
       />
 
-      <h3 className="cv-exam-qs">Questions 10–13</h3>
-      <p className="cv-exam-rubric">
-        Classify the following characteristics as being associated with
-        <br />
-        <strong>A</strong> pain &nbsp; <strong>B</strong> weight &nbsp; <strong>C</strong> sleep
-      </p>
-      <MatchExercise
+      <McqExercise
         letter="10–13"
-        instruction="Write the correct letter A, B or C."
-        placeholder="A / B / C"
+        instruction="Classify the following characteristics as being associated with A–C."
+        start={10}
         items={UNIT_3_CLASSIFY_TOPIC.map((item, index) => ({
           id: `u3-ct-${index + 10}`,
           prompt: item.prompt,
+          options: [
+            { id: "A", label: "pain" },
+            { id: "B", label: "weight" },
+            { id: "C", label: "sleep" },
+          ],
           answers: item.answers,
         }))}
       />

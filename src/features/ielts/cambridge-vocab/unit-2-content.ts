@@ -102,18 +102,19 @@ export const UNIT_2_EX_2_1 = [
   },
 ] as const;
 
+/** Book word list order (Unit 2 · 2.2). */
 export const UNIT_2_EX_2_2_BANK = [
   "crawling",
-  "immature",
   "irresponsible",
-  "nurturing",
   "overindulgent",
-  "overprotective",
   "patient",
-  "rebellious",
   "throw a tantrum",
-  "tolerant",
   "unsteady",
+  "immature",
+  "nurturing",
+  "overprotective",
+  "rebellious",
+  "tolerant",
 ] as const;
 
 export const UNIT_2_EX_2_2 = {
@@ -228,26 +229,37 @@ export const UNIT_2_EX_4_2 = [
   "visualizing",
 ] as const;
 
+/** Book §4.3 — mistake word stays in the sentence; correction goes on the trailing blank. */
 export const UNIT_2_EX_4_3 = [
   {
-    wrong: "I will always memory how beautiful the sunset was on that day.",
+    before: "I will always ",
+    mistake: "memory",
+    after: " how beautiful the sunset was on that day.",
     answers: ["remember"],
     example: true,
   },
   {
-    wrong: "I have very fond reminders of my school days.",
+    before: "I have very fond ",
+    mistake: "reminders",
+    after: " of my school days.",
     answers: ["memories"],
   },
   {
-    wrong: "Could you remember me to buy some bread on the way home?",
+    before: "Could you ",
+    mistake: "remember",
+    after: " me to buy some bread on the way home?",
     answers: ["remind"],
   },
   {
-    wrong: "At school we always had to memory long lists of vocabulary.",
+    before: "At school we always had to ",
+    mistake: "memory",
+    after: " long lists of vocabulary.",
     answers: ["memorise", "memorize"],
   },
   {
-    wrong: "I remind how happy our childhood was.",
+    before: "I ",
+    mistake: "remind",
+    after: " how happy our childhood was.",
     answers: ["remember"],
   },
 ] as const;
