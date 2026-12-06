@@ -4654,3 +4654,489 @@ button.cv-u9-odd-word:hover {
     min-height: 5.5rem;
   }
 }
+
+/* Unit 10 · Space opener — Earth globe top-right of 1.1 (book p. 52). */
+.cv-app .cv-u10-space-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 13.5rem);
+  align-items: start;
+  column-gap: 1.15rem;
+  row-gap: 0.55rem;
+  margin: 0 0 0.85rem;
+}
+
+.cv-app .cv-u10-space-opener > .cv-u10-11 {
+  min-width: 0;
+}
+
+.cv-app .cv-u10-11 {
+  margin: 0;
+}
+
+.cv-app .cv-earth-figure {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  justify-self: end;
+}
+
+/* Beat `.ielts-app .chapter img { border … }` — circular globe, no frame. */
+.cv-app .chapter .cv-earth-figure img {
+  display: block;
+  width: 100%;
+  max-width: 13.5rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Unit 10 · 1.3 — definitions in two columns (1–4 | 5–8). */
+.cv-app .cv-u10-defs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.cv-app .cv-u10-defs .cv-list {
+  margin: 0;
+}
+
+.cv-app .cv-cloze-seed-gap {
+  flex: 0 0 auto;
+  padding: 0 0.12rem 0.05rem;
+  color: var(--cv-muted, #6b7280);
+  letter-spacing: 0.04em;
+}
+
+/* Unit 10 · 2.1 — tip beside rubric; full-width listening table below. */
+.cv-app .cv-u10-21-spread {
+  align-items: start;
+  margin: 0 0 0.55rem;
+}
+
+.cv-app .cv-u10-21-spread > .cv-spread-main > h2 {
+  margin-top: 0;
+}
+
+.cv-app .cv-u10-planet-table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.cv-app .cv-u10-planet-table th,
+.cv-app .cv-u10-planet-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.cv-app .cv-u10-planet-table th:first-child,
+.cv-app .cv-u10-planet-table td:first-child {
+  width: 14%;
+}
+
+.cv-app .cv-u10-planet-table th:nth-child(2),
+.cv-app .cv-u10-planet-table td:nth-child(2),
+.cv-app .cv-u10-planet-table th:nth-child(3),
+.cv-app .cv-u10-planet-table td:nth-child(3) {
+  width: 43%;
+}
+
+/* Beat shared `.chapter ul > li::before` chevron (›) — book uses disc bullets. */
+.cv-app .chapter ul.cv-u10-cell-list {
+  margin: 0;
+  padding: 0 0 0 1.05rem;
+  list-style: disc;
+}
+
+.cv-app .chapter ul.cv-u10-cell-list > li {
+  position: static;
+  margin: 0.2rem 0;
+  padding: 0;
+  line-height: 1.55;
+}
+
+.cv-app .chapter ul.cv-u10-cell-list > li::before {
+  content: none;
+}
+
+/* Keep dotted blanks inside the cell — default input size was overflowing the table. */
+.cv-app .cv-u10-planet-table .cv-exam-slot {
+  max-width: 100%;
+}
+
+.cv-app .cv-u10-planet-table .cv-exam-gap {
+  width: 5.5rem;
+  max-width: min(5.5rem, 100%);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Unit 10 · 2.3 | 2.4 side by side; Vocab note under the table. */
+.cv-app .cv-u10-wb-pair {
+  align-items: start;
+  margin: 0.75rem 0 1.1rem;
+}
+
+.cv-app .cv-u10-wb-pair > .cv-exercise {
+  margin: 0;
+}
+
+.cv-app .cv-u10-wb-pair .cv-word-table th,
+.cv-app .cv-u10-wb-pair .cv-word-table td {
+  width: 50%;
+}
+
+.cv-app .cv-u10-vocab-note {
+  margin: 0.85rem 0 0;
+}
+
+/* Unit 10 · §3 T/F + reason table. */
+.cv-app .cv-u10-tf-table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.cv-app .cv-u10-tf-table th:nth-child(1),
+.cv-app .cv-u10-tf-table td:nth-child(1) {
+  width: 46%;
+}
+
+.cv-app .cv-u10-tf-table th:nth-child(2),
+.cv-app .cv-u10-tf-table td:nth-child(2) {
+  width: 16%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cv-app .cv-u10-tf-table th:nth-child(3),
+.cv-app .cv-u10-tf-table td:nth-child(3) {
+  width: 38%;
+}
+
+.cv-app .cv-u10-tf-table .cv-gap {
+  width: min(9.5rem, 100%);
+}
+
+/* Unit 10 · Test tip beside Q1–4; opinion key for Q5–10. */
+.cv-app .cv-u10-test-qs {
+  align-items: start;
+  margin: 0.35rem 0 1rem;
+}
+
+.cv-app .cv-u10-test-qs .cv-spread-margin {
+  padding-top: 0.35rem;
+}
+
+.cv-app .cv-tip-circle {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.cv-app .cv-u10-opinion-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  margin: 0.25rem 0 0.55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u10-opinion-key > li {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u10-space-opener {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-earth-figure {
+    justify-self: center;
+    order: -1;
+  }
+
+  .cv-app .cv-u10-defs {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u10-planet-table,
+  .cv-app .cv-u10-tf-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .cv-app .cv-u10-test-qs .cv-spread-margin {
+    padding-top: 0;
+  }
+}
+
+/* Unit 11 · Building opener — home sketches top-right of 1.1 (book p. 58). */
+.cv-app .cv-u11-building-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
+  align-items: start;
+  column-gap: 1.15rem;
+  row-gap: 0.55rem;
+  margin: 0 0 0.85rem;
+}
+
+.cv-app .cv-u11-building-opener > .cv-u11-11 {
+  min-width: 0;
+  margin: 0;
+}
+
+.cv-app .cv-homes-figure {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  justify-self: end;
+}
+
+/* Beat `.ielts-app .chapter img { border … }` — book sketches, no frame. */
+.cv-app .chapter .cv-homes-figure img {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Unit 11 · Building / Engineering / Test */
+.cv-app .cv-u11-adj-groups {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.35rem 0 0.55rem;
+}
+
+.cv-app .cv-u11-12-spread {
+  align-items: start;
+  margin: 0.55rem 0 1rem;
+}
+
+.cv-app .cv-u11-home-table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.cv-app .cv-u11-home-table th,
+.cv-app .cv-u11-home-table td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.cv-app .cv-u11-home-table th:first-child,
+.cv-app .cv-u11-home-table td:first-child {
+  width: 8%;
+}
+
+.cv-app .cv-u11-home-table .cv-gap {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.cv-app .cv-u11-speaker-block {
+  margin: 0.65rem 0 0.85rem;
+}
+
+.cv-app .cv-u11-eng-opener {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 12rem);
+  align-items: start;
+  column-gap: 1rem;
+  row-gap: 0.55rem;
+  margin: 0.15rem 0 0.85rem;
+}
+
+.cv-app .cv-u11-error {
+  margin: 0;
+  min-width: 0;
+}
+
+.cv-app .cv-otis-figure {
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  justify-self: end;
+}
+
+/* Beat `.ielts-app .chapter img { border … }` — period engraving, no frame. */
+.cv-app .chapter .cv-otis-figure img {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cv-app .cv-u11-test-qs {
+  align-items: start;
+  margin: 0.35rem 0 1rem;
+}
+
+/* Book List of headings — black-border exam box, not the teal word bank. */
+.cv-app .cv-u11-heading-box {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.55rem 0.85rem 0.7rem;
+  max-width: 28rem;
+  background: #fff;
+  border: 1.5px solid #1a1a1a;
+}
+
+.cv-app .cv-u11-heading-box-title {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-u11-heading-row {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  column-gap: 0.65rem;
+  align-items: start;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-u11-heading-num {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-app .cv-u11-heading-text {
+  font-weight: 400;
+}
+
+.cv-app .cv-u11-period-qs {
+  margin: 1.1rem 0 0.35rem;
+}
+
+/* Book puts the time-period key under the statements, same box style as headings. */
+.cv-app .cv-u11-period-box {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.75rem 0 0.55rem;
+  padding: 0.55rem 0.85rem 0.7rem;
+  max-width: 16rem;
+  background: #fff;
+  border: 1.5px solid #1a1a1a;
+}
+
+/* 3.6 then pronunciation 4 stacked for readability. */
+.cv-app .cv-u11-36-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  margin: 0.35rem 0 0.75rem;
+}
+
+/* Unit 11 · 4 — two columns like the book; same ChoiceGap as the rest of the unit. */
+.cv-app .cv-u11-pron {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 14rem));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 0.45rem 2.25rem;
+  max-width: 32rem;
+  margin: 0.55rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: u11-pron;
+}
+
+.cv-app .cv-u11-pron > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  margin: 0;
+  counter-increment: u11-pron;
+}
+
+.cv-app .cv-u11-pron > li::before {
+  content: counter(u11-pron) ".";
+  flex: 0 0 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--cv-muted);
+}
+
+.cv-app .cv-u11-pron .cv-body {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+}
+
+/* Keep the word as one flex item so gap doesn't split around <u>. */
+.cv-app .cv-u11-pron-word {
+  white-space: nowrap;
+}
+
+.cv-app .cv-u11-pron .cv-choice {
+  width: 3.4rem;
+  min-width: 3.4rem;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u11-building-opener {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-homes-figure {
+    justify-self: center;
+    order: -1;
+  }
+
+  .cv-app .cv-u11-eng-opener {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-otis-figure {
+    justify-self: center;
+  }
+
+  .cv-app .cv-u11-home-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .cv-app .cv-u11-pron {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    max-width: none;
+  }
+}

@@ -1,8 +1,12 @@
 "use client";
 
+import { useState } from "react";
+
 import { CV_U1 } from "./data";
+import { ExerciseActions } from "./exercise-actions";
 import { SpeakingFigures } from "./exercise-figure";
 import { GapExercise } from "./practice-widgets";
+import { renderScanArticle } from "./scan-marks";
 import { SpeakingPromptList } from "./speaking-recorder";
 import { TrackAudio } from "./track-audio";
 import {
@@ -22,6 +26,8 @@ import { CompoundNounExercise, MatchExercise, TfExercise } from "./unit-1-widget
 
 /** Unit 1 · Families and early learning (book §2.1–3.4). */
 export function Unit1Families() {
+  const [scanShow, setScanShow] = useState(false);
+
   return (
     <section id={CV_U1.families} className="chapter">
       <p className="lead">
@@ -40,14 +46,21 @@ export function Unit1Families() {
             </span>
           ))}
         </div>
+        <h3 className="cv-article-title">{UNIT_1_READING_TITLE}</h3>
+        {UNIT_1_READING.split("\n\n").map((paragraph) => (
+          <p key={paragraph.slice(0, 40)} className="cv-body cv-article-body">
+            {renderScanArticle(paragraph, scanShow)}
+          </p>
+        ))}
+        <ExerciseActions
+          letter="2.1"
+          checked={false}
+          show={scanShow}
+          hideCheck
+          onToggleCheck={() => undefined}
+          onToggleShow={() => setScanShow((value) => !value)}
+        />
       </div>
-
-      <h3 className="cv-article-title">{UNIT_1_READING_TITLE}</h3>
-      {UNIT_1_READING.split("\n\n").map((paragraph) => (
-        <p key={paragraph.slice(0, 24)} className="cv-body">
-          {paragraph}
-        </p>
-      ))}
 
       <div className="cv-spread cv-spread-note">
         <div className="cv-spread-main">

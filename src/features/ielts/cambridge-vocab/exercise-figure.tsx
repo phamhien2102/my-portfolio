@@ -150,6 +150,57 @@ export function MeerkatFigure() {
   );
 }
 
+/** Unit 10 · Space — Earth globe right of 1.1 (book p. 52). */
+export function EarthFigure() {
+  return (
+    <figure className="cv-earth-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-10/earth.webp?v=1"
+        alt="Black-and-white satellite view of Earth showing the Americas"
+        loading="lazy"
+        decoding="async"
+        width={278}
+        height={285}
+      />
+    </figure>
+  );
+}
+
+/** Unit 11 · Building — home sketches right of 1.1 (book p. 58). */
+export function HomesFigure() {
+  return (
+    <figure className="cv-homes-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-11/homes.webp?v=1"
+        alt="Line drawings of a high-rise apartment block, a timber cottage, and a two-storey house"
+        loading="lazy"
+        decoding="async"
+        width={454}
+        height={236}
+      />
+    </figure>
+  );
+}
+
+/** Unit 11 · Engineering — Otis elevator demo beside Error warning / above 3.1 (book p. 59). */
+export function OtisElevatorFigure() {
+  return (
+    <figure className="cv-otis-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-11/otis-elevator.webp?v=1"
+        alt="Elisha Otis demonstrating his safety elevator above a crowd at the 1854 World Fair"
+        loading="lazy"
+        decoding="async"
+        width={241}
+        height={238}
+      />
+    </figure>
+  );
+}
+
 /** Unit 9 · Test practice — hedgehog photo under the first Test tip (book p. 49). */
 export function HedgehogFigure() {
   return (

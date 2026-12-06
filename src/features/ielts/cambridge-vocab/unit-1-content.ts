@@ -6,11 +6,12 @@ export const UNIT_1_SUBTITLE = "Relationships, families and early learning";
 export const UNIT_1_READING_TITLE =
   "Study links early friendships with high-quality sibling relationships";
 
-export const UNIT_1_READING = `Children who experience a rewarding friendship before the birth of a sibling are more likely to have a better relationship with that brother or sister that endures throughout childhood and adolescence, according to research published in the Journal of Family Psychology by Laurie Kramer of the University of Illinois.
+/** Reading for §2.1 — `[[…]]` marks scan words to underline. */
+export const UNIT_1_READING = `Children who experience a [[rewarding]] friendship before the birth of a [[sibling]] are likely to have a better relationship with that brother or sister that endures throughout their childhood, said Laurie Kramer in a University of Illinois study published in December’s Journal of Family Psychology.
 
-‘When early friendships are successful, young children get the chance to master sophisticated social and emotional skills, even more than with a parent,’ Kramer said. ‘When parents relate to a child, they tend to give them a lot of guidance and help. With friends, children have to work harder to get along. They have to learn how to resolve conflicts, and keep an interaction positive in tone.’
+‘When early friendships are successful, young children get the chance to master sophisticated social and emotional skills, even more than they do with a parent. When parents [[relate]] to a child, they do a lot of the work, figuring out what the child needs and then [[accommodating]] those needs,’ says Kramer. However, this is not usually the case when two children are interacting.
 
-The research showed that the benefits of early friends are long-lasting. Children who had a best friend before the birth of a sibling ultimately had a better relationship with that brother or sister into adolescence, Kramer said. And children who as preschoolers were able to resolve conflicts and keep an interaction positive in tone were most likely to avoid the kind of sibling conflict that can sometimes launch children on a path of anti-social behaviour. Parents can help develop these social competencies by making eye contact and by nurturing positive interaction with them,’ she said.`;
+The research showed that the benefits of early friends are long-lasting. Children who had a positive relationship with a best friend before the birth of a [[sibling]] ultimately had a good relationship with their [[sibling]] that lasted throughout [[adolescence]], Kramer said. And children who as preschoolers were able to coordinate play with a friend, manage conflicts, and keep an [[interaction]] positive in tone were most likely as teenagers to avoid the negative sibling [[interaction]] that can sometimes launch children on a path of anti-social behavior, she added. ‘From birth, parents can [[nurture]] and help develop these social competencies (or skills) by making eye contact with their babies, offering toys and playing with them,’ she said.`;
 
 export const UNIT_1_SCAN_WORDS = [
   "rewarding",

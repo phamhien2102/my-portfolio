@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–10 + Tests 1–2 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–11 + Tests 1–2 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -220,7 +220,7 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(9, false),
   unitPart(10, false),
   testPart(2, false),
-  unitPart(11, true),
+  unitPart(11, false),
   unitPart(12, true),
   unitPart(13, true),
   unitPart(14, true),
@@ -311,6 +311,13 @@ export const CV_U10 = {
   space: "cv-u10-space",
   planets: "cv-u10-the-planets",
   test: "cv-u10-test",
+} as const;
+
+/** Stable ids for Unit 11 sections (used by chapter components). */
+export const CV_U11 = {
+  building: "cv-u11-building",
+  engineering: "cv-u11-engineering",
+  test: "cv-u11-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

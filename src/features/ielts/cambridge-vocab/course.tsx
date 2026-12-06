@@ -29,6 +29,7 @@ import {
   CV_TITLE,
   CV_U1,
   CV_U10,
+  CV_U11,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -72,6 +73,9 @@ import { Unit9Test } from "./unit-9-test";
 import { Unit10Space } from "./unit-10-space";
 import { Unit10Planets } from "./unit-10-planets";
 import { Unit10Test } from "./unit-10-test";
+import { Unit11Building } from "./unit-11-building";
+import { Unit11Engineering } from "./unit-11-engineering";
+import { Unit11Test } from "./unit-11-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 
@@ -110,6 +114,9 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U10.planets]: () => <Unit10Planets />,
   [CV_U10.test]: () => <Unit10Test />,
   "cv-t2": () => <Test2 />,
+  [CV_U11.building]: () => <Unit11Building />,
+  [CV_U11.engineering]: () => <Unit11Engineering />,
+  [CV_U11.test]: () => <Unit11Test />,
 };
 
 const sans = Montserrat({

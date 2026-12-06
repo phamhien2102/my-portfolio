@@ -1411,7 +1411,8 @@ html:has(.ielts-app) {
 }
 
 .ielts-app .user-hl {
-  font-weight: 800;
+  /* Colour wash only — keep the host weight (body text stays light; bold hosts stay bold). */
+  font-weight: inherit;
   background: linear-gradient(transparent 8%, var(--hl) 8%, var(--hl) 92%, transparent 92%);
   border-radius: 3px;
   box-decoration-break: clone;
