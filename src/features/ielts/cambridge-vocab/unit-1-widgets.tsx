@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
@@ -220,6 +220,8 @@ export function MatchExercise({
   placeholder = "Answer",
   choices,
   track,
+  lead,
+  hideHeader = false,
 }: {
   letter: string;
   instruction: string;
@@ -229,6 +231,10 @@ export function MatchExercise({
   choices?: readonly string[];
   /** Listening track id from the CD (e.g. `1a`) — shows a headphone play chip. */
   track?: string;
+  /** Optional content between the instruction and the list (e.g. a reading). */
+  lead?: ReactNode;
+  /** When the parent already prints Questions N–M + rubric (exam pages). */
+  hideHeader?: boolean;
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
@@ -236,11 +242,14 @@ export function MatchExercise({
 
   return (
     <div className="cv-exercise">
-      <h2>
-        <span className="cv-exercise-letter">{letter}</span>
-        {track ? <TrackAudio track={track} /> : null}
-        <span className="cv-instruction">{instruction}</span>
-      </h2>
+      {!hideHeader ? (
+        <h2>
+          <span className="cv-exercise-letter">{letter}</span>
+          {track ? <TrackAudio track={track} /> : null}
+          <span className="cv-instruction">{instruction}</span>
+        </h2>
+      ) : null}
+      {lead}
       <ol className="cv-list">
         {items.map((item, index) => {
           const value = answers[item.id] ?? "";

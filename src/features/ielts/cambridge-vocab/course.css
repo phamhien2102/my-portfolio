@@ -404,6 +404,12 @@
   font-size: 0.88rem;
 }
 
+/* Four-column word-building (Unit 9 §2.4 Noun|Adj|Adv|Verb). */
+.cv-app .cv-word-table.cv-word-table-4 th,
+.cv-app .cv-word-table.cv-word-table-4 td {
+  width: 25%;
+}
+
 /* Beat `.ielts-app .chapter th` uppercase — book prints Subject / Person / Adjective. */
 .cv-app .chapter .cv-word-table th {
   font-size: 0.88rem;
@@ -3988,4 +3994,663 @@
 .cv-app .cv-exam-alt {
   color: var(--cv-muted);
   font-weight: 400;
+}
+
+/* —— Unit 9 · The natural world —— */
+
+/* Unit 9 · 4 — click letters to underline the schwa. */
+.cv-app .cv-schwa-hint {
+  margin: 0.35rem 0 0.15rem;
+}
+
+.cv-app .cv-word-box.cv-schwa-box {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.cv-app .cv-schwa-word {
+  display: flex;
+  align-items: baseline;
+  min-height: 1.6rem;
+}
+
+.cv-app .cv-schwa-word[data-result="correct"] .cv-schwa-letter[data-on="true"] {
+  color: #1a7f4b;
+  border-bottom-color: #1a7f4b;
+}
+
+.cv-app .cv-schwa-word[data-result="wrong"] .cv-schwa-letter[data-on="true"] {
+  color: #b42318;
+  border-bottom-color: #b42318;
+}
+
+.cv-app .cv-schwa-letters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cv-app .cv-schwa-letter {
+  appearance: none;
+  margin: 0;
+  padding: 0.05rem 0.02rem 0.12rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  border-radius: 0.1rem;
+}
+
+.cv-app .cv-schwa-letter:hover {
+  background: color-mix(in srgb, var(--cv-teal) 12%, transparent);
+}
+
+.cv-app .cv-schwa-letter[data-on="true"] {
+  border-bottom-color: var(--cv-ink);
+}
+
+.cv-app .cv-schwa-ul {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+
+.cv-app .cv-schwa-key {
+  margin: 0.45rem 0 0.15rem;
+}
+
+.cv-app .cv-schwa-key .cv-feedback {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cv-app .cv-u9-flora-opener .cv-spread-margin {
+  position: static;
+}
+
+.cv-app .cv-flora-figure {
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .chapter .cv-flora-figure img {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.cv-app .chapter ul.cv-u9-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.35rem;
+  margin: 0.45rem 0 0.55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u9-name-grid > li {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-u9-name-grid > li::before {
+  content: none;
+}
+
+.cv-app .cv-u9-name-letter {
+  font-weight: 800;
+  color: var(--cv-ink);
+  line-height: 1.55;
+}
+
+.cv-app .cv-u9-name-body {
+  min-width: 0;
+}
+
+.cv-app .cv-u9-name-gap {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  min-width: 0;
+}
+
+/* Unit 9 · 1.2 — Animals | Plants sort board (book p. 46). */
+.cv-app .cv-u9-12-spread {
+  margin: 0.45rem 0 0.35rem;
+}
+
+.cv-app .cv-u9-12-spread .cv-spread-margin {
+  position: static;
+}
+
+.cv-app .chapter p.cv-u9-sort-hint,
+.cv-app .cv-u9-sort-hint {
+  margin: 0 0 0.55rem;
+  font-size: 0.88rem;
+  color: var(--cv-muted);
+  line-height: 1.45;
+}
+
+.cv-app .cv-u9-sort-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  /* Keep the strip tall even after chips leave — ~3 chip rows. */
+  min-height: 7.25rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed color-mix(in srgb, var(--cv-line) 90%, #000);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--cv-line) 22%, #fff);
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.cv-app .cv-u9-sort-pool[data-over="true"],
+.cv-app .cv-u9-sort-col[data-over="true"] {
+  border-color: var(--cv-teal);
+  background: color-mix(in srgb, var(--cv-teal) 10%, #fff);
+}
+
+.cv-app .cv-u9-sort-empty {
+  align-self: center;
+  font-size: 0.85rem;
+  color: var(--cv-muted);
+}
+
+.cv-app .cv-u9-sort-table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 0.75rem;
+  border: 1.5px solid #1a1a1a;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cv-app .cv-u9-sort-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Fixed floor so empty columns don't collapse while dragging. */
+  min-height: 16rem;
+  border-right: 1.5px solid #1a1a1a;
+}
+
+.cv-app .cv-u9-sort-col:last-child {
+  border-right: 0;
+}
+
+.cv-app .chapter p.cv-u9-sort-head,
+.cv-app .cv-u9-sort-head {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border-bottom: 1px solid #1a1a1a;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--cv-ink);
+  background: color-mix(in srgb, var(--cv-line) 35%, #fff);
+}
+
+.cv-app .cv-u9-sort-head em {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.cv-app .cv-u9-sort-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem;
+  min-height: 13.5rem;
+  padding: 0.55rem 0.55rem 0.7rem;
+  box-sizing: border-box;
+}
+
+.cv-app .cv-u9-sort-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--cv-line) 80%, #000);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.cv-app .cv-u9-sort-chip:active {
+  cursor: grabbing;
+}
+
+.cv-app .cv-u9-sort-chip[data-placed="true"] {
+  border-color: color-mix(in srgb, var(--cv-teal) 45%, var(--cv-line));
+  background: color-mix(in srgb, var(--cv-teal) 8%, #fff);
+}
+
+.cv-app .cv-u9-sort-chip[data-dragging="true"] {
+  opacity: 0.45;
+}
+
+.cv-app .cv-u9-sort-chip[data-picked="true"] {
+  border-color: var(--cv-teal);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-teal) 35%, transparent);
+}
+
+.cv-app .cv-u9-sort-chip[data-result="correct"] {
+  border-color: #1a7f4b;
+  background: color-mix(in srgb, #1a7f4b 12%, #fff);
+}
+
+.cv-app .cv-u9-sort-chip[data-result="wrong"] {
+  border-color: #b42318;
+  background: color-mix(in srgb, #b42318 10%, #fff);
+}
+
+.cv-app .chapter p.cv-u9-skin-q,
+.cv-app .cv-u9-skin-q {
+  margin: 0.85rem 0 0.4rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cv-app .cv-u9-skin-gap {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 0 0 0.35rem;
+}
+
+.cv-app .cv-u9-meerkat-spread {
+  margin: 0.55rem 0 0.65rem;
+  align-items: start;
+}
+
+.cv-app .cv-u9-meerkat-spread .cv-spread-margin {
+  position: static;
+}
+
+.cv-app .cv-meerkat-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .chapter .cv-meerkat-figure img {
+  display: block;
+  width: 100%;
+  max-width: 11.5rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.cv-app .cv-u9-meerkat {
+  width: 100%;
+  margin: 0;
+}
+
+.cv-app .cv-u9-meerkat th {
+  width: 50%;
+  text-align: left;
+}
+
+.cv-app .cv-u9-meerkat td {
+  vertical-align: top;
+}
+
+.cv-app .cv-u9-meerkat-list {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  list-style: disc;
+}
+
+.cv-app .chapter ul.cv-u9-meerkat-list > li {
+  margin: 0.45rem 0;
+  line-height: 1.65;
+}
+
+.cv-app .chapter ul.cv-u9-meerkat-list > li::before {
+  content: none;
+}
+
+/* Unit 9 · 2.2 — Introduced species reading + T/F with synonym gaps (book p. 47). */
+.cv-app .chapter h3.cv-u9-article-title,
+.cv-app .cv-u9-article-title {
+  margin: 0.85rem 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #111;
+  text-align: center;
+}
+
+.cv-app .chapter ol.cv-u9-tf {
+  margin: 0.85rem 0 0.45rem;
+}
+
+.cv-app .chapter ol.cv-u9-tf > li {
+  margin: 0.65rem 0;
+}
+
+.cv-app .cv-u9-tf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.cv-app .cv-u9-tf-prompt {
+  flex: 1 1 16rem;
+  min-width: 0;
+  line-height: 1.55;
+}
+
+.cv-app .cv-u9-tf-answers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  flex: 0 1 auto;
+}
+
+.cv-app .cv-u9-tf-word {
+  min-width: 9.5rem;
+  border: 0;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--cv-line) 70%, #000);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Unit 9 · 2.1 — two-column odd-one-out with circle + why line (book p. 47). */
+.cv-app .chapter ol.cv-u9-odd {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.75rem;
+  margin: 0.45rem 0 0.55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ol.cv-u9-odd > li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.35rem 0.45rem;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ol.cv-u9-odd > li::before {
+  content: none;
+}
+
+.cv-app .cv-u9-odd-num {
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-u9-odd-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u9-odd-words {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+}
+
+.cv-app .cv-u9-odd-word {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.12rem 0.35rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+button.cv-u9-odd-word:hover {
+  background: color-mix(in srgb, var(--cv-line) 35%, #fff);
+}
+
+.cv-app .cv-u9-odd-word[data-selected="true"] {
+  border-color: var(--cv-ink);
+  font-weight: 700;
+}
+
+.cv-app .cv-u9-odd-word[data-example="true"] {
+  border-color: var(--cv-ink);
+}
+
+.cv-app .cv-u9-odd-word[data-result="correct"] {
+  border-color: #1a7f4b;
+  color: #1a7f4b;
+}
+
+.cv-app .cv-u9-odd-word[data-result="wrong"] {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.cv-app .cv-u9-odd-why {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+  margin: 0;
+  border: 0;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--cv-line) 70%, #000);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-u9-odd-why.cv-exam-example {
+  border-bottom-style: solid;
+  border-bottom-color: transparent;
+  font-style: italic;
+  color: var(--cv-muted);
+}
+
+.cv-app .chapter ol.cv-u9-odd .cv-feedback {
+  grid-column: 2;
+  margin: 0.1rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .chapter ol.cv-u9-odd {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-app .cv-exam-paper.cv-u9-passage {
+  padding: 1rem 1.15rem 1.15rem;
+  background: #e8f1f2;
+  border-color: #c5d8de;
+  font-family: inherit;
+}
+
+.cv-app .chapter h3.cv-u9-passage-title,
+.cv-app .cv-u9-passage-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cv-app .cv-u9-test-qs .cv-spread-margin {
+  position: static;
+}
+
+@media (max-width: 900px) {
+  .cv-app .cv-u9-test-qs .cv-spread-margin {
+    order: -1;
+  }
+}
+
+/* Book p.49: tip + hedgehog float top-right; A/B wrap beside then under. */
+.cv-app .cv-u9-hedgehog-margin {
+  float: right;
+  width: min(13.5rem, 38%);
+  margin: 0 0 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cv-app .cv-u9-hedgehog-margin .cv-note {
+  margin: 0;
+}
+
+.cv-app .cv-hedgehog-figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Beat `.ielts-app .chapter img { border … }` — book photo has no frame. */
+.cv-app .chapter .cv-hedgehog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cv-app .cv-u9-passage::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-u9-hedgehog-margin {
+    float: none;
+    width: min(14rem, 100%);
+    margin: 0 0 0.85rem;
+  }
+}
+
+.cv-app .cv-u9-section {
+  margin: 0 0 0.95rem;
+}
+
+.cv-app .cv-u9-section-letter {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.cv-app .cv-u9-section .cv-body {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.65;
+}
+
+.cv-app .cv-u9-footnote {
+  margin: 0.85rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--cv-line);
+  font-size: 0.88rem;
+  color: var(--cv-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u9-name-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u9-sort-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u9-sort-col {
+    border-right: 0;
+    border-bottom: 1.5px solid #1a1a1a;
+  }
+
+  .cv-app .cv-u9-sort-col:last-child {
+    border-bottom: 0;
+  }
+
+  .cv-app .cv-u9-sort-col {
+    min-height: 10rem;
+  }
+
+  .cv-app .cv-u9-sort-body {
+    min-height: 8rem;
+  }
+
+  .cv-app .cv-u9-sort-pool {
+    min-height: 5.5rem;
+  }
 }

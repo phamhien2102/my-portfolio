@@ -1,51 +1,72 @@
-/** Unit 9 · The natural world — Flora and fauna, Agriculture, Academic Reading. */
+/** Unit 9 · The natural world — Flora and fauna, Agriculture, Academic Reading (book pp. 46–49). */
 
-export const UNIT_9_ANIMAL_WORDS = [
-  "coat",
-  "claw",
-  "beak",
-  "fauna",
-  "fur",
-  "feathers",
-  "hide",
-  "horn",
-  "paw",
-  "predator",
-  "scales",
-  "trunk",
+export const UNIT_9_EX_1_1 = [
+  { id: "A", prompt: "five animals found in Africa?" },
+  { id: "B", prompt: "five different types of flower?" },
+  { id: "C", prompt: "five types of fruit?" },
+  { id: "D", prompt: "five animals found in Australia?" },
+  { id: "E", prompt: "five different types of tree?" },
+  { id: "F", prompt: "five types of vegetable?" },
 ] as const;
 
-export const UNIT_9_PLANT_WORDS = [
-  "branch",
+export const UNIT_9_CLASSIFY_BANK = [
   "flora",
-  "petal",
-  "root",
-  "thorn",
-  "twig",
-  "trunk",
+  "fauna",
   "vegetation",
+  "branch",
+  "twig",
+  "root",
+  "coat",
+  "predator",
+  "beak",
+  "trunk",
+  "fur",
+  "hide",
+  "scales",
+  "feathers",
+  "paw",
+  "claw",
+  "thorn",
+  "petal",
+  "horn",
 ] as const;
 
-export const UNIT_9_CLASSIFY_BANK =
-  "flora · fauna · vegetation · branch · twig · root · coat · predator · beak · trunk · fur · hide · scales · feathers · paw · claw · thorn · petal · horn";
+export const UNIT_9_CLASSIFY_CHOICES = ["Animals", "Plants", "Both"] as const;
 
+/** Book §1.2 — trunk belongs in both columns. */
 export const UNIT_9_CLASSIFY = [
-  ...UNIT_9_ANIMAL_WORDS.filter((w) => w !== "trunk").map((word) => ({
-    word,
-    answers: ["animals", "animal"] as const,
-  })),
-  ...UNIT_9_PLANT_WORDS.filter((w) => w !== "trunk").map((word) => ({
-    word,
-    answers: ["plants", "plant"] as const,
-  })),
-  { word: "trunk", answers: ["both", "animals/plants", "animals and plants"] as const },
+  { word: "flora", answers: ["Plants"] },
+  { word: "fauna", answers: ["Animals"] },
+  { word: "vegetation", answers: ["Plants"] },
+  { word: "branch", answers: ["Plants"] },
+  { word: "twig", answers: ["Plants"] },
+  { word: "root", answers: ["Plants"] },
+  { word: "coat", answers: ["Animals"] },
+  { word: "predator", answers: ["Animals"] },
+  { word: "beak", answers: ["Animals"] },
+  { word: "trunk", answers: ["Both"] },
+  { word: "fur", answers: ["Animals"] },
+  { word: "hide", answers: ["Animals"] },
+  { word: "scales", answers: ["Animals"] },
+  { word: "feathers", answers: ["Animals"] },
+  { word: "paw", answers: ["Animals"] },
+  { word: "claw", answers: ["Animals"] },
+  { word: "thorn", answers: ["Plants"] },
+  { word: "petal", answers: ["Plants"] },
+  { word: "horn", answers: ["Animals"] },
 ] as const;
 
+export const UNIT_9_SKIN_WORDS = ["coat", "feathers", "fur", "hide", "scales"] as const;
+
+export const UNIT_9_EX_1_3_BANK = ["animal", "human", "nature", "natural"] as const;
+
+/** Book §1.3 — Q1 is the printed worked example (`nature`). */
 export const UNIT_9_EX_1_3 = [
   {
-    before: "It's ",
+    before: "It's human ",
     after: " to want to find a solution to our problems.",
-    answers: ["human"],
+    answers: ["nature"],
+    example: true,
   },
   {
     before: "Vegans do not use or eat any ",
@@ -84,7 +105,8 @@ export const UNIT_9_EX_1_3 = [
   },
 ] as const;
 
-export const UNIT_9_MEERKAT = [
+/** Book §1.4 meerkat table — Habitat (1–4) then Diet (5–8). */
+export const UNIT_9_MEERKAT_HABITAT = [
   {
     before: "Found in South Africa in ",
     after: " areas.",
@@ -105,6 +127,9 @@ export const UNIT_9_MEERKAT = [
     after: " between rocks.",
     answers: ["den"],
   },
+] as const;
+
+export const UNIT_9_MEERKAT_DIET = [
   {
     before: "Meerkats mostly eat ",
     after: ",",
@@ -127,60 +152,87 @@ export const UNIT_9_MEERKAT = [
   },
 ] as const;
 
+/** Book §2.1 — Q1 is the printed worked example (weed circled + why). */
 export const UNIT_9_ODD = [
   {
-    prompt: "rose · tulip · daisy · weed",
+    words: ["rose", "tulip", "daisy", "weed"] as const,
     answers: ["weed"],
-    why: "Weed is not a cultivated flower.",
+    why: "We want to grow the others.",
+    example: true,
   },
   {
-    prompt: "plant · grow · cultivate · soil",
+    words: ["plant", "grow", "cultivate", "soil"] as const,
     answers: ["soil"],
     why: "Soil is a noun; the others are verbs.",
   },
   {
-    prompt: "crop · plant · shrub · bush",
+    words: ["crop", "plant", "shrub", "bush"] as const,
     answers: ["crop"],
     why: "Crop is not a single plant.",
   },
   {
-    prompt: "organic · natural · chemical · biological",
+    words: ["organic", "natural", "chemical", "biological"] as const,
     answers: ["chemical"],
     why: "Chemical means with chemicals; the others mean without.",
   },
   {
-    prompt: "tropical · subtropical · humid · arid",
+    words: ["tropical", "subtropical", "humid", "arid"] as const,
     answers: ["arid"],
     why: "Arid is dry; the others are wet climates.",
   },
   {
-    prompt: "arid · desert · semi-arid · tropical",
+    words: ["arid", "desert", "semi-arid", "tropical"] as const,
     answers: ["tropical"],
     why: "Tropical is wet; the others are dry climates.",
   },
   {
-    prompt: "endemic · native · introduced · local",
+    words: ["endemic", "native", "introduced", "local"] as const,
     answers: ["introduced"],
     why: "Introduced does not naturally belong to an area.",
   },
 ] as const;
 
-export const UNIT_9_INTRODUCED = `Since the birth of agriculture, farmers have tried to avoid using pesticides by employing various biological methods to control nature. The first method involved introducing a predator that would control pests by eating them. This was used successfully in 1925 to control the prickly pear population in Australia. The prickly pear had originally been used as a divider between paddocks. However, it eventually spread from a few farms to 4 million hectares of farming land, rendering them unusable. The Cactoblastis moth larvae was introduced to help control the situation and within ten years, the prickly pear was virtually eradicated. Further attempts at biological control weren't so successful. When farmers tried to eliminate the cane beetle by introducing the South American cane toad, the results were catastrophic. The cane toad did not eat the cane beetle and the toad population spread rapidly leading to the decline of native species of mammals and reptiles.
+/** Book §2.2 reading — *Cactoblastis* italicised in print. */
+export const UNIT_9_INTRODUCED_P1 = `Since the birth of agriculture, farmers have tried to avoid using pesticides by employing various biological methods to control nature. The first method involved introducing a predator that would control pests by eating them. This was used successfully in 1925 to control the prickly pear population in Australia. The prickly pear had originally been used as a divider between paddocks. However, it eventually spread from a few farms to 4 million hectares of farming land, rendering them unusable. The *Cactoblastis* moth larvae was introduced to help control the situation and within ten years, the prickly pear was virtually eradicated. Further attempts at biological control weren't so successful. When farmers tried to eliminate the cane beetle by introducing the South American cane toad, the results were catastrophic. The cane toad did not eat the cane beetle and the toad population spread rapidly leading to the decline of native species of mammals and reptiles.`;
 
-Other introduced species have proved similarly disastrous among native Australian animals. Since the introduction of the cat, the fox and the rabbit from Europe, 19 species of native animals have become extinct and a further 250 species are considered to be either endangered or vulnerable. The modern-day approach to the biological control of pests is through genetically modified crops. It remains to be seen whether this controversial method will have any long-term repercussions, particularly in regards to the ecological balance of the environment where they are grown. Some fear that insects may become resistant to these new crops and therefore become even more difficult to control.`;
+/** Italics for §2.3 marked `[[…]]`. */
+export const UNIT_9_INTRODUCED_P2 = `Other introduced species have proved similarly [[disastrous]] among native Australian animals. Since the introduction of the cat, the fox and the rabbit from Europe, 19 species of native animals have become [[extinct]] and a further 250 species are considered to be either [[endangered]] or [[vulnerable]]. The modern-day approach to the biological control of pests is through [[genetically modified]] crops. It remains to be seen whether this controversial method will have any long-term [[repercussions]], particularly in regards to the [[ecological balance]] of the environment where they are grown. Some fear that insects may [[become resistant]] to these new crops and therefore become even more difficult to control.`;
 
+/**
+ * Book §2.2 — bold targets `**…**`; optional `*…*` italics.
+ * `wordAnswers` = same/opposite word(s) from the text (answer key).
+ */
 export const UNIT_9_EX_2_2 = [
-  { prompt: "Farmers do not like using chemicals to kill pests", answers: ["True", "T"] },
   {
-    prompt: "The prickly pear was planted as a type of barrier between fields",
+    prompt: "Farmers do not like using **chemicals to kill pests**.",
     answers: ["True", "T"],
+    wordAnswers: ["pesticides"],
+    wordNote: "pesticides = chemicals to kill pests",
   },
   {
-    prompt: "The Cactoblastis moth killed off nearly all prickly pear plants",
+    prompt: "The prickly pear was planted as a type of barrier between **fields**.",
     answers: ["True", "T"],
+    wordAnswers: ["paddocks", "paddock"],
+    wordNote: "paddocks = fields",
   },
-  { prompt: "The cane toad was a native species to Australia", answers: ["False", "F"] },
-  { prompt: "Using the cane toad was very successful", answers: ["False", "F"] },
+  {
+    prompt: "The *Cactoblastis* moth **killed off** nearly all prickly pear plants.",
+    answers: ["True", "T"],
+    wordAnswers: ["eradicated"],
+    wordNote: "eradicated = killed off",
+  },
+  {
+    prompt: "The cane toad was a **native** species to Australia.",
+    answers: ["False", "F"],
+    wordAnswers: ["introduced"],
+    wordNote: "native is the opposite of introduced",
+  },
+  {
+    prompt: "Using the cane toad was **very successful**.",
+    answers: ["False", "F"],
+    wordAnswers: ["catastrophic"],
+    wordNote: "very successful is the opposite of catastrophic",
+  },
 ] as const;
 
 export const UNIT_9_EX_2_3 = [
@@ -200,82 +252,136 @@ export const UNIT_9_EX_2_3 = [
   },
 ] as const;
 
-export const UNIT_9_EX_3 = [
+/**
+ * Book §2.4 — one prompt form per row (italics in the book); shaded = no form.
+ * Extinction verb prints `…… extinct` (gap + fixed suffix).
+ */
+export type Unit9WbCell = string | "shaded";
+
+export type Unit9WbRow = {
+  noun: string;
+  nounAnswers?: readonly string[];
+  nounFixed?: boolean;
+  adjective: string;
+  adjFixed?: boolean;
+  adverb: Unit9WbCell;
+  verb: Unit9WbCell;
+  verbFixed?: boolean;
+  /** When set, verb cell is gap + fixed suffix (book: `…… extinct`). */
+  verbSuffix?: string;
+  verbGapAnswers?: readonly string[];
+};
+
+export const UNIT_9_WORD_BUILDING: readonly Unit9WbRow[] = [
   {
-    before: "Some farmers believe that growing ",
-    after: " fruit and vegetables that have been ",
-    answers: ["crops"],
+    noun: "agriculture",
+    nounFixed: true,
+    adjective: "agricultural",
+    adjFixed: true,
+    adverb: "agriculturally",
+    verb: "shaded",
   },
   {
-    before: "",
-    after: " so that their genes are different is a good way to ",
+    noun: "ecology",
+    nounFixed: true,
+    adjective: "ecological",
+    adverb: "ecologically",
+    verb: "shaded",
+  },
+  {
+    noun: "evolution",
+    adjective: "evolutionary",
+    adverb: "shaded",
+    verb: "evolve",
+    verbFixed: true,
+  },
+  {
+    noun: "extinction",
+    adjective: "extinct",
+    adjFixed: true,
+    adverb: "shaded",
+    verb: "become extinct",
+    verbSuffix: "extinct",
+    verbGapAnswers: ["become", "become extinct"],
+  },
+  {
+    noun: "nature",
+    nounFixed: true,
+    adjective: "natural",
+    adverb: "naturally",
+    verb: "shaded",
+  },
+  {
+    noun: "genetics / genes",
+    nounAnswers: ["genetics / genes", "genetics/genes", "genetics", "genes"],
+    adjective: "genetic",
+    adjFixed: true,
+    adverb: "genetically",
+    verb: "shaded",
+  },
+];
+
+/** Book §3 — numbered italic phrases (`{{n}}`) + answer key. */
+export const UNIT_9_EX_3 = [
+  { id: "1", italic: "fruit and vegetables", answers: ["crops"] },
+  {
+    id: "2",
+    italic: "changed so that their genes are different",
     answers: ["genetically modified", "genetically"],
   },
+  { id: "3", italic: "totally stop", answers: ["eradicate"] },
+  { id: "4", italic: "farming", answers: ["agriculture"] },
   {
-    before: "",
-    after: " pests and improve the quality of their produce.",
-    answers: ["eradicate", "totally stop"],
-  },
-  {
-    before: "However, this type of ",
-    after: " has both advantages and disadvantages.",
-    answers: ["agriculture", "farming"],
-  },
-  {
-    before: "…plants that produce a poison that is harmful to ",
-    after: ".",
+    id: "5",
+    italic: "small animals like flies and caterpillars",
     answers: ["insects"],
   },
+  { id: "6", italic: "chemicals", answers: ["pesticides"] },
+  { id: "7", italic: "earth", answers: ["soil"] },
+  { id: "8", italic: "plants", answers: ["vegetation"] },
+  { id: "9", italic: "living space", answers: ["habitat"] },
   {
-    before: "…farmers will not have to use ",
-    after: " to kill these animals…",
-    answers: ["pesticides", "chemicals"],
+    id: "10",
+    italic: "stop being killed by",
+    answers: ["become resistant to", "become resistant"],
   },
   {
-    before: "…better for the surrounding environment and the ",
-    after: " that plants grow in.",
-    answers: ["soil", "earth"],
-  },
-  {
-    before: "…protect other ",
-    after: " as well as the ",
-    answers: ["vegetation", "plants"],
-  },
-  {
-    before: "",
-    after: " of any animals in the area.",
-    answers: ["habitat", "living space"],
-  },
-  {
-    before: "…over time the pests may ",
-    after: " the toxins…",
-    answers: ["become resistant to", "stop being killed by"],
-  },
-  {
-    before: "…upset the ",
-    after: " and may lead to more animals becoming ",
+    id: "11",
+    italic: "way plants and animals live and grow together",
     answers: ["ecological balance"],
   },
-  {
-    before: "",
-    after: ".",
-    answers: ["endangered", "at risk of extinction"],
-  },
+  { id: "12", italic: "at risk of extinction", answers: ["endangered"] },
 ] as const;
 
-export const UNIT_9_SCHWA = [
-  "adapt",
-  "agriculture",
-  "catastrophe",
-  "chemical",
-  "climate",
-  "disastrous",
-  "endangered",
-  "genetically",
-  "human",
-  "natural",
-  "vulnerable",
-] as const;
+export const UNIT_9_EX_3_ESSAY = `Some farmers believe that growing {{1}} that have been {{2}} is a good way to {{3}} pests and improve the quality of their produce. However, this type of {{4}} has both advantages and disadvantages.
+
+One of the advantages is that farmers can grow plants that produce a poison that is harmful to {{5}}. This means that farmers will not have to use {{6}} to kill these animals and so this should be better for the surrounding environment and the {{7}} that plants grow in. As a result, it could help to protect other {{8}} as well as the {{9}} of any animals in the area.
+
+On the other hand, farmers usually only spray their fields once or twice per year but these new plants would be toxic all year round. Furthermore, it is possible that over time the pests may {{10}} the toxins and so the problem would be worse than ever. The toxins may also be poisonous to other plants and animals and this would upset the {{11}} and may lead to more animals becoming {{12}}.`;
+
+/**
+ * Book §4 — underline the schwa letter(s). Indices are 0-based into `word`
+ * (answer key underlines; some words have more than one).
+ */
+export type Unit9SchwaItem = {
+  word: string;
+  /** Letter indices that carry /ə/. */
+  schwa: readonly number[];
+};
+
+export const UNIT_9_SCHWA: readonly Unit9SchwaItem[] = [
+  { word: "adapt", schwa: [0] },
+  { word: "agriculture", schwa: [8, 9, 10] },
+  { word: "catastrophe", schwa: [1, 7] },
+  { word: "chemical", schwa: [6] },
+  { word: "climate", schwa: [4] },
+  { word: "disastrous", schwa: [7, 8, 9] },
+  { word: "endangered", schwa: [6, 7, 8] },
+  { word: "genetically", schwa: [1] },
+  { word: "human", schwa: [3] },
+  { word: "natural", schwa: [3, 4, 5] },
+  { word: "vulnerable", schwa: [4, 5, 6] },
+];
 
 export const UNIT_9_READING_SECTIONS = [
   {
@@ -284,7 +390,7 @@ export const UNIT_9_READING_SECTIONS = [
   },
   {
     id: "B",
-    text: "Recent scientific studies about hedgehogs have helped explain mysteries as varied as why hedgehogs apply saliva to their entire bodies, how they have survived on the planet for 30 million years, why they chew toxic toad skins and what secrets they may hold about evolution. As one of the most primitive mammals on the planet, the hedgehog has been helping geneticists understand evolutionary relationships among mammals and even uncover secrets of the human genome. At Duke University, for example, scientists chose the hedgehog and 14 other species to study the lineages of mammals. They determined among other things that marsupials (e.g. kangaroos) are not related to monotremes (the egg-laying platypus and echidna), which had long been a subject of debate. Such questions are not just academic. 'If you are trying to trace, for example, the evolutionary steps of foetal heart development to better understand how foetal defects occur, it helps to know which mammals are related so that you can make accurate inferences about one mammal from another mammal's development,' says researcher Keith Killian.",
+    text: "Recent scientific studies about hedgehogs have helped explain mysteries as varied as why hedgehogs apply saliva to their entire bodies, how they have survived on the planet for 30 million years, why they chew toxic toad skins and what secrets they may hold about evolution. As one of the most primitive mammals on the planet, the hedgehog has been helping geneticists understand evolutionary relationships among mammals and even uncover secrets of the human genome¹. At Duke University, for example, scientists chose the hedgehog and 14 other species to study the lineages of mammals. They determined among other things that marsupials (e.g. kangaroos) are not related to monotremes (the egg-laying platypus and echidna), which had long been a subject of debate. Such questions are not just academic. 'If you are trying to trace, for example, the evolutionary steps of foetal heart development to better understand how foetal defects occur, it helps to know which mammals are related so that you can make accurate inferences about one mammal from another mammal's development,' says researcher Keith Killian.",
   },
   {
     id: "C",
@@ -311,6 +417,8 @@ export const UNIT_9_READING_SECTIONS = [
     text: "Ironically, for centuries the English considered these animals as vermin. Even 50 years ago gamekeepers were killing as many as 10,000 a year thinking they were no more than bird-egg-eating pests. In some places today, scientists are coming to the same conclusions all over again. In the 1970s, hedgehogs were introduced to the Hebrides Islands off Scotland to help combat garden slugs. With no natural enemies there, a few hedgehogs soon turned into thousands. Wildlife researchers have watched the hedgehogs reduce the numbers of rare ground-nesting wading birds by feasting on their eggs. Efforts to cull the animals in the past two years have upset Britain's conservationists who have countered with strategies to relocate the animals.",
   },
 ] as const;
+
+export const UNIT_9_MATCH_CHOICES = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
 
 export const UNIT_9_MATCH = [
   {

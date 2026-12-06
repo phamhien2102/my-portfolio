@@ -116,6 +116,57 @@ export function SchoolyardFigure() {
   );
 }
 
+/** Unit 9 · Flora and fauna — margin collage beside 1.1 (book p. 46). */
+export function FloraFaunaFigure() {
+  return (
+    <figure className="cv-flora-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-9/flora-fauna.webp?v=4"
+        alt="Collage of flora and fauna: lion, kangaroo, elephant, trees, tulip and rose"
+        loading="lazy"
+        decoding="async"
+        width={387}
+        height={578}
+      />
+    </figure>
+  );
+}
+
+/** Unit 9 · 1.4 — meerkat photo right of the Habitat/Diet table (book p. 47). */
+export function MeerkatFigure() {
+  return (
+    <figure className="cv-meerkat-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-9/meerkat.webp?v=1"
+        alt="Meerkat standing upright on a rock in a sentry pose"
+        loading="lazy"
+        decoding="async"
+        width={238}
+        height={336}
+      />
+    </figure>
+  );
+}
+
+/** Unit 9 · Test practice — hedgehog photo under the first Test tip (book p. 49). */
+export function HedgehogFigure() {
+  return (
+    <figure className="cv-hedgehog-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-9/hedgehog.webp?v=4"
+        alt="Hedgehog on soil, facing right with quills raised"
+        loading="lazy"
+        decoding="async"
+        width={285}
+        height={197}
+      />
+    </figure>
+  );
+}
+
 /** Unit 8 · Time — clocks strip top-right of 1.1 (book p. 42). */
 export function TimeClocksFigure() {
   return (
