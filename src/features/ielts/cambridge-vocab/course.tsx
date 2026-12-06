@@ -22,6 +22,8 @@ import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
 import "../ielts.css";
 import "./course.css";
+import { clearAllCvAnswers } from "./answers-store";
+import { clearAllCvRecordings } from "./recordings-store";
 import { audioStore } from "./audio-store";
 import { ComingSoon } from "./coming-soon";
 import {
@@ -30,6 +32,7 @@ import {
   CV_U1,
   CV_U10,
   CV_U11,
+  CV_U12,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -76,6 +79,9 @@ import { Unit10Test } from "./unit-10-test";
 import { Unit11Building } from "./unit-11-building";
 import { Unit11Engineering } from "./unit-11-engineering";
 import { Unit11Test } from "./unit-11-test";
+import { Unit12Telecom } from "./unit-12-telecom";
+import { Unit12Computers } from "./unit-12-computers";
+import { Unit12Test } from "./unit-12-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 
@@ -117,6 +123,9 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U11.building]: () => <Unit11Building />,
   [CV_U11.engineering]: () => <Unit11Engineering />,
   [CV_U11.test]: () => <Unit11Test />,
+  [CV_U12.telecom]: () => <Unit12Telecom />,
+  [CV_U12.computers]: () => <Unit12Computers />,
+  [CV_U12.test]: () => <Unit12Test />,
 };
 
 const sans = Montserrat({
@@ -178,6 +187,8 @@ export function CambridgeVocabCourse() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [answersEpoch, setAnswersEpoch] = useState(0);
   const progress = useProgress();
   const flashcards = useFlashcards();
   const notes = useNotes();
@@ -219,6 +230,10 @@ export function CambridgeVocabCourse() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && resetOpen) {
+        setResetOpen(false);
+        return;
+      }
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
         return;
@@ -236,7 +251,7 @@ export function CambridgeVocabCourse() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, nextChapter, prevChapter]);
+  }, [menuOpen, nextChapter, prevChapter, resetOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -387,16 +402,22 @@ export function CambridgeVocabCourse() {
           })}
         </ul>
 
-        <p className="d1-upcoming">
-          <strong>Coming soon</strong> · Units 11–25 keep topic sections + test practice from the
-          Map of the book
-        </p>
+        <div className="cv-drawer-foot">
+          <p className="d1-upcoming">
+            <strong>Coming soon</strong> · Units 13–25 keep topic sections + test practice from the
+            Map of the book
+          </p>
 
-        <div className="progress">
-          <span>COURSE PROGRESS</span>
-          <strong>
-            {doneTotal} / {lessonIds.length}
-          </strong>
+          <div className="progress">
+            <span>COURSE PROGRESS</span>
+            <strong>
+              {doneTotal} / {lessonIds.length}
+            </strong>
+          </div>
+
+          <button type="button" className="cv-reset-all" onClick={() => setResetOpen(true)}>
+            Reset all answers
+          </button>
         </div>
       </aside>
 
@@ -422,9 +443,9 @@ export function CambridgeVocabCourse() {
 
           <div ref={stageRef} className="stage">
             {activeView ? (
-              <Fragment key={active.id}>{activeView()}</Fragment>
+              <Fragment key={`${active.id}-${answersEpoch}`}>{activeView()}</Fragment>
             ) : (
-              <section id={active.id} className="chapter" key={active.id}>
+              <section id={active.id} className="chapter" key={`${active.id}-${answersEpoch}`}>
                 <ComingSoon title={`${active.part.name} · ${active.label}`} />
               </section>
             )}
@@ -477,9 +498,46 @@ export function CambridgeVocabCourse() {
         />
       )}
 
+      {resetOpen && (
+        <div className="cv-reset-overlay" role="presentation">
+          <div
+            className="cv-reset-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="cv-reset-title"
+            aria-describedby="cv-reset-desc"
+          >
+            <h2 id="cv-reset-title">Reset all answers?</h2>
+            <p id="cv-reset-desc">
+              This clears every saved exercise answer and voice recording in Cambridge Vocabulary
+              for IELTS. Marked as read, notes, and flashcards are kept. This cannot be undone.
+            </p>
+            <div className="cv-reset-actions">
+              <button type="button" className="btn" onClick={() => setResetOpen(false)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  clearAllCvAnswers();
+                  void clearAllCvRecordings().then(() => {
+                    setAnswersEpoch((value) => value + 1);
+                    setResetOpen(false);
+                    setMenuOpen(false);
+                  });
+                }}
+              >
+                Reset all
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–10 and Tests 1–2 are interactive in this build; later units unlock as content is
+        Units 1–12 and Tests 1–2 are interactive in this build; later units unlock as content is
         added.
       </p>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import type { ProgressMcq } from "./test-1-content";
@@ -46,7 +47,7 @@ export function ProgressTest({
   range?: string;
   items: readonly ProgressMcq[];
 }) {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("progress-test:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

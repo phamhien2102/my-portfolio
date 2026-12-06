@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U6 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -67,10 +68,13 @@ function ClozeGap({
 
 /** Unit 6 · Linguistics (book pp. 33–34). */
 export function Unit6Linguistics() {
-  const [tf, setTf] = useState<Record<string, string>>({});
+  const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-6-linguistics:tf", {});
   const [tfChecked, setTfChecked] = useState(false);
   const [tfShow, setTfShow] = useState(false);
-  const [cloze, setCloze] = useState<Record<string, string>>({});
+  const [cloze, setCloze] = useCvPersistedState<Record<string, string>>(
+    "unit-6-linguistics:cloze",
+    {},
+  );
   const [clozeChecked, setClozeChecked] = useState(false);
   const [clozeShow, setClozeShow] = useState(false);
 
@@ -180,7 +184,11 @@ export function Unit6Linguistics() {
           <span className="cv-exercise-letter">4.1</span>
           <span className="cv-instruction">Think about your answers to these questions.</span>
         </h2>
-        <SpeakingPromptList letter="4.1" prompts={[...UNIT_6_EX_4_1]} />
+        <SpeakingPromptList
+          letter="4.1"
+          persistScope="unit-6-linguistics:4.1"
+          prompts={[...UNIT_6_EX_4_1]}
+        />
         <p className="cv-muted-hint">Speaking practice — answers vary.</p>
       </div>
 

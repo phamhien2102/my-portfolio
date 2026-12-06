@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–11 + Tests 1–2 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–12 + Tests 1–2 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -221,7 +221,7 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(10, false),
   testPart(2, false),
   unitPart(11, false),
-  unitPart(12, true),
+  unitPart(12, false),
   unitPart(13, true),
   unitPart(14, true),
   unitPart(15, true),
@@ -318,6 +318,13 @@ export const CV_U11 = {
   building: "cv-u11-building",
   engineering: "cv-u11-engineering",
   test: "cv-u11-test",
+} as const;
+
+/** Stable ids for Unit 12 sections (used by chapter components). */
+export const CV_U12 = {
+  telecom: "cv-u12-telecommunications",
+  computers: "cv-u12-computers-and-technology",
+  test: "cv-u12-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

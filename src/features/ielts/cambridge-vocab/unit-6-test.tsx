@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U6 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -29,7 +30,7 @@ const PEOPLE_LETTERS = UNIT_6_PEOPLE.map((person) => person.id);
 
 /** Book pp. 35–37 — statements 6–14 with A–E gaps + List of people box. */
 function PeopleMatch() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-6-test:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

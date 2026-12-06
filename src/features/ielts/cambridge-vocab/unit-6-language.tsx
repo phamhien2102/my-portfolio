@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U6 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -114,20 +115,20 @@ function OddRow({
 
 /** Unit 6 · Language (book pp. 32–33). */
 export function Unit6Language() {
-  const [hard, setHard] = useState<Record<string, boolean>>({});
-  const [diff, setDiff] = useState<Record<string, string>>({});
+  const [hard, setHard] = useCvPersistedState<Record<string, boolean>>("unit-6-language:hard", {});
+  const [diff, setDiff] = useCvPersistedState<Record<string, string>>("unit-6-language:diff", {});
   const [diffChecked, setDiffChecked] = useState(false);
   const [diffShow, setDiffShow] = useState(false);
-  const [defs, setDefs] = useState<Record<string, string>>({});
+  const [defs, setDefs] = useCvPersistedState<Record<string, string>>("unit-6-language:defs", {});
   const [defChecked, setDefChecked] = useState(false);
   const [defShow, setDefShow] = useState(false);
-  const [idioms, setIdioms] = useState<Record<string, string>>({});
+  const [idioms, setIdioms] = useCvPersistedState<Record<string, string>>("unit-6-language:idioms", {});
   const [idiomChecked, setIdiomChecked] = useState(false);
   const [idiomShow, setIdiomShow] = useState(false);
-  const [fix, setFix] = useState<Record<string, string>>({});
+  const [fix, setFix] = useCvPersistedState<Record<string, string>>("unit-6-language:fix", {});
   const [fixChecked, setFixChecked] = useState(false);
   const [fixShow, setFixShow] = useState(false);
-  const [odd, setOdd] = useState<Record<string, string>>({});
+  const [odd, setOdd] = useCvPersistedState<Record<string, string>>("unit-6-language:odd", {});
   const [oddChecked, setOddChecked] = useState(false);
   const [oddShow, setOddShow] = useState(false);
 

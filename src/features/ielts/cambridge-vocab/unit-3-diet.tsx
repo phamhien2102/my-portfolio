@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U3 } from "./data";
 import { DietBalanceFigure } from "./exercise-figure";
@@ -11,7 +12,7 @@ import { DietAdviceExercise } from "./unit-3-widgets";
 /** Unit 3 · Diet (book §1.1–1.3). */
 export function Unit3Diet() {
   const [health, setHealth] = useState("");
-  const [freq, setFreq] = useState<Record<string, string>>({});
+  const [freq, setFreq] = useCvPersistedState<Record<string, string>>("unit-3-diet:freq", {});
 
   return (
     <section id={CV_U3.diet} className="chapter">

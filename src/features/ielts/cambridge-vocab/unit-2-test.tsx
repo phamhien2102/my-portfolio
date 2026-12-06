@@ -53,6 +53,7 @@ export function Unit2Test() {
           <SpeakingRecorder
             label="Speaking Part 2 · your talk"
             hint="Record your 1–2 minute answer, then play it back"
+            persistKey="unit-2-test:part2"
           />
         </div>
         <aside className="cv-spread-margin" aria-label="Speaking test tip">
@@ -104,8 +105,8 @@ export function Unit2Test() {
         ))}
       </ul>
       <p className="cv-exam-rubric">
-        You should write at least 150 words. You do not need to write any addresses. You should begin
-        your letter <strong>Dear Sir or Madam</strong>
+        You should write at least 150 words. You do not need to write any addresses. You should
+        begin your letter <strong>Dear Sir or Madam</strong>
       </p>
 
       <textarea

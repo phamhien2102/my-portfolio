@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U9 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -76,22 +77,22 @@ function GapCell({
 
 /** Unit 9 · Agriculture (book §2.1–4). */
 export function Unit9Agriculture() {
-  const [odd, setOdd] = useState<Record<string, string>>({});
-  const [oddWhy, setOddWhy] = useState<Record<string, string>>({});
+  const [odd, setOdd] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:odd", {});
+  const [oddWhy, setOddWhy] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:oddWhy", {});
   const [oddChecked, setOddChecked] = useState(false);
   const [oddShow, setOddShow] = useState(false);
-  const [tf, setTf] = useState<Record<string, string>>({});
-  const [tfWord, setTfWord] = useState<Record<string, string>>({});
+  const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:tf", {});
+  const [tfWord, setTfWord] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:tfWord", {});
   const [tfChecked, setTfChecked] = useState(false);
   const [tfShow, setTfShow] = useState(false);
-  const [wb, setWb] = useState<Record<string, string>>({});
+  const [wb, setWb] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:wb", {});
   const [wbChecked, setWbChecked] = useState(false);
   const [wbShow, setWbShow] = useState(false);
-  const [essay, setEssay] = useState<Record<string, string>>({});
+  const [essay, setEssay] = useCvPersistedState<Record<string, string>>("unit-9-agriculture:essay", {});
   const [essayChecked, setEssayChecked] = useState(false);
   const [essayShow, setEssayShow] = useState(false);
   /** Selected letter indices per schwa word. */
-  const [schwaPick, setSchwaPick] = useState<Record<string, number[]>>({});
+  const [schwaPick, setSchwaPick] = useCvPersistedState<Record<string, number[]>>("unit-9-agriculture:schwaPick", {});
   const [schwaChecked, setSchwaChecked] = useState(false);
   const [schwaShow, setSchwaShow] = useState(false);
 

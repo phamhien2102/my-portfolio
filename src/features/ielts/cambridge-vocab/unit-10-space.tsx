@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U10 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -65,13 +66,13 @@ function ClozeGap({
 
 /** Unit 10 · Space (book §1.1–1.4). */
 export function Unit10Space() {
-  const [cloze, setCloze] = useState<Record<string, string>>({});
+  const [cloze, setCloze] = useCvPersistedState<Record<string, string>>("unit-10-space:cloze", {});
   const [clozeChecked, setClozeChecked] = useState(false);
   const [clozeShow, setClozeShow] = useState(false);
-  const [defs, setDefs] = useState<Record<string, string>>({});
+  const [defs, setDefs] = useCvPersistedState<Record<string, string>>("unit-10-space:defs", {});
   const [defsChecked, setDefsChecked] = useState(false);
   const [defsShow, setDefsShow] = useState(false);
-  const [form, setForm] = useState<Record<string, string>>({});
+  const [form, setForm] = useCvPersistedState<Record<string, string>>("unit-10-space:form", {});
   const [formChecked, setFormChecked] = useState(false);
   const [formShow, setFormShow] = useState(false);
 
@@ -142,7 +143,11 @@ export function Unit10Space() {
             <span className="cv-exercise-letter">1.1</span>
             <span className="cv-instruction">Answer these questions.</span>
           </h2>
-          <SpeakingPromptList letter="1.1" prompts={UNIT_10_EX_1_1} />
+          <SpeakingPromptList
+            letter="1.1"
+            persistScope="unit-10-space:1.1"
+            prompts={UNIT_10_EX_1_1}
+          />
           <p className="cv-muted-hint">Speaking practice — answers vary.</p>
         </div>
         <EarthFigure />

@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { deleteCvRecording, getCvRecording, putCvRecording } from "./recordings-store";
+
 type MicState = "idle" | "recording" | "ready" | "blocked" | "empty";
 
 function formatClock(seconds: number) {
@@ -70,26 +72,37 @@ function TrashIcon() {
 
 /**
  * Mic control for speaking practice: record → stop → play back / re-record.
- * Uses MediaRecorder; stays local (blob URL) until the user deletes it.
+ * With `persistKey`, clips are kept in IndexedDB across reloads.
  */
 export function SpeakingRecorder({
   label,
   hint = "Tap the mic to record, then play back",
+  persistKey,
 }: {
   label: string;
   hint?: string;
+  /** Stable id under cambridge-vocab-recordings (e.g. unit-12-telecom:1.1:1). */
+  persistKey?: string;
 }) {
   const reactId = useId();
   const [state, setState] = useState<MicState>("idle");
   const [url, setUrl] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [hydrated, setHydrated] = useState(!persistKey);
   const recRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const mimeRef = useRef("audio/webm");
   const timerRef = useRef<number | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef("");
+  const elapsedRef = useRef(0);
+
+  const replaceUrl = (next: string) => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = next;
+    setUrl(next);
+  };
 
   useEffect(() => {
     return () => {
@@ -99,11 +112,24 @@ export function SpeakingRecorder({
     };
   }, []);
 
-  const replaceUrl = (next: string) => {
-    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-    urlRef.current = next;
-    setUrl(next);
-  };
+  useEffect(() => {
+    if (!persistKey) return;
+    let cancelled = false;
+    void (async () => {
+      const saved = await getCvRecording(persistKey);
+      if (cancelled) return;
+      if (saved) {
+        replaceUrl(URL.createObjectURL(saved.blob));
+        elapsedRef.current = saved.durationSec;
+        setElapsedSec(saved.durationSec);
+        setState("ready");
+      }
+      setHydrated(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [persistKey]);
 
   const startRecording = async () => {
     try {
@@ -128,18 +154,35 @@ export function SpeakingRecorder({
         const type = rec.mimeType || mimeRef.current || "audio/webm";
         const blob = new Blob(chunksRef.current, { type });
         if (blob.size < 64) {
-          setState("empty");
-          replaceUrl("");
+          void (async () => {
+            if (persistKey) {
+              const saved = await getCvRecording(persistKey);
+              if (saved) {
+                replaceUrl(URL.createObjectURL(saved.blob));
+                elapsedRef.current = saved.durationSec;
+                setElapsedSec(saved.durationSec);
+                setState("ready");
+                return;
+              }
+            }
+            replaceUrl("");
+            setState("empty");
+          })();
           return;
         }
+        const durationSec = elapsedRef.current;
         replaceUrl(URL.createObjectURL(blob));
         setState("ready");
+        if (persistKey) void putCvRecording(persistKey, blob, durationSec);
       };
       recRef.current = rec;
+      elapsedRef.current = 0;
       setElapsedSec(0);
       const started = Date.now();
       timerRef.current = window.setInterval(() => {
-        setElapsedSec(Math.floor((Date.now() - started) / 1000));
+        const next = Math.floor((Date.now() - started) / 1000);
+        elapsedRef.current = next;
+        setElapsedSec(next);
       }, 250);
       // Timeslice keeps Safari/Chrome flushing audio chunks so stop() isn't empty.
       rec.start(250);
@@ -181,17 +224,27 @@ export function SpeakingRecorder({
     audioRef.current?.pause();
     setPlaying(false);
     replaceUrl("");
+    elapsedRef.current = 0;
     setElapsedSec(0);
     setState("idle");
+    if (persistKey) void deleteCvRecording(persistKey);
   };
 
+  if (!hydrated) {
+    return (
+      <div className="cv-mic" data-state="idle" role="group" aria-labelledby={`${reactId}-label`}>
+        <p id={`${reactId}-label`} className="cv-mic-label">
+          {label}
+        </p>
+        <div className="cv-mic-row">
+          <span className="cv-mic-hint">Loading saved recording…</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className="cv-mic"
-      data-state={state}
-      role="group"
-      aria-labelledby={`${reactId}-label`}
-    >
+    <div className="cv-mic" data-state={state} role="group" aria-labelledby={`${reactId}-label`}>
       <p id={`${reactId}-label`} className="cv-mic-label">
         {label}
       </p>
@@ -259,7 +312,9 @@ export function SpeakingRecorder({
             <span className="cv-mic-disc" aria-hidden="true">
               {playing ? <PauseIcon /> : <PlayIcon />}
             </span>
-            <span>{playing ? "Pause" : "Play"} · {formatClock(elapsedSec)}</span>
+            <span>
+              {playing ? "Pause" : "Play"} · {formatClock(elapsedSec)}
+            </span>
           </button>
           <button
             type="button"
@@ -289,9 +344,12 @@ export function SpeakingRecorder({
 export function SpeakingPromptList({
   prompts,
   letter,
+  persistScope,
 }: {
   prompts: readonly string[];
   letter?: string;
+  /** Prefix for IndexedDB keys, e.g. `unit-12-telecom:1.1`. */
+  persistScope: string;
 }) {
   return (
     <ol className="cv-list cv-speaking-prompts">
@@ -300,6 +358,7 @@ export function SpeakingPromptList({
           <p className="cv-body">{prompt}</p>
           <SpeakingRecorder
             label={letter ? `${letter} · Question ${index + 1}` : `Question ${index + 1}`}
+            persistKey={`${persistScope}:${index + 1}`}
           />
         </li>
       ))}

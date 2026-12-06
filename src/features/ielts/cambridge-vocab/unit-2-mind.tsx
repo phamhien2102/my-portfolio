@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U2 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -22,11 +23,17 @@ function matches(value: string, answers: readonly string[]) {
 
 /** Unit 2 · The mind (book §3–4.3). */
 export function Unit2Mind() {
-  const [matchAnswers, setMatchAnswers] = useState<Record<string, string>>({});
+  const [matchAnswers, setMatchAnswers] = useCvPersistedState<Record<string, string>>(
+    "unit-2-mind:matchAnswers",
+    {},
+  );
   const [matchChecked, setMatchChecked] = useState(false);
   const [matchShow, setMatchShow] = useState(false);
 
-  const [fixAnswers, setFixAnswers] = useState<Record<string, string>>({});
+  const [fixAnswers, setFixAnswers] = useCvPersistedState<Record<string, string>>(
+    "unit-2-mind:fixAnswers",
+    {},
+  );
   const [fixChecked, setFixChecked] = useState(false);
   const [fixShow, setFixShow] = useState(false);
 
@@ -109,7 +116,11 @@ export function Unit2Mind() {
               <span className="cv-exercise-letter">4.1</span>
               <span className="cv-instruction">Think about your answers to these questions.</span>
             </h2>
-            <SpeakingPromptList letter="4.1" prompts={UNIT_2_EX_4_1} />
+            <SpeakingPromptList
+              letter="4.1"
+              persistScope="unit-2-mind:4.1"
+              prompts={UNIT_2_EX_4_1}
+            />
             <p className="cv-body" style={{ color: "var(--cv-muted)" }}>
               Speaking practice — no single correct answer. You can also jot notes below each
               recording if you like.
@@ -142,7 +153,9 @@ export function Unit2Mind() {
       <div className="cv-exercise">
         <h2>
           <span className="cv-exercise-letter">4.3</span>
-          <span className="cv-instruction">Correct the vocabulary mistakes in these sentences.</span>
+          <span className="cv-instruction">
+            Correct the vocabulary mistakes in these sentences.
+          </span>
         </h2>
         <ol className="cv-list">
           {UNIT_2_EX_4_3.map((item, index) => {
@@ -154,11 +167,7 @@ export function Unit2Mind() {
               <li key={id}>
                 <span className="cv-body">
                   {item.before}
-                  {isExample ? (
-                    <s className="cv-strike">{item.mistake}</s>
-                  ) : (
-                    item.mistake
-                  )}
+                  {isExample ? <s className="cv-strike">{item.mistake}</s> : item.mistake}
                   {item.after}{" "}
                   {isExample ? (
                     <span className="cv-exam-example">{item.answers[0]}</span>

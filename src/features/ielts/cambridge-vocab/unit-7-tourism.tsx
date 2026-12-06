@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U7 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -54,14 +55,20 @@ function MiniGap({
 
 /** Unit 7 · Tourism (book §1.1–1.4, p. 38–39). */
 export function Unit7Tourism() {
-  const [types, setTypes] = useState<Record<string, string>>({});
-  const [helpers, setHelpers] = useState<Record<string, string>>({});
+  const [types, setTypes] = useCvPersistedState<Record<string, string>>("unit-7-tourism:types", {});
+  const [helpers, setHelpers] = useCvPersistedState<Record<string, string>>(
+    "unit-7-tourism:helpers",
+    {},
+  );
   const [typeChecked, setTypeChecked] = useState(false);
   const [typeShow, setTypeShow] = useState(false);
-  const [access, setAccess] = useState<Record<string, string>>({});
+  const [access, setAccess] = useCvPersistedState<Record<string, string>>(
+    "unit-7-tourism:access",
+    {},
+  );
   const [accessChecked, setAccessChecked] = useState(false);
   const [accessShow, setAccessShow] = useState(false);
-  const [stats, setStats] = useState<Record<string, string>>({});
+  const [stats, setStats] = useCvPersistedState<Record<string, string>>("unit-7-tourism:stats", {});
   const [statsChecked, setStatsChecked] = useState(false);
   const [statsShow, setStatsShow] = useState(false);
 
@@ -99,6 +106,7 @@ export function Unit7Tourism() {
         </h2>
         <SpeakingPromptList
           letter="1.1"
+          persistScope="unit-7-tourism:1.1"
           prompts={[
             "What would you take a visitor to your hometown to see?",
             "Which of the following best describes the place where you live?",
@@ -122,8 +130,8 @@ export function Unit7Tourism() {
           <TrackAudio track="7a" />
           <span className="cv-instruction">
             Listen to four people describing where they live and complete the table below. Use the
-            correct adjective from 1.1 for the &apos;Type of place&apos; column. Write down any words
-            that helped you decide.
+            correct adjective from 1.1 for the &apos;Type of place&apos; column. Write down any
+            words that helped you decide.
           </span>
         </h2>
         <div className="cv-table-scroll">
@@ -291,8 +299,8 @@ export function Unit7Tourism() {
               </li>
               <li>
                 <span className="cv-body">
-                  The two greatest {gap("6", UNIT_7_EX_1_4[5].gaps[0].answers)} occurred in adventure
-                  tourism in 1970 and rail travel in 2000.
+                  The two greatest {gap("6", UNIT_7_EX_1_4[5].gaps[0].answers)} occurred in
+                  adventure tourism in 1970 and rail travel in 2000.
                 </span>
               </li>
               <li>
@@ -313,9 +321,7 @@ export function Unit7Tourism() {
             {statsShow && (
               <ol className="cv-exam-key">
                 {UNIT_7_EX_1_4.map((item) => (
-                  <li key={item.n}>
-                    {item.gaps.map((entry) => entry.answers[0]).join(", ")}
-                  </li>
+                  <li key={item.n}>{item.gaps.map((entry) => entry.answers[0]).join(", ")}</li>
                 ))}
               </ol>
             )}
@@ -332,14 +338,14 @@ export function Unit7Tourism() {
             <div className="cv-note">
               <p className="cv-note-title">Vocabulary note</p>
               <p className="cv-body">
-                When talking about statistics we say that figures{" "}
-                <strong>reach a peak of</strong> or <strong>peak at</strong>:{" "}
+                When talking about statistics we say that figures <strong>reach a peak of</strong>{" "}
+                or <strong>peak at</strong>:{" "}
                 <em>
                   The number of visitors <strong>reached a peak of</strong> 10,000 /{" "}
                   <strong>peaked at</strong> 10,000.
                 </em>{" "}
-                The opposite of a <em>peak</em> is a <em>low</em>. The word <em>trough</em> also
-                has this meaning, but is usually used together with the word <em>peak</em>:{" "}
+                The opposite of a <em>peak</em> is a <em>low</em>. The word <em>trough</em> also has
+                this meaning, but is usually used together with the word <em>peak</em>:{" "}
                 <em>
                   The number of visitors fell to <strong>a low of</strong> only 556 in 1978. The
                   tourism industry has its <strong>peaks and troughs</strong>.

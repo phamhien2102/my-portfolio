@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U11 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -90,23 +91,23 @@ function PronLabel({ word, mark }: { word: string; mark: string }): ReactNode {
 /** Unit 11 · Engineering (book §3.1–4). */
 export function Unit11Engineering() {
   const [scanShow, setScanShow] = useState(false);
-  const [tf, setTf] = useState<Record<string, string>>({});
-  const [reason, setReason] = useState<Record<string, string>>({});
+  const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-11-engineering:tf", {});
+  const [reason, setReason] = useCvPersistedState<Record<string, string>>("unit-11-engineering:reason", {});
   const [tfChecked, setTfChecked] = useState(false);
   const [tfShow, setTfShow] = useState(false);
-  const [match, setMatch] = useState<Record<string, string>>({ "1": "F" });
+  const [match, setMatch] = useCvPersistedState<Record<string, string>>("unit-11-engineering:match", { "1": "F" });
   const [matchChecked, setMatchChecked] = useState(false);
   const [matchShow, setMatchShow] = useState(false);
-  const [choose, setChoose] = useState<Record<string, string>>({});
+  const [choose, setChoose] = useCvPersistedState<Record<string, string>>("unit-11-engineering:choose", {});
   const [chooseChecked, setChooseChecked] = useState(false);
   const [chooseShow, setChooseShow] = useState(false);
-  const [wb, setWb] = useState<Record<string, string>>({});
+  const [wb, setWb] = useCvPersistedState<Record<string, string>>("unit-11-engineering:wb", {});
   const [wbChecked, setWbChecked] = useState(false);
   const [wbShow, setWbShow] = useState(false);
-  const [essay, setEssay] = useState<Record<string, string>>({});
+  const [essay, setEssay] = useCvPersistedState<Record<string, string>>("unit-11-engineering:essay", {});
   const [essayChecked, setEssayChecked] = useState(false);
   const [essayShow, setEssayShow] = useState(false);
-  const [pron, setPron] = useState<Record<string, string>>({});
+  const [pron, setPron] = useCvPersistedState<Record<string, string>>("unit-11-engineering:pron", {});
   const [pronChecked, setPronChecked] = useState(false);
   const [pronShow, setPronShow] = useState(false);
 

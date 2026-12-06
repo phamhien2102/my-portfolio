@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U9 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -64,8 +65,8 @@ function MeerkatGap({
 
 /** Unit 9 · Flora and fauna (book §1.1–1.4). */
 export function Unit9Flora() {
-  const [notes, setNotes] = useState<Record<string, string>>({});
-  const [group, setGroup] = useState<Record<string, string>>({});
+  const [notes, setNotes] = useCvPersistedState<Record<string, string>>("unit-9-flora:notes", {});
+  const [group, setGroup] = useCvPersistedState<Record<string, string>>("unit-9-flora:group", {});
   const [groupChecked, setGroupChecked] = useState(false);
   const [groupShow, setGroupShow] = useState(false);
   const [dragWord, setDragWord] = useState<string | null>(null);
@@ -164,13 +165,13 @@ export function Unit9Flora() {
       </div>
     </div>
   );
-  const [skin, setSkin] = useState("");
+  const [skin, setSkin] = useCvPersistedState("unit-9-flora:skin", "");
   const [skinChecked, setSkinChecked] = useState(false);
   const [skinShow, setSkinShow] = useState(false);
-  const [comp, setComp] = useState<Record<string, string>>({});
+  const [comp, setComp] = useCvPersistedState<Record<string, string>>("unit-9-flora:comp", {});
   const [compChecked, setCompChecked] = useState(false);
   const [compShow, setCompShow] = useState(false);
-  const [meer, setMeer] = useState<Record<string, string>>({});
+  const [meer, setMeer] = useCvPersistedState<Record<string, string>>("unit-9-flora:meer", {});
   const [meerChecked, setMeerChecked] = useState(false);
   const [meerShow, setMeerShow] = useState(false);
 

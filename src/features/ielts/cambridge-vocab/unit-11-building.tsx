@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U11 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -27,13 +28,19 @@ function matches(value: string, answers: readonly string[]) {
 
 /** Unit 11 · Building (book §1.1–2.2). */
 export function Unit11Building() {
-  const [order, setOrder] = useState<Record<string, string>>({});
+  const [order, setOrder] = useCvPersistedState<Record<string, string>>(
+    "unit-11-building:order",
+    {},
+  );
   const [orderChecked, setOrderChecked] = useState(false);
   const [orderShow, setOrderShow] = useState(false);
-  const [table, setTable] = useState<Record<string, string>>({});
+  const [table, setTable] = useCvPersistedState<Record<string, string>>(
+    "unit-11-building:table",
+    {},
+  );
   const [tableChecked, setTableChecked] = useState(false);
   const [tableShow, setTableShow] = useState(false);
-  const [qs, setQs] = useState<Record<string, string>>({});
+  const [qs, setQs] = useCvPersistedState<Record<string, string>>("unit-11-building:qs", {});
   const [qsChecked, setQsChecked] = useState(false);
   const [qsShow, setQsShow] = useState(false);
 
@@ -61,7 +68,11 @@ export function Unit11Building() {
               <strong>C</strong> single-storey · two-storey · multi-storey / high-rise
             </p>
           </div>
-          <SpeakingPromptList letter="1.1" prompts={UNIT_11_EX_1_1} />
+          <SpeakingPromptList
+            letter="1.1"
+            persistScope="unit-11-building:1.1"
+            prompts={UNIT_11_EX_1_1}
+          />
           <p className="cv-muted-hint">Speaking practice — answers vary.</p>
         </div>
         <HomesFigure />
@@ -123,7 +134,7 @@ export function Unit11Building() {
               </span>
             </h2>
             <p className="cv-body">I live in ………………………… but I&apos;d rather live in ………………………… .</p>
-            <SpeakingRecorder label="1.3 · Your home" />
+            <SpeakingRecorder label="1.3 · Your home" persistKey="unit-11-building:1.3" />
             <p className="cv-muted-hint">Speaking practice — answers vary.</p>
           </div>
         </div>

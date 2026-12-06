@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U4 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -56,7 +57,7 @@ function Gap({ n, value, result, width = "md", onChange }: GapProps) {
 
 /** Unit 4 · Test practice — Listening Section 2 notes (book p. 25). */
 export function Unit4Test() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-4-test:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

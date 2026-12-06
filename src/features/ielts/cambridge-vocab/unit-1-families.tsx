@@ -284,6 +284,7 @@ export function Unit1Families() {
         <SpeakingFigures />
         <SpeakingPromptList
           letter="3.4"
+          persistScope="unit-1-families:3.4"
           prompts={[
             "Tell me about your family.",
             "Who are you most similar to in your family?",

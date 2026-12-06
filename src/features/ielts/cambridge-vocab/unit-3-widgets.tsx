@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
@@ -213,8 +214,14 @@ function WordBuildingHalf({
  */
 export function HealthTalkPart2() {
   const [picked, setPicked] = useState(["", "", ""]);
-  const [synonyms, setSynonyms] = useState<Record<string, string>>({});
-  const [wbAnswers, setWbAnswers] = useState<Record<string, string>>({});
+  const [synonyms, setSynonyms] = useCvPersistedState<Record<string, string>>(
+    "unit-3:health-talk-synonyms",
+    {},
+  );
+  const [wbAnswers, setWbAnswers] = useCvPersistedState<Record<string, string>>(
+    "unit-3:health-talk-wb",
+    {},
+  );
   const [checked22, setChecked22] = useState(false);
   const [show22, setShow22] = useState(false);
   const [checked3, setChecked3] = useState(false);
@@ -620,7 +627,7 @@ const WRITE_Q_MAX = 180;
 
 /** Unit 3 · 6 — book writing lines (not a speaking recorder). */
 export function WritingQuestions() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-3:writing-questions", {});
 
   return (
     <div className="cv-exercise">
@@ -661,7 +668,7 @@ export function WritingQuestions() {
 /** Unit 3 · 5 — essay with numbered italics + answer lines (1 = nutritious example). */
 export function EssayImproveExercise() {
   const byId = Object.fromEntries(UNIT_3_EX_5.map((item) => [item.id, item]));
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-3:essay-improve", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -774,7 +781,7 @@ const DietGap = NumberedGap;
 
 /** Unit 3 · 1.2 — advice text with word box (book layout). */
 export function DietAdviceExercise() {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-3:diet-advice", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -908,7 +915,7 @@ export function DietAdviceExercise() {
 
 /** Unit 3 · 2.1 — listening summary with Vocabulary note in the margin. */
 export function HealthSummaryExercise() {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-3:health-summary", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

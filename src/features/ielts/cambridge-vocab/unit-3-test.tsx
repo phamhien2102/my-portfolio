@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U3 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -45,7 +46,7 @@ function LetterClassify({
   options: readonly { id: string; label: string }[];
   items: readonly { prompt: string; answers: readonly string[] }[];
 }) {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-3-test:abc", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -92,7 +93,7 @@ function LetterClassify({
 }
 
 function TfngQuestions() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-3-test:tfng", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

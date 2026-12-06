@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U8 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -61,15 +62,15 @@ function StonehengeTimeline() {
 
 /** Unit 8 · History (book §2.1–3.2, pp. 43–44). */
 export function Unit8History() {
-  const [q21, setQ21] = useState<Record<string, string>>({});
+  const [q21, setQ21] = useCvPersistedState<Record<string, string>>("unit-8-history:q21", {});
   const [q21Checked, setQ21Checked] = useState(false);
   const [q21Show, setQ21Show] = useState(false);
 
-  const [defs, setDefs] = useState<Record<string, string>>({});
+  const [defs, setDefs] = useCvPersistedState<Record<string, string>>("unit-8-history:defs", {});
   const [defsChecked, setDefsChecked] = useState(false);
   const [defsShow, setDefsShow] = useState(false);
 
-  const [fixes, setFixes] = useState<Record<string, string>>({});
+  const [fixes, setFixes] = useCvPersistedState<Record<string, string>>("unit-8-history:fixes", {});
   const [fixChecked, setFixChecked] = useState(false);
   const [fixShow, setFixShow] = useState(false);
 
@@ -236,7 +237,11 @@ export function Unit8History() {
           <span className="cv-exercise-letter">3.1</span>
           <span className="cv-instruction">Answer the questions in your notebook.</span>
         </h2>
-        <SpeakingPromptList letter="3.1" prompts={[...UNIT_8_EX_3_1]} />
+        <SpeakingPromptList
+          letter="3.1"
+          persistScope="unit-8-history:3.1"
+          prompts={[...UNIT_8_EX_3_1]}
+        />
         <p className="cv-muted-hint">Speaking / notebook practice — answers vary.</p>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U8 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -19,7 +20,7 @@ function matches(value: string, answers: readonly string[]) {
 
 /** Unit 8 · Test practice — Listening Section 4 (book p. 45). */
 export function Unit8Test() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-8-test:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

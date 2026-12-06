@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 
@@ -40,6 +41,7 @@ export function McqExercise({
   items,
   start = 1,
   hideHeader = false,
+  persistKey,
 }: {
   letter: string;
   instruction: string;
@@ -47,8 +49,12 @@ export function McqExercise({
   start?: number;
   /** When the parent already prints Questions N–M + rubric (exam pages). */
   hideHeader?: boolean;
+  persistKey?: string;
 }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const scope =
+    persistKey ??
+    `mcq:${letter}:${items.map((item) => item.id).join("|")}:${items[0]?.prompt?.slice(0, 24) ?? ""}`;
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(scope, {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

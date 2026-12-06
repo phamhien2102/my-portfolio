@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U5 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -63,10 +64,10 @@ const ENDING_LETTERS = UNIT_5_ENDING_OPTIONS.map((option) => option.id);
 
 /** Unit 5 · Test practice — GT Reading Section 2 (book p. 29). */
 export function Unit5Test() {
-  const [endings, setEndings] = useState<Record<string, string>>({});
+  const [endings, setEndings] = useCvPersistedState<Record<string, string>>("unit-5-test:endings", {});
   const [endingsChecked, setEndingsChecked] = useState(false);
   const [endingsShow, setEndingsShow] = useState(false);
-  const [summary, setSummary] = useState<Record<string, string>>({});
+  const [summary, setSummary] = useCvPersistedState<Record<string, string>>("unit-5-test:summary", {});
   const [summaryChecked, setSummaryChecked] = useState(false);
   const [summaryShow, setSummaryShow] = useState(false);
 

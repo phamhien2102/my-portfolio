@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
@@ -31,6 +32,7 @@ export function GapExercise({
   lead,
   track,
   start = 1,
+  persistKey,
 }: {
   letter: string;
   instruction: string;
@@ -43,8 +45,12 @@ export function GapExercise({
   track?: string;
   /** `<ol>` start number when an example occupies earlier slots. */
   start?: number;
+  persistKey?: string;
 }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const scope =
+    persistKey ??
+    `gap:${letter}:${items.map((item) => item.id).join("|")}:${items[0]?.before?.slice(0, 24) ?? ""}`;
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(scope, {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

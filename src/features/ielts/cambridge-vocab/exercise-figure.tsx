@@ -201,6 +201,42 @@ export function OtisElevatorFigure() {
   );
 }
 
+/** Unit 12 · Telecommunications — early mobile beside 1.1 (book p. 64). */
+export function FirstMobileFigure() {
+  return (
+    <figure className="cv-u12-phone-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-12/first-mobile.webp?v=1"
+        alt="One of the first mobile phones: a bulky black transportable base with a corded handset"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={200}
+        height={235}
+      />
+      <figcaption>One of the first mobile phones</figcaption>
+    </figure>
+  );
+}
+
+/** Unit 12 · Computers — discarded hardware beside 2.1 (book p. 65). */
+export function ComputerJunkFigure() {
+  return (
+    <figure className="cv-u12-junk-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-12/computer-junk.webp?v=2"
+        alt="A pile of discarded computer monitors, towers and keyboards"
+        loading="lazy"
+        decoding="async"
+        width={385}
+        height={214}
+      />
+    </figure>
+  );
+}
+
 /** Unit 9 · Test practice — hedgehog photo under the first Test tip (book p. 49). */
 export function HedgehogFigure() {
   return (

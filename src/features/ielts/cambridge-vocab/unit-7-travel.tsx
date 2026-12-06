@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U7 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -103,19 +104,18 @@ function EssayCloze({
 
 /** Unit 7 · Travel (book §2.1–3, p. 39–40). */
 export function Unit7Travel() {
-  const [fix, setFix] = useState<Record<string, string>>({});
+  const [fix, setFix] = useCvPersistedState<Record<string, string>>("unit-7-travel:fix", {});
   const [fixChecked, setFixChecked] = useState(false);
   const [fixShow, setFixShow] = useState(false);
-  const [essay, setEssay] = useState<Record<string, string>>({});
+  const [essay, setEssay] = useCvPersistedState<Record<string, string>>("unit-7-travel:essay", {});
   const [essayChecked, setEssayChecked] = useState(false);
   const [essayShow, setEssayShow] = useState(false);
 
   const slotCount = (box: (typeof UNIT_7_OU_BOXES)[number]) => box.words.length;
-  const [sound, setSound] = useState<Record<OuSound, string[]>>(() =>
+  const [sound, setSound] = useCvPersistedState<Record<OuSound, string[]>>("unit-7-travel:sound", () =>
     Object.fromEntries(
       UNIT_7_OU_BOXES.map((box) => [box.id, Array.from({ length: slotCount(box) }, () => "")]),
-    ) as Record<OuSound, string[]>,
-  );
+    ) as Record<OuSound, string[]>,);
   const [soundChecked, setSoundChecked] = useState(false);
   const [soundShow, setSoundShow] = useState(false);
 

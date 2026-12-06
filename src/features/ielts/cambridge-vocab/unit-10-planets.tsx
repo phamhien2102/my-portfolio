@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U10 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -113,23 +114,23 @@ function TableGap({
 
 /** Unit 10 · The planets (book §2.1–5). */
 export function Unit10Planets() {
-  const [table, setTable] = useState<Record<string, string>>({});
+  const [table, setTable] = useCvPersistedState<Record<string, string>>("unit-10-planets:table", {});
   const [tableChecked, setTableChecked] = useState(false);
   const [tableShow, setTableShow] = useState(false);
-  const [wb, setWb] = useState<Record<string, string>>({});
+  const [wb, setWb] = useCvPersistedState<Record<string, string>>("unit-10-planets:wb", {});
   const [wbChecked, setWbChecked] = useState(false);
   const [wbShow, setWbShow] = useState(false);
-  const [sent, setSent] = useState<Record<string, string>>({});
+  const [sent, setSent] = useCvPersistedState<Record<string, string>>("unit-10-planets:sent", {});
   const [sentChecked, setSentChecked] = useState(false);
   const [sentShow, setSentShow] = useState(false);
-  const [tf, setTf] = useState<Record<string, string>>({});
-  const [reason, setReason] = useState<Record<string, string>>({});
+  const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-10-planets:tf", {});
+  const [reason, setReason] = useCvPersistedState<Record<string, string>>("unit-10-planets:reason", {});
   const [tfChecked, setTfChecked] = useState(false);
   const [tfShow, setTfShow] = useState(false);
-  const [essay, setEssay] = useState<Record<string, string>>({});
+  const [essay, setEssay] = useCvPersistedState<Record<string, string>>("unit-10-planets:essay", {});
   const [essayChecked, setEssayChecked] = useState(false);
   const [essayShow, setEssayShow] = useState(false);
-  const [schwaPick, setSchwaPick] = useState<Record<string, number[]>>({});
+  const [schwaPick, setSchwaPick] = useCvPersistedState<Record<string, number[]>>("unit-10-planets:schwaPick", {});
   const [schwaChecked, setSchwaChecked] = useState(false);
   const [schwaShow, setSchwaShow] = useState(false);
 

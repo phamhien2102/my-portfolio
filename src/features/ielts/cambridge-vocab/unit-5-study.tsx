@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U5 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -46,13 +47,13 @@ function ClozeGap({
 /** Unit 5 · Study (book §1.1–1.4). */
 export function Unit5Study() {
   const [prefs, setPrefs] = useState({ place: "", time: "", company: "" });
-  const [cloze, setCloze] = useState<Record<string, string>>({});
+  const [cloze, setCloze] = useCvPersistedState<Record<string, string>>("unit-5-study:cloze", {});
   const [clozeChecked, setClozeChecked] = useState(false);
   const [clozeShow, setClozeShow] = useState(false);
-  const [defs, setDefs] = useState<Record<string, string>>({});
+  const [defs, setDefs] = useCvPersistedState<Record<string, string>>("unit-5-study:defs", {});
   const [defChecked, setDefChecked] = useState(false);
   const [defShow, setDefShow] = useState(false);
-  const [choice, setChoice] = useState<Record<string, string>>({});
+  const [choice, setChoice] = useCvPersistedState<Record<string, string>>("unit-5-study:choice", {});
   const [choiceChecked, setChoiceChecked] = useState(false);
   const [choiceShow, setChoiceShow] = useState(false);
 

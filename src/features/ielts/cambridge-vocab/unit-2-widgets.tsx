@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
@@ -45,7 +46,7 @@ function GapCell({
 
 /** Book listening table for Unit 2 · 1.2 (track 2a). */
 export function DevelopmentTable() {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-2:development-table", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
   const byId = Object.fromEntries(UNIT_2_EX_1_2.map((item) => [item.id, item.answers]));
@@ -199,7 +200,7 @@ export function DevelopmentTable() {
 
 /** Word-building grid for Unit 2 · 1.4. */
 export function WordBuildingTable() {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-2:word-building-table", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
@@ -21,7 +22,7 @@ export function OpinionSelect({
   topics: readonly string[];
   options: readonly { id: string; label: string }[];
 }) {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-1:opinion-select", {});
   return (
     <ol className="cv-list">
       {topics.map((topic, index) => (
@@ -64,9 +65,9 @@ export function SpeakerTable({
     example?: boolean;
   }[];
 }) {
-  const [answers, setAnswers] = useState<
+  const [answers, setAnswers] = useCvPersistedState<
     Record<string, { topic: string; words: string; person: string }>
-  >({});
+  >("unit-1:speaker-table", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -222,6 +223,7 @@ export function MatchExercise({
   track,
   lead,
   hideHeader = false,
+  persistKey,
 }: {
   letter: string;
   instruction: string;
@@ -235,8 +237,13 @@ export function MatchExercise({
   lead?: ReactNode;
   /** When the parent already prints Questions N–M + rubric (exam pages). */
   hideHeader?: boolean;
+  /** Stable storage key; defaults to letter + item ids. */
+  persistKey?: string;
 }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const scope =
+    persistKey ??
+    `match:${letter}:${items.map((item) => item.id).join("|")}:${items[0]?.prompt?.slice(0, 24) ?? ""}`;
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(scope, {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -316,7 +323,13 @@ export function TfExercise({
   items: readonly { id: string; prompt: string; answers: readonly string[] }[];
 }) {
   return (
-    <MatchExercise letter={letter} instruction={instruction} items={items} choices={TF_CHOICES} />
+    <MatchExercise
+      letter={letter}
+      instruction={instruction}
+      items={items}
+      choices={TF_CHOICES}
+      persistKey={`tf:${letter}:${items.map((item) => item.id).join("|")}`}
+    />
   );
 }
 
@@ -336,7 +349,7 @@ export function CompoundNounExercise({
   boxB: readonly string[];
   items: readonly { id: string; answers: readonly string[] }[];
 }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(`compound:${letter}`, {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

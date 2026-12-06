@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U5 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -55,12 +56,12 @@ function Gap({
 
 /** Unit 5 · Research (book §3.1–4). */
 export function Unit5Research() {
-  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [notes, setNotes] = useCvPersistedState<Record<string, string>>("unit-5-research:notes", {});
   const [notesChecked, setNotesChecked] = useState(false);
   const [notesShow, setNotesShow] = useState(false);
-  const [synLines, setSynLines] = useState<Record<number, string>>({});
+  const [synLines, setSynLines] = useCvPersistedState<Record<number, string>>("unit-5-research:synLines", {});
   const [synShow, setSynShow] = useState(false);
-  const [stress, setStress] = useState<Record<string, string>>({});
+  const [stress, setStress] = useCvPersistedState<Record<string, string>>("unit-5-research:stress", {});
   const [stressChecked, setStressChecked] = useState(false);
   const [stressShow, setStressShow] = useState(false);
 

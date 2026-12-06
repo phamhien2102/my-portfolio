@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U7 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -21,7 +22,7 @@ const AD_LETTERS = UNIT_7_ADS.map((ad) => ad.id);
 
 /** Unit 7 · Test practice — GT Reading Section 1 (book p. 41). */
 export function Unit7Test() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-7-test:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

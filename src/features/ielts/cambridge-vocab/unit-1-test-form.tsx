@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { UNIT_1_TEST_PRACTICE } from "./unit-1-content";
@@ -60,7 +61,7 @@ function Gap({ n, value, result, width = "md", onChange }: FieldProps) {
 
 /** Interactive Ascot enrolment form — IELTS Listening Section 1 style. */
 export function Unit1TestForm() {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-1-test-form:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

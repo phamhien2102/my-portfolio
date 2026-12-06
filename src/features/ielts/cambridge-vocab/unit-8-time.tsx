@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U8 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -41,15 +42,15 @@ function renderBoldMarked(text: string): ReactNode[] {
 
 /** Unit 8 · Time (book §1.1–1.4, p. 42). */
 export function Unit8Time() {
-  const [punctual, setPunctual] = useState<Record<string, string>>({});
+  const [punctual, setPunctual] = useCvPersistedState<Record<string, string>>("unit-8-time:punctual", {});
   const [punctualChecked, setPunctualChecked] = useState(false);
   const [punctualShow, setPunctualShow] = useState(false);
 
-  const [phrases, setPhrases] = useState<Record<string, string>>({});
+  const [phrases, setPhrases] = useCvPersistedState<Record<string, string>>("unit-8-time:phrases", {});
   const [phraseChecked, setPhraseChecked] = useState(false);
   const [phraseShow, setPhraseShow] = useState(false);
 
-  const [timing, setTiming] = useState<Record<string, string>>({});
+  const [timing, setTiming] = useCvPersistedState<Record<string, string>>("unit-8-time:timing", {});
   const [timingChecked, setTimingChecked] = useState(false);
   const [timingShow, setTimingShow] = useState(false);
 

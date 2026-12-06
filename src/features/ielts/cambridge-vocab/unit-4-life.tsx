@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U4 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -34,15 +35,21 @@ function matches(value: string, answers: readonly string[]) {
 
 /** Unit 4 · Life (book §1.1–2). */
 export function Unit4Life() {
-  const [labels, setLabels] = useState<Record<string, string>>({});
+  const [labels, setLabels] = useCvPersistedState<Record<string, string>>("unit-4-life:labels", {});
   const [labelChecked, setLabelChecked] = useState(false);
   const [labelShow, setLabelShow] = useState(false);
 
-  const [phrases, setPhrases] = useState<Record<string, string>>({});
+  const [phrases, setPhrases] = useCvPersistedState<Record<string, string>>(
+    "unit-4-life:phrases",
+    {},
+  );
   const [phraseChecked, setPhraseChecked] = useState(false);
   const [phraseShow, setPhraseShow] = useState(false);
 
-  const [lifeGaps, setLifeGaps] = useState<Record<string, string>>({});
+  const [lifeGaps, setLifeGaps] = useCvPersistedState<Record<string, string>>(
+    "unit-4-life:lifeGaps",
+    {},
+  );
   const [lifeChecked, setLifeChecked] = useState(false);
   const [lifeShow, setLifeShow] = useState(false);
 
@@ -61,7 +68,7 @@ export function Unit4Life() {
             Think about how you would answer the following questions.
           </span>
         </h2>
-        <SpeakingPromptList letter="1.1" prompts={UNIT_4_EX_1_1} />
+        <SpeakingPromptList letter="1.1" persistScope="unit-4-life:1.1" prompts={UNIT_4_EX_1_1} />
         <p className="cv-body" style={{ color: "var(--cv-muted)" }}>
           Speaking practice — answers vary.
         </p>

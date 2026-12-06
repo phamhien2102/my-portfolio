@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { UNIT_5_EX_2_3, UNIT_5_WORD_BUILDING, type Unit5WordRow } from "./unit-5-content";
@@ -64,10 +65,10 @@ function rowKey(row: Unit5WordRow, index: number) {
 
 /** Unit 5 · 2.2–2.3 as on the book page (table left, sentences right). */
 export function Unit5WordBuilding() {
-  const [wb, setWb] = useState<Record<string, string>>({});
+  const [wb, setWb] = useCvPersistedState<Record<string, string>>("unit-5-widgets:wb", {});
   const [wbChecked, setWbChecked] = useState(false);
   const [wbShow, setWbShow] = useState(false);
-  const [sent, setSent] = useState<Record<string, string>>({});
+  const [sent, setSent] = useCvPersistedState<Record<string, string>>("unit-5-widgets:sent", {});
   const [sentChecked, setSentChecked] = useState(false);
   const [sentShow, setSentShow] = useState(false);
 

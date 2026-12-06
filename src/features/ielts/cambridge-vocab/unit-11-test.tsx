@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U11 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -27,10 +28,10 @@ const PERIOD_CHOICES = UNIT_11_PERIODS.map((item) => item.id);
 
 /** Unit 11 · Test practice — Academic Reading (book pp. 61–63). */
 export function Unit11Test() {
-  const [heads, setHeads] = useState<Record<string, string>>({});
+  const [heads, setHeads] = useCvPersistedState<Record<string, string>>("unit-11-test:heads", {});
   const [headsChecked, setHeadsChecked] = useState(false);
   const [headsShow, setHeadsShow] = useState(false);
-  const [periods, setPeriods] = useState<Record<string, string>>({});
+  const [periods, setPeriods] = useCvPersistedState<Record<string, string>>("unit-11-test:periods", {});
   const [periodsChecked, setPeriodsChecked] = useState(false);
   const [periodsShow, setPeriodsShow] = useState(false);
 

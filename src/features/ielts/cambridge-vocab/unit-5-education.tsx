@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U5 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
@@ -38,7 +39,7 @@ function gap(n: string): ReactNode {
 
 /** Unit 5 · Education (book §2.1–2.3). */
 export function Unit5Education() {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>("unit-5-education:answers", {});
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

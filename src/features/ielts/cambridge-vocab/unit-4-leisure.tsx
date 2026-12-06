@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState, type ReactNode } from "react";
+import { useCvPersistedState } from "./answers-store";
 
 import { CV_U4 } from "./data";
 import { LeisureArticleFigure } from "./exercise-figure";
@@ -90,15 +91,15 @@ function renderStruck(text: string): ReactNode[] {
 
 /** Unit 4 · Leisure (book §3.1–4.2). */
 export function Unit4Leisure() {
-  const [tf, setTf] = useState<Record<string, string>>({});
+  const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-4-leisure:tf", {});
   const [tfChecked, setTfChecked] = useState(false);
   const [tfShow, setTfShow] = useState(false);
 
-  const [colloc, setColloc] = useState<Record<string, string>>({});
+  const [colloc, setColloc] = useCvPersistedState<Record<string, string>>("unit-4-leisure:colloc", {});
   const [collocChecked, setCollocChecked] = useState(false);
   const [collocShow, setCollocShow] = useState(false);
 
-  const [fix, setFix] = useState<Record<string, string>>({});
+  const [fix, setFix] = useCvPersistedState<Record<string, string>>("unit-4-leisure:fix", {});
   const [fixChecked, setFixChecked] = useState(false);
   const [fixShow, setFixShow] = useState(false);
 
