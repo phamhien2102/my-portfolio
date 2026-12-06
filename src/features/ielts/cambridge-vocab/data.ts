@@ -182,16 +182,21 @@ function unitPart(n: number, locked: boolean): CvPart {
   };
 }
 
+const TEST_ORDINALS = ["One", "Two", "Three", "Four", "Five"] as const;
+
 function testPart(n: number, locked: boolean): CvPart {
+  const ordinal = TEST_ORDINALS[n - 1] ?? String(n);
+  const from = (n - 1) * 5 + 1;
+  const to = n * 5;
   return {
     id: `cv-test-${n}`,
     number: `T${n}`,
-    name: `Test ${n}`,
+    name: `Test ${ordinal}`,
     kind: "Test",
     chapters: [
       {
         id: `cv-t${n}`,
-        label: "Test practice",
+        label: `Test ${ordinal} (Units ${from}–${to})`,
         locked,
         hasExercises: !locked,
         isPractice: true,

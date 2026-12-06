@@ -14,95 +14,126 @@ export const UNIT_4_EX_1_2 = [
   { speaker: "Speaker 4", answers: ["optimist"] },
 ] as const;
 
-export const UNIT_4_EX_1_2_BANK = "pessimist · realist · optimist · risk-taker";
+export const UNIT_4_EX_1_2_BANK = ["pessimist", "realist", "optimist", "risk-taker"] as const;
 
+/** Book prints each speaker’s phrases in one table cell, separated by semicolons. */
 export const UNIT_4_EX_1_3 = [
   {
     speaker: "Speaker 1",
-    items: [
-      { before: "work hard for a ", after: "", answers: ["living"] },
-      { before: "achieve ", after: " in life", answers: ["something"] },
-      { before: "life has its ", after: "", answers: ["ups and downs"] },
+    lines: [
+      [
+        { before: "work hard for ", after: "", answers: ["a living", "living"] },
+        { before: "", after: " something in life", answers: ["achieve"] },
+      ],
+      [{ before: "life has its ", after: "", answers: ["ups and downs"] }],
     ],
   },
   {
     speaker: "Speaker 2",
-    items: [
-      { before: "live life on the ", after: "", answers: ["edge"] },
-      { before: "feel ", after: "", answers: ["alive"] },
-      { before: "your ", after: " of life", answers: ["quality"] },
+    lines: [
+      [
+        { before: "live life on ", after: "", answers: ["the edge", "edge"] },
+        { before: "feel ", after: "", answers: ["alive"] },
+        { before: "your quality ", after: "", answers: ["of life"] },
+      ],
     ],
   },
   {
     speaker: "Speaker 3",
-    items: [
-      { before: "have a ", after: " attitude", answers: ["negative"] },
-      {
-        before: "life is full of ",
-        after: "",
-        answers: ["disappointments"],
-      },
+    lines: [
+      [
+        { before: "have a ", after: " attitude", answers: ["negative"] },
+        {
+          before: "life is full of ",
+          after: "",
+          answers: ["disappointments"],
+        },
+      ],
     ],
   },
   {
     speaker: "Speaker 4",
-    items: [
-      { before: "have a positive ", after: " on life", answers: ["outlook"] },
-      { before: "live life to the ", after: "", answers: ["full"] },
-      { before: "", after: " a happy life", answers: ["lead"] },
+    lines: [
+      [
+        {
+          before: "have a positive ",
+          after: "",
+          answers: ["outlook", "outlook on life"],
+        },
+        { before: "live life to ", after: "", answers: ["the full", "full"] },
+      ],
+      [{ before: "", after: " a happy life", answers: ["lead"] }],
     ],
   },
 ] as const;
 
+/**
+ * Book §2 — fill life/living; italic wraps the collocation cue + gap.
+ * Items 1 and 6 join the gap to the printed word (life+time, life+long).
+ */
 export const UNIT_4_EX_2 = [
   {
     id: "1",
-    before: "Going to Egypt and seeing the pyramids was a once in a ",
-    after: " opportunity for me.",
-    answers: ["lifetime"],
-    oneWord: true,
+    lead: "Going to Egypt and seeing the pyramids was a ",
+    emBefore: "once in a ",
+    emAfter: " time",
+    trail: " opportunity for me.",
+    answers: ["life", "lifetime"],
   },
   {
     id: "2",
-    before: "The standard of ",
-    after: " in my country is very good; there are not many poor people there.",
+    lead: "The ",
+    emBefore: "standard of ",
+    emAfter: "",
+    trail: " in my country is very good; there are not many poor people there.",
     answers: ["living"],
   },
   {
     id: "3",
-    before: "In my job as a nurse I get to meet people from all walks of ",
-    after: ".",
+    lead: "In my job as a nurse I get to meet people from ",
+    emBefore: "all walks of ",
+    emAfter: "",
+    trail: ".",
     answers: ["life"],
   },
   {
     id: "4",
-    before: "For me, being a vegetarian is not just about diet, it has become a way of ",
-    after: ".",
+    lead: "For me, being a vegetarian is not just about diet, it has become ",
+    emBefore: "a way of ",
+    emAfter: "",
+    trail: ".",
     answers: ["life"],
   },
   {
     id: "5",
-    before: "Many people only think about bills they need to pay and forget to allow for everyday ",
-    after: " expenses when they calculate a budget.",
+    lead: "Many people only think about bills they need to pay and forget to allow for ",
+    emBefore: "everyday ",
+    emAfter: " expenses",
+    trail: " when they calculate a budget.",
     answers: ["living"],
   },
   {
     id: "6",
-    before: "It was a ",
-    after: " ambition of mine to travel to the Arctic Circle and see the northern lights.",
-    answers: ["lifelong"],
-    oneWord: true,
+    lead: "It was a ",
+    emBefore: "",
+    emAfter: " long",
+    trail: " ambition of mine to travel to the Arctic Circle and see the northern lights.",
+    answers: ["life", "lifelong"],
   },
   {
     id: "7",
-    before: "A rise in petrol prices inevitably leads to a rise in the cost of ",
-    after: ".",
+    lead: "A rise in petrol prices inevitably leads to a rise in the ",
+    emBefore: "cost of ",
+    emAfter: "",
+    trail: ".",
     answers: ["living"],
   },
   {
     id: "8",
-    before: "The happiest people are those who have found a way to make a ",
-    after: " from their hobby.",
+    lead: "The happiest people are those who have found a way to ",
+    emBefore: "make a ",
+    emAfter: "",
+    trail: " from their hobby.",
     answers: ["living"],
   },
 ] as const;
@@ -116,7 +147,9 @@ export const UNIT_4_EX_3_1 = [
       { text: " of being part of a team." },
     ],
     answers: ["True", "T", "true"],
-    match: "intense sense of belonging",
+    match: "intense sense",
+    /** Book prints the worked answer on the dotted line. */
+    example: "True – intense sense",
   },
   {
     parts: [
@@ -130,7 +163,9 @@ export const UNIT_4_EX_3_1 = [
   },
   {
     parts: [
-      { text: "Collecting things satisfies people’s desire for " },
+      { text: "Collecting things " },
+      { text: "satisfies people’s desire", bold: true },
+      { text: " for " },
       { text: "making things", bold: true },
       { text: "." },
     ],
@@ -153,7 +188,7 @@ export const UNIT_4_EX_3_1 = [
       { text: "." },
     ],
     answers: ["True", "T", "true"],
-    match: "personality / self-expression",
+    match: "personality",
   },
 ] as const;
 
@@ -267,65 +302,16 @@ export const UNIT_4_EX_4_2 = [
   { n: 14, wrong: "lost", answers: ["missed"] },
 ] as const;
 
+/** Listening Section 2 notes answers (book key). */
 export const UNIT_4_TEST = [
-  {
-    id: "1",
-    before: "Main problem – children do not have a traditional ",
-    after: ".",
-    answers: ["hobby"],
-  },
-  {
-    id: "2",
-    before: "Give children jobs, for example cleaning the ",
-    after: ".",
-    answers: ["car"],
-  },
-  {
-    id: "3",
-    before: "At home, ask children to help in the ",
-    after: ".",
-    answers: ["kitchen"],
-  },
-  {
-    id: "4",
-    before: "Get children to make ",
-    after: " ahead of time.",
-    answers: ["presents", "gifts"],
-  },
-  {
-    id: "5",
-    before: "Get children involved in community work such as visiting the ",
-    after: ".",
-    answers: ["elderly"],
-  },
-  {
-    id: "6",
-    before: "Involve older children in long-term ",
-    after: " in your community.",
-    answers: ["projects"],
-  },
-  {
-    id: "7",
-    before: "You may get some ideas from the ",
-    after: ".",
-    answers: ["Internet", "internet"],
-  },
-  {
-    id: "8",
-    before: "The local ",
-    after: " is often the best place to find ideas.",
-    answers: ["library"],
-  },
-  {
-    id: "9",
-    before: "Make sure children stay ",
-    after: ".",
-    answers: ["active", "busy"],
-  },
-  {
-    id: "10",
-    before: "Children up to the age of ",
-    after: " need to be supervised by an adult.",
-    answers: ["12", "twelve"],
-  },
+  { id: "1", answers: ["hobby"] },
+  { id: "2", answers: ["car"] },
+  { id: "3", answers: ["kitchen"] },
+  { id: "4", answers: ["presents", "gifts"] },
+  { id: "5", answers: ["elderly"] },
+  { id: "6", answers: ["projects"] },
+  { id: "7", answers: ["Internet", "internet"] },
+  { id: "8", answers: ["library"] },
+  { id: "9", answers: ["active"] },
+  { id: "10", answers: ["12", "twelve"] },
 ] as const;

@@ -3,9 +3,8 @@
 import { useState } from "react";
 
 import { CV_U4 } from "./data";
-import { LifestylesFigure } from "./exercise-figure";
 import { ExerciseActions } from "./exercise-actions";
-import { GapExercise } from "./practice-widgets";
+import { LifestylesFigure } from "./exercise-figure";
 import { SpeakingPromptList } from "./speaking-recorder";
 import { TrackAudio } from "./track-audio";
 import {
@@ -15,6 +14,14 @@ import {
   UNIT_4_EX_1_3,
   UNIT_4_EX_2,
 } from "./unit-4-content";
+
+/** Book grid is column-wise: Speaker 1|3 on the first row, 2|4 on the second. */
+const UNIT_4_EX_1_2_GRID = [
+  UNIT_4_EX_1_2[0],
+  UNIT_4_EX_1_2[2],
+  UNIT_4_EX_1_2[1],
+  UNIT_4_EX_1_2[3],
+] as const;
 
 function norm(value: string) {
   return value.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ");
@@ -34,6 +41,10 @@ export function Unit4Life() {
   const [phrases, setPhrases] = useState<Record<string, string>>({});
   const [phraseChecked, setPhraseChecked] = useState(false);
   const [phraseShow, setPhraseShow] = useState(false);
+
+  const [lifeGaps, setLifeGaps] = useState<Record<string, string>>({});
+  const [lifeChecked, setLifeChecked] = useState(false);
+  const [lifeShow, setLifeShow] = useState(false);
 
   return (
     <section id={CV_U4.life} className="chapter">
@@ -65,18 +76,26 @@ export function Unit4Life() {
             box best describes each speaker.
           </span>
         </h2>
-        <p className="cv-body cv-bank">{UNIT_4_EX_1_2_BANK}</p>
-        <ol className="cv-list">
-          {UNIT_4_EX_1_2.map((item) => {
+        <div className="cv-word-box cv-word-box-spread" role="list" aria-label="Speaker labels">
+          {UNIT_4_EX_1_2_BANK.map((word) => (
+            <span key={word} className="cv-word-box-item" role="listitem">
+              {word}
+            </span>
+          ))}
+        </div>
+        {/* Book: Speaker 1|3 top row, Speaker 2|4 bottom. */}
+        <ul className="cv-speaker-grid">
+          {UNIT_4_EX_1_2_GRID.map((item) => {
             const id = item.speaker;
             const value = labels[id] ?? "";
             const ok = matches(value, item.answers);
             return (
               <li key={id}>
-                <span className="cv-body">
+                <span className="cv-body cv-speaker-line">
                   {item.speaker}{" "}
                   <input
                     className="cv-gap"
+                    list="u4-12-labels"
                     aria-label={item.speaker}
                     value={value}
                     data-result={labelChecked ? (ok ? "correct" : "wrong") : undefined}
@@ -94,7 +113,12 @@ export function Unit4Life() {
               </li>
             );
           })}
-        </ol>
+        </ul>
+        <datalist id="u4-12-labels">
+          {UNIT_4_EX_1_2_BANK.map((word) => (
+            <option key={word} value={word} />
+          ))}
+        </datalist>
         <ExerciseActions
           letter="1.2"
           checked={labelChecked}
@@ -112,46 +136,65 @@ export function Unit4Life() {
             Listen to the speakers again and complete the following phrases.
           </span>
         </h2>
-        {UNIT_4_EX_1_3.map((group) => (
-          <div key={group.speaker} style={{ marginBottom: "0.85rem" }}>
-            <p className="cv-body">
-              <strong>{group.speaker}</strong>
-            </p>
-            <ol className="cv-list">
-              {group.items.map((item, index) => {
-                const id = `${group.speaker}-${index}`;
-                const value = phrases[id] ?? "";
-                const ok = matches(value, item.answers);
+        <div className="cv-table-scroll">
+          <table className="cv-table cv-phrase-table">
+            <tbody>
+              {UNIT_4_EX_1_3.map((group) => {
+                let gapIndex = 0;
+                const flat = group.lines.flat();
                 return (
-                  <li key={id}>
-                    <span className="cv-body">
-                      {item.before}
-                      <input
-                        className="cv-gap"
-                        aria-label={`${group.speaker} gap ${index + 1}`}
-                        value={value}
-                        data-result={phraseChecked ? (ok ? "correct" : "wrong") : undefined}
-                        onChange={(event) => {
-                          setPhraseChecked(false);
-                          setPhrases((current) => ({
-                            ...current,
-                            [id]: event.target.value,
-                          }));
-                        }}
-                      />
-                      {item.after}
-                    </span>
-                    {phraseShow && (
-                      <p className="cv-feedback" data-tone="ok">
-                        Answer: {item.answers[0]}
-                      </p>
-                    )}
-                  </li>
+                  <tr key={group.speaker}>
+                    <th scope="row">{group.speaker}</th>
+                    <td>
+                      {group.lines.map((line, lineIndex) => (
+                        <p key={`${group.speaker}-l${lineIndex}`} className="cv-phrase-line">
+                          {line.map((item, index) => {
+                            gapIndex += 1;
+                            const id = `${group.speaker}-${gapIndex}`;
+                            const value = phrases[id] ?? "";
+                            const ok = matches(value, item.answers);
+                            const trailing =
+                              lineIndex < group.lines.length - 1 && index === line.length - 1;
+                            return (
+                              <span key={id}>
+                                {index > 0 ? "; " : null}
+                                <em>
+                                  {item.before}
+                                  <input
+                                    className="cv-gap"
+                                    aria-label={`${group.speaker} gap ${gapIndex}`}
+                                    value={value}
+                                    data-result={
+                                      phraseChecked ? (ok ? "correct" : "wrong") : undefined
+                                    }
+                                    onChange={(event) => {
+                                      setPhraseChecked(false);
+                                      setPhrases((current) => ({
+                                        ...current,
+                                        [id]: event.target.value,
+                                      }));
+                                    }}
+                                  />
+                                  {item.after}
+                                </em>
+                                {trailing ? ";" : null}
+                              </span>
+                            );
+                          })}
+                        </p>
+                      ))}
+                      {phraseShow && (
+                        <p className="cv-feedback" data-tone="ok">
+                          {flat.map((item) => item.answers[0]).join(" · ")}
+                        </p>
+                      )}
+                    </td>
+                  </tr>
                 );
               })}
-            </ol>
-          </div>
-        ))}
+            </tbody>
+          </table>
+        </div>
         <ExerciseActions
           letter="1.3"
           checked={phraseChecked}
@@ -170,34 +213,81 @@ export function Unit4Life() {
           </span>
         </h2>
         <textarea
-          className="cv-notes"
-          rows={4}
+          className="cv-write-lines cv-note-lines"
+          rows={3}
           aria-label="Personal life phrases"
-          placeholder="Words and phrases that apply to you…"
+          defaultValue=""
         />
       </div>
 
-      <GapExercise
-        letter="2"
-        instruction="COLLOCATION Complete the words or phrases in the sentences with life or living. Which answers are written as one word?"
-        items={UNIT_4_EX_2.map((item) => ({
-          id: `u4-2-${item.id}`,
-          before: item.before,
-          after: item.after,
-          answers: item.answers,
-        }))}
-      />
-      <p className="cv-body" style={{ color: "var(--cv-muted)" }}>
-        One-word answers: <strong>lifetime</strong>, <strong>lifelong</strong>.
-      </p>
-
-      <div className="cv-note">
-        <p className="cv-note-title">Vocabulary note</p>
-        <p className="cv-body">
-          Note the difference between <strong>life</strong> and <strong>living</strong>.{" "}
-          <em>Life</em> refers to the period between birth and death; <em>living</em> refers to
-          being alive. <em>Make a living</em> means to earn money.
-        </p>
+      <div className="cv-spread cv-spread-note">
+        <div className="cv-spread-main">
+          <div className="cv-exercise">
+            <h2>
+              <span className="cv-exercise-letter">2</span>
+              <span className="cv-skill">Collocation</span>
+              <span className="cv-instruction">
+                Complete the words or phrases in the sentences with <em>life</em> or <em>living</em>
+                . Which answers are written as one word?
+              </span>
+            </h2>
+            <ol className="cv-list cv-life-list">
+              {UNIT_4_EX_2.map((item) => {
+                const id = `u4-2-${item.id}`;
+                const value = lifeGaps[id] ?? "";
+                const ok = matches(value, item.answers);
+                return (
+                  <li key={id}>
+                    <span className="cv-body">
+                      {item.lead}
+                      <em className="cv-life-em">
+                        {item.emBefore}
+                        <input
+                          className="cv-gap"
+                          aria-label={`Exercise 2, question ${item.id}`}
+                          value={value}
+                          data-result={lifeChecked ? (ok ? "correct" : "wrong") : undefined}
+                          onChange={(event) => {
+                            setLifeChecked(false);
+                            setLifeGaps((current) => ({
+                              ...current,
+                              [id]: event.target.value,
+                            }));
+                          }}
+                        />
+                        {item.emAfter}
+                      </em>
+                      {item.trail}
+                    </span>
+                    {lifeShow && (
+                      <p className="cv-feedback" data-tone="ok">
+                        Answer: {item.answers[0]}
+                        {item.id === "1" || item.id === "6" ? " (one word with the next word)" : ""}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            <ExerciseActions
+              letter="2"
+              checked={lifeChecked}
+              show={lifeShow}
+              onToggleCheck={() => setLifeChecked((value) => !value)}
+              onToggleShow={() => setLifeShow((value) => !value)}
+            />
+          </div>
+        </div>
+        <aside className="cv-spread-margin" aria-label="Vocabulary note">
+          <div className="cv-note">
+            <p className="cv-note-title">Vocabulary note</p>
+            <p className="cv-body">
+              Note the difference between <em>life</em> and <em>living</em>. <em>Life</em> is used
+              to refer to the period between birth and death; <em>living</em> is used to refer to
+              being alive; <em>make a living</em> refers to earning money.
+            </p>
+          </div>
+        </aside>
       </div>
     </section>
   );

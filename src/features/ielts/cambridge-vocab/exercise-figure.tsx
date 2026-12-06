@@ -82,6 +82,40 @@ export function DietBalanceFigure() {
   );
 }
 
+/** Unit 5 · Study — stacked study scenes beside 1.1 (book margin illustration). */
+export function StudyScenesFigure() {
+  return (
+    <figure className="cv-study-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-5/study-scenes.webp?v=1"
+        alt="Two study scenes: a student reading on the floor at home with the TV on, and a student reading at a desk among bookshelves"
+        loading="lazy"
+        decoding="async"
+        width={331}
+        height={316}
+      />
+    </figure>
+  );
+}
+
+/** Unit 5 · Education — schoolyard scene beside 2.1 (book margin illustration). */
+export function SchoolyardFigure() {
+  return (
+    <figure className="cv-schoolyard-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-5/schoolyard.webp?v=1"
+        alt="Students in a schoolyard: two boys with a football, a girl talking to them, and others skipping and running"
+        loading="lazy"
+        decoding="async"
+        width={210}
+        height={175}
+      />
+    </figure>
+  );
+}
+
 /** Unit 2 · 1.1 — infancy → adolescence strip (book-style picture prompt). */
 export function GrowthStagesFigure() {
   return (

@@ -126,6 +126,7 @@ export function Unit4Leisure() {
         <ol className="cv-list">
           {UNIT_4_EX_3_1.map((item, index) => {
             const id = `u4-31-${index + 1}`;
+            const isExample = "example" in item && Boolean(item.example);
             const value = tf[id] ?? "";
             const ok = matches(value, item.answers);
             return (
@@ -138,20 +139,24 @@ export function Unit4Leisure() {
                       <Fragment key={partIndex}>{part.text}</Fragment>
                     ),
                   )}{" "}
-                  <ChoiceGap
-                    aria-label={`True/False ${index + 1}`}
-                    value={value}
-                    choices={TRUE_FALSE_CHOICES}
-                    result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
-                    onChange={(next) => {
-                      setTfChecked(false);
-                      setTf((current) => ({ ...current, [id]: next }));
-                    }}
-                  />
+                  {isExample ? (
+                    <span className="cv-exam-example">{item.example}</span>
+                  ) : (
+                    <ChoiceGap
+                      aria-label={`True/False ${index + 1}`}
+                      value={value}
+                      choices={TRUE_FALSE_CHOICES}
+                      result={tfChecked ? (ok ? "correct" : "wrong") : undefined}
+                      onChange={(next) => {
+                        setTfChecked(false);
+                        setTf((current) => ({ ...current, [id]: next }));
+                      }}
+                    />
+                  )}
                 </span>
-                {tfShow && (
+                {tfShow && !isExample && (
                   <p className="cv-feedback" data-tone="ok">
-                    Answer: {item.answers[0]} — key idea: {item.match}
+                    Answer: {item.answers[0]} — {item.match}
                   </p>
                 )}
               </li>

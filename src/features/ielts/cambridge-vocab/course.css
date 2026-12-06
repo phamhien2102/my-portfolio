@@ -404,6 +404,16 @@
   font-size: 0.88rem;
 }
 
+/* Beat `.ielts-app .chapter th` uppercase — book prints Subject / Person / Adjective. */
+.cv-app .chapter .cv-word-table th {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cv-ink);
+  background: #fff;
+}
+
 .cv-app .cv-word-table .cv-gap {
   width: 100%;
   max-width: none;
@@ -428,6 +438,248 @@
   .cv-app .cv-word-pair {
     grid-template-columns: 1fr;
   }
+}
+
+/* Unit 5 · 2.2–2.3 — book puts the table and sentences side by side. */
+.cv-app .cv-u5-wb-pair,
+.cv-app .cv-u5-research-pair,
+.cv-app .cv-u5-endings {
+  align-items: start;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.cv-app .cv-u5-wb-pair > .cv-exercise,
+.cv-app .cv-u5-research-pair > .cv-exercise {
+  margin: 0;
+}
+
+/* Unit 5 · Test — stems wider than the A–E box (book ~58/42). */
+.cv-app .cv-u5-endings {
+  grid-template-columns: minmax(0, 1.45fr) minmax(11.5rem, 0.9fr);
+}
+
+.cv-app .cv-ending-stems {
+  margin: 0.35rem 0 0;
+}
+
+.cv-app .cv-ending-stem {
+  display: inline;
+}
+
+/* Book uses short dotted …… blanks for the letter answers. */
+.cv-app .cv-ending-stems select.cv-gap,
+.cv-app .cv-ending-stems select.cv-choice {
+  display: inline-block;
+  width: 3.35rem;
+  min-width: 3.35rem;
+  max-width: 3.35rem;
+  margin: 0 0 0 0.15rem;
+  padding: 0.02rem 1rem 0.02rem 0.2rem;
+  border-bottom: 1.5px dotted #444;
+  vertical-align: baseline;
+  text-align: center;
+}
+
+.cv-app .cv-ending-box {
+  margin: 0.15rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid #2c2c2c;
+  background: #eef3f5;
+}
+
+.cv-app .chapter p.cv-ending-opt,
+.cv-app .cv-ending-opt {
+  margin: 0.3rem 0;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.cv-app .cv-ending-opt strong {
+  display: inline-block;
+  min-width: 1.05rem;
+  margin-right: 0.2rem;
+}
+
+.cv-app .cv-u5-summary {
+  margin-top: 0.15rem;
+}
+
+.cv-app .cv-u5-summary .cv-summary {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u5-endings {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cv-app .cv-exam-subtitle {
+  margin: -0.55rem 0 0.85rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  font-family: inherit;
+  line-height: 1.35;
+}
+
+.cv-app .cv-syn-pad {
+  margin: 0.55rem 0 0.35rem;
+}
+
+.cv-app .chapter p.cv-syn-example,
+.cv-app .cv-syn-example {
+  margin: 0 0 0.45rem;
+  padding: 0.1rem 0 0.2rem;
+  border-bottom: 1.5px dotted #8aa3ad;
+  line-height: 1.55;
+}
+
+.cv-app .cv-syn-line {
+  display: block;
+  width: 100%;
+  margin: 0.35rem 0;
+  padding: 0.15rem 0.1rem 0.2rem;
+  border: none;
+  border-bottom: 1.5px dotted #8aa3ad;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cv-ink);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.cv-app .cv-syn-line:focus,
+.cv-app .cv-syn-line:focus-visible {
+  outline: none;
+  border-bottom-color: var(--cv-teal);
+  background: transparent;
+}
+
+/* Unit 5 · 4 — book pronunciation panel; select the stressed syllable. */
+.cv-app .cv-stress-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  margin: 0.65rem 0 0.35rem;
+  padding: 0.85rem 1rem;
+  background: #d9ebf0;
+  border: 1px solid color-mix(in srgb, var(--cv-teal) 28%, #b8d4dc);
+}
+
+.cv-app .cv-stress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cv-app .cv-stress-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-stress-select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font-size: 0.88rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+
+.cv-app .cv-stress-example {
+  display: block;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  border-bottom: 1.5px dotted #3b6ea5;
+  color: #2a5f9e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-stress-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-app .cv-wb-fixed {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Unit 5 · 2.3 — book dotted blanks: a..................... */
+.cv-app .cv-u5-23-list > li {
+  margin: 0.7rem 0;
+  line-height: 1.75;
+}
+
+.cv-app .cv-cloze-blank {
+  display: inline-flex;
+  align-items: flex-end;
+  max-width: min(14rem, 70vw);
+  margin: 0 0.05rem;
+  vertical-align: baseline;
+  border-bottom: 1.5px dotted #555;
+}
+
+.cv-app .cv-cloze-seed {
+  flex: 0 0 auto;
+  padding: 0 0 0.05rem 0.05rem;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-cloze-input {
+  appearance: none;
+  flex: 1 1 8rem;
+  width: 8.5rem;
+  min-width: 7rem;
+  margin: 0;
+  padding: 0.05rem 0.2rem 0.05rem 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cv-ink);
+  font: inherit;
+  line-height: 1.35;
+}
+
+.cv-app .cv-cloze-input:focus,
+.cv-app .cv-cloze-input:focus-visible {
+  outline: none;
+  background: transparent;
+}
+
+.cv-app .cv-cloze-input[data-result="correct"] {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-cloze-input[data-result="wrong"] {
+  color: #b4232f;
+}
+
+.cv-app .cv-cloze-example {
+  display: inline-block;
+  min-width: 9.5rem;
+  margin: 0 0.05rem;
+  padding: 0.05rem 0.2rem 0.08rem;
+  border-bottom: 1.5px dotted #3b6ea5;
+  color: #2a5f9e;
+  font-family: "Segoe Script", "Snell Roundhand", "Bradley Hand", cursive;
+  font-size: 0.98rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.35;
+  vertical-align: baseline;
 }
 
 .cv-app .cv-table th,
@@ -487,6 +739,159 @@
   font-weight: 600;
   line-height: 1.35;
   color: var(--cv-ink);
+}
+
+/* Unit 4 · 1.2 — book spreads the four labels across the shaded strip. */
+.cv-app .cv-word-box-spread {
+  justify-content: space-evenly;
+  gap: 0.65rem 1.25rem;
+}
+
+/* Unit 4 · 1.3 — speaker / italic phrases table. */
+.cv-app .cv-phrase-table {
+  width: 100%;
+  table-layout: fixed;
+  border: 1.5px solid #1a1a1a;
+}
+
+.cv-app .cv-phrase-table th,
+.cv-app .cv-phrase-table td {
+  border-color: #1a1a1a;
+  padding: 0.55rem 0.7rem;
+  vertical-align: middle;
+}
+
+.cv-app .cv-table.cv-phrase-table th,
+.cv-app .cv-table.cv-phrase-table th[scope="row"] {
+  width: 6.25rem;
+  max-width: 6.25rem;
+  background: #eef2f4;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cv-app .cv-phrase-table td {
+  background: #fff;
+}
+
+.cv-app .chapter p.cv-phrase-line,
+.cv-app .cv-phrase-line {
+  margin: 0;
+  line-height: 1.9;
+  font-style: italic;
+}
+
+.cv-app .chapter p.cv-phrase-line + .cv-phrase-line,
+.cv-app .cv-phrase-line + .cv-phrase-line {
+  margin-top: 0.2rem;
+}
+
+.cv-app .cv-phrase-line em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.cv-app .cv-phrase-line .cv-gap {
+  display: inline-block;
+  margin: 0 0.1rem;
+  width: 9.5rem;
+  min-width: 7rem;
+  max-width: 12rem;
+  padding: 0.05rem 0.1rem;
+  border-bottom: 1.5px dotted #555;
+  background: transparent;
+  font-style: normal;
+  vertical-align: baseline;
+}
+
+.cv-app .cv-phrase-line .cv-gap:focus,
+.cv-app .cv-phrase-line .cv-gap:focus-visible {
+  background: transparent;
+  border-bottom-style: solid;
+}
+
+/* Unit 4 · 1.4 — three dotted notebook lines (not a bordered textarea). */
+.cv-app .cv-note-lines {
+  min-height: calc(1.55rem * 3);
+  margin-top: 0.55rem;
+}
+
+/* Unit 4 · 2 — italic collocation cues wrap the life/living gap. */
+.cv-app .cv-life-em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.cv-app .cv-life-em .cv-gap {
+  margin: 0 0.12rem;
+  min-width: 5.5rem;
+  padding: 0.05rem 0.15rem;
+  border-bottom: 1.5px dotted #6a828c;
+  background: transparent;
+  font-style: normal;
+}
+
+.cv-app .cv-life-em .cv-gap:focus,
+.cv-app .cv-life-em .cv-gap:focus-visible {
+  background: transparent;
+  border-bottom-style: solid;
+}
+
+.cv-app .cv-instruction em {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Unit 4 · 1.2 — Speaker 1|3 / 2|4 with dotted gaps like the book page. */
+.cv-app .cv-speaker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 2rem;
+  margin: 0.65rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-speaker-grid > li {
+  margin: 0;
+  padding: 0.15rem 0;
+}
+
+.cv-app .chapter ul.cv-speaker-grid > li::before {
+  content: none;
+}
+
+.cv-app .cv-speaker-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.cv-app .cv-speaker-grid .cv-gap {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0.05rem 0.15rem;
+  border-bottom: 1.5px dotted #6a828c;
+  background: transparent;
+}
+
+.cv-app .cv-speaker-grid .cv-gap:focus,
+.cv-app .cv-speaker-grid .cv-gap:focus-visible {
+  background: transparent;
+  border-bottom-style: solid;
+}
+
+@media (max-width: 560px) {
+  .cv-app .cv-speaker-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cv-app .cv-skill {
@@ -646,7 +1051,7 @@
 
 .cv-app .cv-colloc-gap:focus,
 .cv-app .cv-colloc-gap:focus-visible {
-  background: #eef5f7;
+  background: transparent;
   border-bottom-style: solid;
 }
 
@@ -773,7 +1178,7 @@
 
 .cv-app .cv-fix-gap:focus,
 .cv-app .cv-fix-gap:focus-visible {
-  background: #eef5f7;
+  background: transparent;
   border-bottom-style: solid;
 }
 
@@ -1451,7 +1856,7 @@
   border: none;
   border-bottom: 1.5px solid var(--cv-teal);
   border-radius: 0;
-  background: #eef5f7;
+  background: transparent;
   font: inherit;
   font-weight: 400;
   color: var(--cv-ink);
@@ -1486,7 +1891,7 @@
 .cv-app .cv-gap:focus-visible {
   outline: none;
   border-bottom-color: var(--cv-teal);
-  background: #e4f1f4;
+  background: transparent;
   box-shadow: none;
 }
 
@@ -1644,6 +2049,128 @@
 .cv-app .cv-mcq-text {
   flex: 1 1 auto;
   line-height: 1.45;
+}
+
+/* Progress Tests 1–5 — book: stem with dotted blank, A–D in one row. */
+.cv-app .cv-progress-rubric {
+  margin: 0.15rem 0 0.85rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.cv-app .cv-progress-test {
+  margin-top: 0.15rem;
+}
+
+.cv-app .cv-progress-list {
+  margin: 0;
+}
+
+.cv-app .cv-progress-item {
+  margin: 0 0 1.05rem;
+}
+
+.cv-app .chapter p.cv-progress-stem,
+.cv-app .cv-progress-stem {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.cv-app .cv-progress-blank {
+  display: inline-block;
+  width: 7.5rem;
+  margin: 0 0.12rem;
+  border-bottom: 1.5px dotted #444;
+  vertical-align: baseline;
+}
+
+.cv-app .cv-progress-options {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem 0.75rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-progress-options > li {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-progress-options > li::before {
+  content: none;
+}
+
+.cv-app .cv-progress-option {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.1rem;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-weight: 400;
+  color: #111;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cv-app .cv-progress-option:hover {
+  border-bottom-color: color-mix(in srgb, var(--cv-teal) 45%, transparent);
+}
+
+.cv-app .cv-progress-option:focus-visible {
+  outline: 2px solid var(--cv-teal);
+  outline-offset: 2px;
+}
+
+.cv-app .cv-progress-option[aria-pressed="true"] {
+  border-bottom-color: var(--cv-teal);
+}
+
+.cv-app .cv-progress-option[data-result="correct"] {
+  border-bottom-color: #1f7a3d;
+  background: #e8f6ec;
+}
+
+.cv-app .cv-progress-option[data-result="wrong"] {
+  border-bottom-color: #b4232f;
+  background: #fde8ea;
+}
+
+.cv-app .cv-progress-letter {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: #111;
+}
+
+.cv-app .cv-progress-option[data-result="correct"] .cv-progress-letter {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-progress-option[data-result="wrong"] .cv-progress-letter {
+  color: #b4232f;
+}
+
+.cv-app .cv-progress-text {
+  min-width: 0;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .cv-app .cv-progress-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cv-app .cv-progress-blank {
+    width: 5.5rem;
+  }
 }
 
 .cv-app .cv-feedback {
@@ -1845,6 +2372,222 @@
   display: block;
   width: 100%;
   max-width: 15.5rem;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+/* Unit 5 · 1.3 — definition + long dotted gap(s), like the book list. */
+.cv-app .cv-def-list .cv-gap {
+  min-width: 9.5rem;
+  margin: 0 0.1rem;
+  padding: 0.05rem 0.15rem;
+  border-bottom: 1.5px dotted #6a828c;
+  background: transparent;
+}
+
+.cv-app .cv-def-list .cv-gap:focus,
+.cv-app .cv-def-list .cv-gap:focus-visible {
+  background: transparent;
+  border-bottom-style: solid;
+}
+
+/* Unit 5 · 1.4 — book italic A / B; click underlines the choice. */
+.cv-app .cv-slash {
+  white-space: nowrap;
+}
+
+.cv-app .cv-slash-opt {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-style: italic;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+}
+
+.cv-app .cv-slash-opt:hover,
+.cv-app .cv-slash-opt:focus-visible {
+  outline: none;
+  color: var(--cv-teal);
+}
+
+.cv-app .cv-slash-opt[data-picked="true"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.6px;
+}
+
+.cv-app .cv-slash-opt[data-result="correct"] {
+  color: #1f7a3d;
+  text-decoration-line: underline;
+  text-decoration-color: #1f7a3d;
+  text-decoration-thickness: 1.6px;
+}
+
+.cv-app .cv-slash-opt[data-result="wrong"] {
+  color: #b4232f;
+  text-decoration-line: underline;
+  text-decoration-color: #b4232f;
+  text-decoration-thickness: 1.6px;
+}
+
+.cv-app .cv-slash-sep {
+  font-style: italic;
+}
+
+/* Unit 5 · 2.1 — two-column dotted answer grid + Teacher/Student script. */
+.cv-app .cv-form-grid {
+  columns: 2;
+  column-gap: 1.75rem;
+  margin: 1rem 0 0.35rem;
+  max-width: 26rem;
+}
+
+.cv-app .cv-form-slot {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  align-items: end;
+  column-gap: 0.35rem;
+  min-width: 0;
+  margin: 0.35rem 0;
+  break-inside: avoid;
+}
+
+.cv-app .cv-form-num {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-form-example {
+  display: block;
+  min-width: 0;
+  padding: 0.12rem 0.2rem 0.18rem;
+  border-bottom: 1.5px dotted #8aa3ad;
+  color: var(--cv-teal);
+  font-family: "Segoe Script", "Snell Roundhand", "Bradley Hand", cursive;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.cv-app .cv-form-gap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border-bottom: 1.5px dotted #8aa3ad;
+}
+
+.cv-app .cv-form-gap:focus,
+.cv-app .cv-form-gap:focus-visible {
+  background: transparent;
+  border-bottom-style: solid;
+}
+
+.cv-app .cv-form-gap[data-result="correct"] {
+  border-bottom-color: #1f7a3d;
+  background: #e8f6ec;
+}
+
+.cv-app .cv-form-gap[data-result="wrong"] {
+  border-bottom-color: #b4232f;
+  background: #fde8ea;
+}
+
+.cv-app .cv-form-key {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.8rem;
+}
+
+.cv-app .cv-form-key > p {
+  margin: 0.15rem 0;
+}
+
+@media (max-width: 520px) {
+  .cv-app .cv-form-grid {
+    columns: 1;
+    max-width: none;
+  }
+}
+
+.cv-app .cv-script {
+  margin: 0.55rem 0 0.35rem;
+}
+
+.cv-app .chapter p.cv-script-line,
+.cv-app .cv-script-line {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.55rem 0.75rem;
+  margin: 0.55rem 0;
+  line-height: 1.65;
+}
+
+.cv-app .cv-script-speaker {
+  font-weight: 700;
+  color: var(--cv-ink);
+}
+
+.cv-app .cv-script-num {
+  margin-right: 0.12rem;
+  font-size: 0.72em;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--cv-teal);
+  vertical-align: super;
+}
+
+.cv-app .cv-script-gap em {
+  font-style: italic;
+}
+
+.cv-app .cv-script-gap .cv-strike {
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .cv-app .chapter p.cv-script-line,
+  .cv-app .cv-script-line {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* Unit 5 · Study — stacked home / library scenes beside 1.1. */
+.cv-app .cv-study-figure {
+  margin: 0.15rem 0 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .cv-schoolyard-figure {
+  margin: 0.15rem 0 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cv-app .chapter .cv-study-figure img,
+.cv-app .chapter .cv-schoolyard-figure img {
+  display: block;
+  width: 100%;
+  max-width: 14.5rem;
   height: auto;
   margin: 0 auto;
   padding: 0;
@@ -2186,6 +2929,18 @@
   background: #fffefb;
 }
 
+/* Unit 5 · GT Reading — pale cyan wash like the book panel (p. 29). */
+.cv-app .cv-reading-gt {
+  border: none;
+  background: #e8f1f2;
+  padding: 0.95rem 1.05rem 1.05rem;
+}
+
+.cv-app .cv-reading-gt .cv-reading-p {
+  text-align: left;
+  hyphens: manual;
+}
+
 .cv-app .cv-reading-title {
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
@@ -2303,6 +3058,31 @@
   font-family: inherit;
 }
 
+/* Notes completion titles sit left like the book page (not centred form headers). */
+.cv-app .cv-exam-paper[data-kind="notes"] .cv-exam-form-title {
+  text-align: left;
+  font-size: 1.08rem;
+}
+
+/* Unit 4 · test — 4b chip sits beside Questions 1–10 like the book. */
+.cv-app .cv-exam-track-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 0.15rem;
+}
+
+.cv-app .cv-exam-track-row .cv-exam-qs {
+  margin: 0;
+}
+
+/* Notes completion titles sit left like the book page (not centred form headers). */
+.cv-app .cv-exam-paper[data-kind="notes"] .cv-exam-form-title {
+  text-align: left;
+  font-size: 1.08rem;
+}
+
 /* Beat shared `.ielts-app h4` (uppercase + left accent bar + huge margin). */
 .cv-app .cv-exam-paper h4.cv-exam-section {
   margin: 1.15rem 0 0.55rem;
@@ -2344,6 +3124,11 @@
   color: #2a5f9e;
   font-style: italic;
   font-weight: 600;
+}
+
+/* Unit 4 · 3.1 example answer is longer (True – intense sense). */
+.cv-app .cv-list .cv-exam-example {
+  min-width: 11rem;
 }
 
 /* Unit 3 · 1.2 advice heading under the word box. */
@@ -2570,6 +3355,11 @@
   width: 9rem;
 }
 
+/* Unit 5 · 1.2 — book dotted gaps are short verb blanks, not exam-width slots. */
+.cv-app .cv-exam-gap-verb {
+  width: 6.75rem;
+}
+
 .cv-app .cv-exam-gap-lg {
   width: min(16rem, 55vw);
 }
@@ -2577,7 +3367,7 @@
 .cv-app .cv-exam-gap:focus {
   outline: none;
   border-bottom-color: var(--cv-teal);
-  background: #f0f7f9;
+  background: transparent;
 }
 
 .cv-app .cv-exam-gap[data-result="correct"] {

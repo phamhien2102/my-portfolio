@@ -1,145 +1,189 @@
 /** Unit 5 · Student life — book pp. 26–29. */
 
-export const UNIT_5_EX_1_2_BANK =
-  "concentrate · do · learn · overcome · organise · study · take · teach · review · revise";
-
-export const UNIT_5_EX_1_2 = [
-  {
-    id: "1",
-    before: "the only way to ",
-    after: " this problem is to go back to basics.",
-    answers: ["overcome"],
-  },
-  {
-    id: "2",
-    before: "a comfortable environment to ",
-    after: " in.",
-    answers: ["study"],
-  },
-  {
-    id: "3",
-    before: "and can’t ",
-    after: " if there are too many distractions.",
-    answers: ["concentrate", "study"],
-  },
-  {
-    id: "4",
-    before: "you need to ",
-    after: " this first of all.",
-    answers: ["organise", "organize"],
-  },
-  {
-    id: "5",
-    before: "if you are ",
-    after: " a geography course",
-    answers: ["taking", "studying"],
-  },
-  {
-    id: "6",
-    before: "and you have to ",
-    after: " about countries and their capital cities",
-    answers: ["learn"],
-  },
-  {
-    id: "7",
-    before: "If you’re ",
-    after: " your maths homework",
-    answers: ["doing"],
-  },
-  {
-    id: "8",
-    before: "but are trying to ",
-    after: " for an exam.",
-    answers: ["revise"],
-  },
-  {
-    id: "9",
-    before: "You should also ",
-    after: " your notes",
-    answers: ["review"],
-  },
-  {
-    id: "10",
-    before: "what your lecturers have ",
-    after: " you.",
-    answers: ["taught"],
-  },
+/** Book word box for §1.2 (base forms — gaps need the correct form). */
+export const UNIT_5_EX_1_2_BANK = [
+  "concentrate",
+  "do",
+  "learn",
+  "overcome",
+  "organise",
+  "study",
+  "take",
+  "teach",
+  "review",
+  "revise",
 ] as const;
 
+/** Answers for the continuous gap-fill paragraph in §1.2 (book key; alts after /). */
+export const UNIT_5_EX_1_2 = [
+  { id: "1", answers: ["overcome"] },
+  { id: "2", answers: ["study"] },
+  { id: "3", answers: ["concentrate", "study"] },
+  { id: "4", answers: ["organise", "organize"] },
+  { id: "5", answers: ["taking", "studying"] },
+  { id: "6", answers: ["learn"] },
+  { id: "7", answers: ["doing"] },
+  { id: "8", answers: ["revise"] },
+  { id: "9", answers: ["review"] },
+  { id: "10", answers: ["taught"] },
+] as const;
+
+/** Book §1.3 — definitions with dotted gaps; item 4 has two gaps joined by “and”. */
 export const UNIT_5_EX_1_3 = [
-  { prompt: "describes someone who studies a lot", answers: ["studious"] },
-  { prompt: "things that stop you from working", answers: ["distractions"] },
   {
-    prompt: "a sound you can hear, but do not actively listen to",
+    lead: "describes someone who studies a lot",
+    answers: ["studious"],
+  },
+  {
+    lead: "things that stop you from working",
+    answers: ["distractions"],
+  },
+  {
+    lead: "a sound you can hear, but do not actively listen to",
     answers: ["background noise"],
   },
   {
-    prompt: "two different types of homework or school task (either word)",
-    answers: ["project", "assignment"],
+    lead: "two different types of homework or school task",
+    dual: true,
+    answers: ["assignment", "project"],
+    /** Either order is fine. */
+    altPair: ["project", "assignment"],
   },
-  { prompt: "to study for an exam", answers: ["revise"] },
-  { prompt: "another word for syllabus", answers: ["curriculum"] },
-  { prompt: "to check your work", answers: ["review"] },
-  { prompt: "to do something with great difficulty", answers: ["struggle"] },
+  {
+    lead: "to study for an exam",
+    answers: ["revise"],
+  },
+  {
+    lead: "another word for ",
+    em: "syllabus",
+    answers: ["curriculum"],
+  },
+  {
+    lead: "to check your work",
+    answers: ["review"],
+  },
+  {
+    lead: "to do something with great difficulty",
+    answers: ["struggle"],
+  },
 ] as const;
 
+/** Book §1.4 — italic A / B pairs; click to underline (book order). */
 export const UNIT_5_EX_1_4 = [
   {
-    prompt: "I would really like to _____ the ancient Egyptians.",
-    options: ["learn about", "study about"],
+    lead: "I would really like to ",
+    left: "learn about",
+    right: "study about",
+    trail: " the ancient Egyptians.",
     answers: ["learn about"],
   },
   {
-    prompt: "We need to _____ where to buy the tickets for the concert.",
-    options: ["find out", "know"],
+    lead: "We need to ",
+    left: "find out",
+    right: "know",
+    trail: " where to buy the tickets for the concert.",
     answers: ["find out"],
   },
   {
-    prompt: "I got into trouble at school because I didn’t _____ my multiplication tables.",
-    options: ["know", "find out"],
+    lead: "I got into trouble at school because I didn’t ",
+    left: "know",
+    right: "find out",
+    trail: " my multiplication tables.",
     answers: ["know"],
   },
   {
-    prompt: "I did well in the test because I had _____ how to spell all of the words on the list.",
-    options: ["learned", "known"],
+    lead: "I did well in the test because I had ",
+    left: "known",
+    right: "learned",
+    trail: " how to spell all of the words on the list.",
     answers: ["learned", "learnt"],
   },
   {
-    prompt: "Excuse me, do you _____ where the nearest post office is?",
-    options: ["know", "find out"],
+    lead: "Excuse me, do you ",
+    left: "find out",
+    right: "know",
+    trail: " where the nearest post office is?",
     answers: ["know"],
   },
   {
-    prompt: "It was difficult for me to _____ at home, because we didn’t have a lot of space.",
-    options: ["study", "learn"],
+    lead: "It was difficult for me to ",
+    left: "learn",
+    right: "study",
+    trail: " at home, because we didn’t have a lot of space.",
     answers: ["study"],
   },
   {
-    prompt: "I want to _____ to drive a car.",
-    options: ["learn how", "study how"],
+    lead: "I want to ",
+    left: "learn how",
+    right: "study how",
+    trail: " to drive a car.",
     answers: ["learn how"],
   },
   {
-    prompt: "I think you can only really _____ experience.",
-    options: ["learn from", "learn with"],
+    lead: "I think you can only really ",
+    left: "learn from",
+    right: "learn with",
+    trail: " experience.",
     answers: ["learn from"],
   },
 ] as const;
 
+/**
+ * Book §2.1 — italic phrases embedded in the Student turn.
+ * `example` is pre-filled on the answer grid (struck through in the script).
+ */
 export const UNIT_5_EX_2_1 = [
-  { prompt: "a school for very young children", answers: ["kindergarten", "nursery"] },
-  { prompt: "from the age of 5 to 11 school", answers: ["primary", "elementary"] },
-  { prompt: "younger part of the school", answers: ["junior"] },
-  { prompt: "first level", answers: ["grade"] },
-  { prompt: "older part of the school", answers: ["senior"] },
-  { prompt: "chance to go to school without paying fees", answers: ["scholarship", "grant"] },
   {
-    prompt: "from age 11 to 18 school",
+    id: "1",
+    italic: "a school for very young children",
+    answers: ["kindergarten", "nursery"],
+    example: "kindergarten",
+  },
+  {
+    id: "2",
+    italic: "from the age of 5 to 11",
+    answers: ["primary", "elementary"],
+  },
+  {
+    id: "3",
+    italic: "younger part of the school",
+    answers: ["junior"],
+  },
+  {
+    id: "4",
+    italic: "level",
+    answers: ["grade"],
+  },
+  {
+    id: "5",
+    italic: "older part of the school",
+    answers: ["senior"],
+  },
+  {
+    id: "6",
+    italic: "chance to go to school without paying fees",
+    answers: ["scholarship", "grant"],
+  },
+  {
+    id: "7",
+    italic: "from age 11 to 18",
     answers: ["high", "secondary", "high school", "secondary school"],
   },
-  { prompt: "not free school", answers: ["private", "public"] },
-  { prompt: "only for one sex school", answers: ["single-sex", "single sex"] },
-  { prompt: "for boys and girls school", answers: ["mixed"] },
+  {
+    id: "8",
+    italic: "not free school",
+    answers: ["private", "public"],
+  },
+  {
+    id: "9",
+    italic: "only for one sex school",
+    answers: ["single-sex", "single sex"],
+  },
+  {
+    id: "10",
+    italic: "for boys and girls school",
+    answers: ["mixed"],
+  },
 ] as const;
 
 export type Unit5WordRow = {
@@ -149,7 +193,6 @@ export type Unit5WordRow = {
   personFixed?: boolean;
   adjective?: string | readonly string[];
   adjectiveFixed?: boolean;
-  adjectiveNote?: string;
 };
 
 export const UNIT_5_WORD_BUILDING: readonly Unit5WordRow[] = [
@@ -176,7 +219,6 @@ export const UNIT_5_WORD_BUILDING: readonly Unit5WordRow[] = [
     subjectFixed: true,
     person: ["economist"],
     adjective: ["economic"],
-    adjectiveNote: "economical = saving money/fuel",
   },
   {
     subject: "geology",
@@ -222,136 +264,191 @@ export const UNIT_5_WORD_BUILDING: readonly Unit5WordRow[] = [
   },
 ];
 
+/** Book §2.3 — Q1 worked example; Q2–6 print the first letter then a dotted gap. */
 export const UNIT_5_EX_2_3 = [
   {
     before: "I’ve always wanted to go on an ",
     after: " dig to try to find fossils and ancient artefacts.",
     answers: ["archaeological", "archeological"],
+    example: "archaeological",
   },
   {
     before: "Have you seen a copy of the ",
     after: " plan for the new building?",
+    seed: "a",
     answers: ["architectural"],
   },
   {
     before: "My daughter is a ",
     after: "; she speaks six different languages.",
+    seed: "l",
     answers: ["linguist"],
   },
   {
     before: "The government has a good ",
     after: " policy. I’m sure the recession will be over soon.",
+    seed: "e",
     answers: ["economic"],
   },
   {
     before: "I’m studying ",
-    after: ". I’ve always wanted to be a political writer.",
+    after: ", I’ve always wanted to be a political writer.",
+    seed: "j",
     answers: ["journalism"],
   },
   {
     before: "I’m not very familiar with the ",
     after: " of that part of the world.",
+    seed: "g",
     answers: ["geography"],
   },
 ] as const;
 
+/** Book §3.1 notes gaps (NO MORE THAN TWO WORDS). */
 export const UNIT_5_EX_3_1 = [
-  {
-    id: "1",
-    before: "Many students struggle to find a research ",
-    after: ".",
-    answers: ["topic"],
-  },
-  {
-    id: "2",
-    before: "Writing a ",
-    after: " is easier if you make the right choice.",
-    answers: ["thesis"],
-  },
-  {
-    id: "3",
-    before: "Study the ",
-    after: ".",
-    answers: ["literature", "current literature"],
-  },
-  {
-    id: "4",
-    before: "Have a wide ",
-    after: " of your field of study.",
-    answers: ["knowledge"],
-  },
-  {
-    id: "5",
-    before: "Establish what is ",
-    after: " in your field.",
-    answers: ["relevant"],
-  },
-  {
-    id: "6",
-    before: "Have a clear idea of the ",
-    after: " of your study.",
-    answers: ["limits", "scope", "limits / scope"],
-  },
-  {
-    id: "7",
-    before: "Consider whether there are any ",
-    after: " in existing research.",
-    answers: ["controversies"],
-  },
-  {
-    id: "8",
-    before: "Think about your ",
-    after: " carefully.",
-    answers: ["financial resources"],
-  },
-  {
-    id: "9",
-    before: "Ask about ",
-    after: " from outside sources.",
-    answers: ["funding", "a grant", "grant"],
-  },
-  {
-    id: "10",
-    before: "Ask your ",
-    after: " to check your results.",
-    answers: ["tutor"],
-  },
+  { id: "1", answers: ["topic"] },
+  { id: "2", answers: ["thesis"] },
+  { id: "3", answers: ["literature", "current literature"] },
+  { id: "4", answers: ["knowledge"] },
+  { id: "5", answers: ["relevant"] },
+  { id: "6", answers: ["limits", "scope"] },
+  { id: "7", answers: ["controversies"] },
+  { id: "8", answers: ["financial resources"] },
+  { id: "9", answers: ["funding", "a grant", "grant"] },
+  { id: "10", answers: ["tutor"] },
 ] as const;
 
+/**
+ * Book §3.2 — synonyms for the italic phrases in 3.1.
+ * First pair is the worked example printed on the page.
+ */
 export const UNIT_5_EX_3_2 = [
-  { prompt: "dissertation", answers: ["thesis"] },
-  { prompt: "is easier", answers: ["more straightforward", "straightforward"] },
-  { prompt: "wide", answers: ["broad"] },
   {
-    prompt: "field of study",
+    italic: "after graduation",
+    answers: ["postgraduate"],
+    example: true,
+  },
+  { italic: "dissertation", answers: ["thesis"] },
+  {
+    italic: "is easier",
+    answers: ["more straightforward", "straightforward"],
+  },
+  { italic: "wide", answers: ["broad"] },
+  {
+    italic: "field of study",
     answers: ["area of specialisation", "area of specialization", "research area"],
   },
-  { prompt: "establish", answers: ["ascertain"] },
-  { prompt: "consider", answers: ["ask yourself"] },
-  { prompt: "think about", answers: ["take into account"] },
-  { prompt: "results", answers: ["findings"] },
+  { italic: "establish", answers: ["ascertain"] },
+  { italic: "consider", answers: ["ask yourself"] },
+  { italic: "think about", answers: ["take into account"] },
+  { italic: "results", answers: ["findings"] },
 ] as const;
 
+/**
+ * Book §4 — mark the stressed syllable.
+ * `answers` = 0-based syllable index (controversy accepts both UK/US).
+ * `academic` is the worked example (book underlines the e in dem).
+ */
 export const UNIT_5_STRESS = [
-  "academic",
-  "assignment",
-  "consideration",
-  "concentrate",
-  "controversy",
-  "conduct (v)",
-  "distraction",
-  "dissertation",
-  "economist",
-  "educational",
-  "educated",
-  "research (n)",
-  "thesis",
-  "theory",
-  "theoretical",
+  {
+    id: "academic",
+    label: "academic",
+    syllables: ["a", "ca", "dem", "ic"],
+    answers: [2],
+    example: true,
+  },
+  {
+    id: "assignment",
+    label: "assignment",
+    syllables: ["a", "ssign", "ment"],
+    answers: [1],
+  },
+  {
+    id: "consideration",
+    label: "consideration",
+    syllables: ["con", "sid", "e", "ra", "tion"],
+    answers: [3],
+  },
+  {
+    id: "concentrate",
+    label: "concentrate",
+    syllables: ["con", "cen", "trate"],
+    answers: [0],
+  },
+  {
+    id: "controversy",
+    label: "controversy",
+    syllables: ["con", "tro", "ver", "sy"],
+    answers: [0, 1],
+  },
+  {
+    id: "conduct",
+    label: "conduct (v)",
+    syllables: ["con", "duct"],
+    answers: [1],
+  },
+  {
+    id: "distraction",
+    label: "distraction",
+    syllables: ["di", "strac", "tion"],
+    answers: [1],
+  },
+  {
+    id: "dissertation",
+    label: "dissertation",
+    syllables: ["dis", "ser", "ta", "tion"],
+    answers: [2],
+  },
+  {
+    id: "economist",
+    label: "economist",
+    syllables: ["e", "con", "o", "mist"],
+    answers: [1],
+  },
+  {
+    id: "educational",
+    label: "educational",
+    syllables: ["e", "du", "ca", "tion", "al"],
+    answers: [2],
+  },
+  {
+    id: "educated",
+    label: "educated",
+    syllables: ["ed", "u", "ca", "ted"],
+    answers: [0],
+  },
+  {
+    id: "research",
+    label: "research (n)",
+    syllables: ["re", "search"],
+    answers: [1],
+  },
+  {
+    id: "thesis",
+    label: "thesis",
+    syllables: ["the", "sis"],
+    answers: [0],
+  },
+  {
+    id: "theory",
+    label: "theory",
+    syllables: ["the", "o", "ry"],
+    answers: [0],
+  },
+  {
+    id: "theoretical",
+    label: "theoretical",
+    syllables: ["the", "o", "ret", "i", "cal"],
+    answers: [2],
+  },
 ] as const;
 
-export const UNIT_5_STRESS_KEY =
-  "aˈcademic · aˈssignment · consideˈration · ˈconcentrate · ˈcontroversy / conˈtroversy · conˈduct (v) · diˈstraction · disseˈrtation · eˈconomist · eduˈcational · ˈeducated · reˈsearch (n) · ˈthesis · ˈtheory · theoˈretical";
+/** Build a display form with the stressed syllable in UPPERCASE. */
+export function stressOptionLabel(syllables: readonly string[], stressed: number) {
+  return syllables
+    .map((part, index) => (index === stressed ? part.toUpperCase() : part.toLowerCase()))
+    .join("·");
+}
 
 export const UNIT_5_READING_TITLE = "Work experience and internship programs";
 
