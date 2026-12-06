@@ -51,11 +51,11 @@ type NoteTarget =
   | { kind: "edit"; id: string };
 
 /**
- * Select text in a chapter and a small tooltip offers three tools: highlight it, save it as a
- * flashcard (a dialog then asks for the meaning), or attach a note to it. Highlights and notes are
- * stored as character offsets per chapter and repainted onto the server-rendered HTML; nothing here
- * touches React's own markup. A passage that has a note is underlined, and a click on it reopens
- * the note.
+ * Select text in a chapter and a small tooltip offers tools: colour-highlight or underline it,
+ * save it as a flashcard (a dialog then asks for the meaning), or attach a note to it. Highlights
+ * and notes are stored as character offsets per chapter and repainted onto the server-rendered HTML;
+ * nothing here touches React's own markup. A passage that has a note is dotted-underlined, and a
+ * click on it reopens the note.
  */
 export function StudyTools({ stageRef, chapterId, chapterIds }: Props) {
   const highlights = useHighlights();
@@ -74,7 +74,7 @@ export function StudyTools({ stageRef, chapterId, chapterIds }: Props) {
   const scopedHighlights = highlights.items.filter((item) => scopeIds.includes(item.chapterId));
   const scopedNotes = notes.items.filter((item) => scopeIds.includes(item.chapterId));
   const paintKey = `${scopedHighlights
-    .map((h) => `${h.id}:${h.start}:${h.end}:${h.color ?? ""}`)
+    .map((h) => `${h.id}:${h.start}:${h.end}:${h.kind ?? "mark"}:${h.color ?? ""}`)
     .join("|")}#${scopedNotes.map((n) => `${n.id}:${n.start}:${n.end}`).join("|")}`;
 
   useLayoutEffect(() => {
@@ -182,18 +182,51 @@ export function StudyTools({ stageRef, chapterId, chapterIds }: Props) {
   const selectedOverlaps = pending
     ? selectedHighlights.filter((item) => item.start < pending.end && item.end > pending.start)
     : [];
-  // The same colour on an already highlighted span removes it; another colour replaces it.
+  // The same colour on an already marked/underlined span removes it; another colour replaces it.
+  // Underlines are a separate kind so a colour wash and an underline can share a range.
   const applyHighlight = (color: HighlightColor) => {
     if (!pending) return;
     const { start, end } = pending;
-    const overlapping = selectedHighlights.filter((h) => h.start < end && h.end > start);
+    const overlapping = selectedHighlights.filter(
+      (h) => h.start < end && h.end > start && (h.kind ?? "mark") === "mark",
+    );
     const remove =
       overlapping.length > 0 && overlapping.every((h) => (h.color ?? "yellow") === color);
     highlights.update((items) => {
       const kept = items.filter((h) => !overlapping.some((o) => o.id === h.id));
       return remove
         ? kept
-        : [...kept, { id: newId(), chapterId: pending.chapterId, start, end, color }];
+        : [
+            ...kept,
+            { id: newId(), chapterId: pending.chapterId, start, end, color, kind: "mark" },
+          ];
+    });
+    dismiss();
+  };
+
+  const applyUnderline = (color: HighlightColor) => {
+    if (!pending) return;
+    const { start, end } = pending;
+    const overlapping = selectedHighlights.filter(
+      (h) => h.start < end && h.end > start && h.kind === "underline",
+    );
+    const remove =
+      overlapping.length > 0 && overlapping.every((h) => (h.color ?? "yellow") === color);
+    highlights.update((items) => {
+      const kept = items.filter((h) => !overlapping.some((o) => o.id === h.id));
+      return remove
+        ? kept
+        : [
+            ...kept,
+            {
+              id: newId(),
+              chapterId: pending.chapterId,
+              start,
+              end,
+              color,
+              kind: "underline",
+            },
+          ];
     });
     dismiss();
   };
@@ -292,11 +325,31 @@ export function StudyTools({ stageRef, chapterId, chapterIds }: Props) {
               onClick={() => applyHighlight(color)}
             />
           ))}
+          <span className="sel-sep" aria-hidden="true" />
+          {HIGHLIGHT_COLORS.map((color) => {
+            const active = selectedOverlaps.some(
+              (item) => item.kind === "underline" && (item.color ?? "yellow") === color,
+            );
+            return (
+              <button
+                key={`ul-${color}`}
+                type="button"
+                className="sel-underline"
+                data-color={color}
+                title={`Underline ${color}`}
+                aria-label={`Underline ${color}`}
+                aria-pressed={active}
+                onClick={() => applyUnderline(color)}
+              >
+                <UnderlineIcon />
+              </button>
+            );
+          })}
           {selectedOverlaps.length > 0 && (
             <button
               type="button"
-              title="Remove highlight"
-              aria-label="Remove highlight"
+              title="Remove mark"
+              aria-label="Remove mark"
               onClick={removeHighlight}
             >
               <EraserIcon />
@@ -523,6 +576,21 @@ function CardIcon() {
         strokeWidth="1.7"
         strokeLinecap="round"
       />
+    </svg>
+  );
+}
+
+function UnderlineIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M7 5.5v6.2a5 5 0 0 0 10 0V5.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <path d="M5.5 19.5h13" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }

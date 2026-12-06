@@ -54,6 +54,93 @@
   border-radius: 0;
 }
 
+.cv-app.cv-app-booting {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.cv-app .cv-route-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 2.5rem 1rem;
+  background: #fff;
+  perspective: 600px;
+}
+
+.cv-app .cv-boot-cube {
+  --cv-boot-size: 2.6rem;
+  position: relative;
+  width: var(--cv-boot-size);
+  height: var(--cv-boot-size);
+  transform-style: preserve-3d;
+  animation: cv-boot-spin 2.4s linear infinite;
+}
+
+.cv-app .cv-boot-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--cv-ink) 12%, transparent);
+  backface-visibility: hidden;
+}
+
+.cv-app .cv-boot-face-front {
+  background: color-mix(in srgb, var(--cv-maroon) 88%, #fff);
+  transform: translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-boot-face-back {
+  background: color-mix(in srgb, var(--cv-teal) 72%, #123);
+  transform: rotateY(180deg) translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-boot-face-right {
+  background: color-mix(in srgb, var(--cv-maroon) 55%, #5f7380);
+  transform: rotateY(90deg) translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-boot-face-left {
+  background: color-mix(in srgb, var(--cv-teal) 48%, #7d8f99);
+  transform: rotateY(-90deg) translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-boot-face-top {
+  background: color-mix(in srgb, var(--cv-wash-sky) 70%, #fff);
+  transform: rotateX(90deg) translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-boot-face-bottom {
+  background: color-mix(in srgb, var(--cv-ink) 22%, #fff);
+  transform: rotateX(-90deg) translateZ(calc(var(--cv-boot-size) / 2));
+}
+
+.cv-app .cv-route-loading-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--cv-ink) 72%, transparent);
+}
+
+@keyframes cv-boot-spin {
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-app .cv-boot-cube {
+    animation: none;
+    transform: rotateX(-22deg) rotateY(32deg);
+  }
+}
+
 .cv-app .cv-page-banner {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -100,12 +187,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   row-gap: 0.35rem;
-}
-
-@media (max-width: 52rem) {
-  .cv-app .d1-top-hint {
-    display: none;
-  }
 }
 
 .cv-app .cv-contents-btn {
@@ -299,10 +380,6 @@
 }
 
 @media (max-width: 40rem) {
-  .cv-app .d1-top-hint {
-    display: none;
-  }
-
   .cv-app .shell.cv-shell {
     padding-inline: 0.65rem;
   }
@@ -3674,6 +3751,32 @@
   content: none;
 }
 
+/* Test practice + Unit 10 lists — book discs, not shared › chevrons. */
+.cv-app .chapter[id$="-test"] ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key),
+.cv-app .chapter[id^="cv-u10-"] ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key) {
+  margin: 0.45rem 0;
+  padding: 0 0 0 1.25rem;
+  list-style: disc;
+}
+
+.cv-app .chapter[id$="-test"] ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key) > li,
+.cv-app .chapter[id^="cv-u10-"] ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key) > li {
+  position: static;
+  margin: 0.35rem 0;
+  padding: 0;
+}
+
+.cv-app
+  .chapter[id$="-test"]
+  ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key)
+  > li::before,
+.cv-app
+  .chapter[id^="cv-u10-"]
+  ul.cv-list:not(.cv-classify-opts):not(.cv-u10-opinion-key)
+  > li::before {
+  content: none;
+}
+
 /* —— IELTS Listening form (Unit Test practice) —— */
 .cv-app .cv-exam-head {
   margin: 1.1rem 0 0.55rem;
@@ -4931,17 +5034,21 @@ button.cv-u9-odd-word:hover {
   line-height: 1.2;
 }
 
-.cv-app .cv-u10-opinion-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.35rem;
+.cv-app .chapter ul.cv-u10-opinion-key {
+  display: block;
   margin: 0.25rem 0 0.55rem;
-  padding: 0;
-  list-style: none;
+  padding: 0 0 0 1.25rem;
+  list-style: disc;
 }
 
-.cv-app .cv-u10-opinion-key > li {
-  margin: 0;
+.cv-app .chapter ul.cv-u10-opinion-key > li {
+  position: static;
+  margin: 0.2rem 0;
+  padding: 0;
+}
+
+.cv-app .chapter ul.cv-u10-opinion-key > li::before {
+  content: none;
 }
 
 @media (max-width: 720px) {

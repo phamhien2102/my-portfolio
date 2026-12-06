@@ -147,6 +147,13 @@ function subscribeHash(onChange: () => void) {
 const readHash = () => window.location.hash;
 const serverHash = () => "";
 
+/** False on the server / hydration; true once the real URL hash can drive the active chapter. */
+function subscribeMount() {
+  return () => {};
+}
+const clientMounted = () => true;
+const serverMounted = () => false;
+
 function safeDecode(value: string) {
   try {
     return decodeURIComponent(value);
@@ -167,8 +174,11 @@ export function CambridgeVocabCourse() {
   );
   const unlocked = useMemo(() => flat.filter((chapter) => !chapter.locked), [flat]);
 
+  // SSR + hydration always see an empty hash, so without this gate Unit 1 flashes before the
+  // real `#cv-u…` target. Hold the lesson behind a loader until the client snapshot is live.
+  const routeReady = useSyncExternalStore(subscribeMount, clientMounted, serverMounted);
   const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
-  const raw = safeDecode(hash.slice(1));
+  const raw = routeReady ? safeDecode(hash.slice(1)) : "";
   const active = useMemo(() => {
     const exact = flat.find((chapter) => chapter.id === raw);
     if (exact) return exact;
@@ -222,9 +232,9 @@ export function CambridgeVocabCourse() {
   }
 
   useEffect(() => {
-    if (active.locked) return;
+    if (!routeReady || active.locked) return;
     document.getElementById(active.id)?.scrollIntoView({ block: "start" });
-  }, [active.id, active.locked]);
+  }, [routeReady, active.id, active.locked]);
 
   const activeView = CHAPTER_VIEWS[active.id];
 
@@ -264,6 +274,28 @@ export function CambridgeVocabCourse() {
 
   const unitLabel = active.part.kind === "Test" ? active.part.number : `Unit ${active.part.number}`;
 
+  if (!routeReady) {
+    return (
+      <div
+        data-page-theme="light"
+        className={cn("ielts-app", "d1-app", "cv-app", "cv-app-booting", sans.variable)}
+        aria-busy="true"
+      >
+        <div className="cv-route-loading" role="status" aria-live="polite">
+          <div className="cv-boot-cube" aria-hidden="true">
+            <span className="cv-boot-face cv-boot-face-front" />
+            <span className="cv-boot-face cv-boot-face-back" />
+            <span className="cv-boot-face cv-boot-face-right" />
+            <span className="cv-boot-face cv-boot-face-left" />
+            <span className="cv-boot-face cv-boot-face-top" />
+            <span className="cv-boot-face cv-boot-face-bottom" />
+          </div>
+          <p className="cv-route-loading-label">Opening lesson</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div data-page-theme="light" className={cn("ielts-app", "d1-app", "cv-app", sans.variable)}>
       <header className="topbar">
@@ -298,7 +330,6 @@ export function CambridgeVocabCourse() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">Units 1–25 · Tests 1–5</span>
           <button
             type="button"
             className="cv-contents-btn"

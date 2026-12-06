@@ -55,7 +55,10 @@ export function paintHighlights(
     ...highlights.map((h) => ({
       start: h.start,
       end: h.end,
-      className: `${HIGHLIGHT} hl-${h.color ?? "yellow"}`,
+      className:
+        h.kind === "underline"
+          ? `${HIGHLIGHT} hl-underline hl-${h.color ?? "yellow"}`
+          : `${HIGHLIGHT} hl-${h.color ?? "yellow"}`,
     })),
     ...notes.map((n) => ({ start: n.start, end: n.end, className: NOTE, noteId: n.id })),
   ];

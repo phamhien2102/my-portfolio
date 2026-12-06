@@ -3,14 +3,19 @@ import { useMemo, useSyncExternalStore } from "react";
 export const HIGHLIGHT_COLORS = ["red", "yellow", "green"] as const;
 export type HighlightColor = (typeof HIGHLIGHT_COLORS)[number];
 
+/** How a saved mark is painted. Older items without `kind` are colour marks. */
+export type HighlightKind = "mark" | "underline";
+
 /** A text highlight, stored as character offsets into one chapter's textContent. */
 export interface Highlight {
   id: string;
   chapterId: string;
   start: number;
   end: number;
-  /** Highlights saved before colours existed have none; they read as yellow. */
+  /** Marks/underlines saved before colours existed have none; they read as yellow. */
   color?: HighlightColor;
+  /** Defaults to colour wash; `underline` is a solid coloured rule with no fill. */
+  kind?: HighlightKind;
 }
 
 /**

@@ -1431,6 +1431,29 @@ html:has(.ielts-app) {
   --hl: var(--hl-green);
 }
 
+/* Solid underline mark (distinct from dotted note underlines). */
+.ielts-app .user-hl.hl-underline {
+  --ul: #c9a227;
+  background: none;
+  border-radius: 0;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ul);
+}
+
+.ielts-app .user-hl.hl-underline.hl-red {
+  --ul: #c2473a;
+}
+
+.ielts-app .user-hl.hl-underline.hl-yellow {
+  --ul: #c9a227;
+}
+
+.ielts-app .user-hl.hl-underline.hl-green {
+  --ul: #2f7a3e;
+}
+
 .ielts-app .sel-tip {
   position: fixed;
   z-index: 60;
@@ -2006,6 +2029,26 @@ html:has(.ielts-app) {
 
 .ielts-app .sel-swatch[data-color="green"] {
   --sw: var(--hl-green);
+}
+
+.ielts-app .sel-tip .sel-underline {
+  color: var(--ul-ink, var(--ink));
+}
+
+.ielts-app .sel-tip .sel-underline[data-color="red"] {
+  --ul-ink: #c2473a;
+}
+
+.ielts-app .sel-tip .sel-underline[data-color="yellow"] {
+  --ul-ink: #c9a227;
+}
+
+.ielts-app .sel-tip .sel-underline[data-color="green"] {
+  --ul-ink: #2f7a3e;
+}
+
+.ielts-app .sel-tip .sel-underline[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ul-ink, var(--ink)) 18%, transparent);
 }
 
 .ielts-app .sel-sep {
