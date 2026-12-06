@@ -4,15 +4,9 @@ import { useState } from "react";
 
 import { CV_U3 } from "./data";
 import { DietBalanceFigure } from "./exercise-figure";
-import { GapExercise } from "./practice-widgets";
 import { MatchExercise } from "./unit-1-widgets";
-import {
-  UNIT_3_DIET_BANK,
-  UNIT_3_EX_1_2,
-  UNIT_3_EX_1_3,
-  UNIT_3_FOOD_FREQ,
-  UNIT_3_FOODS,
-} from "./unit-3-content";
+import { UNIT_3_EX_1_3, UNIT_3_FOOD_FREQ, UNIT_3_FOODS } from "./unit-3-content";
+import { DietAdviceExercise } from "./unit-3-widgets";
 
 /** Unit 3 · Diet (book §1.1–1.3). */
 export function Unit3Diet() {
@@ -103,16 +97,7 @@ export function Unit3Diet() {
         </aside>
       </div>
 
-      <p className="cv-body cv-bank">Word box: {UNIT_3_DIET_BANK}</p>
-      <GapExercise
-        letter="1.2"
-        instruction="Complete the gaps in the text below using words from the box. How to improve your diet"
-        items={UNIT_3_EX_1_2}
-      />
-      <p className="cv-body" style={{ color: "var(--cv-muted)" }}>
-        If you have a food allergy, make sure you avoid any of the ingredients that can trigger an
-        attack.
-      </p>
+      <DietAdviceExercise />
 
       <MatchExercise
         letter="1.3"

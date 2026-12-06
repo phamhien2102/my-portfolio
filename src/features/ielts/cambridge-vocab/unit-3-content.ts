@@ -1,7 +1,15 @@
 /** Unit 3 · Keeping fit — book pp. 16–21. */
 
-export const UNIT_3_DIET_BANK =
-  "factors · ingredients · maintain · nutrients · overeating · overweight · servings · variety";
+export const UNIT_3_DIET_BANK = [
+  "factors",
+  "ingredients",
+  "maintain",
+  "nutrients",
+  "overeating",
+  "overweight",
+  "servings",
+  "variety",
+] as const;
 
 export const UNIT_3_FOODS = [
   "cakes or chocolate",
@@ -19,55 +27,16 @@ export const UNIT_3_FOOD_FREQ = [
   "rarely / never",
 ] as const;
 
+/** Unit 3 · 1.2 gap answers (numbered as in the advice bullets). */
 export const UNIT_3_EX_1_2 = [
-  {
-    id: "u3-12-1",
-    before: "Make sure that you eat a ",
-    after: " of foods. It is important to eat from all five food groups.",
-    answers: ["variety"],
-  },
-  {
-    id: "u3-12-2",
-    before: "These contain vital ",
-    after: " and leading dietitians recommend eating at least two servings of fruit…",
-    answers: ["nutrients"],
-  },
-  {
-    id: "u3-12-3",
-    before: "…eating at least two ",
-    after: " of fruit and three of vegetables every day.",
-    answers: ["servings"],
-  },
-  {
-    id: "u3-12-4",
-    before: "Try to ",
-    after: " a healthy weight.",
-    answers: ["maintain"],
-  },
-  {
-    id: "u3-12-5",
-    before: "…as many health problems as being ",
-    after: ".",
-    answers: ["overweight"],
-  },
-  {
-    id: "u3-12-6",
-    before: "…depends on many different ",
-    after: " including your age, height and sex.",
-    answers: ["factors"],
-  },
-  {
-    id: "u3-12-7",
-    before: "Skipping meals can lead to ",
-    after: " as you will be much hungrier later…",
-    answers: ["overeating"],
-  },
-  {
-    id: "u3-12-8",
-    before: "…do check the ",
-    after: " on food labels…",
-    answers: ["ingredients"],
-  },
+  { id: "1", answers: ["variety"] },
+  { id: "2", answers: ["nutrients"] },
+  { id: "3", answers: ["servings"] },
+  { id: "4", answers: ["maintain"] },
+  { id: "5", answers: ["overweight"] },
+  { id: "6", answers: ["factors"] },
+  { id: "7", answers: ["overeating"] },
+  { id: "8", answers: ["ingredients"] },
 ] as const;
 
 export const UNIT_3_EX_1_3 = [
@@ -86,67 +55,18 @@ export const UNIT_3_EX_1_3 = [
   { prompt: "activate", answers: ["trigger"] },
 ] as const;
 
+/** Unit 3 · 2.1 summary gaps (numbered as in the continuous paragraph). */
 export const UNIT_3_EX_2_1 = [
-  {
-    id: "u3-21-1",
-    before: "The heart is a ",
-    after: ".",
-    answers: ["muscle"],
-  },
-  {
-    id: "u3-21-2",
-    before: "A diet high in ",
-    after: " can slow down the",
-    answers: ["fat"],
-  },
-  {
-    id: "u3-21-3",
-    before: "",
-    after: " and lead to heart problems.",
-    answers: ["blood flow"],
-  },
-  {
-    id: "u3-21-4",
-    before: "A heart attack is caused when an artery that ",
-    after: " to the heart becomes",
-    answers: ["carries blood"],
-  },
-  {
-    id: "u3-21-5",
-    before: "",
-    after: ".",
-    answers: ["blocked"],
-  },
-  {
-    id: "u3-21-6",
-    before: "Patients must be given ",
-    after: " immediately.",
-    answers: ["treatment"],
-  },
-  {
-    id: "u3-21-7",
-    before: "A stroke is caused when there is a blockage in an artery that leads to the ",
-    after: ".",
-    answers: ["brain"],
-  },
-  {
-    id: "u3-21-8",
-    before: "A stroke can have a major effect on your body and as yet there is no ",
-    after: ".",
-    answers: ["cure"],
-  },
-  {
-    id: "u3-21-9",
-    before: "A healthy diet will keep your arteries ",
-    after: " and can lower the",
-    answers: ["clear"],
-  },
-  {
-    id: "u3-21-10",
-    before: "",
-    after: " of a stroke or heart attack.",
-    answers: ["risk"],
-  },
+  { id: "1", answers: ["muscle"] },
+  { id: "2", answers: ["fat"] },
+  { id: "3", answers: ["blood flow"] },
+  { id: "4", answers: ["carries blood"] },
+  { id: "5", answers: ["blocked"] },
+  { id: "6", answers: ["treatment"] },
+  { id: "7", answers: ["brain"] },
+  { id: "8", answers: ["cure"] },
+  { id: "9", answers: ["clear"] },
+  { id: "10", answers: ["risk"] },
 ] as const;
 
 export const UNIT_3_EX_2_2_AEROBIC = [
@@ -158,7 +78,7 @@ export const UNIT_3_EX_2_2_AEROBIC = [
 ] as const;
 
 export const UNIT_3_EX_2_2_SYNONYMS = [
-  { letter: "A", prompt: "in a fixed pattern", answers: ["regular"] },
+  { letter: "A", prompt: "in a fixed pattern", answers: ["regular"], example: true },
   { letter: "B", prompt: "quickly", answers: ["briskly"] },
   { letter: "C", prompt: "little by little", answers: ["gradually"] },
   { letter: "D", prompt: "a strong suggestion", answers: ["recommendation"] },
@@ -180,15 +100,13 @@ export type Unit3WordRow = {
   adjFixed?: boolean;
 };
 
-export const UNIT_3_WORD_BUILDING: readonly Unit3WordRow[] = [
+/** Book prints these as two side-by-side tables (left nouns given; right mixed). */
+export const UNIT_3_WORD_BUILDING_LEFT: readonly Unit3WordRow[] = [
   { noun: "allergy", nounFixed: true, verb: "shaded", adjective: ["allergic"] },
+  { noun: "benefit", nounFixed: true, verb: ["benefit"], adjective: ["beneficial"] },
   {
-    noun: ["benefit"],
-    verb: ["benefit"],
-    adjective: ["beneficial"],
-  },
-  {
-    noun: ["harm"],
+    noun: "harm",
+    nounFixed: true,
     verb: ["harm"],
     adjective: ["harmful"],
     adjOpp: ["harmless"],
@@ -201,16 +119,16 @@ export const UNIT_3_WORD_BUILDING: readonly Unit3WordRow[] = [
     adjOpp: ["unhealthy"],
   },
   {
-    noun: ["infection"],
+    noun: "infection",
+    nounFixed: true,
     verb: ["infect"],
     verbOpp: ["disinfect"],
     adjective: ["infectious"],
   },
-  {
-    noun: ["nutrition"],
-    verb: ["nourish"],
-    adjective: ["nutritious"],
-  },
+];
+
+export const UNIT_3_WORD_BUILDING_RIGHT: readonly Unit3WordRow[] = [
+  { noun: "nutrition", nounFixed: true, verb: ["nourish"], adjective: ["nutritious"] },
   {
     noun: ["obesity"],
     verb: "shaded",
@@ -237,8 +155,18 @@ export const UNIT_3_WORD_BUILDING: readonly Unit3WordRow[] = [
   },
 ];
 
+export const UNIT_3_WORD_BUILDING: readonly Unit3WordRow[] = [
+  ...UNIT_3_WORD_BUILDING_LEFT,
+  ...UNIT_3_WORD_BUILDING_RIGHT,
+];
+
+/** Book seeds bath / bathe in the θ / ð boxes; remaining words are written in. */
+export const UNIT_3_EX_4_1_SEEDED = {
+  unvoiced: ["bath"],
+  voiced: ["bathe"],
+} as const;
+
 export const UNIT_3_EX_4_1_UNVOICED = [
-  "bath",
   "birth",
   "breath",
   "death",
@@ -248,7 +176,7 @@ export const UNIT_3_EX_4_1_UNVOICED = [
   "teeth",
 ] as const;
 
-export const UNIT_3_EX_4_1_VOICED = ["bathe", "breathe", "mouth (v)", "teethe", "writhe"] as const;
+export const UNIT_3_EX_4_1_VOICED = ["breathe", "mouth (v)", "teethe", "writhe"] as const;
 
 export const UNIT_3_EX_4_1_BANK = [
   "bath",
@@ -265,6 +193,11 @@ export const UNIT_3_EX_4_1_BANK = [
   "teethe",
   "writhe",
 ] as const;
+
+export const UNIT_3_EX_4_1_BANK_USED = new Set<string>([
+  ...UNIT_3_EX_4_1_SEEDED.unvoiced,
+  ...UNIT_3_EX_4_1_SEEDED.voiced,
+]);
 
 export const UNIT_3_EX_4_2 = [
   {
@@ -311,11 +244,16 @@ export const UNIT_3_EX_4_2 = [
   },
 ] as const;
 
+/** Book: bold opening claim above the essay body. */
+export const UNIT_3_EX_5_LEAD =
+  "In the future we won't have to worry about what we eat. We'll just take a tablet to give us all that our body needs and cooking will become a thing of the past.";
+
 export const UNIT_3_EX_5 = [
   {
     id: "1",
     italic: "good for your body",
     answers: ["nutritious"],
+    example: true,
   },
   {
     id: "2",
@@ -354,11 +292,12 @@ export const UNIT_3_EX_5 = [
   },
 ] as const;
 
-export const UNIT_3_EX_5_ESSAY = `In our modern world we often look for quick solutions to our problems. We expect to be able to achieve a great deal with little effort. But I don't believe we can apply this notion to our diet and still remain healthy. Preparing a healthy meal can take a lot of time. First you need to have fresh ingredients. Pre-packaged foods can contain a lot of unhealthy additives and so they are not as (1) good for your body as fresh food. You also need to make sure to include (2) a lot of different foods to make sure that you receive all of the vitamins and minerals that are (3) very, very important to a healthy diet. It is not surprising then that some people want to find a simple solution to this in the form of a pill.
+/** Essay body with {{n}} markers for numbered italic phrases. */
+export const UNIT_3_EX_5_ESSAY = `In our modern world we often look for quick solutions to our problems. We expect to be able to achieve a great deal with little effort. But I don't believe we can apply this notion to our diet and still remain healthy. Preparing a healthy meal can take a lot of time. First you need to have fresh ingredients. Pre-packaged foods can contain a lot of unhealthy additives and so they are not as {{1}} as fresh food. You also need to make sure to include {{2}} foods to make sure that you receive all of the vitamins and minerals that are {{3}} to a healthy diet. It is not surprising then that some people want to find a simple solution to this in the form of a pill.
 
-Fast foods are very high in fat, sugar and salt and so we should eat them in small amounts. For some people, however, these foods have become their staple diet and as a result they are (4) fat. If we want to (5) stop this from becoming an even bigger problem in the future then we need to address this situation now. While vitamin tablets may be of some benefit, they are unlikely to be effective in the fight against (6) people getting too fat.
+Fast foods are very high in fat, sugar and salt and so we should eat them in small amounts. For some people, however, these foods have become their staple diet and as a result they are {{4}}. If we want to {{5}} this from becoming an even bigger problem in the future then we need to address this situation now. While vitamin tablets may be of some benefit, they are unlikely to be effective in the fight against {{6}}.
 
-Health authorities need to increase public awareness of these issues, but we also need to be realistic. Fast food is popular not only because it is convenient but also because it is tasty. Perhaps we should (7) strongly advise that people who eat fast food every day should at least (8) swap fast food with fresh food on every second day. Finally, we eat for pleasure as well as nutrition and for this reason I believe that pills will never replace well-cooked food.`;
+Health authorities need to increase public awareness of these issues, but we also need to be realistic. Fast food is popular not only because it is convenient but also because it is tasty. Perhaps we should {{7}} that people who eat fast food every day should at least {{8}}. Finally, we eat for pleasure as well as nutrition and for this reason I believe that pills will never replace well-cooked food.`;
 
 export const UNIT_3_EX_6 = [
   "Do you think young people are more or less fit than 50 years ago? (Why? / Why not?)",
