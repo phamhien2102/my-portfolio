@@ -15,6 +15,8 @@ import { UNIT_13_TRANSCRIPTS } from "./unit-13-transcripts";
 import { UNIT_14_TRANSCRIPTS } from "./unit-14-transcripts";
 import { UNIT_15_TRANSCRIPTS } from "./unit-15-transcripts";
 import { UNIT_16_TRANSCRIPTS } from "./unit-16-transcripts";
+import { UNIT_17_TRANSCRIPTS } from "./unit-17-transcripts";
+import { UNIT_18_TRANSCRIPTS } from "./unit-18-transcripts";
 
 export type CvTranscriptLine = {
   speaker?: string;
@@ -208,6 +210,8 @@ export function cambridgeVocabTranscript(track: string): CvTranscript | null {
     UNIT_14_TRANSCRIPTS[track] ??
     UNIT_15_TRANSCRIPTS[track] ??
     UNIT_16_TRANSCRIPTS[track] ??
+    UNIT_17_TRANSCRIPTS[track] ??
+    UNIT_18_TRANSCRIPTS[track] ??
     null
   );
 }

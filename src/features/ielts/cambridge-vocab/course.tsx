@@ -37,6 +37,8 @@ import {
   CV_U14,
   CV_U15,
   CV_U16,
+  CV_U17,
+  CV_U18,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -98,6 +100,12 @@ import { Unit15Test } from "./unit-15-test";
 import { Unit16Resources } from "./unit-16-resources";
 import { Unit16Fuels } from "./unit-16-fuels";
 import { Unit16Test } from "./unit-16-test";
+import { Unit17Employment } from "./unit-17-employment";
+import { Unit17Marketing } from "./unit-17-marketing";
+import { Unit17Test } from "./unit-17-test";
+import { Unit18Crime } from "./unit-18-crime";
+import { Unit18Punishment } from "./unit-18-punishment";
+import { Unit18Test } from "./unit-18-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 import { Test3 } from "./test-3";
@@ -156,6 +164,12 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U16.resources]: () => <Unit16Resources />,
   [CV_U16.fuels]: () => <Unit16Fuels />,
   [CV_U16.test]: () => <Unit16Test />,
+  [CV_U17.employment]: () => <Unit17Employment />,
+  [CV_U17.marketing]: () => <Unit17Marketing />,
+  [CV_U17.test]: () => <Unit17Test />,
+  [CV_U18.crime]: () => <Unit18Crime />,
+  [CV_U18.punishment]: () => <Unit18Punishment />,
+  [CV_U18.test]: () => <Unit18Test />,
 };
 
 const sans = Montserrat({
@@ -600,7 +614,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–16 and Tests 1–3 are interactive in this build; later units unlock as content is
+        Units 1–18 and Tests 1–3 are interactive in this build; later units unlock as content is
         added.
       </p>
 

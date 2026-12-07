@@ -413,6 +413,42 @@ export function KitchenWasteFigure() {
   );
 }
 
+/** Unit 17 · Employment — workplace scenes beside 1.1 (book p. 90). */
+export function JobsFigure() {
+  return (
+    <figure className="cv-u17-jobs-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-17/jobs.webp?v=2"
+        alt="Collage of workplaces: a waiter with a tray, a supermarket checkout, and a hotel lobby"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={640}
+        height={418}
+      />
+    </figure>
+  );
+}
+
+/** Unit 17 · Management and marketing — meeting beside 2.1 (book p. 91). */
+export function MeetingFigure() {
+  return (
+    <figure className="cv-u17-meeting-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-17/meeting.webp?v=2"
+        alt="Business meeting around a round table with a presenter pointing at a chart"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={682}
+        height={516}
+      />
+    </figure>
+  );
+}
+
 /** Unit 15 · The environment — leaflet cartoon beside 1.1 (book p. 78). */
 export function LeafletFigure() {
   return (
@@ -518,6 +554,41 @@ export function MegacityFigure() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} />
       </dialog>
+    </figure>
+  );
+}
+
+/** Unit 18 · Crime — vandal fleeing a tagged wall beside 1.1 (book p. 94). */
+export function VandalFigure() {
+  return (
+    <figure className="cv-u18-vandal-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-18/vandal.webp?v=2"
+        alt="Teen in a beanie running with spray cans past a graffiti wall, black cat perched on top"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={900}
+        height={655}
+      />
+    </figure>
+  );
+}
+
+/** Unit 18 · Punishment — courtroom scene beside 2.1–2.2 (book p. 95). */
+export function CourtFigure() {
+  return (
+    <figure className="cv-u18-court-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-18/court.webp?v=2"
+        alt="Young man in the dock before a wigged judge with a gavel, lawyer in the foreground"
+        loading="lazy"
+        decoding="async"
+        width={900}
+        height={512}
+      />
     </figure>
   );
 }

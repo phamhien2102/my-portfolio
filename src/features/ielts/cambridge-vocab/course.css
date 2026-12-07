@@ -6835,3 +6835,479 @@ button.cv-u9-odd-word:hover {
     margin: 0.35rem auto 0.85rem;
   }
 }
+
+/* Unit 17 · Talking business */
+.cv-app .cv-u17-jobs-figure,
+.cv-app .cv-u17-meeting-figure {
+  margin: 0.15rem 0 0.55rem;
+  max-width: 14rem;
+}
+
+.cv-app .chapter .cv-u17-jobs-figure img,
+.cv-app .chapter .cv-u17-meeting-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.cv-app .cv-u17-11-spread .cv-spread-margin,
+.cv-app .cv-u17-21-spread .cv-spread-margin {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--topbar-h, 3.5rem) + 1rem);
+  z-index: 2;
+  background: #fff;
+  padding-bottom: 0.25rem;
+}
+
+.cv-app .cv-u17-12-table .cv-u17-12-adj {
+  min-width: 12rem;
+  width: 100%;
+}
+
+.cv-app .cv-u17-seed-blank {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  vertical-align: baseline;
+}
+
+.cv-app .cv-u17-article {
+  margin: 0.35rem 0 0.75rem;
+}
+
+.cv-app .cv-u17-article-title {
+  margin: 0 0 0.55rem;
+}
+
+.cv-app .cv-u17-fix-text {
+  margin: 0 0 0.65rem;
+  line-height: 1.65;
+}
+
+.cv-app .cv-u17-mistake {
+  white-space: nowrap;
+}
+
+.cv-app .cv-u17-mistake-num {
+  font-size: 0.7em;
+  font-weight: 700;
+  margin-right: 0.1rem;
+  color: #0b6;
+}
+
+/* Book p.92: three columns of 1–5 / 6–10 / 11–15 dotted blanks. */
+.cv-app .cv-u17-fix-grid {
+  columns: 3;
+  column-gap: 1.5rem;
+  max-width: 36rem;
+}
+
+.cv-app .cv-u17-pron-table .cv-u9-sort-col {
+  min-height: 12rem;
+}
+
+.cv-app .cv-u17-pron-table .cv-u9-sort-body {
+  min-height: 9.5rem;
+}
+
+.cv-app .cv-u17-pron-seed {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.15rem;
+  color: var(--cv-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u17-11-spread .cv-spread-margin,
+  .cv-app .cv-u17-21-spread .cv-spread-margin {
+    position: static;
+    max-width: min(100%, 14rem);
+    margin: 0.35rem auto 0.85rem;
+  }
+
+  .cv-app .cv-u17-fix-grid {
+    columns: 1;
+    max-width: none;
+  }
+
+  .cv-app .cv-u17-pron-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u17-pron-table .cv-u9-sort-col {
+    border-right: 0;
+    border-bottom: 1.5px solid #1a1a1a;
+    min-height: 0;
+  }
+
+  .cv-app .cv-u17-pron-table .cv-u9-sort-col:last-child {
+    border-bottom: 0;
+  }
+
+  .cv-app .cv-u17-pron-table .cv-u9-sort-body {
+    min-height: 5.5rem;
+  }
+}
+
+/* Unit 18 · The law */
+.cv-app .cv-u18-vandal-figure {
+  margin: 0.15rem 0 0.55rem;
+  max-width: 14rem;
+}
+
+.cv-app .cv-u18-court-figure {
+  margin: 0.15rem 0 0.55rem;
+  max-width: 22rem;
+  width: 100%;
+}
+
+.cv-app .chapter .cv-u18-vandal-figure img,
+.cv-app .chapter .cv-u18-court-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.cv-app .cv-u18-11-spread .cv-spread-margin,
+.cv-app .cv-u18-21-spread .cv-spread-margin {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--topbar-h, 3.5rem) + 1rem);
+  z-index: 2;
+  background: #fff;
+  padding-bottom: 0.25rem;
+}
+
+.cv-app .cv-u18-21-spread {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+}
+
+.cv-app .cv-u18-11 .cv-u18-11-spread {
+  margin-bottom: 0.55rem;
+}
+
+.cv-app .cv-u18-crime-table {
+  width: 100%;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.cv-app .cv-u18-crime-table .cv-u9-sort-col {
+  min-height: 11rem;
+}
+
+.cv-app .cv-u18-crime-table .cv-u9-sort-body {
+  min-height: 8.5rem;
+}
+
+.cv-app .cv-u18-article {
+  margin: 0 0 1rem;
+}
+
+.cv-app .cv-u18-article-title {
+  margin: 0.35rem 0 0.65rem;
+}
+
+.cv-app .cv-u18-tf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+}
+
+.cv-app .cv-u18-tf-prompt {
+  flex: 1 1 14rem;
+}
+
+.cv-app .cv-u18-tf-answers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-app .cv-u18-tf-word {
+  min-width: 8.5rem;
+}
+
+.cv-app .cv-u18-wb-verb-seed {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+/* Book: c……………… a crime — seed letter + dotted blank inside the cell. */
+.cv-app .cv-u18-wb-blank {
+  flex: 1 1 5.5rem;
+  min-width: 5rem;
+  max-width: 9rem;
+}
+
+.cv-app .cv-u18-wb-blank .cv-cloze-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Gaps must shrink inside table-layout:fixed cells — never force 11rem widths. */
+.cv-app .cv-u18-wb td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cv-app .cv-u18-wb .cv-gap {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.cv-app .cv-u18-21-bank {
+  margin: 0.35rem 0 0.65rem;
+}
+
+.cv-app .cv-u18-22-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(16rem, 1.2fr);
+  gap: 0.85rem 1.5rem;
+  align-items: start;
+  margin: 0.45rem 0 0.65rem;
+}
+
+.cv-app .cv-u18-22-people {
+  margin: 0;
+  min-width: 0;
+}
+
+.cv-app .cv-u18-22-roles {
+  margin: 0;
+  min-width: 0;
+  padding: 0.55rem 0.75rem 0.7rem;
+  border: 1px solid var(--cv-line);
+  background: color-mix(in srgb, var(--cv-line) 18%, #fff);
+}
+
+.cv-app .cv-u18-22-roles-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cv-muted);
+}
+
+.cv-app .cv-u18-roles {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.cv-app .cv-u18-role-def {
+  margin: 0.25rem 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u18-22-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Book p.96: Crime | Law × Adjectives | Verbs table with a printed seed in Crime·Adj. */
+.cv-app .cv-u18-colloc-table {
+  table-layout: fixed;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0.55rem 0 0.85rem;
+  border: 1.5px solid #1a1a1a;
+}
+
+.cv-app .cv-u18-colloc-table th,
+.cv-app .cv-u18-colloc-table td {
+  border: 1px solid #1a1a1a;
+  vertical-align: top;
+  background: #fff;
+}
+
+.cv-app .chapter .cv-u18-colloc-table th {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  color: var(--cv-ink);
+  background: color-mix(in srgb, var(--cv-line) 28%, #fff);
+}
+
+.cv-app .chapter .cv-u18-colloc-table th[scope="row"] {
+  width: 7.5rem;
+  text-align: left;
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--cv-line) 18%, #fff);
+}
+
+.cv-app .cv-u18-colloc-corner {
+  width: 7.5rem;
+  background: #fff !important;
+}
+
+.cv-app .cv-u18-colloc-table td {
+  padding: 0.35rem 0.45rem 0.45rem;
+  height: 5.5rem;
+}
+
+.cv-app .cv-u18-colloc-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  min-height: 4.75rem;
+}
+
+.cv-app .cv-u18-colloc-seed {
+  display: inline-block;
+  padding: 0.05rem 0.15rem 0.1rem;
+  color: var(--cv-teal);
+  font-family: "Segoe Script", "Snell Roundhand", "Bradley Hand", cursive;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.cv-app .cv-u18-colloc-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0.2rem 0.25rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  resize: none;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--cv-ink);
+  box-sizing: border-box;
+}
+
+.cv-app .cv-u18-colloc-input:focus,
+.cv-app .cv-u18-colloc-input:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--cv-teal) 6%, #fff);
+}
+
+.cv-app .cv-u18-colloc-input[data-result="correct"] {
+  color: #1f7a3d;
+}
+
+.cv-app .cv-u18-25-blank .cv-cloze-input {
+  min-width: 7.5rem;
+}
+
+.cv-app .cv-u18-essay {
+  margin: 0 0 1rem;
+}
+
+.cv-app .cv-u18-essay-p {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+}
+
+.cv-app .cv-u18-error {
+  white-space: normal;
+}
+
+.cv-app .cv-u18-error-num {
+  margin-right: 0.1rem;
+  font-size: 0.7em;
+  font-weight: 700;
+  color: #0b6;
+}
+
+/* Book p.96: four columns of answer blanks (1–4 / 5–8 / 9–12 / 13–16). */
+.cv-app .cv-u18-fix-grid {
+  columns: 4;
+  column-gap: 1.25rem;
+  max-width: 42rem;
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+}
+
+.cv-app .cv-u18-tip-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cv-app .cv-exam-topic {
+  margin: 0.65rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .cv-app .cv-u18-crime-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u18-crime-table .cv-u9-sort-col {
+    border-right: 0;
+    border-bottom: 1.5px solid #1a1a1a;
+    min-height: 0;
+  }
+
+  .cv-app .cv-u18-crime-table .cv-u9-sort-col:last-child {
+    border-bottom: 0;
+  }
+
+  .cv-app .cv-u18-crime-table .cv-u9-sort-body {
+    min-height: 5rem;
+  }
+
+  .cv-app .cv-u18-fix-grid {
+    columns: 2;
+    max-width: none;
+  }
+
+  .cv-app .cv-u18-colloc-table {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u18-11-spread .cv-spread-margin {
+    position: static;
+    max-width: min(100%, 14rem);
+    margin: 0.35rem auto 0.85rem;
+  }
+
+  .cv-app .cv-u18-21-spread .cv-spread-margin {
+    position: static;
+    max-width: min(100%, 22rem);
+    margin: 0.35rem auto 0.85rem;
+  }
+
+  .cv-app .cv-u18-fix-grid {
+    columns: 1;
+    max-width: none;
+  }
+}

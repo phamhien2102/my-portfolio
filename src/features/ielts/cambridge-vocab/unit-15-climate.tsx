@@ -58,7 +58,9 @@ function render41Gaps(
   show: boolean,
   onChange: (id: string, value: string) => void,
 ) {
-  const byId = new Map(UNIT_15_EX_4_1.map((item) => [item.id, item]));
+  const byId = new Map<string, (typeof UNIT_15_EX_4_1)[number]>(
+    UNIT_15_EX_4_1.map((item) => [item.id, item]),
+  );
   return (
     <ol className="cv-list cv-u15-41-answers">
       {UNIT_15_EX_4_1_PARAS.map((paragraph, pIndex) => (
@@ -70,7 +72,7 @@ function render41Gaps(
               const id = match[1]!;
               const item = byId.get(id);
               if (!item) return null;
-              const isExample = Boolean(item.example);
+              const isExample = "example" in item && Boolean(item.example);
               const typed = values[id] ?? "";
               const value = isExample || show ? item.answers[0]! : typed;
               const ok = matches(typed, item.answers);

@@ -227,7 +227,13 @@ export function MatchExercise({
 }: {
   letter: string;
   instruction: string;
-  items: readonly { id: string; prompt: string; answers: readonly string[] }[];
+  items: readonly {
+    id: string;
+    prompt: string;
+    answers: readonly string[];
+    /** Book worked example — shown as item 1 with the answer filled, not scored. */
+    example?: boolean;
+  }[];
   placeholder?: string;
   /** When set, answer is a dropdown of these labels instead of a free-text gap. */
   choices?: readonly string[];
@@ -259,18 +265,29 @@ export function MatchExercise({
       {lead}
       <ol className="cv-list">
         {items.map((item, index) => {
-          const value = answers[item.id] ?? "";
+          const isExample = Boolean(item.example);
+          const value = isExample ? item.answers[0]! : (answers[item.id] ?? "");
           const ok = matches(value, item.answers);
-          const result = checked ? (ok ? "correct" : "wrong") : undefined;
+          const result = isExample
+            ? undefined
+            : show
+              ? "correct"
+              : checked
+                ? ok
+                  ? "correct"
+                  : "wrong"
+                : undefined;
           const label = `${letter} question ${index + 1}`;
           return (
             <li key={item.id}>
               <span className="cv-body">
                 {item.prompt}{" "}
-                {choices ? (
+                {isExample ? (
+                  <span className="cv-exam-example">{item.answers[0]}</span>
+                ) : choices ? (
                   <ChoiceGap
                     aria-label={label}
-                    value={value}
+                    value={show ? item.answers[0]! : value}
                     choices={choices}
                     result={result}
                     onChange={(next) => {
@@ -283,21 +300,25 @@ export function MatchExercise({
                     className="cv-gap"
                     aria-label={label}
                     placeholder={placeholder}
-                    value={value}
+                    value={show ? item.answers[0]! : value}
                     data-result={result}
+                    readOnly={show}
                     onChange={(event) => {
                       setChecked(false);
-                      setAnswers((current) => ({ ...current, [item.id]: event.target.value }));
+                      setAnswers((current) => ({
+                        ...current,
+                        [item.id]: event.target.value,
+                      }));
                     }}
                   />
                 )}
               </span>
-              {show && (
+              {show && !isExample ? (
                 <p className="cv-feedback" data-tone="ok">
                   Answer: {item.answers[0]}
                   {item.answers.length > 1 ? ` (also: ${item.answers.slice(1).join(", ")})` : ""}
                 </p>
-              )}
+              ) : null}
             </li>
           );
         })}
