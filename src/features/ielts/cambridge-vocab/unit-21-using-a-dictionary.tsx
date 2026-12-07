@@ -7,11 +7,12 @@ import { CV_U21 } from "./data";
 import { ExerciseActions } from "./exercise-actions";
 import { ChoiceCollocationsFigure } from "./exercise-figure";
 import { TrackAudio } from "./track-audio";
-import { ChoiceGap, MatchExercise } from "./unit-1-widgets";
+import { ChoiceGap } from "./unit-1-widgets";
 import {
   UNIT_21_EX_1_1_TYPE_OPTIONS,
   UNIT_21_EX_1_1_WHEN_OPTIONS,
   UNIT_21_EX_1_1_WHICH_TRUE_OPTIONS,
+  UNIT_21_EX_1_2_CHOICES,
   UNIT_21_EX_1_2_ITEMS,
   UNIT_21_EX_1_2_MEANINGS,
   UNIT_21_EX_1_3,
@@ -64,6 +65,13 @@ export function Unit21UsingDictionary() {
   );
 
   const [dictShow, setDictShow] = useState(false);
+
+  const [match12, setMatch12] = useCvPersistedState<Record<string, string>>(
+    "unit-21-using-a-dictionary:1.2",
+    {},
+  );
+  const [match12Checked, setMatch12Checked] = useState(false);
+  const [match12Show, setMatch12Show] = useState(false);
 
   const [orgAnswers, setOrgAnswers] = useCvPersistedState<Record<string, string>>(
     "unit-21-using-a-dictionary:1.3",
@@ -184,12 +192,73 @@ export function Unit21UsingDictionary() {
         ) : null}
       </div>
 
-      <MatchExercise
-        letter="1.2"
-        instruction="The words in column A are all related to dictionaries. Match the words to the correct meaning in column B."
-        items={UNIT_21_EX_1_2_ITEMS}
-        choices={UNIT_21_EX_1_2_MEANINGS}
-      />
+      <div className="cv-exercise">
+        <h2>
+          <span className="cv-exercise-letter">1.2</span>
+          <span className="cv-instruction">
+            The words in column <strong>A</strong> are all related to dictionaries. Match the words
+            to the correct meaning in column <strong>B</strong>.
+          </span>
+        </h2>
+        <div className="cv-match-cols cv-u21-12-match">
+          <div className="cv-match-col">
+            <p className="cv-match-heading">A</p>
+            <ol className="cv-list">
+              {UNIT_21_EX_1_2_ITEMS.map((item) => {
+                const value = match12Show ? item.answers[0]! : (match12[item.id] ?? "");
+                const ok = matchesLoose(value, item.answers);
+                return (
+                  <li key={item.id}>
+                    <span className="cv-body cv-u21-12-row">
+                      <span className="cv-u21-12-word">{item.prompt}</span>
+                      <ChoiceGap
+                        aria-label={`1.2 ${item.prompt}`}
+                        value={value}
+                        choices={UNIT_21_EX_1_2_CHOICES}
+                        result={
+                          match12Show
+                            ? "correct"
+                            : match12Checked
+                              ? ok
+                                ? "correct"
+                                : "wrong"
+                              : undefined
+                        }
+                        onChange={(next) => {
+                          setMatch12Checked(false);
+                          setMatch12((current) => ({ ...current, [item.id]: next }));
+                        }}
+                      />
+                    </span>
+                    {match12Show ? (
+                      <p className="cv-feedback" data-tone="ok">
+                        Answer: {item.answers[0]}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+          <div className="cv-match-col">
+            <p className="cv-match-heading">B</p>
+            <ol className="cv-list cv-defs" type="A" aria-label="Column B">
+              {UNIT_21_EX_1_2_MEANINGS.map((meaning) => (
+                <li key={meaning.id}>
+                  <span className="cv-body">{meaning.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <ExerciseActions
+          letter="1.2"
+          checked={match12Checked}
+          show={match12Show}
+          onToggleCheck={() => setMatch12Checked((value) => !value)}
+          onToggleShow={() => setMatch12Show((value) => !value)}
+        />
+      </div>
 
       <div className="cv-exercise">
         <h2>

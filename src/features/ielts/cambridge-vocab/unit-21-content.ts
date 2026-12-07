@@ -183,45 +183,27 @@ export const UNIT_21_EX_1_4 = [
 // ------------------------------
 
 export const UNIT_21_EX_1_2_MEANINGS = [
-  "A a large amount of written material organised to show how language works",
-  "B written in only one language",
-  "C a word that means the same",
-  "D a dictionary containing synonyms and antonyms",
-  "E the sound and pronunciation of words",
-  "F written in two different languages for translation purposes",
-  "G the origin of words",
-  "H a word that means the opposite",
+  { id: "A", text: "a large amount of written material organised to show how language works" },
+  { id: "B", text: "written in only one language" },
+  { id: "C", text: "a word that means the same" },
+  { id: "D", text: "a dictionary containing synonyms and antonyms" },
+  { id: "E", text: "the sound and pronunciation of words" },
+  { id: "F", text: "written in two different languages for translation purposes" },
+  { id: "G", text: "the origin of words" },
+  { id: "H", text: "a word that means the opposite" },
 ] as const;
 
+export const UNIT_21_EX_1_2_CHOICES = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
+
 export const UNIT_21_EX_1_2_ITEMS = [
-  {
-    id: "monolingual",
-    prompt: "monolingual",
-    answers: ["B written in only one language"] as const,
-  },
-  {
-    id: "bilingual",
-    prompt: "bilingual",
-    answers: ["F written in two different languages for translation purposes"] as const,
-  },
-  {
-    id: "corpus",
-    prompt: "corpus",
-    answers: ["A a large amount of written material organised to show how language works"] as const,
-  },
-  { id: "synonym", prompt: "synonym", answers: ["C a word that means the same"] as const },
-  { id: "antonym", prompt: "antonym", answers: ["H a word that means the opposite"] as const },
-  {
-    id: "thesaurus",
-    prompt: "thesaurus",
-    answers: ["D a dictionary containing synonyms and antonyms"] as const,
-  },
-  {
-    id: "phonology",
-    prompt: "phonology",
-    answers: ["E the sound and pronunciation of words"] as const,
-  },
-  { id: "etymology", prompt: "etymology", answers: ["G the origin of words"] as const },
+  { id: "monolingual", prompt: "monolingual", answers: ["B"] as const },
+  { id: "bilingual", prompt: "bilingual", answers: ["F"] as const },
+  { id: "corpus", prompt: "corpus", answers: ["A"] as const },
+  { id: "synonym", prompt: "synonym", answers: ["C"] as const },
+  { id: "antonym", prompt: "antonym", answers: ["H"] as const },
+  { id: "thesaurus", prompt: "thesaurus", answers: ["D"] as const },
+  { id: "phonology", prompt: "phonology", answers: ["E"] as const },
+  { id: "etymology", prompt: "etymology", answers: ["G"] as const },
 ] as const;
 
 // ------------------------------

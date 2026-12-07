@@ -595,17 +595,43 @@ export function CourtFigure() {
 
 /** Unit 21 · Using a dictionary — CALD “choice” collocation extract in the 1.7 Study tip (book p. 112). */
 export function ChoiceCollocationsFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-21/choice-collocations.webp?v=2";
+  const alt =
+    "Cambridge Advanced Learner's Dictionary extract for choice: WORDS THAT GO WITH choice [ACT] and [VARIETY] with example sentences";
+
   return (
     <figure className="cv-u21-choice-figure">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/ielts/cambridge-vocab/unit-21/choice-collocations.webp?v=1"
-        alt="Cambridge Advanced Learner's Dictionary extract for choice: WORDS THAT GO WITH choice [ACT] and [VARIETY] with example sentences"
-        loading="lazy"
-        decoding="async"
-        width={866}
-        height={344}
-      />
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={685} height={229} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom dictionary extract"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
     </figure>
   );
 }

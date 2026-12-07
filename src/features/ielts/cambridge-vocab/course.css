@@ -8332,12 +8332,14 @@ button.cv-u9-odd-word:hover {
   }
 }
 
-/* Unit 24 · 3.1 / Unit 25 · 1.4 — prompts left, letter bank right. */
+/* Unit 21 · 1.2 / Unit 24 · 3.1 / Unit 25 · 1.4 — prompts left, letter bank right. */
+.cv-app .cv-u21-12-match,
 .cv-app .cv-u24-31-match,
 .cv-app .cv-u25-14-match {
   grid-template-columns: minmax(11rem, 0.9fr) minmax(0, 1.3fr);
   align-items: start;
 }
+.cv-app .cv-u21-12-row,
 .cv-app .cv-u24-31-row,
 .cv-app .cv-u25-14-row {
   display: flex;
@@ -8345,11 +8347,14 @@ button.cv-u9-odd-word:hover {
   align-items: baseline;
   gap: 0.55rem;
 }
+.cv-app .cv-u21-12-word,
 .cv-app .cv-u24-31-word,
 .cv-app .cv-u25-14-word {
   flex: 1 1 auto;
   min-width: 0;
 }
+.cv-app .cv-u21-12-match .cv-exam-example,
+.cv-app .cv-u21-12-match select.cv-gap,
 .cv-app .cv-u24-31-match .cv-exam-example,
 .cv-app .cv-u24-31-match select.cv-gap,
 .cv-app .cv-u25-14-match .cv-exam-example,
@@ -8358,11 +8363,13 @@ button.cv-u9-odd-word:hover {
   min-width: 3.25rem;
   text-align: center;
 }
+.cv-app .cv-u21-12-match .cv-list > li,
 .cv-app .cv-u24-31-match .cv-list > li,
 .cv-app .cv-u25-14-match .cv-list > li {
   margin: 0.4rem 0;
 }
 @media (max-width: 720px) {
+  .cv-app .cv-u21-12-match,
   .cv-app .cv-u24-31-match,
   .cv-app .cv-u25-14-match {
     grid-template-columns: 1fr;
