@@ -1,20 +1,36 @@
 /** Unit 19 · The media — The news, Fame, Academic Writing Task 2 (book pp. 98–101). */
 
+/** Book p.98 — stem + lettered choices (Q1 stacked; Q2–Q3 inline). */
 export const UNIT_19_EX_1_1 = [
   {
     id: "1",
-    question: "Are you",
-    options: ["well-informed about current affairs?", "not interested in current affairs?"],
+    stem: "Are you",
+    layout: "stack" as const,
+    options: [
+      { letter: "A", text: "well-informed about current affairs?" },
+      { letter: "B", text: "not interested in current affairs?" },
+    ],
   },
   {
     id: "2",
-    question: "Do you consider newspapers to be",
-    options: ["biased", "entertaining", "informative?"],
+    stem: "Do you consider newspapers to be",
+    layout: "inline" as const,
+    options: [
+      { letter: "A", text: "biased" },
+      { letter: "B", text: "entertaining" },
+      { letter: "C", text: "informative?" },
+    ],
   },
   {
     id: "3",
-    question: "Do you prefer to get the news from",
-    options: ["newspapers", "the Internet", "the radio", "the television?"],
+    stem: "Do you prefer to get the news from",
+    layout: "inline" as const,
+    options: [
+      { letter: "A", text: "newspapers" },
+      { letter: "B", text: "the Internet" },
+      { letter: "C", text: "the radio" },
+      { letter: "D", text: "the television?" },
+    ],
   },
 ] as const;
 

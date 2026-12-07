@@ -7345,13 +7345,83 @@ button.cv-u9-odd-word:hover {
   padding-bottom: 0.25rem;
 }
 
-.cv-app .cv-u19-11-options {
-  margin: 0.15rem 0 0.35rem;
-  padding-inline-start: 1.5rem;
+/* Book p.98: Q1 options stacked A/B; Q2–Q3 options inline A B C (D). */
+.cv-app .chapter ol.cv-u19-11 {
+  margin: 0.55rem 0 0.35rem;
 }
 
-.cv-app .cv-u19-11-options li {
-  margin: 0.15rem 0;
+.cv-app .cv-u19-11-q {
+  margin: 0.55rem 0 0.75rem;
+}
+
+.cv-app .chapter p.cv-u19-11-stem,
+.cv-app .cv-u19-11-stem {
+  margin: 0 0 0.2rem;
+}
+
+.cv-app .cv-u19-11-opts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u19-11-opts[data-layout="stack"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-inline-start: 0.15rem;
+}
+
+.cv-app .cv-u19-11-opts[data-layout="inline"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  padding-inline-start: 0.15rem;
+}
+
+/* Kill shared `.chapter ul > li::before` chevron (›) on lettered options. */
+.cv-app .chapter ul.cv-u19-11-opts > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u19-11-opts > li::before {
+  content: none;
+}
+
+.cv-app .cv-u19-11-opt {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.12rem 0.2rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: transparent;
+  color: var(--cv-ink);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cv-app .cv-u19-11-opt:hover {
+  background: color-mix(in srgb, var(--cv-teal) 8%, #fff);
+}
+
+.cv-app .cv-u19-11-opt[data-picked="true"] {
+  background: color-mix(in srgb, var(--cv-teal) 12%, #fff);
+}
+
+.cv-app .cv-u19-11-letter {
+  font-weight: 700;
+  min-width: 0.9rem;
+}
+
+.cv-app .cv-u19-11-text {
+  font-weight: 400;
 }
 
 .cv-app .cv-u19-tf-fix {
@@ -7471,6 +7541,288 @@ button.cv-u9-odd-word:hover {
   .cv-app .cv-u19-tf-fix {
     min-width: 0;
     width: 100%;
+  }
+}
+
+/* Unit 21 · Study tips — full width under the questions (tip copy is long). */
+.cv-app .cv-u21-study-tip {
+  margin: 0.85rem 0 0.35rem;
+  max-width: 44rem;
+}
+
+.cv-app .cv-u21-study-tip .cv-u21-choice-figure {
+  margin: 0.35rem 0.7rem 0.85rem;
+}
+
+.cv-app .cv-u21-choice-figure {
+  margin: 0;
+}
+
+.cv-app .cv-u21-choice-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c5d0d6;
+  background: #fff;
+}
+
+/* Unit 21 · 1.7 — teal word strip + 2-column phonetic table (book p.112). */
+.cv-app .cv-word-box.cv-u21-17-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin: 0.65rem 0 0.85rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #9ebcc7;
+  background: #e7f2f5;
+}
+
+.cv-app .cv-u21-17-strip .cv-word-box-item {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.cv-app .chapter p.cv-u21-17-heading,
+.cv-app .cv-u21-17-heading {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cv-ink);
+}
+
+/* Book rows → columns: left = iː…e, right = ɒ…ɪ. */
+.cv-app .cv-u21-17-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  gap: 0.55rem 1.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.85rem 0.8rem;
+  border: 1px solid #c5d0d6;
+  background: #fafcfd;
+}
+
+.cv-app .cv-u21-17-cell {
+  display: grid;
+  grid-template-columns: 2.35rem auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.2rem 0.4rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u21-17-symbol {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.cv-app .cv-u21-17-dot {
+  color: var(--cv-teal);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cv-app .cv-u21-17-gap {
+  min-width: 0;
+}
+
+.cv-app .cv-u21-17-cell select.cv-gap,
+.cv-app .cv-u21-17-cell .cv-exam-example {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+/* Hide the shared › caret — the · before the gap is the marker. */
+.cv-app .cv-u21-17-cell select.cv-gap,
+.cv-app .cv-u21-17-cell select.cv-gap:focus,
+.cv-app .cv-u21-17-cell select.cv-gap:focus-visible,
+.cv-app .cv-u21-17-cell select.cv-gap[data-result="correct"],
+.cv-app .cv-u21-17-cell select.cv-gap[data-result="wrong"] {
+  padding-right: 0.4rem;
+  background-image: none;
+}
+
+@media (max-width: 560px) {
+  .cv-app .cv-u21-17-table {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 0.45rem;
+  }
+}
+
+.cv-app .chapter p.cv-u21-13-stem,
+.cv-app .cv-u21-13-stem {
+  margin: 0 0 0.25rem;
+}
+
+/* Book p.111: bullets under Q7 — kill shared chapter ul chevron. */
+.cv-app .chapter ul.cv-u21-13-bullets {
+  margin: 0.15rem 0 0.35rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.cv-app .chapter ul.cv-u21-13-bullets > li {
+  margin: 0.2rem 0;
+  padding-left: 0.15rem;
+}
+
+.cv-app .chapter ul.cv-u21-13-bullets > li::before {
+  content: none;
+}
+
+/* Unit 21 · 1.5 — abbreviation list left, word box right (book p.111). */
+.cv-app .cv-u21-15 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(10rem, 14rem);
+  gap: 0.85rem 1.25rem;
+  align-items: start;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.cv-app .chapter ol.cv-u21-15-list {
+  margin: 0;
+}
+
+.cv-app .cv-u21-15-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.45rem;
+  width: 100%;
+}
+
+.cv-app .cv-u21-15-abbr {
+  flex: 0 0 2.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+}
+
+.cv-app .cv-u21-15-gap,
+.cv-app .cv-u21-15-row .cv-exam-example {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.cv-app .cv-word-box.cv-u21-15-bank {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u21-15 {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-word-box.cv-u21-15-bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    order: -1;
+  }
+}
+
+/* Unit 21 · 1.6 — book A | B two-meaning match (chink is the worked example). */
+.cv-app .cv-u21-16 {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  align-items: start;
+}
+
+.cv-app .chapter ul.cv-u21-16-words,
+.cv-app .chapter ul.cv-u21-16-meanings {
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ul.cv-u21-16-words > li,
+.cv-app .chapter ul.cv-u21-16-meanings > li {
+  margin: 0.35rem 0;
+  padding-left: 0;
+}
+
+.cv-app .chapter ul.cv-u21-16-words > li::before,
+.cv-app .chapter ul.cv-u21-16-meanings > li::before {
+  content: none;
+}
+
+.cv-app .cv-u21-16-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.45rem 0.75rem;
+  align-items: start;
+}
+
+.cv-app .cv-u21-16-word {
+  font-weight: 600;
+}
+
+.cv-app .cv-u21-16-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u21-16-gaps .cv-exam-example,
+.cv-app .cv-u21-16-gaps select.cv-gap {
+  min-width: 9.5rem;
+  max-width: 100%;
+}
+
+.cv-app .chapter ul.cv-u21-16-meanings > li[data-example="true"] .cv-body {
+  color: var(--cv-teal, #0b6e7a);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u21-16-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Unit 21 · 1.4 — long dictionary answers + A/B/C meaning prompts. */
+.cv-app .chapter p.cv-u21-14-stem,
+.cv-app .cv-u21-14-stem {
+  margin: 0 0 0.25rem;
+}
+
+.cv-app .cv-u21-14-gap {
+  width: min(22rem, 70vw);
+  max-width: 100%;
+}
+
+.cv-app .chapter ul.cv-u21-14-abc {
+  margin: 0.15rem 0 0.35rem;
+  padding-inline-start: 1.25rem;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1rem;
+}
+
+.cv-app .chapter ul.cv-u21-14-abc > li {
+  margin: 0;
+  padding-left: 0;
+}
+
+.cv-app .chapter ul.cv-u21-14-abc > li::before {
+  content: none;
+}
+
+.cv-app .chapter ul.cv-u21-14-abc > li:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .cv-app .chapter ul.cv-u21-14-abc {
+    grid-template-columns: 1fr;
   }
 }
 

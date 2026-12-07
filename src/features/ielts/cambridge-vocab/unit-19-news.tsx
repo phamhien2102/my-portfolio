@@ -32,6 +32,9 @@ function matches(value: string, answers: readonly string[]) {
 
 /** Unit 19 · The news (book pp. 98–99). */
 export function Unit19News() {
+  /** lettered warm-up picks — answers vary (book discussion). */
+  const [opinion, setOpinion] = useCvPersistedState<Record<string, string>>("unit-19-news:1.1", {});
+
   const [tf, setTf] = useCvPersistedState<Record<string, string>>("unit-19-news:1.2-tf", {});
   const [fix, setFix] = useCvPersistedState<Record<string, string>>("unit-19-news:1.2-fix", {});
   const [tfChecked, setTfChecked] = useState(false);
@@ -54,21 +57,49 @@ export function Unit19News() {
               <span className="cv-exercise-letter">1.1</span>
               <span className="cv-instruction">Answer these questions.</span>
             </h2>
-            <ol className="cv-list cv-speaking-prompts">
-              {UNIT_19_EX_1_1.map((item) => (
-                <li key={item.id}>
-                  <p className="cv-body">{item.question}</p>
-                  <ol className="cv-list cv-u19-11-options" type="A">
-                    {item.options.map((option) => (
-                      <li key={option}>{option}</li>
-                    ))}
-                  </ol>
-                  <SpeakingRecorder
-                    label={`1.1 · Question ${item.id}`}
-                    persistKey={`unit-19-news:1.1:${item.id}`}
-                  />
-                </li>
-              ))}
+            <ol className="cv-list cv-u19-11">
+              {UNIT_19_EX_1_1.map((item) => {
+                const picked = opinion[item.id] ?? "";
+                return (
+                  <li key={item.id} className="cv-u19-11-q">
+                    <p className="cv-body cv-u19-11-stem">{item.stem}</p>
+                    <ul
+                      className="cv-u19-11-opts"
+                      data-layout={item.layout}
+                      role="listbox"
+                      aria-label={`Question ${item.id}`}
+                    >
+                      {item.options.map((option) => {
+                        const selected = picked === option.letter;
+                        return (
+                          <li key={option.letter}>
+                            <button
+                              type="button"
+                              className="cv-u19-11-opt"
+                              role="option"
+                              aria-selected={selected}
+                              data-picked={selected ? "true" : undefined}
+                              onClick={() =>
+                                setOpinion((current) => ({
+                                  ...current,
+                                  [item.id]: option.letter,
+                                }))
+                              }
+                            >
+                              <span className="cv-u19-11-letter">{option.letter}</span>
+                              <span className="cv-u19-11-text">{option.text}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <SpeakingRecorder
+                      label={`1.1 · Question ${item.id}`}
+                      persistKey={`unit-19-news:1.1:${item.id}`}
+                    />
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </div>

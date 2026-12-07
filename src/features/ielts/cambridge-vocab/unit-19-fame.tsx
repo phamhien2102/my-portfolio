@@ -9,7 +9,6 @@ import { SpeakingPromptList, SpeakingRecorder } from "./speaking-recorder";
 import { TrackAudio } from "./track-audio";
 import { ChoiceGap } from "./unit-1-widgets";
 import {
-  UNIT_19_EX_2_1_BANK,
   UNIT_19_EX_2_1_FORMS,
   UNIT_19_EX_2_2,
   UNIT_19_EX_3_1_BANK,
@@ -182,13 +181,6 @@ export function Unit19Fame() {
             forms and write them in your notebook.
           </span>
         </h2>
-        <div className="cv-word-box" role="list" aria-label="Verbs">
-          {UNIT_19_EX_2_1_BANK.map((word) => (
-            <span key={word} className="cv-word-box-item" role="listitem">
-              {word}
-            </span>
-          ))}
-        </div>
         <div className="cv-table-scroll">
           <table className="cv-table cv-word-table cv-u19-notebook">
             <thead>

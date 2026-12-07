@@ -593,6 +593,23 @@ export function CourtFigure() {
   );
 }
 
+/** Unit 21 · Using a dictionary — CALD “choice” collocation extract in the 1.7 Study tip (book p. 112). */
+export function ChoiceCollocationsFigure() {
+  return (
+    <figure className="cv-u21-choice-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-21/choice-collocations.webp?v=1"
+        alt="Cambridge Advanced Learner's Dictionary extract for choice: WORDS THAT GO WITH choice [ACT] and [VARIETY] with example sentences"
+        loading="lazy"
+        decoding="async"
+        width={866}
+        height={344}
+      />
+    </figure>
+  );
+}
+
 /** Unit 19 · The news — broadcast control room beside 1.1 (book p. 98). */
 export function NewsroomFigure() {
   return (
