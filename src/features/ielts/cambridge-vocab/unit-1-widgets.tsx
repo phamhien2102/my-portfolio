@@ -22,32 +22,35 @@ export function OpinionSelect({
   topics: readonly string[];
   options: readonly { id: string; label: string }[];
 }) {
-  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("unit-1:opinion-select", {});
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>(
+    "unit-1:opinion-select",
+    {},
+  );
   return (
-    <ol className="cv-list">
+    <ol className="cv-list cv-u1-11-topics">
       {topics.map((topic, index) => (
-        <li key={topic}>
-          <span className="cv-body">
-            {topic}{" "}
-            <select
-              className="cv-gap"
-              aria-label={`Topic ${index + 1}`}
-              value={answers[index] ?? ""}
-              onChange={(event) =>
-                setAnswers((current) => ({ ...current, [index]: event.target.value }))
-              }
-            >
-              <option value="">—</option>
-              {options.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.id}. {option.label}
-                </option>
-              ))}
-            </select>
+        <li key={topic} className="cv-u1-11-row">
+          <span className="cv-u1-11-topic">
+            <span className="cv-u1-11-num" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span className="cv-body">{topic}</span>
           </span>
-          <p className="cv-feedback" style={{ color: "var(--cv-muted)" }}>
-            Self-check — answers vary.
-          </p>
+          <select
+            className="cv-gap cv-choice cv-u1-11-select"
+            aria-label={`Who would you discuss ${topic} with?`}
+            value={answers[index] ?? ""}
+            onChange={(event) =>
+              setAnswers((current) => ({ ...current, [index]: event.target.value }))
+            }
+          >
+            <option value="">—</option>
+            {options.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.id}. {option.label}
+              </option>
+            ))}
+          </select>
         </li>
       ))}
     </ol>
@@ -73,7 +76,7 @@ export function SpeakerTable({
 
   return (
     <>
-      <div style={{ overflowX: "auto" }}>
+      <div className="cv-table-scroll">
         <table className="cv-table">
           <thead>
             <tr>
@@ -379,7 +382,10 @@ export function CompoundNounExercise({
   boxB: readonly string[];
   items: readonly { id: string; answers: readonly string[] }[];
 }) {
-  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(`compound:${letter}`, {});
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(
+    `compound:${letter}`,
+    {},
+  );
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

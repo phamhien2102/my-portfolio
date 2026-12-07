@@ -143,7 +143,7 @@ export const CV_UNIT_MAP: readonly UnitMap[] = [
   { topics: ["Learning vocabulary", "Collocation"] },
   { topics: ["Data, graphs and tables", "Diagrams and processes"] },
   { topics: ["Linking words", "Opinion words", "Register"] },
-  { topics: ["Vocabulary for Writing Tasks 1 and 2"] },
+  { topics: ["Writing Task 1", "Writing Task 2"] },
 ];
 
 function slugify(label: string) {
@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–23 + Tests 1–4 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–25 + Tests 1–5 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -235,9 +235,9 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(21, false),
   unitPart(22, false),
   unitPart(23, false),
-  unitPart(24, true),
-  unitPart(25, true),
-  testPart(5, true),
+  unitPart(24, false),
+  unitPart(25, false),
+  testPart(5, false),
 ];
 
 export const CV_TITLE = "Cambridge Vocabulary for IELTS";
@@ -399,6 +399,19 @@ export const CV_U22 = {
 export const CV_U23 = {
   data: "cv-u23-data-graphs-and-tables",
   diagrams: "cv-u23-diagrams-and-processes",
+} as const;
+
+/** Stable ids for Unit 24 sections (used by chapter components). */
+export const CV_U24 = {
+  linking: "cv-u24-linking-words",
+  opinion: "cv-u24-opinion-words",
+  register: "cv-u24-register",
+} as const;
+
+/** Stable ids for Unit 25 sections (used by chapter components). */
+export const CV_U25 = {
+  letters: "cv-u25-writing-task-1",
+  essays: "cv-u25-writing-task-2",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

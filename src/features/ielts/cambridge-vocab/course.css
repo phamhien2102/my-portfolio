@@ -306,10 +306,6 @@
   background: #fff;
 }
 
-.cv-app .cv-drawer-foot .d1-upcoming {
-  margin: 0 0 0.55rem;
-}
-
 .cv-app .cv-drawer-foot .progress {
   margin: 0;
 }
@@ -419,12 +415,41 @@
   display: none;
 }
 
-.cv-app .cv-page-crumb {
+.cv-app .cv-page-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
   margin: 0 0 0.85rem;
+}
+
+.cv-app .cv-page-crumb {
+  margin: 0;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--cv-muted);
   letter-spacing: 0.02em;
+}
+
+.cv-app .cv-unit-reset {
+  appearance: none;
+  margin: 0;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--cv-line) 80%, #000);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--cv-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.cv-app .cv-unit-reset:hover {
+  border-color: color-mix(in srgb, var(--cv-teal) 45%, var(--cv-line));
+  background: color-mix(in srgb, var(--cv-teal) 6%, #fff);
 }
 
 .cv-app h2 {
@@ -2068,13 +2093,18 @@
   min-width: 0;
 }
 
+/* Pin vocabulary notes / test tips / margin figures while the paired exercise scrolls. */
 .cv-app .cv-spread-margin {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  align-self: start;
   min-width: 0;
   position: sticky;
-  top: 5.5rem;
+  top: calc(var(--topbar-h, 3.5rem) + 1rem);
+  z-index: 2;
+  background: #fff;
+  padding-bottom: 0.25rem;
 }
 
 .cv-app .cv-figure-stack {
@@ -2099,6 +2129,12 @@
 @media (max-width: 720px) {
   .cv-app .cv-spread {
     grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-spread-margin {
+    position: static;
+    background: transparent;
+    padding-bottom: 0;
   }
 
   /* Margin figures sit under 1.1–1.2 (book stacks illustrations after the opener). */
@@ -2381,13 +2417,16 @@
   padding-inline-start: 1.25rem;
 }
 
-/* Beat shared `.chapter ol { list-style: decimal }` when MatchExercise uses letters. */
-.cv-app .chapter ol.cv-list[type="A"] {
-  list-style: upper-alpha;
-}
-
+/* Beat shared `.chapter ol { list-style: decimal }` when MatchExercise uses letters.
+   HTML treats ol[type] case-insensitively, so [type="A"] and [type="a"] both match —
+   keep upper-alpha last (and on .cv-defs) so A/B/C stay capital. */
 .cv-app .chapter ol.cv-list[type="a"] {
   list-style: lower-alpha;
+}
+
+.cv-app .chapter ol.cv-list[type="A"],
+.cv-app .chapter ol.cv-defs {
+  list-style: upper-alpha;
 }
 
 .cv-app .cv-list li {
@@ -4656,6 +4695,12 @@
 
 .cv-app .cv-u9-sort-chip:active {
   cursor: grabbing;
+}
+
+/* Printed book example — locked in place; show not-allowed instead of grab. */
+.cv-app .cv-u9-sort-chip[data-example="true"],
+.cv-app .cv-u9-sort-chip[data-example="true"]:active {
+  cursor: not-allowed;
 }
 
 .cv-app .cv-u9-sort-chip[data-placed="true"] {
@@ -8254,5 +8299,219 @@ button.cv-u9-odd-word:hover {
   }
   .cv-app .cv-u23-trend-table {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Unit 25 · 5 — conclusion panel + denser answer grid beside the tip. */
+.cv-app .cv-u25-5-essay {
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--cv-line) 85%, #000);
+  background: color-mix(in srgb, var(--cv-line) 18%, #fff);
+}
+.cv-app .cv-u25-5-essay .cv-essay-p {
+  margin: 0;
+  line-height: 1.65;
+}
+.cv-app .cv-u25-5-answers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem 0.85rem;
+  margin-bottom: 0.85rem;
+}
+.cv-app .cv-u25-5-register {
+  margin-bottom: 0.35rem;
+}
+@media (max-width: 720px) {
+  .cv-app .cv-u25-5-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .cv-app .cv-u25-5-answers {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Unit 24 · 3.1 / Unit 25 · 1.4 — prompts left, letter bank right. */
+.cv-app .cv-u24-31-match,
+.cv-app .cv-u25-14-match {
+  grid-template-columns: minmax(11rem, 0.9fr) minmax(0, 1.3fr);
+  align-items: start;
+}
+.cv-app .cv-u24-31-row,
+.cv-app .cv-u25-14-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+.cv-app .cv-u24-31-word,
+.cv-app .cv-u25-14-word {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cv-app .cv-u24-31-match .cv-exam-example,
+.cv-app .cv-u24-31-match select.cv-gap,
+.cv-app .cv-u25-14-match .cv-exam-example,
+.cv-app .cv-u25-14-match select.cv-gap {
+  flex: 0 0 auto;
+  min-width: 3.25rem;
+  text-align: center;
+}
+.cv-app .cv-u24-31-match .cv-list > li,
+.cv-app .cv-u25-14-match .cv-list > li {
+  margin: 0.4rem 0;
+}
+@media (max-width: 720px) {
+  .cv-app .cv-u24-31-match,
+  .cv-app .cv-u25-14-match {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Unit 24 · 2.1 — seven function columns; gap lines instead of borders so rows wrap cleanly. */
+.cv-app .cv-u24-link-table {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5px;
+  background: #1a1a1a;
+}
+.cv-app .cv-u24-link-table .cv-u9-sort-col {
+  min-height: 12rem;
+  border: 0;
+  background: #fff;
+}
+.cv-app .cv-u24-link-table .cv-u9-sort-col[data-over="true"] {
+  background: color-mix(in srgb, var(--cv-teal) 10%, #fff);
+}
+.cv-app .cv-u24-link-table .cv-u9-sort-col:last-child {
+  grid-column: span 2;
+}
+/* Fixed two-line height so wrapped labels and short ones share one bottom edge. */
+.cv-app .cv-u24-link-table .cv-u9-sort-head {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  height: calc(0.8rem + 0.98rem * 1.3 * 2);
+}
+.cv-app .cv-u24-link-table .cv-u9-sort-body {
+  min-height: 9.5rem;
+}
+@media (max-width: 900px) {
+  .cv-app .cv-u24-link-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .cv-app .cv-u24-link-table {
+    grid-template-columns: 1fr;
+  }
+  .cv-app .cv-u24-link-table .cv-u9-sort-col {
+    border: 0;
+  }
+  .cv-app .cv-u24-link-table .cv-u9-sort-col:last-child {
+    grid-column: auto;
+  }
+}
+
+/* Unit 1 · 1.1 — A/B/C figure legend + topic rows with tap choices. */
+.cv-app .cv-u1-11-legend {
+  margin: 0.35rem 0 1rem;
+}
+
+.cv-app .cv-u1-11-legend .cv-figure-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 0.85rem;
+}
+
+.cv-app .cv-u1-11-legend .cv-figure {
+  margin: 0;
+  padding: 0.45rem 0.5rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--cv-line) 80%, #000);
+  background: color-mix(in srgb, var(--cv-line) 12%, #fff);
+}
+
+.cv-app .cv-u1-11-legend .cv-figure img {
+  max-width: 100%;
+  max-height: 8.5rem;
+  width: auto;
+  margin-inline: auto;
+}
+
+.cv-app .cv-u1-11-legend .cv-figure figcaption {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: var(--cv-ink);
+  letter-spacing: 0.01em;
+}
+
+.cv-app .chapter ol.cv-u1-11-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.25rem 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .chapter ol.cv-u1-11-topics > li {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-app .chapter ol.cv-u1-11-topics > li::before {
+  content: none;
+}
+
+.cv-app .cv-u1-11-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+  gap: 0.55rem 1rem;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
+.cv-app .cv-u1-11-topic {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u1-11-num {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cv-teal) 16%, #fff);
+  color: var(--cv-teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cv-app .cv-u1-11-topic .cv-body {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cv-app .cv-u1-11-select {
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u1-11-legend .cv-figure-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u1-11-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
   }
 }

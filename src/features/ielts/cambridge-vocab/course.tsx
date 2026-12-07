@@ -22,8 +22,14 @@ import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
 import "../ielts.css";
 import "./course.css";
-import { clearAllCvAnswers } from "./answers-store";
-import { clearAllCvRecordings } from "./recordings-store";
+import {
+  clearAllCvAnswers,
+  clearCvAnswersForTest,
+  clearCvAnswersForUnit,
+  cvAnswerKeyBelongsToTest,
+  cvAnswerKeyBelongsToUnit,
+} from "./answers-store";
+import { clearAllCvRecordings, clearCvRecordingsMatching } from "./recordings-store";
 import { audioStore } from "./audio-store";
 import { ComingSoon } from "./coming-soon";
 import {
@@ -45,6 +51,8 @@ import {
   CV_U21,
   CV_U22,
   CV_U23,
+  CV_U24,
+  CV_U25,
   CV_U3,
   CV_U4,
   CV_U5,
@@ -123,10 +131,16 @@ import { Unit22Learning } from "./unit-22-learning";
 import { Unit22Collocation } from "./unit-22-collocation";
 import { Unit23Data } from "./unit-23-data";
 import { Unit23Diagrams } from "./unit-23-diagrams";
+import { Unit24Linking } from "./unit-24-linking";
+import { Unit24Opinion } from "./unit-24-opinion";
+import { Unit24Register } from "./unit-24-register";
+import { Unit25Letters } from "./unit-25-letters";
+import { Unit25Essays } from "./unit-25-essays";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 import { Test3 } from "./test-3";
 import { Test4 } from "./test-4";
+import { Test5 } from "./test-5";
 
 /** Only the active chapter mounts — keeps other sections out of the DOM. */
 const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
@@ -201,6 +215,12 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U22.collocation]: () => <Unit22Collocation />,
   [CV_U23.data]: () => <Unit23Data />,
   [CV_U23.diagrams]: () => <Unit23Diagrams />,
+  [CV_U24.linking]: () => <Unit24Linking />,
+  [CV_U24.opinion]: () => <Unit24Opinion />,
+  [CV_U24.register]: () => <Unit24Register />,
+  [CV_U25.letters]: () => <Unit25Letters />,
+  [CV_U25.essays]: () => <Unit25Essays />,
+  "cv-t5": () => <Test5 />,
 };
 
 const sans = Montserrat({
@@ -272,7 +292,7 @@ export function CambridgeVocabCourse() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
+  const [resetTarget, setResetTarget] = useState<null | "all" | "part">(null);
   const [answersEpoch, setAnswersEpoch] = useState(0);
   const progress = useProgress();
   const flashcards = useFlashcards();
@@ -291,6 +311,23 @@ export function CambridgeVocabCourse() {
   );
   const doneTotal = lessonIds.filter(progress.isDone).length;
   const isDone = !active.locked && progress.isDone(active.id);
+  const partReset = useMemo(() => {
+    if (active.locked) return null;
+    const chapterIds = active.part.chapters
+      .filter((chapter) => !chapter.locked)
+      .map((chapter) => chapter.id);
+    if (active.part.kind === "Unit") {
+      const number = Number(active.part.number);
+      if (!Number.isFinite(number)) return null;
+      return { kind: "unit" as const, number, label: `Unit ${number}`, chapterIds };
+    }
+    if (active.part.kind === "Test") {
+      const number = Number(active.part.number.replace(/^T/i, ""));
+      if (!Number.isFinite(number)) return null;
+      return { kind: "test" as const, number, label: active.part.name, chapterIds };
+    }
+    return null;
+  }, [active.locked, active.part]);
 
   function openNote(note: Note) {
     setNotesOpen(false);
@@ -315,8 +352,8 @@ export function CambridgeVocabCourse() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && resetOpen) {
-        setResetOpen(false);
+      if (event.key === "Escape" && resetTarget) {
+        setResetTarget(null);
         return;
       }
       if (event.key === "Escape" && menuOpen) {
@@ -336,7 +373,7 @@ export function CambridgeVocabCourse() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, nextChapter, prevChapter, resetOpen]);
+  }, [menuOpen, nextChapter, prevChapter, resetTarget]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -510,11 +547,6 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <div className="cv-drawer-foot">
-          <p className="d1-upcoming">
-            <strong>Coming soon</strong> · Units 13–25 keep topic sections + test practice from the
-            Map of the book
-          </p>
-
           <div className="progress">
             <span>MARKED AS READ</span>
             <strong>
@@ -522,7 +554,7 @@ export function CambridgeVocabCourse() {
             </strong>
           </div>
 
-          <button type="button" className="cv-reset-all" onClick={() => setResetOpen(true)}>
+          <button type="button" className="cv-reset-all" onClick={() => setResetTarget("all")}>
             Reset all
           </button>
         </div>
@@ -544,9 +576,21 @@ export function CambridgeVocabCourse() {
             )}
           </header>
 
-          <p className="cv-page-crumb crumbs">
-            <span>{unitLabel}</span> · <span>{active.label}</span>
-          </p>
+          <div className="cv-page-tools">
+            <p className="cv-page-crumb crumbs">
+              <span>{unitLabel}</span> · <span>{active.label}</span>
+            </p>
+            {partReset && (
+              <button
+                type="button"
+                className="cv-unit-reset"
+                aria-label={`Reset answers for ${partReset.label}`}
+                onClick={() => setResetTarget("part")}
+              >
+                Reset {partReset.kind === "test" ? "test" : "unit"}
+              </button>
+            )}
+          </div>
 
           <div ref={stageRef} className="stage">
             {activeView ? (
@@ -605,7 +649,7 @@ export function CambridgeVocabCourse() {
         />
       )}
 
-      {resetOpen && (
+      {resetTarget && (
         <div className="cv-reset-overlay" role="presentation">
           <div
             className="cv-reset-dialog"
@@ -614,29 +658,51 @@ export function CambridgeVocabCourse() {
             aria-labelledby="cv-reset-title"
             aria-describedby="cv-reset-desc"
           >
-            <h2 id="cv-reset-title">Reset all progress?</h2>
+            <h2 id="cv-reset-title">
+              {resetTarget === "all"
+                ? "Reset all progress?"
+                : `Reset ${partReset?.label ?? "this section"}?`}
+            </h2>
             <p id="cv-reset-desc">
-              This clears every saved exercise answer, voice recording, and marked-as-read chapter
-              in Cambridge Vocabulary for IELTS. Notes and flashcards are kept. This cannot be
-              undone.
+              {resetTarget === "all"
+                ? "This clears every saved exercise answer, voice recording, and marked-as-read chapter in Cambridge Vocabulary for IELTS. Notes and flashcards are kept. This cannot be undone."
+                : `This clears saved answers, voice recordings, and marked-as-read chapters for ${partReset?.label ?? "this section"} only. Notes and flashcards are kept. This cannot be undone.`}
             </p>
             <div className="cv-reset-actions">
-              <button type="button" className="btn" onClick={() => setResetOpen(false)}>
+              <button type="button" className="btn" onClick={() => setResetTarget(null)}>
                 Cancel
               </button>
               <button
                 type="button"
                 className="btn primary"
                 onClick={() => {
-                  clearAllCvAnswers();
-                  void clearAllCvRecordings();
-                  progress.clear();
-                  setAnswersEpoch((value) => value + 1);
-                  setResetOpen(false);
-                  setMenuOpen(false);
+                  void (async () => {
+                    if (resetTarget === "all") {
+                      clearAllCvAnswers();
+                      await clearAllCvRecordings();
+                      progress.clear();
+                    } else if (partReset?.kind === "unit") {
+                      clearCvAnswersForUnit(partReset.number);
+                      await clearCvRecordingsMatching((id) =>
+                        cvAnswerKeyBelongsToUnit(id, partReset.number),
+                      );
+                      progress.setMany(partReset.chapterIds, false);
+                    } else if (partReset?.kind === "test") {
+                      clearCvAnswersForTest(partReset.number);
+                      await clearCvRecordingsMatching((id) =>
+                        cvAnswerKeyBelongsToTest(id, partReset.number),
+                      );
+                      progress.setMany(partReset.chapterIds, false);
+                    }
+                    setAnswersEpoch((value) => value + 1);
+                    setResetTarget(null);
+                    setMenuOpen(false);
+                  })();
                 }}
               >
-                Reset all
+                {resetTarget === "all"
+                  ? "Reset all"
+                  : `Reset ${partReset?.kind === "test" ? "test" : "unit"}`}
               </button>
             </div>
           </div>
@@ -645,8 +711,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–23 and Tests 1–4 are interactive in this build; later units unlock as content is
-        added.
+        Units 1–25 and Tests 1–5 are interactive in this build.
       </p>
 
       <FloatingAudioPlayer

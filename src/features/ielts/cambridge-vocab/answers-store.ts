@@ -18,9 +18,7 @@ function readBag(): Bag {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
-      ? (parsed as Bag)
-      : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Bag) : {};
   } catch {
     return {};
   }
@@ -88,6 +86,47 @@ export function useCvPersistedState<T>(
 /** Wipe every saved Cambridge Vocab answer map. */
 export function clearAllCvAnswers() {
   writeBag({});
+}
+
+/** True when a bag key belongs to Unit N (`unit-12-…`, `unit-1:…`, or auto `u12-…` ids). */
+export function cvAnswerKeyBelongsToUnit(key: string, unit: number): boolean {
+  const n = String(unit);
+  if (key === `unit-${n}` || key.startsWith(`unit-${n}:`) || key.startsWith(`unit-${n}-`)) {
+    return true;
+  }
+  // Auto gap/match/tf keys embed item ids like `u12-21-1` — avoid matching u1 inside u12/u11.
+  return new RegExp(`(?:^|[^0-9])u${n}-`).test(key);
+}
+
+/** True when a bag key belongs to Progress Test N (`cv-t5:answers`, …). */
+export function cvAnswerKeyBelongsToTest(key: string, test: number): boolean {
+  const n = String(test);
+  return (
+    key === `cv-t${n}` ||
+    key.startsWith(`cv-t${n}:`) ||
+    key.startsWith(`test-${n}:`) ||
+    key.startsWith(`test-${n}-`)
+  );
+}
+
+function clearCvAnswersMatching(match: (key: string) => boolean) {
+  const bag = readBag();
+  const next: Bag = {};
+  for (const [key, value] of Object.entries(bag)) {
+    if (match(key)) continue;
+    next[key] = value;
+  }
+  writeBag(next);
+}
+
+/** Clear saved answers for one unit (topics + that unit’s test practice). */
+export function clearCvAnswersForUnit(unit: number) {
+  clearCvAnswersMatching((key) => cvAnswerKeyBelongsToUnit(key, unit));
+}
+
+/** Clear saved answers for one progress test (Test One–Five). */
+export function clearCvAnswersForTest(test: number) {
+  clearCvAnswersMatching((key) => cvAnswerKeyBelongsToTest(key, test));
 }
 
 export function cvAnswersStorageKey() {

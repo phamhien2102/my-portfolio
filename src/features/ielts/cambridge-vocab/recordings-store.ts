@@ -108,3 +108,33 @@ export async function clearAllCvRecordings() {
     /* ignore */
   }
 }
+
+/** Delete speaking clips whose ids match the predicate. */
+export async function clearCvRecordingsMatching(match: (id: string) => boolean) {
+  try {
+    const db = await openDb();
+    const ids = await new Promise<string[]>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly");
+      const request = tx.objectStore(STORE).getAllKeys();
+      request.onsuccess = () => {
+        resolve(
+          (request.result as IDBValidKey[])
+            .filter((key): key is string => typeof key === "string")
+            .filter(match),
+        );
+      };
+      request.onerror = () => reject(request.error ?? new Error("list failed"));
+    });
+    if (ids.length === 0) return;
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error("delete matched failed"));
+      const store = tx.objectStore(STORE);
+      for (const id of ids) store.delete(id);
+    });
+    notify();
+  } catch {
+    /* ignore */
+  }
+}

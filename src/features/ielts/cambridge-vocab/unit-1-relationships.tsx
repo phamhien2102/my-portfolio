@@ -21,9 +21,10 @@ export function Unit1Relationships() {
         <span className="cv-wash">Relationships</span>
       </p>
 
-      <div className="cv-spread">
-        <div className="cv-spread-main">
-          <div className="cv-exercise">
+      {/* Tip beside rubric; A/B/C figures + topic choices sit full-width underneath. */}
+      <div className="cv-exercise cv-u1-11">
+        <div className="cv-spread cv-spread-note">
+          <div className="cv-spread-main">
             <h2>
               <span className="cv-exercise-letter">1.1</span>
               <span className="cv-instruction">
@@ -31,34 +32,38 @@ export function Unit1Relationships() {
                 family, B your friends or C a teacher.
               </span>
             </h2>
-            <OpinionSelect topics={UNIT_1_EX_1_1_TOPICS} options={UNIT_1_EX_1_1_OPTIONS} />
           </div>
-
-          <div className="cv-exercise">
-            <h2>
-              <span className="cv-exercise-letter">1.2</span>
-              <TrackAudio track="1a" />
-              <span className="cv-instruction">
-                Listen to four people talking about the topics above. Write the number of the topic
-                (1–4) from the list above and the person/people the speakers say they would talk to
-                about this. Write the words that helped you decide.
-              </span>
-            </h2>
-            <SpeakerTable rows={UNIT_1_EX_1_2} />
-          </div>
+          <aside className="cv-spread-margin" aria-label="Vocabulary note">
+            <div className="cv-note">
+              <p className="cv-note-title">Vocabulary note</p>
+              <p className="cv-body">
+                Group words by meaning or form. The suffix <strong>-hood</strong> (adulthood,
+                brotherhood, fatherhood) shows something belongs to a particular group or stage of
+                life.
+              </p>
+            </div>
+          </aside>
         </div>
 
-        <aside className="cv-spread-margin" aria-label="Illustrations and vocabulary note">
+        <div className="cv-u1-11-legend">
           <RelationshipFigures />
-          <div className="cv-note">
-            <p className="cv-note-title">Vocabulary note</p>
-            <p className="cv-body">
-              Group words by meaning or form. The suffix <strong>-hood</strong> (adulthood,
-              brotherhood, fatherhood) shows something belongs to a particular group or stage of
-              life.
-            </p>
-          </div>
-        </aside>
+        </div>
+
+        <OpinionSelect topics={UNIT_1_EX_1_1_TOPICS} options={UNIT_1_EX_1_1_OPTIONS} />
+        <p className="cv-muted-hint">Self-check — answers vary.</p>
+      </div>
+
+      <div className="cv-exercise">
+        <h2>
+          <span className="cv-exercise-letter">1.2</span>
+          <TrackAudio track="1a" />
+          <span className="cv-instruction">
+            Listen to four people talking about the topics above. Write the number of the topic
+            (1–4) from the list above and the person/people the speakers say they would talk to
+            about this. Write the words that helped you decide.
+          </span>
+        </h2>
+        <SpeakerTable rows={UNIT_1_EX_1_2} />
       </div>
 
       <MatchExercise
