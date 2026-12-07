@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type DragEvent, type ReactNode } from "react";
 import { useCvPersistedState } from "./answers-store";
 
 import { ExerciseActions } from "./exercise-actions";
 import { TrackAudio } from "./track-audio";
+
+const BANK_CLOZE_MIME = "application/x-cv-bank-word";
 
 export type GapItem = {
   id: string;
@@ -106,6 +108,258 @@ export function GapExercise({
           );
         })}
       </ol>
+      <ExerciseActions
+        letter={letter}
+        checked={checked}
+        show={show}
+        onToggleCheck={() => setChecked((value) => !value)}
+        onToggleShow={() => setShow((value) => !value)}
+      />
+    </div>
+  );
+}
+
+export type BankClozeItem = {
+  id: string;
+  answers: readonly string[];
+};
+
+/**
+ * Book-style “words from the box” cloze: shaded bank + numbered gaps in a
+ * paragraph. Drag (or tap-to-pick) a bank chip into a gap; used words strike
+ * out in the bank. Typing remains as a fallback.
+ */
+export function BankClozeExercise({
+  letter,
+  instruction,
+  bank,
+  items,
+  template,
+  lead,
+  persistKey,
+}: {
+  letter: string;
+  instruction: string;
+  bank: readonly string[];
+  items: readonly BankClozeItem[];
+  /** Passage with `{{id}}` markers for each gap. */
+  template: string;
+  lead?: ReactNode;
+  persistKey?: string;
+}) {
+  const scope =
+    persistKey ??
+    `bank-cloze:${letter}:${items.map((item) => item.id).join("|")}:${template.slice(0, 40)}`;
+  const [answers, setAnswers] = useCvPersistedState<Record<string, string>>(scope, {});
+  const [checked, setChecked] = useState(false);
+  const [show, setShow] = useState(false);
+  const [dragWord, setDragWord] = useState<string | null>(null);
+  const [dropOver, setDropOver] = useState<string | null>(null);
+  const [pickedWord, setPickedWord] = useState<string | null>(null);
+
+  const answerById = new Map(items.map((item) => [item.id, item]));
+  const keyWords = new Set(items.flatMap((item) => item.answers.map((answer) => norm(answer))));
+  const usedWords = new Set(
+    Object.values(answers)
+      .map((value) => value.trim())
+      .filter(Boolean)
+      .map((value) => norm(value)),
+  );
+  // Fixed slot width from the longest bank word so Show answers never reflows.
+  const gapCh = Math.max(8, ...bank.map((word) => word.length), ...items.flatMap((item) => item.answers.map((a) => a.length))) + 1;
+
+  const placeWord = (gapId: string, word: string) => {
+    setChecked(false);
+    setPickedWord(null);
+    setAnswers((current) => {
+      const next = { ...current };
+      const displaced = next[gapId];
+      let sourceId: string | null = null;
+      for (const [id, value] of Object.entries(next)) {
+        if (norm(value) === norm(word)) {
+          sourceId = id;
+          break;
+        }
+      }
+      next[gapId] = word;
+      if (sourceId && sourceId !== gapId) {
+        // Moving between gaps swaps so a full board stays editable.
+        if (displaced?.trim()) next[sourceId] = displaced;
+        else delete next[sourceId];
+      }
+      return next;
+    });
+  };
+
+  const clearGap = (gapId: string) => {
+    setChecked(false);
+    setPickedWord(null);
+    setAnswers((current) => {
+      const next = { ...current };
+      delete next[gapId];
+      return next;
+    });
+  };
+
+  const onChipDragStart = (event: DragEvent<HTMLButtonElement>, word: string) => {
+    event.dataTransfer.setData(BANK_CLOZE_MIME, word);
+    event.dataTransfer.setData("text/plain", word);
+    event.dataTransfer.effectAllowed = "move";
+    setDragWord(word);
+    setPickedWord(null);
+  };
+
+  const onChipDragEnd = () => {
+    setDragWord(null);
+    setDropOver(null);
+  };
+
+  const allowDrop = (event: DragEvent, gapId: string) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (dropOver !== gapId) setDropOver(gapId);
+  };
+
+  const onGapDrop = (event: DragEvent, gapId: string) => {
+    event.preventDefault();
+    const word =
+      event.dataTransfer.getData(BANK_CLOZE_MIME) || event.dataTransfer.getData("text/plain");
+    setDropOver(null);
+    setDragWord(null);
+    if (!word.trim()) return;
+    placeWord(gapId, word.trim());
+  };
+
+  const renderPassage = () =>
+    template.split(/(\{\{\d+\}\})/g).map((part, index) => {
+      const match = /^\{\{(\d+)\}\}$/.exec(part);
+      if (!match) return <Fragment key={`t-${index}`}>{part}</Fragment>;
+      const id = match[1];
+      const item = answerById.get(id);
+      if (!item) return null;
+      const typed = answers[id] ?? "";
+      const value = show ? item.answers[0] : typed;
+      const ok = matches(typed, item.answers);
+      const filled = Boolean(value.trim());
+      const checkTone = checked && !show ? (ok ? "correct" : "wrong") : undefined;
+      return (
+        <span
+          key={`g-${id}`}
+          className="cv-bank-slot"
+          data-over={dropOver === id ? "true" : undefined}
+          data-filled={filled ? "true" : undefined}
+          data-show={show ? "true" : undefined}
+          data-picking={pickedWord && !show ? "true" : undefined}
+          data-result={checkTone}
+          onDragOver={(event) => allowDrop(event, id)}
+          onDragLeave={() => setDropOver((current) => (current === id ? null : current))}
+          onDrop={(event) => onGapDrop(event, id)}
+          onClick={() => {
+            if (show) return;
+            if (pickedWord) placeWord(id, pickedWord);
+          }}
+        >
+          <sup className="cv-bank-slot-num" aria-hidden="true">
+            {id}
+          </sup>
+          {/* Always the same fixed-width input so Show answers does not reflow the passage. */}
+          <input
+            className="cv-gap cv-bank-slot-input"
+            style={{ width: `${gapCh}ch`, minWidth: `${gapCh}ch` }}
+            aria-label={`Gap ${id}`}
+            title={show ? undefined : typed.trim() ? "Double-click to clear" : undefined}
+            value={value}
+            placeholder="········"
+            readOnly={show}
+            data-result={show ? "correct" : checkTone}
+            onChange={(event) => {
+              if (show) return;
+              setChecked(false);
+              const next = event.target.value;
+              setAnswers((current) => {
+                const copy = { ...current };
+                if (!next.trim()) delete copy[id];
+                else copy[id] = next;
+                return copy;
+              });
+            }}
+            onClick={(event) => {
+              if (show) return;
+              if (pickedWord) {
+                event.preventDefault();
+                event.stopPropagation();
+                placeWord(id, pickedWord);
+              }
+            }}
+            onDoubleClick={() => {
+              if (show || !typed.trim()) return;
+              clearGap(id);
+            }}
+          />
+        </span>
+      );
+    });
+
+  return (
+    <div className="cv-exercise cv-bank-cloze">
+      <h2>
+        <span className="cv-exercise-letter">{letter}</span>
+        <span className="cv-instruction">{instruction}</span>
+      </h2>
+      <div
+        className="cv-word-box cv-bank-cloze-box"
+        role="list"
+        aria-label="Word box"
+        data-picking={pickedWord ? "true" : undefined}
+      >
+        {bank.map((word) => {
+          const taken = usedWords.has(norm(word));
+          const inKey = keyWords.has(norm(word));
+          // Show-answers locks the key; otherwise struck chips stay movable.
+          const locked = show && inKey;
+          const struck = show ? inKey : taken;
+          return (
+            <button
+              key={word}
+              type="button"
+              role="listitem"
+              className="cv-bank-chip"
+              draggable={!locked}
+              disabled={locked}
+              data-used={struck ? "true" : undefined}
+              data-dragging={dragWord === word ? "true" : undefined}
+              data-picked={pickedWord === word ? "true" : undefined}
+              aria-label={
+                locked
+                  ? `${word}, answer revealed`
+                  : taken
+                    ? `${word}, placed — drag or click to move`
+                    : `${word}. Drag to a gap, or click to pick up`
+              }
+              onDragStart={(event) => onChipDragStart(event, word)}
+              onDragEnd={onChipDragEnd}
+              onClick={() => {
+                if (locked) return;
+                setPickedWord((current) => (current === word ? null : word));
+              }}
+            >
+              {struck ? <s className="cv-strike">{word}</s> : word}
+            </button>
+          );
+        })}
+      </div>
+      {lead}
+      <p className="cv-body cv-bank-cloze-text">{renderPassage()}</p>
+      {pickedWord && !show ? (
+        <p className="cv-muted-hint">
+          Selected: {pickedWord} — tap a gap to place
+          {usedWords.has(norm(pickedWord)) ? " (moves from its current gap)" : ""}
+        </p>
+      ) : !show && items.every((item) => Boolean(answers[item.id]?.trim())) ? (
+        <p className="cv-muted-hint">
+          Drag a struck word to move it, or double-click a gap to clear
+        </p>
+      ) : null}
       <ExerciseActions
         letter={letter}
         checked={checked}

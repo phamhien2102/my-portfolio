@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+
 /** Book illustrations beside exercises that have them. */
 
 type FigureProps = {
@@ -233,6 +237,142 @@ export function ComputerJunkFigure() {
         width={385}
         height={214}
       />
+    </figure>
+  );
+}
+
+/** Unit 13 · Globalisation — people around a globe beside 1.1 (book p. 68). */
+export function GlobeFigure() {
+  return (
+    <figure className="cv-u13-globe-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-13/globe.webp?v=2"
+        alt="Diverse group of young people gathered around a globe"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={461}
+        height={573}
+      />
+    </figure>
+  );
+}
+
+/** Unit 13 · Trends — population line chart beside 2.1 (book p. 69). */
+export function PopulationTrendFigure() {
+  return (
+    <figure className="cv-u13-population-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-13/population-trend.webp?v=3"
+        alt="Line chart of population trend from 2010 to 2050"
+        loading="lazy"
+        decoding="async"
+        width={308}
+        height={234}
+      />
+    </figure>
+  );
+}
+
+function ZoomInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Unit 13 · Trends — Australia age-group bar chart beside 2.3 (book p. 70). */
+export function AustraliaAgeFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-13/australia-age.webp?v=3";
+  const alt =
+    "Bar chart of percentage of total population by age group for Australia in 2002 and projected 2101";
+
+  return (
+    <figure className="cv-u13-australia-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={436} height={336} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom chart"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}
+
+/** Unit 13 · Test practice — GDP growth bar chart (book p. 71). */
+export function GdpGrowthFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-13/gdp-growth.webp?v=3";
+  const alt =
+    "Bar chart of average annual GDP growth for wealthy countries, globalisers and non-globalisers from the 1960s to the 1990s";
+
+  return (
+    <figure className="cv-u13-gdp-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={805} height={530} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom chart"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
     </figure>
   );
 }

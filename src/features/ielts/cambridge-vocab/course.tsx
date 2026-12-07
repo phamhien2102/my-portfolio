@@ -33,6 +33,7 @@ import {
   CV_U10,
   CV_U11,
   CV_U12,
+  CV_U13,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -82,6 +83,9 @@ import { Unit11Test } from "./unit-11-test";
 import { Unit12Telecom } from "./unit-12-telecom";
 import { Unit12Computers } from "./unit-12-computers";
 import { Unit12Test } from "./unit-12-test";
+import { Unit13Globalisation } from "./unit-13-globalisation";
+import { Unit13Trends } from "./unit-13-trends";
+import { Unit13Test } from "./unit-13-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 
@@ -126,6 +130,9 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U12.telecom]: () => <Unit12Telecom />,
   [CV_U12.computers]: () => <Unit12Computers />,
   [CV_U12.test]: () => <Unit12Test />,
+  [CV_U13.globalisation]: () => <Unit13Globalisation />,
+  [CV_U13.trends]: () => <Unit13Trends />,
+  [CV_U13.test]: () => <Unit13Test />,
 };
 
 const sans = Montserrat({
@@ -377,8 +384,7 @@ export function CambridgeVocabCourse() {
             const readable = part.chapters.filter((chapter) => !chapter.locked);
             const done = readable.filter((chapter) => progress.isDone(chapter.id)).length;
             // Keep units with a ✓ expanded so Course Progress is findable in the tree.
-            const open =
-              expanded[part.id] ?? (part.id === active.part.id || done > 0);
+            const open = expanded[part.id] ?? (part.id === active.part.id || done > 0);
             return (
               <li key={part.id}>
                 <button
@@ -571,7 +577,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–12 and Tests 1–2 are interactive in this build; later units unlock as content is
+        Units 1–13 and Tests 1–2 are interactive in this build; later units unlock as content is
         added.
       </p>
 

@@ -31,7 +31,7 @@ export const CV_UNIT_TITLES: readonly string[] = [
   "Reaching for the skies",
   "Design and innovation",
   "Information technology",
-  "The modern city",
+  "The modern world",
   "Architecture and housing",
   "The green revolution",
   "The energy crisis",
@@ -108,8 +108,8 @@ export const CV_UNIT_MAP: readonly UnitMap[] = [
     testPractice: "Speaking Parts 1–3",
   },
   {
-    topics: ["Cities and solutions", "Big cities"],
-    testPractice: "Academic Writing Task 1 (chart)",
+    topics: ["Globalisation", "Changing attitudes and trends"],
+    testPractice: "Academic Writing Task 1",
   },
   {
     topics: ["Urbanisation", "Architecture"],
@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–12 + Tests 1–2 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–13 + Tests 1–2 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -222,7 +222,7 @@ export const CV_PARTS: readonly CvPart[] = [
   testPart(2, false),
   unitPart(11, false),
   unitPart(12, false),
-  unitPart(13, true),
+  unitPart(13, false),
   unitPart(14, true),
   unitPart(15, true),
   testPart(3, true),
@@ -325,6 +325,13 @@ export const CV_U12 = {
   telecom: "cv-u12-telecommunications",
   computers: "cv-u12-computers-and-technology",
   test: "cv-u12-test",
+} as const;
+
+/** Stable ids for Unit 13 sections (used by chapter components). */
+export const CV_U13 = {
+  globalisation: "cv-u13-globalisation",
+  trends: "cv-u13-changing-attitudes-and-trends",
+  test: "cv-u13-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */
