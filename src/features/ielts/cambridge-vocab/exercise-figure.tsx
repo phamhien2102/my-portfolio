@@ -377,6 +377,66 @@ export function GdpGrowthFigure() {
   );
 }
 
+/** Unit 14 · Problems and solutions — traffic jam beside 1.1 (book p. 72). */
+export function TrafficFigure() {
+  return (
+    <figure className="cv-u14-traffic-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-14/traffic.webp?v=2"
+        alt="Overhead view of a dense traffic jam with cars and buses locked in a crossroads"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={323}
+        height={167}
+      />
+    </figure>
+  );
+}
+
+/** Unit 14 · Big city life — megacity skyline beside 2.1 (book p. 73). */
+export function MegacityFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-14/megacity.webp?v=2";
+  const alt = "Aerial view of a dense megacity packed with high-rise buildings";
+
+  return (
+    <figure className="cv-u14-megacity-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={345} height={200} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom megacity figure"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}
+
 /** Unit 9 · Test practice — hedgehog photo under the first Test tip (book p. 49). */
 export function HedgehogFigure() {
   return (

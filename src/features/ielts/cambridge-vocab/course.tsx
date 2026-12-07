@@ -34,6 +34,7 @@ import {
   CV_U11,
   CV_U12,
   CV_U13,
+  CV_U14,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -86,6 +87,9 @@ import { Unit12Test } from "./unit-12-test";
 import { Unit13Globalisation } from "./unit-13-globalisation";
 import { Unit13Trends } from "./unit-13-trends";
 import { Unit13Test } from "./unit-13-test";
+import { Unit14Problems } from "./unit-14-problems";
+import { Unit14City } from "./unit-14-city";
+import { Unit14Test } from "./unit-14-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 
@@ -133,6 +137,9 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U13.globalisation]: () => <Unit13Globalisation />,
   [CV_U13.trends]: () => <Unit13Trends />,
   [CV_U13.test]: () => <Unit13Test />,
+  [CV_U14.problems]: () => <Unit14Problems />,
+  [CV_U14.city]: () => <Unit14City />,
+  [CV_U14.test]: () => <Unit14Test />,
 };
 
 const sans = Montserrat({
@@ -577,7 +584,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–13 and Tests 1–2 are interactive in this build; later units unlock as content is
+        Units 1–14 and Tests 1–2 are interactive in this build; later units unlock as content is
         added.
       </p>
 

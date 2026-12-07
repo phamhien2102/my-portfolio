@@ -32,7 +32,7 @@ export const CV_UNIT_TITLES: readonly string[] = [
   "Design and innovation",
   "Information technology",
   "The modern world",
-  "Architecture and housing",
+  "Urbanisation",
   "The green revolution",
   "The energy crisis",
   "Talking business",
@@ -112,7 +112,7 @@ export const CV_UNIT_MAP: readonly UnitMap[] = [
     testPractice: "Academic Writing Task 1",
   },
   {
-    topics: ["Urbanisation", "Architecture"],
+    topics: ["Problems and solutions", "Big city life"],
     testPractice: "Academic / GT Reading Section 3",
   },
   {
@@ -223,7 +223,7 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(11, false),
   unitPart(12, false),
   unitPart(13, false),
-  unitPart(14, true),
+  unitPart(14, false),
   unitPart(15, true),
   testPart(3, true),
   unitPart(16, true),
@@ -332,6 +332,13 @@ export const CV_U13 = {
   globalisation: "cv-u13-globalisation",
   trends: "cv-u13-changing-attitudes-and-trends",
   test: "cv-u13-test",
+} as const;
+
+/** Stable ids for Unit 14 sections (used by chapter components). */
+export const CV_U14 = {
+  problems: "cv-u14-problems-and-solutions",
+  city: "cv-u14-big-city-life",
+  test: "cv-u14-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */
