@@ -224,6 +224,7 @@ export function MatchExercise({
   lead,
   hideHeader = false,
   persistKey,
+  listType = "1",
 }: {
   letter: string;
   instruction: string;
@@ -245,6 +246,8 @@ export function MatchExercise({
   hideHeader?: boolean;
   /** Stable storage key; defaults to letter + item ids. */
   persistKey?: string;
+  /** Book sometimes letters items A, B, C… instead of 1, 2, 3… */
+  listType?: "1" | "A" | "a";
 }) {
   const scope =
     persistKey ??
@@ -263,7 +266,7 @@ export function MatchExercise({
         </h2>
       ) : null}
       {lead}
-      <ol className="cv-list">
+      <ol className="cv-list" type={listType}>
         {items.map((item, index) => {
           const isExample = Boolean(item.example);
           const value = isExample ? item.answers[0]! : (answers[item.id] ?? "");
@@ -277,7 +280,13 @@ export function MatchExercise({
                   ? "correct"
                   : "wrong"
                 : undefined;
-          const label = `${letter} question ${index + 1}`;
+          const mark =
+            listType === "A"
+              ? String.fromCharCode(65 + index)
+              : listType === "a"
+                ? String.fromCharCode(97 + index)
+                : String(index + 1);
+          const label = `${letter} question ${mark}`;
           return (
             <li key={item.id}>
               <span className="cv-body">

@@ -1041,6 +1041,11 @@
 }
 
 .cv-app .cv-bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin: 0.75rem 0 0.35rem;
   padding: 0.55rem 0.7rem;
   border: 1px dashed #c5d8de;
   background: #f7fbfc;
@@ -1183,6 +1188,14 @@
 .cv-app .cv-bank-slot-input {
   box-sizing: content-box;
   margin: 0;
+}
+
+.cv-app .cv-bank-slot .cv-exam-example.cv-bank-slot-input {
+  display: inline-block;
+  padding: 0.05rem 0.2rem 0.1rem;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--cv-teal) 45%, transparent);
+  vertical-align: baseline;
+  line-height: 1.35;
 }
 
 /* Same box as a normal gap — only the fill/underline change, no reflow. */
@@ -1923,8 +1936,9 @@
   box-shadow: 3px 3px 0 rgba(20, 40, 48, 0.18);
 }
 
-/* Book Error warning uses the same white panel as Vocabulary note; ! badge carries the cue. */
+/* Book Error warning: same white panel; tab is “Error warning!”; ! sits on the top-right border. */
 .cv-app .cv-note[data-kind="error"] {
+  position: relative;
   border-color: #6f8a92;
   background: #fff;
 }
@@ -1934,7 +1948,7 @@
   background: #f3f8fb;
 }
 
-/* Book tab: teal pill + white circular badge (V / ! / i). */
+/* Book tab: teal pill + white circular badge (V / i). Error tabs omit the left badge. */
 .cv-app .chapter p.cv-note-title,
 .cv-app .cv-note-title {
   display: inline-flex;
@@ -1970,10 +1984,39 @@
   box-shadow: 0 0 0 1px #fff;
 }
 
+.cv-app .cv-note[data-kind="error"] .cv-note-title {
+  padding: 0.22rem 0.55rem;
+}
+
 .cv-app .cv-note[data-kind="error"] .cv-note-title::before {
+  content: none;
+  display: none;
+}
+
+/* Book places a radiating “!” badge on the top-right edge of the panel. */
+.cv-app .cv-note[data-kind="error"]::after {
   content: "!";
-  color: var(--cv-maroon, #8b1e2d);
-  border-color: var(--cv-maroon, #8b1e2d);
+  position: absolute;
+  top: -0.55rem;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1.5px solid #5f7380;
+  border-radius: 999px;
+  background: #fff;
+  color: #3d4f58;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  box-shadow:
+    0 0 0 1px #fff,
+    0 -0.28rem 0 -0.12rem #5f7380,
+    0.22rem -0.18rem 0 -0.12rem #5f7380,
+    -0.22rem -0.18rem 0 -0.12rem #5f7380;
 }
 
 .cv-app .cv-note[data-kind="tip"] .cv-note-title::before {
@@ -2336,6 +2379,15 @@
 .cv-app .cv-list {
   margin: 0.75rem 0 0;
   padding-inline-start: 1.25rem;
+}
+
+/* Beat shared `.chapter ol { list-style: decimal }` when MatchExercise uses letters. */
+.cv-app .chapter ol.cv-list[type="A"] {
+  list-style: upper-alpha;
+}
+
+.cv-app .chapter ol.cv-list[type="a"] {
+  list-style: lower-alpha;
 }
 
 .cv-app .cv-list li {
@@ -8019,5 +8071,188 @@ button.cv-u9-odd-word:hover {
 
   .cv-app .cv-u20-festival thead {
     display: none;
+  }
+}
+
+/* —— Unit 22 / 23 —— */
+.cv-app .cv-u23-charts-figure {
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(40rem, 100%);
+}
+
+.cv-app .cv-u23-charts-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Unit 23 · 1.5 vocab note — tiny 35%→10% / 1995–1997 demo from the book. */
+.cv-app .cv-u23-prep-demo {
+  display: grid;
+  grid-template-columns: auto 1.4rem auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 0.35rem;
+  row-gap: 0.1rem;
+  margin: 0.15rem 0.7rem 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cv-line);
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.cv-app .cv-u23-prep-demo-arrow {
+  display: block;
+  width: 100%;
+  height: 0;
+  border-top: 1.5px solid var(--cv-ink);
+  position: relative;
+}
+
+.cv-app .cv-u23-prep-demo-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3.5px;
+  border: 3.5px solid transparent;
+  border-left-color: var(--cv-ink);
+  border-right-width: 0;
+}
+
+.cv-app .cv-u22-week-words {
+  columns: 2;
+  column-gap: 1.5rem;
+}
+.cv-app .cv-u22-listen-grid {
+  columns: 2;
+  column-gap: 1.25rem;
+}
+.cv-app .cv-u22-cloze,
+.cv-app .cv-u23-cloze {
+  line-height: 1.85;
+}
+
+.cv-app .cv-u22-17 .cv-word-box {
+  margin: 0.85rem 0 1rem;
+}
+
+.cv-app .cv-u22-cloze > p {
+  margin: 0 0 0.9rem;
+  line-height: 1.9;
+}
+
+.cv-app .cv-u22-17-blank {
+  display: inline;
+  margin: 0 0.1rem;
+  white-space: nowrap;
+}
+
+.cv-app .cv-u22-17-num {
+  margin-right: 0.1rem;
+  font-size: 0.68em;
+  font-weight: 700;
+  color: var(--cv-teal);
+  vertical-align: super;
+  line-height: 0;
+}
+
+.cv-app .cv-u22-17-blank .cv-gap {
+  display: inline-block;
+  margin: 0;
+  padding: 0 0.15rem 0.05rem;
+  min-width: 0;
+  vertical-align: baseline;
+  box-sizing: content-box;
+}
+
+/* Unit 22 · 1.9 — book-style two-column stem + gap (+ ending); A–E | F–J. */
+.cv-app .cv-u22-19-lead {
+  margin: 0.85rem 0 0.45rem;
+}
+
+.cv-app .cv-u22-19-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 0.5rem 1.75rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u22-19-row {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(4.5rem, auto) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.45rem;
+  min-width: 0;
+}
+
+.cv-app .cv-u22-19-row[data-has-ending="true"] {
+  grid-template-columns: 1.15rem minmax(4.5rem, auto) minmax(0, 1fr) auto;
+}
+
+.cv-app .cv-u22-19-letter {
+  font-weight: 800;
+  color: var(--cv-ink-soft, #5a5048);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-app .cv-u22-19-stem {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cv-app .cv-u22-19-gap {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.05rem 0.2rem 0.1rem;
+}
+
+.cv-app .cv-u22-19-row .cv-exam-example.cv-u22-19-gap {
+  display: block;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--cv-teal) 45%, transparent);
+  line-height: 1.45;
+}
+
+.cv-app .cv-u22-19-ending {
+  font-size: 0.92em;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--cv-ink-soft, #5a5048) 85%, transparent);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u22-19-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 0.4rem;
+  }
+}
+
+.cv-app .cv-u23-check {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.cv-app .cv-u23-trend-table {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .cv-app .cv-u22-week-words,
+  .cv-app .cv-u22-listen-grid {
+    columns: 1;
+  }
+  .cv-app .cv-u23-trend-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

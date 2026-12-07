@@ -816,3 +816,130 @@ export function SpeakingFigures() {
     </div>
   );
 }
+
+/** Unit 23 · Chart type illustrations A–F (book p. 118). */
+export function ChartTypesFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-23/chart-types.webp?v=2";
+  const alt =
+    "Illustrations A to F: bar chart, flowchart, pie chart, process diagram, line graph, and table";
+
+  return (
+    <figure className="cv-u23-charts-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={852} height={578} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom chart types"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}
+
+/** Unit 23 · National recycling rates graph (book p. 119). */
+export function RecyclingRatesFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-23/recycling-rates.webp?v=1";
+  const alt = "National Recycling Rates, 1960 to 2005 — percent recycling and total waste recovery";
+
+  return (
+    <figure className="cv-u23-charts-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={1410} height={636} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom recycling rates graph"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}
+
+/** Unit 23 · How chewing gum is made (book p. 121). */
+export function ChewingGumFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-23/chewing-gum.webp?v=2";
+  const alt = "Process diagram: how chewing gum is made";
+
+  return (
+    <figure className="cv-u23-charts-figure">
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={1024} height={507} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom chewing gum diagram"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}

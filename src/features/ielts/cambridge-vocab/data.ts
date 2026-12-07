@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–20 + Tests 1–4 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–23 + Tests 1–4 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -233,8 +233,8 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(20, false),
   testPart(4, false),
   unitPart(21, false),
-  unitPart(22, true),
-  unitPart(23, true),
+  unitPart(22, false),
+  unitPart(23, false),
   unitPart(24, true),
   unitPart(25, true),
   testPart(5, true),
@@ -387,6 +387,18 @@ export const CV_U20 = {
 export const CV_U21 = {
   usingDictionary: "cv-u21-using-a-dictionary",
   wordFamilies: "cv-u21-word-families",
+} as const;
+
+/** Stable ids for Unit 22 sections (used by chapter components). */
+export const CV_U22 = {
+  learning: "cv-u22-learning-vocabulary",
+  collocation: "cv-u22-collocation",
+} as const;
+
+/** Stable ids for Unit 23 sections (used by chapter components). */
+export const CV_U23 = {
+  data: "cv-u23-data-graphs-and-tables",
+  diagrams: "cv-u23-diagrams-and-processes",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

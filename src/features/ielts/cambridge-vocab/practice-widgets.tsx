@@ -122,12 +122,15 @@ export function GapExercise({
 export type BankClozeItem = {
   id: string;
   answers: readonly string[];
+  /** Book worked example — always filled, not scored. */
+  example?: boolean;
 };
 
 /**
  * Book-style “words from the box” cloze: shaded bank + numbered gaps in a
  * paragraph. Drag (or tap-to-pick) a bank chip into a gap; used words strike
- * out in the bank. Typing remains as a fallback.
+ * out in the bank unless `reuseBank`. Typing remains as a fallback (edit after
+ * drop when the gap needs a different word form).
  */
 export function BankClozeExercise({
   letter,
@@ -137,6 +140,7 @@ export function BankClozeExercise({
   template,
   lead,
   persistKey,
+  reuseBank = false,
 }: {
   letter: string;
   instruction: string;
@@ -146,6 +150,8 @@ export function BankClozeExercise({
   template: string;
   lead?: ReactNode;
   persistKey?: string;
+  /** Book says some words can be used more than once — keep chips available. */
+  reuseBank?: boolean;
 }) {
   const scope =
     persistKey ??
@@ -158,6 +164,7 @@ export function BankClozeExercise({
   const [pickedWord, setPickedWord] = useState<string | null>(null);
 
   const answerById = new Map(items.map((item) => [item.id, item]));
+  const scoredItems = items.filter((item) => !item.example);
   const keyWords = new Set(items.flatMap((item) => item.answers.map((answer) => norm(answer))));
   const usedWords = new Set(
     Object.values(answers)
@@ -174,23 +181,27 @@ export function BankClozeExercise({
     ) + 1;
 
   const placeWord = (gapId: string, word: string) => {
+    if (answerById.get(gapId)?.example) return;
     setChecked(false);
     setPickedWord(null);
     setAnswers((current) => {
       const next = { ...current };
-      const displaced = next[gapId];
-      let sourceId: string | null = null;
-      for (const [id, value] of Object.entries(next)) {
-        if (norm(value) === norm(word)) {
-          sourceId = id;
-          break;
-        }
-      }
       next[gapId] = word;
-      if (sourceId && sourceId !== gapId) {
-        // Moving between gaps swaps so a full board stays editable.
-        if (displaced?.trim()) next[sourceId] = displaced;
-        else delete next[sourceId];
+      if (!reuseBank) {
+        const displaced = current[gapId];
+        let sourceId: string | null = null;
+        for (const [id, value] of Object.entries(next)) {
+          if (id === gapId) continue;
+          if (norm(value) === norm(word)) {
+            sourceId = id;
+            break;
+          }
+        }
+        if (sourceId) {
+          // Moving between gaps swaps so a full board stays editable.
+          if (displaced?.trim()) next[sourceId] = displaced;
+          else delete next[sourceId];
+        }
       }
       return next;
     });
@@ -238,6 +249,18 @@ export function BankClozeExercise({
   const renderGapSlot = (id: string) => {
     const item = answerById.get(id);
     if (!item) return null;
+    if (item.example) {
+      return (
+        <span key={`g-${id}`} className="cv-bank-slot" data-filled="true" data-show="true">
+          <sup className="cv-bank-slot-num" aria-hidden="true">
+            {id}
+          </sup>
+          <span className="cv-exam-example cv-bank-slot-input" style={{ width: `${gapCh}ch` }}>
+            {item.answers[0]}
+          </span>
+        </span>
+      );
+    }
     const typed = answers[id] ?? "";
     const value = show ? item.answers[0] : typed;
     const ok = matches(typed, item.answers);
@@ -327,11 +350,11 @@ export function BankClozeExercise({
         data-picking={pickedWord ? "true" : undefined}
       >
         {bank.map((word) => {
-          const taken = usedWords.has(norm(word));
+          const taken = !reuseBank && usedWords.has(norm(word));
           const inKey = keyWords.has(norm(word));
           // Show-answers locks the key; otherwise struck chips stay movable.
           const locked = show && inKey;
-          const struck = show ? inKey : taken;
+          const struck = reuseBank ? false : show ? inKey : taken;
           return (
             <button
               key={word}
@@ -373,11 +396,14 @@ export function BankClozeExercise({
       {pickedWord && !show ? (
         <p className="cv-muted-hint">
           Selected: {pickedWord} — tap a gap to place
-          {usedWords.has(norm(pickedWord)) ? " (moves from its current gap)" : ""}
+          {!reuseBank && usedWords.has(norm(pickedWord)) ? " (moves from its current gap)" : ""}
+          {reuseBank ? ". Edit the gap if you need a different word form" : ""}
         </p>
-      ) : !show && items.every((item) => Boolean(answers[item.id]?.trim())) ? (
+      ) : !show && scoredItems.every((item) => Boolean(answers[item.id]?.trim())) ? (
         <p className="cv-muted-hint">
-          Drag a struck word to move it, or double-click a gap to clear
+          {reuseBank
+            ? "Double-click a gap to clear. Edit after dropping if the form changes."
+            : "Drag a struck word to move it, or double-click a gap to clear"}
         </p>
       ) : null}
       <ExerciseActions

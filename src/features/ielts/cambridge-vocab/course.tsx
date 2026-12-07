@@ -43,6 +43,8 @@ import {
   CV_U2,
   CV_U20,
   CV_U21,
+  CV_U22,
+  CV_U23,
   CV_U3,
   CV_U4,
   CV_U5,
@@ -117,6 +119,10 @@ import { Unit20Performing } from "./unit-20-performing";
 import { Unit20Test } from "./unit-20-test";
 import { Unit21UsingDictionary } from "./unit-21-using-a-dictionary";
 import { Unit21WordFamilies } from "./unit-21-word-families";
+import { Unit22Learning } from "./unit-22-learning";
+import { Unit22Collocation } from "./unit-22-collocation";
+import { Unit23Data } from "./unit-23-data";
+import { Unit23Diagrams } from "./unit-23-diagrams";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 import { Test3 } from "./test-3";
@@ -191,6 +197,10 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U21.usingDictionary]: () => <Unit21UsingDictionary />,
   [CV_U21.wordFamilies]: () => <Unit21WordFamilies />,
   "cv-t4": () => <Test4 />,
+  [CV_U22.learning]: () => <Unit22Learning />,
+  [CV_U22.collocation]: () => <Unit22Collocation />,
+  [CV_U23.data]: () => <Unit23Data />,
+  [CV_U23.diagrams]: () => <Unit23Diagrams />,
 };
 
 const sans = Montserrat({
@@ -635,7 +645,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–18 and Tests 1–3 are interactive in this build; later units unlock as content is
+        Units 1–23 and Tests 1–4 are interactive in this build; later units unlock as content is
         added.
       </p>
 
