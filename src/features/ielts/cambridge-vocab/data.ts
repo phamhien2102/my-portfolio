@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–13 + Tests 1–2 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–16 + Tests 1–3 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -224,9 +224,9 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(12, false),
   unitPart(13, false),
   unitPart(14, false),
-  unitPart(15, true),
-  testPart(3, true),
-  unitPart(16, true),
+  unitPart(15, false),
+  testPart(3, false),
+  unitPart(16, false),
   unitPart(17, true),
   unitPart(18, true),
   unitPart(19, true),
@@ -339,6 +339,20 @@ export const CV_U14 = {
   problems: "cv-u14-problems-and-solutions",
   city: "cv-u14-big-city-life",
   test: "cv-u14-test",
+} as const;
+
+/** Stable ids for Unit 15 sections (used by chapter components). */
+export const CV_U15 = {
+  environment: "cv-u15-the-environment",
+  climate: "cv-u15-climate-change-and-pollution",
+  test: "cv-u15-test",
+} as const;
+
+/** Stable ids for Unit 16 sections (used by chapter components). */
+export const CV_U16 = {
+  resources: "cv-u16-natural-resources",
+  fuels: "cv-u16-alternative-fuels",
+  test: "cv-u16-test",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */

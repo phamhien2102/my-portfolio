@@ -47,7 +47,11 @@ export function ProgressTest({
   range?: string;
   items: readonly ProgressMcq[];
 }) {
-  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>("progress-test:answers", {});
+  // Per-test key so Test One/Two/Three answers do not overwrite each other.
+  const [answers, setAnswers] = useCvPersistedState<Record<number, string>>(
+    `${sectionId}:answers`,
+    {},
+  );
   const [checked, setChecked] = useState(false);
   const [show, setShow] = useState(false);
 

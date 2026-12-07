@@ -35,6 +35,8 @@ import {
   CV_U12,
   CV_U13,
   CV_U14,
+  CV_U15,
+  CV_U16,
   CV_U2,
   CV_U3,
   CV_U4,
@@ -90,8 +92,15 @@ import { Unit13Test } from "./unit-13-test";
 import { Unit14Problems } from "./unit-14-problems";
 import { Unit14City } from "./unit-14-city";
 import { Unit14Test } from "./unit-14-test";
+import { Unit15Environment } from "./unit-15-environment";
+import { Unit15Climate } from "./unit-15-climate";
+import { Unit15Test } from "./unit-15-test";
+import { Unit16Resources } from "./unit-16-resources";
+import { Unit16Fuels } from "./unit-16-fuels";
+import { Unit16Test } from "./unit-16-test";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
+import { Test3 } from "./test-3";
 
 /** Only the active chapter mounts — keeps other sections out of the DOM. */
 const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
@@ -140,6 +149,13 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U14.problems]: () => <Unit14Problems />,
   [CV_U14.city]: () => <Unit14City />,
   [CV_U14.test]: () => <Unit14Test />,
+  [CV_U15.environment]: () => <Unit15Environment />,
+  [CV_U15.climate]: () => <Unit15Climate />,
+  [CV_U15.test]: () => <Unit15Test />,
+  "cv-t3": () => <Test3 />,
+  [CV_U16.resources]: () => <Unit16Resources />,
+  [CV_U16.fuels]: () => <Unit16Fuels />,
+  [CV_U16.test]: () => <Unit16Test />,
 };
 
 const sans = Montserrat({
@@ -584,7 +600,7 @@ export function CambridgeVocabCourse() {
 
       <p className="colophon">
         Based on Cambridge Vocabulary for IELTS by Pauline Cullen (Cambridge University Press).
-        Units 1–14 and Tests 1–2 are interactive in this build; later units unlock as content is
+        Units 1–16 and Tests 1–3 are interactive in this build; later units unlock as content is
         added.
       </p>
 

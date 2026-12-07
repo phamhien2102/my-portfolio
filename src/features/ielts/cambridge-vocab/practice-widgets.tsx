@@ -166,7 +166,12 @@ export function BankClozeExercise({
       .map((value) => norm(value)),
   );
   // Fixed slot width from the longest bank word so Show answers never reflows.
-  const gapCh = Math.max(8, ...bank.map((word) => word.length), ...items.flatMap((item) => item.answers.map((a) => a.length))) + 1;
+  const gapCh =
+    Math.max(
+      8,
+      ...bank.map((word) => word.length),
+      ...items.flatMap((item) => item.answers.map((a) => a.length)),
+    ) + 1;
 
   const placeWord = (gapId: string, word: string) => {
     setChecked(false);
@@ -230,75 +235,84 @@ export function BankClozeExercise({
     placeWord(gapId, word.trim());
   };
 
-  const renderPassage = () =>
-    template.split(/(\{\{\d+\}\})/g).map((part, index) => {
-      const match = /^\{\{(\d+)\}\}$/.exec(part);
-      if (!match) return <Fragment key={`t-${index}`}>{part}</Fragment>;
-      const id = match[1];
-      const item = answerById.get(id);
-      if (!item) return null;
-      const typed = answers[id] ?? "";
-      const value = show ? item.answers[0] : typed;
-      const ok = matches(typed, item.answers);
-      const filled = Boolean(value.trim());
-      const checkTone = checked && !show ? (ok ? "correct" : "wrong") : undefined;
-      return (
-        <span
-          key={`g-${id}`}
-          className="cv-bank-slot"
-          data-over={dropOver === id ? "true" : undefined}
-          data-filled={filled ? "true" : undefined}
-          data-show={show ? "true" : undefined}
-          data-picking={pickedWord && !show ? "true" : undefined}
-          data-result={checkTone}
-          onDragOver={(event) => allowDrop(event, id)}
-          onDragLeave={() => setDropOver((current) => (current === id ? null : current))}
-          onDrop={(event) => onGapDrop(event, id)}
-          onClick={() => {
+  const renderGapSlot = (id: string) => {
+    const item = answerById.get(id);
+    if (!item) return null;
+    const typed = answers[id] ?? "";
+    const value = show ? item.answers[0] : typed;
+    const ok = matches(typed, item.answers);
+    const filled = Boolean(value.trim());
+    const checkTone = checked && !show ? (ok ? "correct" : "wrong") : undefined;
+    return (
+      <span
+        key={`g-${id}`}
+        className="cv-bank-slot"
+        data-over={dropOver === id ? "true" : undefined}
+        data-filled={filled ? "true" : undefined}
+        data-show={show ? "true" : undefined}
+        data-picking={pickedWord && !show ? "true" : undefined}
+        data-result={checkTone}
+        onDragOver={(event) => allowDrop(event, id)}
+        onDragLeave={() => setDropOver((current) => (current === id ? null : current))}
+        onDrop={(event) => onGapDrop(event, id)}
+        onClick={() => {
+          if (show) return;
+          if (pickedWord) placeWord(id, pickedWord);
+        }}
+      >
+        <sup className="cv-bank-slot-num" aria-hidden="true">
+          {id}
+        </sup>
+        {/* Always the same fixed-width input so Show answers does not reflow the passage. */}
+        <input
+          className="cv-gap cv-bank-slot-input"
+          style={{ width: `${gapCh}ch`, minWidth: `${gapCh}ch` }}
+          aria-label={`Gap ${id}`}
+          title={show ? undefined : typed.trim() ? "Double-click to clear" : undefined}
+          value={value}
+          placeholder="········"
+          readOnly={show}
+          data-result={show ? "correct" : checkTone}
+          onChange={(event) => {
             if (show) return;
-            if (pickedWord) placeWord(id, pickedWord);
+            setChecked(false);
+            const next = event.target.value;
+            setAnswers((current) => {
+              const copy = { ...current };
+              if (!next.trim()) delete copy[id];
+              else copy[id] = next;
+              return copy;
+            });
           }}
-        >
-          <sup className="cv-bank-slot-num" aria-hidden="true">
-            {id}
-          </sup>
-          {/* Always the same fixed-width input so Show answers does not reflow the passage. */}
-          <input
-            className="cv-gap cv-bank-slot-input"
-            style={{ width: `${gapCh}ch`, minWidth: `${gapCh}ch` }}
-            aria-label={`Gap ${id}`}
-            title={show ? undefined : typed.trim() ? "Double-click to clear" : undefined}
-            value={value}
-            placeholder="········"
-            readOnly={show}
-            data-result={show ? "correct" : checkTone}
-            onChange={(event) => {
-              if (show) return;
-              setChecked(false);
-              const next = event.target.value;
-              setAnswers((current) => {
-                const copy = { ...current };
-                if (!next.trim()) delete copy[id];
-                else copy[id] = next;
-                return copy;
-              });
-            }}
-            onClick={(event) => {
-              if (show) return;
-              if (pickedWord) {
-                event.preventDefault();
-                event.stopPropagation();
-                placeWord(id, pickedWord);
-              }
-            }}
-            onDoubleClick={() => {
-              if (show || !typed.trim()) return;
-              clearGap(id);
-            }}
-          />
-        </span>
-      );
+          onClick={(event) => {
+            if (show) return;
+            if (pickedWord) {
+              event.preventDefault();
+              event.stopPropagation();
+              placeWord(id, pickedWord);
+            }
+          }}
+          onDoubleClick={() => {
+            if (show || !typed.trim()) return;
+            clearGap(id);
+          }}
+        />
+      </span>
+    );
+  };
+
+  const renderChunk = (chunk: string, keyPrefix: string) =>
+    chunk.split(/(\{\{\d+\}\}|\*\*[^*]+\*\*|__[^_]+__)/g).map((part, index) => {
+      const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+      if (bold) return <strong key={`${keyPrefix}-b${index}`}>{bold[1]}</strong>;
+      const under = /^__([^_]+)__$/.exec(part);
+      if (under) return <u key={`${keyPrefix}-u${index}`}>{under[1]}</u>;
+      const match = /^\{\{(\d+)\}\}$/.exec(part);
+      if (!match) return <Fragment key={`${keyPrefix}-t${index}`}>{part}</Fragment>;
+      return <Fragment key={`${keyPrefix}-g${match[1]}`}>{renderGapSlot(match[1]!)}</Fragment>;
     });
+
+  const paragraphs = template.split(/\n\n+/);
 
   return (
     <div className="cv-exercise cv-bank-cloze">
@@ -349,7 +363,13 @@ export function BankClozeExercise({
         })}
       </div>
       {lead}
-      <p className="cv-body cv-bank-cloze-text">{renderPassage()}</p>
+      <div className="cv-body cv-bank-cloze-text">
+        {paragraphs.length > 1
+          ? paragraphs.map((paragraph, pIndex) => (
+              <p key={`p-${pIndex}`}>{renderChunk(paragraph, `p${pIndex}`)}</p>
+            ))
+          : renderChunk(template, "t")}
+      </div>
       {pickedWord && !show ? (
         <p className="cv-muted-hint">
           Selected: {pickedWord} — tap a gap to place

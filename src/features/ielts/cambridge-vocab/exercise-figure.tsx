@@ -395,6 +395,91 @@ export function TrafficFigure() {
   );
 }
 
+/** Unit 16 · Natural resources — kitchen energy waste beside 1.1 (book p. 84). */
+export function KitchenWasteFigure() {
+  return (
+    <figure className="cv-u16-kitchen-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-16/kitchen.webp?v=2"
+        alt="Kitchen with pots boiling, a microwave, oven and running tap, suggesting wasted energy"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={584}
+        height={546}
+      />
+    </figure>
+  );
+}
+
+/** Unit 15 · The environment — leaflet cartoon beside 1.1 (book p. 78). */
+export function LeafletFigure() {
+  return (
+    <figure className="cv-u15-leaflet-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-15/leaflet.webp?v=5"
+        alt="Man in a SAVE THE ENVIRONMENT sandwich board handing leaflets to two pedestrians"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={585}
+        height={603}
+      />
+    </figure>
+  );
+}
+
+/** Unit 15 · Test practice — aluminium can recycling flowchart (book p. 81). */
+export function AluminiumFlowFigure() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const src = "/ielts/cambridge-vocab/unit-15/aluminium-flow.webp?v=5";
+  const alt =
+    "Flowchart of aluminium can recycling: collection, cleaning and shredding, heating, rolling, recycling into new cans, and reusing (74% UK)";
+
+  return (
+    <figure className="cv-u15-aluminium-figure">
+      <p className="cv-u15-aluminium-title">
+        The flowchart below shows the recycling process of aluminium cans.
+      </p>
+      <div className="cv-u13-zoom-wrap">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={837} height={604} />
+        <button
+          type="button"
+          className="cv-u13-zoom-btn"
+          aria-label="Zoom aluminium recycling flowchart"
+          onClick={() => dialogRef.current?.showModal()}
+        >
+          <ZoomInIcon />
+        </button>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="cv-u13-zoom-dialog"
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") dialogRef.current?.close();
+        }}
+      >
+        <form method="dialog" className="cv-u13-zoom-toolbar">
+          <button type="submit" className="cv-u13-zoom-close" aria-label="Close zoom">
+            Close
+          </button>
+        </form>
+        <p className="cv-u15-aluminium-title">
+          The flowchart below shows the recycling process of aluminium cans.
+        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} />
+      </dialog>
+    </figure>
+  );
+}
+
 /** Unit 14 · Big city life — megacity skyline beside 2.1 (book p. 73). */
 export function MegacityFigure() {
   const dialogRef = useRef<HTMLDialogElement>(null);
