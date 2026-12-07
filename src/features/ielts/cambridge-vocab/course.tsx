@@ -39,7 +39,10 @@ import {
   CV_U16,
   CV_U17,
   CV_U18,
+  CV_U19,
   CV_U2,
+  CV_U20,
+  CV_U21,
   CV_U3,
   CV_U4,
   CV_U5,
@@ -106,9 +109,18 @@ import { Unit17Test } from "./unit-17-test";
 import { Unit18Crime } from "./unit-18-crime";
 import { Unit18Punishment } from "./unit-18-punishment";
 import { Unit18Test } from "./unit-18-test";
+import { Unit19News } from "./unit-19-news";
+import { Unit19Fame } from "./unit-19-fame";
+import { Unit19Test } from "./unit-19-test";
+import { Unit20Appreciation } from "./unit-20-appreciation";
+import { Unit20Performing } from "./unit-20-performing";
+import { Unit20Test } from "./unit-20-test";
+import { Unit21UsingDictionary } from "./unit-21-using-a-dictionary";
+import { Unit21WordFamilies } from "./unit-21-word-families";
 import { Test1 } from "./test-1";
 import { Test2 } from "./test-2";
 import { Test3 } from "./test-3";
+import { Test4 } from "./test-4";
 
 /** Only the active chapter mounts — keeps other sections out of the DOM. */
 const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
@@ -170,6 +182,15 @@ const CHAPTER_VIEWS: Readonly<Record<string, () => ReactNode>> = {
   [CV_U18.crime]: () => <Unit18Crime />,
   [CV_U18.punishment]: () => <Unit18Punishment />,
   [CV_U18.test]: () => <Unit18Test />,
+  [CV_U19.news]: () => <Unit19News />,
+  [CV_U19.fame]: () => <Unit19Fame />,
+  [CV_U19.test]: () => <Unit19Test />,
+  [CV_U20.appreciation]: () => <Unit20Appreciation />,
+  [CV_U20.performing]: () => <Unit20Performing />,
+  [CV_U20.test]: () => <Unit20Test />,
+  [CV_U21.usingDictionary]: () => <Unit21UsingDictionary />,
+  [CV_U21.wordFamilies]: () => <Unit21WordFamilies />,
+  "cv-t4": () => <Test4 />,
 };
 
 const sans = Montserrat({

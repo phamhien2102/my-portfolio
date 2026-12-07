@@ -593,6 +593,42 @@ export function CourtFigure() {
   );
 }
 
+/** Unit 19 · The news — broadcast control room beside 1.1 (book p. 98). */
+export function NewsroomFigure() {
+  return (
+    <figure className="cv-u19-newsroom-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-19/newsroom.webp?v=2"
+        alt="Broadcast control room with a wall of television monitors showing news feeds above desks and screens"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={453}
+        height={309}
+      />
+    </figure>
+  );
+}
+
+/** Unit 20 · Art appreciation — numbered 1–7 art-form photos for 1.1 (book p. 102). */
+export function ArtFormsFigure() {
+  return (
+    <figure className="cv-u20-art-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/ielts/cambridge-vocab/unit-20/art-forms.webp?v=2"
+        alt="Seven numbered photos: 1 an abstract painting, 2 a ballerina, 3 an old-master portrait, 4 actors on a theatre stage, 5 an opera singer, 6 an orchestra, 7 a marble sculpture"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        width={837}
+        height={426}
+      />
+    </figure>
+  );
+}
+
 /** Unit 9 · Test practice — hedgehog photo under the first Test tip (book p. 49). */
 export function HedgehogFigure() {
   return (

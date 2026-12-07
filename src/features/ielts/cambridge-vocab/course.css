@@ -7311,3 +7311,361 @@ button.cv-u9-odd-word:hover {
     max-width: none;
   }
 }
+
+/* Unit 19 · The media */
+.cv-app .cv-u19-newsroom-figure {
+  margin: 0.15rem 0 0.55rem;
+  max-width: 18rem;
+  width: 100%;
+}
+
+.cv-app .chapter .cv-u19-newsroom-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.cv-app .cv-u19-11-spread {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+}
+
+.cv-app .cv-u19-11-spread .cv-spread-margin,
+.cv-app .cv-u19-31-spread .cv-spread-margin {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--topbar-h, 3.5rem) + 1rem);
+  z-index: 2;
+  background: #fff;
+  padding-bottom: 0.25rem;
+}
+
+.cv-app .cv-u19-11-options {
+  margin: 0.15rem 0 0.35rem;
+  padding-inline-start: 1.5rem;
+}
+
+.cv-app .cv-u19-11-options li {
+  margin: 0.15rem 0;
+}
+
+.cv-app .cv-u19-tf-fix {
+  min-width: 14rem;
+}
+
+.cv-app .cv-u19-15 > li > .cv-body {
+  margin: 0 0 0.2rem;
+}
+
+.cv-app .cv-u19-15-gap {
+  width: min(100%, 30rem);
+  margin-left: 0;
+}
+
+.cv-app .cv-u19-notebook {
+  max-width: 40rem;
+}
+
+.cv-app .cv-u19-notebook th[scope="row"] {
+  width: 33.33%;
+  font-weight: 400;
+}
+
+/* Book p.100: two-column Positive | Negative box. */
+.cv-app .cv-u19-sort-table {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cv-app .cv-u19-sort-table .cv-u9-sort-col {
+  min-height: 12rem;
+}
+
+.cv-app .cv-u19-sort-table .cv-u9-sort-body {
+  min-height: 9.5rem;
+}
+
+.cv-app .cv-u19-cloze-text,
+.cv-app .cv-u20-cloze-text {
+  margin: 0;
+  line-height: 2;
+}
+
+.cv-app .cv-u19-33-gap,
+.cv-app .cv-u20-cloze-gap {
+  white-space: nowrap;
+}
+
+.cv-app .cv-u19-gap-num {
+  margin-right: 0.1rem;
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+.cv-app .cv-u19-seed-blank .cv-cloze-input {
+  width: 7.5rem;
+  min-width: 6rem;
+}
+
+/* Book p.100: four columns, read top to bottom (artificial / attention / biased …). */
+.cv-app .cv-u19-sound-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: 0.45rem 1.25rem;
+  margin: 0.65rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u19-sound-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.cv-app .cv-u19-sound-item .cv-choice,
+.cv-app .cv-u19-sound-item .cv-exam-example {
+  min-width: 3.5rem;
+}
+
+@media (max-width: 900px) {
+  .cv-app .cv-u19-sound-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+  }
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u19-11-spread .cv-spread-margin,
+  .cv-app .cv-u19-31-spread .cv-spread-margin {
+    position: static;
+    max-width: min(100%, 18rem);
+    margin: 0.35rem auto 0.85rem;
+  }
+
+  .cv-app .cv-u19-31-spread .cv-spread-margin {
+    max-width: none;
+  }
+
+  .cv-app .cv-u19-sort-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u19-sort-table .cv-u9-sort-col {
+    border-right: 0;
+    border-bottom: 1.5px solid #1a1a1a;
+    min-height: 0;
+  }
+
+  .cv-app .cv-u19-sort-table .cv-u9-sort-col:last-child {
+    border-bottom: 0;
+  }
+
+  .cv-app .cv-u19-tf-fix {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Unit 21 · Word families DnD board (6 columns in a 3-col grid). */
+.cv-app .cv-u21-wf-table .cv-u9-sort-col:nth-child(3n) {
+  border-right: 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u21-wf-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-app .cv-u21-wf-table .cv-u9-sort-col {
+    border-right: 0;
+    border-bottom: 1.5px solid #1a1a1a;
+    min-height: 0;
+  }
+
+  .cv-app .cv-u21-wf-table .cv-u9-sort-col:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Unit 20 · The arts */
+.cv-app .cv-u20-art-figure {
+  margin: 0.45rem 0 0.75rem;
+  max-width: 44rem;
+}
+
+.cv-app .chapter .cv-u20-art-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.cv-app .cv-u20-art-table {
+  table-layout: fixed;
+  max-width: 44rem;
+}
+
+.cv-app .chapter .cv-u20-art-table th {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cv-app .cv-table .cv-u20-art-num {
+  width: 5rem;
+  text-align: center;
+}
+
+.cv-app .cv-u20-art-table .cv-gap {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.cv-app .cv-u20-article {
+  margin: 0.35rem 0 0.75rem;
+}
+
+.cv-app .cv-u20-article-title {
+  margin: 0 0 0.55rem;
+}
+
+.cv-app .cv-u20-article-p {
+  margin: 0 0 0.65rem;
+  line-height: 1.65;
+}
+
+/* Book p.103: column A notes beside column B definitions, one row per festival. */
+.cv-app .cv-u20-festival {
+  table-layout: fixed;
+  border: 1.5px solid #1a1a1a;
+}
+
+.cv-app .cv-u20-festival th,
+.cv-app .cv-u20-festival td {
+  width: 50%;
+  border: 1px solid #1a1a1a;
+}
+
+.cv-app .chapter .cv-u20-festival th {
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--cv-ink);
+  background: #fff;
+}
+
+.cv-app .cv-u20-festival-head {
+  margin: 0 0 0.25rem;
+}
+
+.cv-app .cv-u20-festival-lines {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  list-style: disc;
+}
+
+.cv-app .cv-u20-festival-lines li {
+  margin: 0.3rem 0;
+}
+
+.cv-app .cv-u20-note-gap {
+  white-space: nowrap;
+}
+
+.cv-app .cv-u20-note-input {
+  min-width: 6.5rem;
+  width: 7.5rem;
+}
+
+.cv-app .cv-u20-defs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u20-def {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+}
+
+.cv-app .cv-u20-def-num {
+  flex: 0 0 1.25rem;
+  text-align: right;
+}
+
+.cv-app .cv-u20-def-input {
+  min-width: 7rem;
+  width: 8.5rem;
+}
+
+.cv-app .cv-u20-wb {
+  max-width: 40rem;
+}
+
+.cv-app .cv-u20-cloze-input {
+  min-width: 6.5rem;
+  width: 8rem;
+}
+
+.cv-app .cv-u20-box {
+  max-width: 32rem;
+  margin: 0.35rem 0 0.65rem;
+  padding: 0.55rem 0.85rem 0.65rem;
+  border: 1px solid #1a1a1a;
+  background: #fff;
+}
+
+.cv-app .cv-u20-box-title {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+.cv-app .cv-u20-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 0.2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u20-endings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-app .cv-u20-endings li {
+  margin: 0.25rem 0;
+}
+
+@media (max-width: 720px) {
+  .cv-app .cv-u20-festival,
+  .cv-app .cv-u20-festival tbody,
+  .cv-app .cv-u20-festival tr,
+  .cv-app .cv-u20-festival td {
+    display: block;
+    width: 100%;
+  }
+
+  .cv-app .cv-u20-festival thead {
+    display: none;
+  }
+}

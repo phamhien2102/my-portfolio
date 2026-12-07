@@ -206,7 +206,7 @@ function testPart(n: number, locked: boolean): CvPart {
   };
 }
 
-/** Units 1–25 with a progress test after every five units. Units 1–18 + Tests 1–3 unlocked. */
+/** Units 1–25 with a progress test after every five units. Units 1–20 + Tests 1–4 unlocked. */
 export const CV_PARTS: readonly CvPart[] = [
   unitPart(1, false),
   unitPart(2, false),
@@ -229,10 +229,10 @@ export const CV_PARTS: readonly CvPart[] = [
   unitPart(16, false),
   unitPart(17, false),
   unitPart(18, false),
-  unitPart(19, true),
-  unitPart(20, true),
-  testPart(4, true),
-  unitPart(21, true),
+  unitPart(19, false),
+  unitPart(20, false),
+  testPart(4, false),
+  unitPart(21, false),
   unitPart(22, true),
   unitPart(23, true),
   unitPart(24, true),
@@ -367,6 +367,26 @@ export const CV_U18 = {
   crime: "cv-u18-crime",
   punishment: "cv-u18-punishment",
   test: "cv-u18-test",
+} as const;
+
+/** Stable ids for Unit 19 sections (used by chapter components). */
+export const CV_U19 = {
+  news: "cv-u19-the-news",
+  fame: "cv-u19-fame",
+  test: "cv-u19-test",
+} as const;
+
+/** Stable ids for Unit 20 sections (used by chapter components). */
+export const CV_U20 = {
+  appreciation: "cv-u20-art-appreciation",
+  performing: "cv-u20-the-performing-arts",
+  test: "cv-u20-test",
+} as const;
+
+/** Stable ids for Unit 21 sections (used by chapter components). */
+export const CV_U21 = {
+  usingDictionary: "cv-u21-using-a-dictionary",
+  wordFamilies: "cv-u21-word-families",
 } as const;
 
 /** Book Map subtitle under the unit title (topics joined, or test practice label). */
