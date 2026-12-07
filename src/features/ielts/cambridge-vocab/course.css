@@ -2295,9 +2295,13 @@
   color: var(--cv-teal);
 }
 
-/* Theme the shared FloatingAudioPlayer with CV tokens; clear foot for the bar. */
-.cv-app:has(.floating-audio-player) .lesson-foot {
+/* Theme the shared FloatingAudioPlayer with CV tokens; clear foot for the docked bar. */
+.cv-app:has(.floating-audio-player[data-docked="true"]) .lesson-foot {
   padding-bottom: 5.5rem;
+}
+
+.cv-app:has(.floating-audio-player[data-docked="true"][data-captions="open"]) .lesson-foot {
+  padding-bottom: min(42vh, 20rem);
 }
 
 .cv-app .cv-floating-audio {

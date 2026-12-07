@@ -32,6 +32,7 @@ import {
 import { clearAllCvRecordings, clearCvRecordingsMatching } from "./recordings-store";
 import { audioStore } from "./audio-store";
 import { ComingSoon } from "./coming-soon";
+import { cambridgeVocabTranscript } from "./unit-1-transcripts";
 import {
   CV_PARTS,
   CV_TITLE,
@@ -719,6 +720,11 @@ export function CambridgeVocabCourse() {
         className="cv-floating-audio"
         formatTitle={(label) => `Track ${label}`}
         regionLabel="Cambridge Vocab audio player"
+        resolveCaptions={(label) => {
+          const script = cambridgeVocabTranscript(label);
+          if (!script) return null;
+          return { title: script.title, lines: script.lines };
+        }}
       />
     </div>
   );
