@@ -1,0 +1,88 @@
+.ielts-hub-loading {
+  --ihl-ink: #2c2c2c;
+  --ihl-maroon: #7a1f2b;
+  --ihl-teal: #0a6b7c;
+  --ihl-sky: #d6e8f7;
+  --ihl-size: 2.6rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 2.5rem 1rem;
+  background: #fff;
+  perspective: 600px;
+  min-height: 100dvh;
+}
+
+.ielts-hub-loading__cube {
+  position: relative;
+  width: var(--ihl-size);
+  height: var(--ihl-size);
+  transform-style: preserve-3d;
+  animation: ielts-hub-loading-spin 2.4s linear infinite;
+}
+
+.ielts-hub-loading__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--ihl-ink) 12%, transparent);
+  backface-visibility: hidden;
+}
+
+.ielts-hub-loading__face--front {
+  background: color-mix(in srgb, var(--ihl-maroon) 88%, #fff);
+  transform: translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__face--back {
+  background: color-mix(in srgb, var(--ihl-teal) 72%, #123);
+  transform: rotateY(180deg) translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__face--right {
+  background: color-mix(in srgb, var(--ihl-maroon) 55%, #5f7380);
+  transform: rotateY(90deg) translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__face--left {
+  background: color-mix(in srgb, var(--ihl-teal) 48%, #7d8f99);
+  transform: rotateY(-90deg) translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__face--top {
+  background: color-mix(in srgb, var(--ihl-sky) 70%, #fff);
+  transform: rotateX(90deg) translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__face--bottom {
+  background: color-mix(in srgb, var(--ihl-ink) 22%, #fff);
+  transform: rotateX(-90deg) translateZ(calc(var(--ihl-size) / 2));
+}
+
+.ielts-hub-loading__label {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ihl-ink) 72%, transparent);
+}
+
+@keyframes ielts-hub-loading-spin {
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ielts-hub-loading__cube {
+    animation: none;
+    transform: rotateX(-22deg) rotateY(32deg);
+  }
+}

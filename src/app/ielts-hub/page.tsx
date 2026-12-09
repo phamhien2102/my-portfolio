@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 
-import { IeltsHub, IeltsHubGate } from "@/features/ielts";
+import { IeltsHub, IeltsHubGate, IeltsHubLoading } from "@/features/ielts";
 import {
   IELTS_HUB_COOKIE,
   isIeltsHubCookieValid,
@@ -24,7 +24,7 @@ interface Props {
 /** Cookie read is request-time; Suspense keeps the rest of the tree cacheable under Cache Components. */
 export default function IeltsHubPage({ searchParams }: Props) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<IeltsHubLoading />}>
       <IeltsHubEntry searchParams={searchParams} />
     </Suspense>
   );

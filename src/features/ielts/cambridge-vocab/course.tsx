@@ -16,6 +16,7 @@ import { createChecklist } from "@/lib/checklist";
 import { cn } from "@/lib/cn";
 
 import { FlashcardsPanel } from "../components/flashcards-panel";
+import { IeltsHubLoading } from "../components/ielts-hub-loading";
 import { NotesPanel } from "../components/notes-panel";
 import { StudyTools } from "../components/study-tools";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
@@ -388,25 +389,7 @@ export function CambridgeVocabCourse() {
   const unitLabel = active.part.kind === "Test" ? active.part.number : `Unit ${active.part.number}`;
 
   if (!routeReady) {
-    return (
-      <div
-        data-page-theme="light"
-        className={cn("ielts-app", "d1-app", "cv-app", "cv-app-booting", sans.variable)}
-        aria-busy="true"
-      >
-        <div className="cv-route-loading" role="status" aria-live="polite">
-          <div className="cv-boot-cube" aria-hidden="true">
-            <span className="cv-boot-face cv-boot-face-front" />
-            <span className="cv-boot-face cv-boot-face-back" />
-            <span className="cv-boot-face cv-boot-face-right" />
-            <span className="cv-boot-face cv-boot-face-left" />
-            <span className="cv-boot-face cv-boot-face-top" />
-            <span className="cv-boot-face cv-boot-face-bottom" />
-          </div>
-          <p className="cv-route-loading-label">Opening lesson</p>
-        </div>
-      </div>
-    );
+    return <IeltsHubLoading label="Opening lesson" />;
   }
 
   return (
@@ -472,8 +455,7 @@ export function CambridgeVocabCourse() {
         aria-label="Course contents"
         aria-hidden={!menuOpen}
       >
-        <div className="side-head">
-          <FolderIcon />
+        <div className="side-head cv-drawer-head">
           <span>Contents</span>
           <button
             type="button"
@@ -491,8 +473,10 @@ export function CambridgeVocabCourse() {
             const done = readable.filter((chapter) => progress.isDone(chapter.id)).length;
             // Keep units with a ✓ expanded so Course Progress is findable in the tree.
             const open = expanded[part.id] ?? (part.id === active.part.id || done > 0);
+            const partNum = part.kind === "Test" ? part.number : part.number;
+            const partComplete = readable.length > 0 && done === readable.length;
             return (
-              <li key={part.id}>
+              <li key={part.id} className={cn("cv-part", open && "is-open")}>
                 <button
                   type="button"
                   className="part-toggle"
@@ -500,14 +484,11 @@ export function CambridgeVocabCourse() {
                   onClick={() => setExpanded((state) => ({ ...state, [part.id]: !open }))}
                 >
                   <Chevron open={open} />
-                  <FolderIcon />
                   <span className="part-name">
-                    <span className="d1-part-kicker">
-                      {part.kind === "Test" ? part.number : `Unit ${part.number}`}
-                    </span>
-                    <span>{part.name}</span>
+                    <span className="cv-part-num">{partNum}</span>
+                    <span className="cv-part-title">{part.name}</span>
                   </span>
-                  <span className={cn("count", done > 0 && "has-done")}>
+                  <span className={cn("count", done > 0 && "has-done", partComplete && "is-complete")}>
                     {done}/{Math.max(readable.length, 1)}
                   </span>
                 </button>
@@ -517,8 +498,8 @@ export function CambridgeVocabCourse() {
                       chapter.locked ? (
                         <li key={chapter.id}>
                           <span className="leaf is-locked" title="Coming soon" aria-disabled="true">
-                            <LockIcon />
-                            <span className="d1-leaf-label">{chapter.label}</span>
+                            <span className="cv-leaf-label">{chapter.label}</span>
+                            <span className="cv-leaf-soon">Soon</span>
                           </span>
                         </li>
                       ) : (
@@ -529,10 +510,9 @@ export function CambridgeVocabCourse() {
                             className={cn("leaf", chapter.id === active.id && "is-active")}
                             onClick={() => setMenuOpen(false)}
                           >
-                            <FileIcon />
-                            <span className="d1-leaf-label">{chapter.label}</span>
+                            <span className="cv-leaf-label">{chapter.label}</span>
                             {progress.isDone(chapter.id) && (
-                              <span className="tick" aria-label="read">
+                              <span className="tick" aria-label="completed">
                                 ✓
                               </span>
                             )}
@@ -548,10 +528,18 @@ export function CambridgeVocabCourse() {
         </ul>
 
         <div className="cv-drawer-foot">
-          <div className="progress">
-            <span>MARKED AS READ</span>
+          <div
+            className={cn(
+              "progress",
+              doneTotal > 0 && "has-progress",
+              doneTotal > 0 && doneTotal === lessonIds.length && "is-complete",
+            )}
+          >
+            <span>Progress</span>
             <strong>
-              {doneTotal} / {lessonIds.length}
+              {doneTotal}
+              <span aria-hidden="true">/</span>
+              {lessonIds.length}
             </strong>
           </div>
 
@@ -763,10 +751,10 @@ function Chevron({ open }: { open: boolean }) {
   return (
     <svg className={cn("chevron", open && "is-open")} viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="M9 6l6 6-6 6"
+        d="M9.5 6.5 16 12l-6.5 5.5"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.9"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -774,43 +762,3 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-function FolderIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z"
-        fill="none"
-        stroke="var(--cv-maroon)"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M8 11V8a4 4 0 1 1 8 0v3M7 11h10v9H7V11Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}

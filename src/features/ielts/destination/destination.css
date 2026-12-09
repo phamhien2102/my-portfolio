@@ -72,18 +72,18 @@
   padding: 1.25rem 1.35rem 1.5rem;
 }
 
-/* Center a comfortable reading column inside the lesson sheet. */
+/* Match Cambridge Vocab page width so tables and workbook spreads breathe. */
 .d1-app .lesson-head,
 .d1-app .stage,
 .d1-app .lesson-foot {
   width: 100%;
-  max-width: 44rem;
+  max-width: 58rem;
   margin-inline: auto;
 }
 
 .d1-app .shell.is-collapsed .stage,
 .d1-app .shell.is-collapsed .lesson-foot {
-  max-width: 44rem;
+  max-width: 58rem;
   margin-inline: auto;
 }
 
