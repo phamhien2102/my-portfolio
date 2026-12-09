@@ -720,7 +720,6 @@ export function Unit9Practice({ onResetReady }: { onResetReady?: (reset: () => v
     window.dispatchEvent(new Event(EVENT));
   };
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Unit 9 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});

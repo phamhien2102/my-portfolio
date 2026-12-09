@@ -15,21 +15,17 @@ import { cn } from "@/lib/cn";
 import { createChecklist } from "@/lib/checklist";
 
 import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
-import { ChevronsIcon, SideFloat } from "../components/side-float";
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { NotesPanel } from "../components/notes-panel";
 import { StudyTools } from "../components/study-tools";
-import { useSideCollapsed } from "../lib/layout-store";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import {
   DESTINATION_CHAPTER_ALIASES,
   DESTINATION_COMING_SOON,
-  DESTINATION_LAST_REVIEW,
-  DESTINATION_OPEN_THROUGH,
   type DestChapterMeta,
   type DestPart,
 } from "./data";
-import { resetUnitAnswers } from "./workbook-exercise";
+import { clearAllDestinationB1Answers, resetUnitAnswers } from "./workbook-exercise";
 import "./destination.css";
 
 const useProgress = createChecklist("destination-b1-read");
@@ -148,11 +144,12 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
   const [cardsOpen, setCardsOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [unitResets, setUnitResets] = useState<Record<number, number>>({});
+  const [answersEpoch, setAnswersEpoch] = useState(0);
+  const [resetTarget, setResetTarget] = useState<null | "all" | "unit">(null);
   const resettableUnit =
     active.hasExercises && !active.locked && active.part.kind !== "Review"
       ? Number(active.part.number)
       : null;
-  const { collapsed, toggle: toggleSide } = useSideCollapsed();
   const progress = useProgress();
   const flashcards = useFlashcards();
   const notes = useNotes();
@@ -212,25 +209,24 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
   }, [nextChapter, prevChapter]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !resetTarget) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+      if (resetTarget) {
+        setResetTarget(null);
+        return;
+      }
+      setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
+  }, [menuOpen, resetTarget]);
 
   const lessonIds = useMemo(() => unlockedMenu.map((chapter) => chapter.id), [unlockedMenu]);
   const doneTotal = unlockedMenu.filter((chapter) =>
     chapter.sectionIds.every(progress.isDone),
   ).length;
   const isDone = !active.locked && activeMenu.sectionIds.every(progress.isDone);
-
-  function resetAnswers(unit: number) {
-    if (!window.confirm(`Reset all answers in Unit ${unit}?`)) return;
-    resetUnitAnswers(unit);
-    setUnitResets((previous) => ({ ...previous, [unit]: (previous[unit] ?? 0) + 1 }));
-  }
 
   function openNote(note: Note) {
     setNotesOpen(false);
@@ -248,16 +244,6 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
     <div data-page-theme="light" className={cn("ielts-app", "d1-app", fontClassName)}>
       <header className="topbar">
         <div className="topbar-left">
-          <button
-            type="button"
-            className="menu-btn"
-            aria-label={menuOpen ? "Close course menu" : "Open course menu"}
-            aria-expanded={menuOpen}
-            aria-controls="destination-tree"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <MenuIcon open={menuOpen} />
-          </button>
           <a className="brand" href="/ielts-hub" aria-label="Back to ielts-hub">
             <CourseBookIcon size={22} />
             <span className="brand-name">
@@ -288,130 +274,147 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">
-            Units 1–{DESTINATION_OPEN_THROUGH} · Reviews 1–{DESTINATION_LAST_REVIEW}
-          </span>
+          <button
+            type="button"
+            className="d1-contents-btn"
+            aria-label={menuOpen ? "Close contents" : "Open contents"}
+            aria-expanded={menuOpen}
+            aria-controls="destination-tree"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <MenuIcon open={menuOpen} />
+            <span>Contents</span>
+          </button>
         </div>
       </header>
 
-      {collapsed && <SideFloat onExpand={toggleSide} />}
+      {menuOpen && (
+        <button
+          type="button"
+          className="d1-drawer-backdrop"
+          aria-label="Close contents"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
 
-      <div className={cn("shell", collapsed && "is-collapsed")}>
-        {menuOpen && (
+      <aside
+        id="destination-tree"
+        className={cn("d1-drawer", menuOpen && "is-open")}
+        aria-label="Course contents"
+        aria-hidden={!menuOpen}
+      >
+        <div className="d1-drawer-head">
+          <span>Contents</span>
           <button
             type="button"
-            className="side-backdrop"
-            aria-label="Close menu"
+            className="d1-drawer-close"
+            aria-label="Close contents"
             onClick={() => setMenuOpen(false)}
-          />
-        )}
-        <aside
-          id="destination-tree"
-          className={cn("side", menuOpen && "is-open")}
-          aria-label="Destination B1"
-        >
-          <div className="side-head">
-            <FolderIcon color="var(--ink)" />
-            <span>Course</span>
-            <button
-              type="button"
-              className="side-collapse"
-              aria-label="Collapse course menu"
-              title="Collapse menu"
-              onClick={toggleSide}
-            >
-              <ChevronsIcon flipped={false} />
-            </button>
-          </div>
+          >
+            <MenuIcon open />
+          </button>
+        </div>
 
-          <ul className="parts">
-            {outline.map((part) => {
-              const open = expanded[part.id] ?? part.id === active.part.id;
-              const partChapters = courseMenuChapters(part).filter((chapter) => !chapter.locked);
-              const done = partChapters.filter((chapter) =>
-                chapter.sectionIds.every(progress.isDone),
-              ).length;
-              return (
-                <li key={part.id}>
-                  <button
-                    type="button"
-                    className="part-toggle"
-                    aria-expanded={open}
-                    onClick={() => setExpanded((e) => ({ ...e, [part.id]: !open }))}
+        <ul className="parts">
+          {outline.map((part) => {
+            const open = expanded[part.id] ?? part.id === active.part.id;
+            const partChapters = courseMenuChapters(part).filter((chapter) => !chapter.locked);
+            const done = partChapters.filter((chapter) =>
+              chapter.sectionIds.every(progress.isDone),
+            ).length;
+            const partComplete = partChapters.length > 0 && done === partChapters.length;
+            const partNum = part.kind === "Review" ? `R${part.number.slice(1)}` : part.number;
+            return (
+              <li key={part.id} className={cn("d1-part", open && "is-open")}>
+                <button
+                  type="button"
+                  className="part-toggle"
+                  aria-expanded={open}
+                  onClick={() => setExpanded((e) => ({ ...e, [part.id]: !open }))}
+                >
+                  <Chevron open={open} />
+                  <span className="part-name">
+                    <span className="d1-part-num">{partNum}</span>
+                    <span className="d1-part-title">{part.name}</span>
+                  </span>
+                  <span
+                    className={cn("count", done > 0 && "has-done", partComplete && "is-complete")}
                   >
-                    <Chevron open={open} />
-                    <FolderIcon color={part.color} />
-                    <span className="part-name">
-                      <span className="d1-part-kicker">
-                        {part.kind === "Review"
-                          ? `Review ${part.number.slice(1)}`
-                          : `Unit ${part.number} · ${part.kind}`}
-                      </span>
-                      <span>{part.name}</span>
-                    </span>
-                    <span className="count">
-                      {done}/{partChapters.length}
-                    </span>
-                  </button>
-                  {open && (
-                    <ul className="tree">
-                      {partChapters.map((chapter) =>
-                        chapter.locked ? (
-                          <li key={chapter.id}>
-                            <span
-                              className="leaf is-locked"
-                              title="Coming in a later update"
-                              aria-disabled="true"
-                            >
-                              <LockIcon />
-                              <span className="d1-leaf-label">{chapter.label}</span>
-                            </span>
-                          </li>
-                        ) : (
-                          <li key={chapter.id}>
-                            <a
-                              href={`#${chapter.id}`}
-                              aria-current={
-                                chapter.sectionIds.includes(active.id) ? "page" : undefined
-                              }
-                              className={cn(
-                                "leaf",
-                                chapter.sectionIds.includes(active.id) && "is-active",
-                              )}
-                              onClick={() => setMenuOpen(false)}
-                            >
-                              <FileIcon />
-                              <span className="d1-leaf-label">{chapter.label}</span>
-                              {chapter.sectionIds.every(progress.isDone) && (
-                                <span className="tick" aria-label="read">
-                                  ✓
-                                </span>
-                              )}
-                            </a>
-                          </li>
-                        ),
-                      )}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                    {done}/{Math.max(partChapters.length, 1)}
+                  </span>
+                </button>
+                {open && (
+                  <ul className="tree">
+                    {partChapters.map((chapter) =>
+                      chapter.locked ? (
+                        <li key={chapter.id}>
+                          <span
+                            className="leaf is-locked"
+                            title="Coming in a later update"
+                            aria-disabled="true"
+                          >
+                            <span className="d1-leaf-label">{chapter.label}</span>
+                            <span className="d1-leaf-soon">Soon</span>
+                          </span>
+                        </li>
+                      ) : (
+                        <li key={chapter.id}>
+                          <a
+                            href={`#${chapter.id}`}
+                            aria-current={
+                              chapter.sectionIds.includes(active.id) ? "page" : undefined
+                            }
+                            className={cn(
+                              "leaf",
+                              chapter.sectionIds.includes(active.id) && "is-active",
+                            )}
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            <span className="d1-leaf-label">{chapter.label}</span>
+                            {chapter.sectionIds.every(progress.isDone) && (
+                              <span className="tick" aria-label="completed">
+                                ✓
+                              </span>
+                            )}
+                          </a>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-          {DESTINATION_COMING_SOON && (
-            <p className="d1-upcoming">
-              <strong>Coming soon</strong> · {DESTINATION_COMING_SOON}
-            </p>
-          )}
+        {DESTINATION_COMING_SOON && (
+          <p className="d1-upcoming">
+            <strong>Coming soon</strong> · {DESTINATION_COMING_SOON}
+          </p>
+        )}
 
-          <div className="progress">
-            <span>COURSE PROGRESS</span>
+        <div className="d1-drawer-foot">
+          <div
+            className={cn(
+              "progress",
+              doneTotal > 0 && "has-progress",
+              doneTotal > 0 && doneTotal === lessonIds.length && "is-complete",
+            )}
+          >
+            <span>Progress</span>
             <strong>
-              {doneTotal} / {lessonIds.length}
+              {doneTotal}
+              <span aria-hidden="true">/</span>
+              {lessonIds.length}
             </strong>
           </div>
-        </aside>
+          <button type="button" className="d1-reset-all" onClick={() => setResetTarget("all")}>
+            Reset all
+          </button>
+        </div>
+      </aside>
 
+      <div className="shell">
         <main className="lesson">
           <div className="lesson-head">
             <p className="crumbs">
@@ -427,7 +430,7 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
                   type="button"
                   className="d1-btn d1-unit-reset"
                   aria-label={`Reset answers for Unit ${resettableUnit}`}
-                  onClick={() => resetAnswers(resettableUnit)}
+                  onClick={() => setResetTarget("unit")}
                 >
                   Reset answers
                 </button>
@@ -437,7 +440,9 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
 
           <div ref={stageRef} className="stage">
             {sections.map(({ key, content }) => (
-              <Fragment key={`${key}-${typeof key === "number" ? (unitResets[key] ?? 0) : 0}`}>
+              <Fragment
+                key={`${key}-${answersEpoch}-${typeof key === "number" ? (unitResets[key] ?? 0) : 0}`}
+              >
                 {content}
               </Fragment>
             ))}
@@ -487,6 +492,55 @@ export function DestinationApp({ title, outline, fontClassName, sections }: Prop
         />
       )}
 
+      {resetTarget && (
+        <div className="d1-reset-overlay" role="presentation">
+          <div
+            className="d1-reset-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="d1-reset-title"
+            aria-describedby="d1-reset-desc"
+          >
+            <h2 id="d1-reset-title">
+              {resetTarget === "all"
+                ? "Reset all progress?"
+                : `Reset Unit ${resettableUnit ?? ""} answers?`}
+            </h2>
+            <p id="d1-reset-desc">
+              {resetTarget === "all"
+                ? "This clears every saved exercise answer and marked-as-read chapter in Destination B1. Notes and flashcards are kept. This cannot be undone."
+                : `This clears saved exercise answers for Unit ${resettableUnit ?? ""} only. Marked-as-read, notes, and flashcards are kept. This cannot be undone.`}
+            </p>
+            <div className="d1-reset-actions">
+              <button type="button" className="btn" onClick={() => setResetTarget(null)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  if (resetTarget === "all") {
+                    clearAllDestinationB1Answers();
+                    progress.clear();
+                    setAnswersEpoch((value) => value + 1);
+                    setMenuOpen(false);
+                  } else if (resettableUnit !== null) {
+                    resetUnitAnswers(resettableUnit);
+                    setUnitResets((previous) => ({
+                      ...previous,
+                      [resettableUnit]: (previous[resettableUnit] ?? 0) + 1,
+                    }));
+                  }
+                  setResetTarget(null);
+                }}
+              >
+                {resetTarget === "all" ? "Reset all" : "Reset answers"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <p className="colophon">
         Exercises in Units 1–42 and Reviews 1–14 are based on Destination B1 Grammar &amp;
         Vocabulary by Malcolm Mann and Steve Taylore-Knowles (Macmillan).
@@ -517,47 +571,8 @@ function MenuIcon({ open }: { open: boolean }) {
         d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1.8"
         strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function FolderIcon({ color }: { color: string }) {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
-        fill={color}
-      />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg className="icon file" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z M13 3.5V8.5h5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg className="icon file" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M8 11V8a4 4 0 0 1 8 0v3M7 11h10v9H7v-9Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
       />
     </svg>
   );
@@ -567,11 +582,12 @@ function Chevron({ open }: { open: boolean }) {
   return (
     <svg className={cn("chevron", open && "is-open")} viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="m9 6 6 6-6 6"
+        d="M9.5 6.5 16 12l-6.5 5.5"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.9"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );

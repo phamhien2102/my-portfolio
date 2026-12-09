@@ -67,11 +67,7 @@
 .c1-app .c1-unit aside {
   border-radius: 0.65rem;
 }
-@media (min-width: 768px) {
-  .c1-app .menu-btn {
-    display: none;
-  }
-}
+/* Contents is always available via the topbar pill (Cambridge Vocab pattern). */
 .c1-overview .c1-rule {
   margin: 1.5rem 0;
 }

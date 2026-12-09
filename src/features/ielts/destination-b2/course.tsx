@@ -5,11 +5,9 @@ import { JetBrains_Mono } from "next/font/google";
 import { createChecklist } from "@/lib/checklist";
 
 import { CourseBookIcon, FlashcardsStackIcon } from "../official/official-icons";
-import { ChevronsIcon, SideFloat } from "../components/side-float";
 import { FlashcardsPanel } from "../components/flashcards-panel";
 import { NotesPanel } from "../components/notes-panel";
 import { StudyTools } from "../components/study-tools";
-import { useSideCollapsed } from "../lib/layout-store";
 import { useFlashcards, useNotes, type Note } from "../lib/study-store";
 import { Unit1Overview } from "./unit-1-overview";
 import { Unit1Practice } from "./unit-1-practice";
@@ -101,6 +99,7 @@ import { RevisionTest4 } from "./revision-test-4";
 import { RevisionTest5 } from "./revision-test-5";
 import { RevisionTest6 } from "./revision-test-6";
 import { RevisionTest7 } from "./revision-test-7";
+import { clearDestinationAnswerStore } from "../destination/workbook-exercise";
 import "../ielts.css";
 import "../destination/destination.css";
 import "../destination-c1-c2/course.css";
@@ -926,11 +925,11 @@ export function DestinationB2Course() {
   });
   const stageRef = useRef<HTMLDivElement>(null);
   const resetRefs = useRef<Record<string, () => void>>({});
+  const [answersEpoch, setAnswersEpoch] = useState(0);
+  const [resetTarget, setResetTarget] = useState<null | "all" | "section">(null);
   const progress = useProgress();
   const flashcards = useFlashcards();
   const notes = useNotes();
-  const { collapsed, toggle: toggleSide } = useSideCollapsed();
-
   const activeId = progressTest
     ? (`b2-pt${progressTest}` as (typeof lessonIds)[number])
     : revision
@@ -1054,6 +1053,20 @@ export function DestinationB2Course() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen && !resetTarget) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (resetTarget) {
+        setResetTarget(null);
+        return;
+      }
+      setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen, resetTarget]);
+
   const openNote = (note: Note) => {
     const target = courseSections.find((section) =>
       section.progressTest
@@ -1092,19 +1105,23 @@ export function DestinationB2Course() {
             aria-hidden="true"
           >
             <path
-              d="m9 6 6 6-6 6"
+              d="M9.5 6.5 16 12l-6.5 5.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <FolderIcon />
           <span className="part-name">
-            <span className="d1-part-kicker">{meta.kicker}</span>
-            <span>{meta.title}</span>
+            <span className="d1-part-num">{id}</span>
+            <span className="d1-part-title">{meta.title}</span>
           </span>
-          <span className="count">{progress.countOf([overviewId, practiceId])}/2</span>
+          <span
+            className={`count${progress.countOf([overviewId, practiceId]) > 0 ? "has-done" : ""}${progress.countOf([overviewId, practiceId]) === 2 ? "is-complete" : ""}`}
+          >
+            {progress.countOf([overviewId, practiceId])}/2
+          </span>
         </button>
         {open && (
           <ul className="tree">
@@ -1133,10 +1150,9 @@ export function DestinationB2Course() {
                     openSection({ unit: id, view: leaf, label });
                   }}
                 >
-                  <FileIcon />
                   <span className="d1-leaf-label">{label}</span>
                   {progress.isDone(lessonId) && (
-                    <span className="tick" aria-label="read">
+                    <span className="tick" aria-label="completed">
                       ✓
                     </span>
                   )}
@@ -1167,19 +1183,23 @@ export function DestinationB2Course() {
             aria-hidden="true"
           >
             <path
-              d="m9 6 6 6-6 6"
+              d="M9.5 6.5 16 12l-6.5 5.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <FolderIcon />
           <span className="part-name">
-            <span className="d1-part-kicker">Review {id}</span>
-            <span>{meta.label.replace(/^Review \d+ · /, "")}</span>
+            <span className="d1-part-num">R{id}</span>
+            <span className="d1-part-title">{meta.label.replace(/^Review \d+ · /, "")}</span>
           </span>
-          <span className="count">{progress.countOf([lessonId])}/1</span>
+          <span
+            className={`count${progress.countOf([lessonId]) > 0 ? "has-done is-complete" : ""}`}
+          >
+            {progress.countOf([lessonId])}/1
+          </span>
         </button>
         {open && (
           <ul className="tree">
@@ -1200,10 +1220,9 @@ export function DestinationB2Course() {
                   });
                 }}
               >
-                <FileIcon />
                 <span className="d1-leaf-label">Exercises</span>
                 {progress.isDone(lessonId) && (
-                  <span className="tick" aria-label="read">
+                  <span className="tick" aria-label="completed">
                     ✓
                   </span>
                 )}
@@ -1233,19 +1252,23 @@ export function DestinationB2Course() {
             aria-hidden="true"
           >
             <path
-              d="m9 6 6 6-6 6"
+              d="M9.5 6.5 16 12l-6.5 5.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <FolderIcon />
           <span className="part-name">
-            <span className="d1-part-kicker">Progress Test {id}</span>
-            <span>{meta.label.replace(/^Progress Test \d+ · /, "")}</span>
+            <span className="d1-part-num">PT{id}</span>
+            <span className="d1-part-title">{meta.label.replace(/^Progress Test \d+ · /, "")}</span>
           </span>
-          <span className="count">{progress.countOf([lessonId])}/1</span>
+          <span
+            className={`count${progress.countOf([lessonId]) > 0 ? "has-done is-complete" : ""}`}
+          >
+            {progress.countOf([lessonId])}/1
+          </span>
         </button>
         {open && (
           <ul className="tree">
@@ -1264,10 +1287,9 @@ export function DestinationB2Course() {
                   });
                 }}
               >
-                <FileIcon />
                 <span className="d1-leaf-label">Exercises</span>
                 {progress.isDone(lessonId) && (
-                  <span className="tick" aria-label="read">
+                  <span className="tick" aria-label="completed">
                     ✓
                   </span>
                 )}
@@ -1297,19 +1319,21 @@ export function DestinationB2Course() {
             aria-hidden="true"
           >
             <path
-              d="m9 6 6 6-6 6"
+              d="M9.5 6.5 16 12l-6.5 5.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <FolderIcon />
           <span className="part-name">
-            <span className="d1-part-kicker">Reference</span>
-            <span>Databases</span>
+            <span className="d1-part-num">Ref</span>
+            <span className="d1-part-title">Databases</span>
           </span>
-          <span className="count">
+          <span
+            className={`count${progress.countOf(lessonList) > 0 ? "has-done" : ""}${progress.countOf(lessonList) === lessonList.length ? "is-complete" : ""}`}
+          >
             {progress.countOf(lessonList)}/{lessonList.length}
           </span>
         </button>
@@ -1334,10 +1358,9 @@ export function DestinationB2Course() {
                       });
                     }}
                   >
-                    <FileIcon />
                     <span className="d1-leaf-label">{meta.label}</span>
                     {progress.isDone(lessonId) && (
-                      <span className="tick" aria-label="read">
+                      <span className="tick" aria-label="completed">
                         ✓
                       </span>
                     )}
@@ -1369,19 +1392,23 @@ export function DestinationB2Course() {
             aria-hidden="true"
           >
             <path
-              d="m9 6 6 6-6 6"
+              d="M9.5 6.5 16 12l-6.5 5.5"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.9"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
-          <FolderIcon />
           <span className="part-name">
-            <span className="d1-part-kicker">Revision Test {id}</span>
-            <span>{meta.label.replace(/^Revision Test \d+ · /, "")}</span>
+            <span className="d1-part-num">RT{id}</span>
+            <span className="d1-part-title">{meta.label.replace(/^Revision Test \d+ · /, "")}</span>
           </span>
-          <span className="count">{progress.countOf([lessonId])}/1</span>
+          <span
+            className={`count${progress.countOf([lessonId]) > 0 ? "has-done is-complete" : ""}`}
+          >
+            {progress.countOf([lessonId])}/1
+          </span>
         </button>
         {open && (
           <ul className="tree">
@@ -1400,10 +1427,9 @@ export function DestinationB2Course() {
                   });
                 }}
               >
-                <FileIcon />
                 <span className="d1-leaf-label">Exercises</span>
                 {progress.isDone(lessonId) && (
-                  <span className="tick" aria-label="read">
+                  <span className="tick" aria-label="completed">
                     ✓
                   </span>
                 )}
@@ -1529,21 +1555,18 @@ export function DestinationB2Course() {
         : `u${unit}`;
   const showReset =
     Boolean(progressTest) || Boolean(revision) || Boolean(review) || view === "practice";
+  const resetSectionLabel = progressTest
+    ? `Progress Test ${progressTest}`
+    : revision
+      ? `Revision Test ${revision}`
+      : review
+        ? `Review ${review}`
+        : `Unit ${unit}`;
 
   return (
     <div data-page-theme="light" className={`ielts-app d1-app c1-app ${mono.variable}`}>
       <header className="topbar">
         <div className="topbar-left">
-          <button
-            type="button"
-            className="menu-btn"
-            aria-label={menuOpen ? "Close course menu" : "Open course menu"}
-            aria-expanded={menuOpen}
-            aria-controls="b2-course-menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <MenuIcon open={menuOpen} />
-          </button>
           <a className="brand" href="/ielts-hub" aria-label="Back to IELTS Hub">
             <CourseBookIcon size={22} />
             <span className="brand-name">Destination B2</span>
@@ -1581,108 +1604,115 @@ export function DestinationB2Course() {
             <span>Flashcards</span>
             {flashcards.items.length > 0 && <span>{flashcards.items.length}</span>}
           </button>
-          <span className="d1-top-hint">
-            {progressTest
-              ? `Progress Test ${progressTest}`
-              : revision
-                ? `Revision Test ${revision}`
-                : reference
-                  ? "Reference"
-                  : review
-                    ? `Review ${review}`
-                    : "Units 1–28 complete"}
-          </span>
-        </div>
-      </header>
-      {collapsed && <SideFloat onExpand={toggleSide} />}
-      <div className={`shell ${collapsed ? "is-collapsed" : ""}`}>
-        {menuOpen && (
           <button
             type="button"
-            className="side-backdrop"
-            aria-label="Close menu"
+            className="d1-contents-btn"
+            aria-label={menuOpen ? "Close contents" : "Open contents"}
+            aria-expanded={menuOpen}
+            aria-controls="b2-course-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <MenuIcon open={menuOpen} />
+            <span>Contents</span>
+          </button>
+        </div>
+      </header>
+      {menuOpen && (
+        <button
+          type="button"
+          className="d1-drawer-backdrop"
+          aria-label="Close contents"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+      <aside
+        id="b2-course-menu"
+        className={`d1-drawer ${menuOpen ? "is-open" : ""}`}
+        aria-label="Course contents"
+        aria-hidden={!menuOpen}
+      >
+        <div className="d1-drawer-head">
+          <span>Contents</span>
+          <button
+            type="button"
+            className="d1-drawer-close"
+            aria-label="Close contents"
             onClick={() => setMenuOpen(false)}
-          />
-        )}
-        <aside
-          id="b2-course-menu"
-          className={`side ${menuOpen ? "is-open" : ""}`}
-          aria-label="Destination B2 course"
-        >
-          <div className="side-head">
-            <CourseBookIcon size={20} />
-            <span>Course</span>
-            <button
-              type="button"
-              className="side-collapse"
-              aria-label="Collapse course menu"
-              title="Collapse menu"
-              onClick={toggleSide}
-            >
-              <ChevronsIcon flipped={false} />
-            </button>
-          </div>
-          <ul className="parts">
-            {renderUnitFolder(1, "u1")}
-            {renderUnitFolder(2, "u2")}
-            {renderReviewFolder(1, "r1")}
-            {renderUnitFolder(3, "u3")}
-            {renderUnitFolder(4, "u4")}
-            {renderReviewFolder(2, "r2")}
-            {renderUnitFolder(5, "u5")}
-            {renderUnitFolder(6, "u6")}
-            {renderReviewFolder(3, "r3")}
-            {renderUnitFolder(7, "u7")}
-            {renderUnitFolder(8, "u8")}
-            {renderReviewFolder(4, "r4")}
-            {renderUnitFolder(9, "u9")}
-            {renderUnitFolder(10, "u10")}
-            {renderReviewFolder(5, "r5")}
-            {renderUnitFolder(11, "u11")}
-            {renderUnitFolder(12, "u12")}
-            {renderReviewFolder(6, "r6")}
-            {renderUnitFolder(13, "u13")}
-            {renderUnitFolder(14, "u14")}
-            {renderReviewFolder(7, "r7")}
-            {renderProgressTestFolder(1, "pt1")}
-            {renderUnitFolder(15, "u15")}
-            {renderUnitFolder(16, "u16")}
-            {renderReviewFolder(8, "r8")}
-            {renderUnitFolder(17, "u17")}
-            {renderUnitFolder(18, "u18")}
-            {renderReviewFolder(9, "r9")}
-            {renderUnitFolder(19, "u19")}
-            {renderUnitFolder(20, "u20")}
-            {renderReviewFolder(10, "r10")}
-            {renderUnitFolder(21, "u21")}
-            {renderUnitFolder(22, "u22")}
-            {renderReviewFolder(11, "r11")}
-            {renderUnitFolder(23, "u23")}
-            {renderUnitFolder(24, "u24")}
-            {renderReviewFolder(12, "r12")}
-            {renderUnitFolder(25, "u25")}
-            {renderUnitFolder(26, "u26")}
-            {renderReviewFolder(13, "r13")}
-            {renderUnitFolder(27, "u27")}
-            {renderUnitFolder(28, "u28")}
-            {renderReviewFolder(14, "r14")}
-            {renderProgressTestFolder(2, "pt2")}
-            {renderReferenceGroup()}
-            {renderRevisionFolder(1, "rt1")}
-            {renderRevisionFolder(2, "rt2")}
-            {renderRevisionFolder(3, "rt3")}
-            {renderRevisionFolder(4, "rt4")}
-            {renderRevisionFolder(5, "rt5")}
-            {renderRevisionFolder(6, "rt6")}
-            {renderRevisionFolder(7, "rt7")}
-          </ul>
-          <div className="progress">
-            <span>COURSE PROGRESS</span>
+          >
+            <MenuIcon open />
+          </button>
+        </div>
+        <ul className="parts">
+          {renderUnitFolder(1, "u1")}
+          {renderUnitFolder(2, "u2")}
+          {renderReviewFolder(1, "r1")}
+          {renderUnitFolder(3, "u3")}
+          {renderUnitFolder(4, "u4")}
+          {renderReviewFolder(2, "r2")}
+          {renderUnitFolder(5, "u5")}
+          {renderUnitFolder(6, "u6")}
+          {renderReviewFolder(3, "r3")}
+          {renderUnitFolder(7, "u7")}
+          {renderUnitFolder(8, "u8")}
+          {renderReviewFolder(4, "r4")}
+          {renderUnitFolder(9, "u9")}
+          {renderUnitFolder(10, "u10")}
+          {renderReviewFolder(5, "r5")}
+          {renderUnitFolder(11, "u11")}
+          {renderUnitFolder(12, "u12")}
+          {renderReviewFolder(6, "r6")}
+          {renderUnitFolder(13, "u13")}
+          {renderUnitFolder(14, "u14")}
+          {renderReviewFolder(7, "r7")}
+          {renderProgressTestFolder(1, "pt1")}
+          {renderUnitFolder(15, "u15")}
+          {renderUnitFolder(16, "u16")}
+          {renderReviewFolder(8, "r8")}
+          {renderUnitFolder(17, "u17")}
+          {renderUnitFolder(18, "u18")}
+          {renderReviewFolder(9, "r9")}
+          {renderUnitFolder(19, "u19")}
+          {renderUnitFolder(20, "u20")}
+          {renderReviewFolder(10, "r10")}
+          {renderUnitFolder(21, "u21")}
+          {renderUnitFolder(22, "u22")}
+          {renderReviewFolder(11, "r11")}
+          {renderUnitFolder(23, "u23")}
+          {renderUnitFolder(24, "u24")}
+          {renderReviewFolder(12, "r12")}
+          {renderUnitFolder(25, "u25")}
+          {renderUnitFolder(26, "u26")}
+          {renderReviewFolder(13, "r13")}
+          {renderUnitFolder(27, "u27")}
+          {renderUnitFolder(28, "u28")}
+          {renderReviewFolder(14, "r14")}
+          {renderProgressTestFolder(2, "pt2")}
+          {renderReferenceGroup()}
+          {renderRevisionFolder(1, "rt1")}
+          {renderRevisionFolder(2, "rt2")}
+          {renderRevisionFolder(3, "rt3")}
+          {renderRevisionFolder(4, "rt4")}
+          {renderRevisionFolder(5, "rt5")}
+          {renderRevisionFolder(6, "rt6")}
+          {renderRevisionFolder(7, "rt7")}
+        </ul>
+        <div className="d1-drawer-foot">
+          <div
+            className={`progress${progress.countOf(lessonIds) > 0 ? " has-progress" : ""}${progress.countOf(lessonIds) > 0 && progress.countOf(lessonIds) === lessonIds.length ? " is-complete" : ""}`}
+          >
+            <span>Progress</span>
             <strong>
-              {progress.countOf(lessonIds)} / {lessonIds.length}
+              {progress.countOf(lessonIds)}
+              <span aria-hidden="true">/</span>
+              {lessonIds.length}
             </strong>
           </div>
-        </aside>
+          <button type="button" className="d1-reset-all" onClick={() => setResetTarget("all")}>
+            Reset all
+          </button>
+        </div>
+      </aside>
+      <div className="shell">
         <main className="lesson">
           <div className="lesson-head">
             <p className="crumbs">{crumbs}</p>
@@ -1707,23 +1737,15 @@ export function DestinationB2Course() {
                 <button
                   type="button"
                   className="d1-btn d1-unit-reset"
-                  aria-label={
-                    progressTest
-                      ? `Reset answers for Progress Test ${progressTest}`
-                      : revision
-                        ? `Reset answers for Revision Test ${revision}`
-                        : review
-                          ? `Reset answers for Review ${review}`
-                          : `Reset answers for Unit ${unit}`
-                  }
-                  onClick={() => resetRefs.current[resetKey]?.()}
+                  aria-label={`Reset answers for ${resetSectionLabel}`}
+                  onClick={() => setResetTarget("section")}
                 >
                   Reset answers
                 </button>
               )}
             </div>
           </div>
-          <div ref={stageRef} className="stage">
+          <div ref={stageRef} className="stage" key={answersEpoch}>
             {renderStage()}
           </div>
           <StudyTools key={activeId} stageRef={stageRef} chapterIds={[activeId]} />
@@ -1781,6 +1803,50 @@ export function DestinationB2Course() {
           onClose={() => setNotesOpen(false)}
         />
       )}
+      {resetTarget && (
+        <div className="d1-reset-overlay" role="presentation">
+          <div
+            className="d1-reset-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="b2-reset-title"
+            aria-describedby="b2-reset-desc"
+          >
+            <h2 id="b2-reset-title">
+              {resetTarget === "all"
+                ? "Reset all progress?"
+                : `Reset ${resetSectionLabel} answers?`}
+            </h2>
+            <p id="b2-reset-desc">
+              {resetTarget === "all"
+                ? "This clears every saved exercise answer and marked-as-read chapter in Destination B2. Notes and flashcards are kept. This cannot be undone."
+                : `This clears saved exercise answers for ${resetSectionLabel} only. Marked-as-read, notes, and flashcards are kept. This cannot be undone.`}
+            </p>
+            <div className="d1-reset-actions">
+              <button type="button" className="btn" onClick={() => setResetTarget(null)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => {
+                  if (resetTarget === "all") {
+                    clearDestinationAnswerStore("destination-b2:", "destination-b2:answers");
+                    progress.clear();
+                    setAnswersEpoch((value) => value + 1);
+                    setMenuOpen(false);
+                  } else {
+                    resetRefs.current[resetKey]?.();
+                  }
+                  setResetTarget(null);
+                }}
+              >
+                {resetTarget === "all" ? "Reset all" : "Reset answers"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1792,33 +1858,8 @@ function MenuIcon({ open }: { open: boolean }) {
         d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1.8"
         strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function FolderIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
-        fill="var(--green)"
-      />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg className="icon file" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M7 3.5h6.5L18 8v11.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z M13 3.5V8.5h5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
       />
     </svg>
   );

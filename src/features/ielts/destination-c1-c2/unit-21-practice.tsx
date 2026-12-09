@@ -688,7 +688,6 @@ export function Unit21Practice({ onResetReady }: { onResetReady?: (reset: () => 
     window.dispatchEvent(new Event(EVENT));
   };
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Unit 21 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});

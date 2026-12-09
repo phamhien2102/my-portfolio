@@ -104,7 +104,6 @@ export function Unit10Practice({ onResetReady }: { onResetReady?: (reset: () => 
   };
 
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Unit 10 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});

@@ -562,7 +562,6 @@ export function Unit1({
     window.dispatchEvent(new Event(signal));
   }
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Unit 1 answers?")) return;
     try {
       localStorage.removeItem(key);
     } catch {}

@@ -796,7 +796,6 @@ export function Unit16Practice({ onResetReady }: { onResetReady?: (reset: () => 
   }
 
   const reset = useCallback(() => {
-    if (!confirm("Reset Unit 16 answers?")) return;
     localStorage.removeItem(storeKey);
     setChecked({});
     setRevealed({});

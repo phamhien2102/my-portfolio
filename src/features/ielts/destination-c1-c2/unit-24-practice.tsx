@@ -933,7 +933,6 @@ export function Unit24Practice({ onResetReady }: { onResetReady?: (reset: () => 
   }
 
   const reset = useCallback(() => {
-    if (!confirm("Reset Unit 24 answers?")) return;
     localStorage.removeItem(storeKey);
     setChecked({});
     setRevealed({});

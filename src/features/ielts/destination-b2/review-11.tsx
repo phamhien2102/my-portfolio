@@ -266,7 +266,6 @@ export function Review11({ onResetReady }: { onResetReady?: (reset: () => void) 
   };
 
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Review 11 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});

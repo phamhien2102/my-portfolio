@@ -298,7 +298,6 @@ export function RevisionTest5({ onResetReady }: { onResetReady?: (reset: () => v
   };
 
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Revision Test 5 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});

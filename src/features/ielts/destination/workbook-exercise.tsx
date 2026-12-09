@@ -10,8 +10,7 @@ function answerKeyPrefix(section: string, edition = "b1") {
   return `destination-${edition}:with-answer-key:${section}:`;
 }
 
-export function resetUnitAnswers(unit: number) {
-  const prefix = answerKeyPrefix(`unit-${unit}`);
+function clearAnswerKeys(prefix: string) {
   const keys = new Set(Array.from(temporaryAnswers.keys()).filter((key) => key.startsWith(prefix)));
   try {
     const storage = window.localStorage;
@@ -32,6 +31,31 @@ export function resetUnitAnswers(unit: number) {
     }
   }
   window.dispatchEvent(new Event(storageEvent));
+}
+
+export function resetUnitAnswers(unit: number) {
+  clearAnswerKeys(answerKeyPrefix(`unit-${unit}`));
+}
+
+/** Clears every Destination B1 workbook answer (units, reviews, tests). */
+export function clearAllDestinationB1Answers() {
+  clearAnswerKeys("destination-b1:");
+}
+
+/** Clears localStorage answer blobs matching a course prefix and notifies subscribers. */
+export function clearDestinationAnswerStore(prefix: string, eventName: string) {
+  try {
+    const storage = window.localStorage;
+    const keys: string[] = [];
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (key?.startsWith(prefix)) keys.push(key);
+    }
+    for (const key of keys) storage.removeItem(key);
+  } catch {
+    /* private mode / quota */
+  }
+  window.dispatchEvent(new Event(eventName));
 }
 
 function subscribe(notify: () => void) {

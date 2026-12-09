@@ -441,7 +441,6 @@ export function ProgressTest2({ onResetReady }: { onResetReady?: (reset: () => v
   };
 
   const reset = useCallback(() => {
-    if (!window.confirm("Reset Progress Test 2 answers?")) return;
     localStorage.removeItem(KEY);
     setChecked({});
     setShown({});
