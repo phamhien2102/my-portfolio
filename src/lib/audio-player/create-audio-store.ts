@@ -1,3 +1,5 @@
+import { claimSoloMedia, registerSoloMedia } from "@/lib/solo-media";
+
 type Listener = () => void;
 
 export type AudioPlayerSnapshot = {
@@ -85,7 +87,9 @@ export function createAudioStore(options: CreateAudioStoreOptions = {}): AudioPl
     audio = new Audio();
     audio.preload = "metadata";
     applyRate(audio);
+    registerSoloMedia(audio);
     audio.addEventListener("play", () => {
+      claimSoloMedia(audio!);
       playing = true;
       active = true;
       applyRate(audio!);

@@ -63,9 +63,9 @@ export function AudioDock({ stageRef }: { stageRef: RefObject<HTMLDivElement | n
     const onPlay = (e: Event) => {
       const el = audioOf(e);
       if (!el) return;
-      // One recording at a time.
-      stage.querySelectorAll("audio").forEach((other) => {
-        if (other !== el) other.pause();
+      // One recording / video at a time inside the chapter.
+      stage.querySelectorAll("audio, video").forEach((other) => {
+        if (other !== el && other instanceof HTMLMediaElement) other.pause();
       });
       current.current = el;
       el.playbackRate = rateRef.current;
