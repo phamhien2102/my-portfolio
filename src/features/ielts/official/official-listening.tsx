@@ -31,7 +31,7 @@ const RATES = [0.75, 0.9, 1, 1.1, 1.25, 1.5];
 
 const RULES = [
   "Full test: 4 parts, 40 questions (40 minutes) — or choose any individual Part (10 questions, 10 minutes) for focused practice.",
-  "In single-part practice, the audio player automatically cues right to the start of that part.",
+  "In single-part practice, the audio cues to that part and stops before the next part begins.",
   "Spelling counts; capital letters do not. Every finished attempt is saved to History below so you can review or delete it anytime.",
   "Select any words in questions or transcripts to bold-highlight in colour, save to Flashcards, or add a Note.",
 ];
@@ -42,7 +42,22 @@ function fmtSec(seconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStartSec?: number }) {
+/** Absolute end of a part clip; `null` means play through to the end of the file. */
+function partClipEnd(test: ListeningData, partIndex: number): number | null {
+  const next = test.parts[partIndex + 1];
+  return next ? next.audioStartSec : null;
+}
+
+function AudioPlayerBar({
+  src,
+  initialStartSec = 0,
+  /** When set, playback and seeking stay inside [initialStartSec, endSec). */
+  endSec = null,
+}: {
+  src: string;
+  initialStartSec?: number;
+  endSec?: number | null;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const cuedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -50,12 +65,31 @@ function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStar
   const [duration, setDuration] = useState(0);
   const [rate, setRate] = useState(1);
 
+  const clipEnd = endSec != null && endSec > initialStartSec ? endSec : null;
+  const rangeMax = clipEnd ?? (duration > 0 ? duration : 0);
+  const rangeMin = initialStartSec;
+
   const seek = (to: number) => {
     const el = audioRef.current;
     if (!el) return;
-    const clamped = Math.max(0, Math.min(duration || Infinity, to));
+    const hi = clipEnd ?? (duration || Infinity);
+    const clamped = Math.max(rangeMin, Math.min(hi, to));
     el.currentTime = clamped;
     setTime(clamped);
+  };
+
+  const onTimeUpdate = (current: number) => {
+    if (clipEnd != null && current >= clipEnd - 0.05) {
+      const el = audioRef.current;
+      if (el) {
+        el.pause();
+        el.currentTime = clipEnd;
+      }
+      setTime(clipEnd);
+      setPlaying(false);
+      return;
+    }
+    setTime(current);
   };
 
   return (
@@ -67,7 +101,7 @@ function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStar
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => {
           const el = e.currentTarget;
           setDuration(el.duration);
@@ -91,7 +125,20 @@ function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStar
         <button
           type="button"
           className="mx-btn primary"
-          onClick={() => (playing ? audioRef.current?.pause() : void audioRef.current?.play())}
+          onClick={() => {
+            const el = audioRef.current;
+            if (!el) return;
+            if (playing) {
+              el.pause();
+              return;
+            }
+            // Reached the part clip end — restart from the part start.
+            if (clipEnd != null && el.currentTime >= clipEnd - 0.15) {
+              el.currentTime = rangeMin;
+              setTime(rangeMin);
+            }
+            void el.play();
+          }}
         >
           {playing ? "Pause ❚❚" : "Play audio ▶"}
         </button>
@@ -109,16 +156,16 @@ function AudioPlayerBar({ src, initialStartSec = 0 }: { src: string; initialStar
         type="range"
         className="of-audio-seek"
         aria-label="Audio progress"
-        min={0}
-        max={duration > 0 ? duration : 0}
+        min={rangeMin}
+        max={rangeMax}
         step={0.5}
-        value={Math.min(time, duration || 0)}
+        value={Math.min(Math.max(time, rangeMin), rangeMax || rangeMin)}
         disabled={!duration}
         onChange={(e) => seek(Number(e.target.value))}
       />
 
       <span className="of-audio-time">
-        {fmtSec(time)} / {fmtSec(duration)}
+        {fmtSec(Math.max(0, time - rangeMin))} / {fmtSec(Math.max(0, rangeMax - rangeMin))}
       </span>
 
       <select
@@ -306,6 +353,7 @@ export function OfficialListeningTest({
         ? "Listening result · Full test"
         : `Listening result · Part ${test.parts[validScope].part}`;
     const initialSec = validScope === "full" ? 0 : test.parts[validScope].audioStartSec;
+    const endSec = validScope === "full" ? null : partClipEnd(test, validScope);
     const pct = marked.total > 0 ? Math.round((marked.raw / marked.total) * 100) : 0;
     const activeHighlights = params.historyId ? (params.attemptHighlights ?? []) : highlights;
     const onChangeHighlights = params.historyId
@@ -361,6 +409,7 @@ export function OfficialListeningTest({
             key={`res-${validScope}-${params.startedAt}`}
             src={test.audioSrc}
             initialStartSec={initialSec}
+            endSec={endSec}
           />
 
           <div className="mx-table-wrap">
@@ -556,6 +605,7 @@ export function OfficialListeningTest({
           key={`run-${runScope}-${run.startedAt}`}
           src={test.audioSrc}
           initialStartSec={runScope === "full" ? 0 : test.parts[runScope].audioStartSec}
+          endSec={runScope === "full" ? null : partClipEnd(test, runScope)}
         />
 
         <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
