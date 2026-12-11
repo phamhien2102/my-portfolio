@@ -66,6 +66,7 @@ function AudioPlayerBar({
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const cuedRef = useRef(false);
+  const seekingRef = useRef(false);
   const scriptId = useId();
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(initialStartSec);
@@ -77,17 +78,29 @@ function AudioPlayerBar({
   const rangeMax = clipEnd ?? (duration > 0 ? duration : 0);
   const rangeMin = initialStartSec;
   const hasScript = scriptParts.some((p) => p.transcript.length > 0);
+  const canSeek = duration > 0 && rangeMax > rangeMin;
+  const scrubValue = Math.min(Math.max(time, rangeMin), canSeek ? rangeMax : rangeMin);
+  const scrubProgress =
+    canSeek && rangeMax > rangeMin
+      ? Math.min(100, Math.max(0, ((scrubValue - rangeMin) / (rangeMax - rangeMin)) * 100))
+      : 0;
+
+  const clampTime = (to: number) => {
+    const hi = clipEnd ?? (duration || Infinity);
+    return Math.max(rangeMin, Math.min(hi, to));
+  };
 
   const seek = (to: number) => {
     const el = audioRef.current;
     if (!el) return;
-    const hi = clipEnd ?? (duration || Infinity);
-    const clamped = Math.max(rangeMin, Math.min(hi, to));
+    const clamped = clampTime(to);
     el.currentTime = clamped;
     setTime(clamped);
   };
 
   const onTimeUpdate = (current: number) => {
+    // Don't fight the thumb while the user is dragging the scrubber.
+    if (seekingRef.current) return;
     if (clipEnd != null && current >= clipEnd - 0.05) {
       const el = audioRef.current;
       if (el) {
@@ -99,6 +112,17 @@ function AudioPlayerBar({
       return;
     }
     setTime(current);
+  };
+
+  const onScrub = (raw: number) => {
+    const clamped = clampTime(raw);
+    setTime(clamped);
+    const el = audioRef.current;
+    if (el) el.currentTime = clamped;
+  };
+
+  const endScrub = () => {
+    seekingRef.current = false;
   };
 
   return (
@@ -167,11 +191,18 @@ function AudioPlayerBar({
           className="of-audio-seek"
           aria-label="Audio progress"
           min={rangeMin}
-          max={rangeMax}
-          step={0.5}
-          value={Math.min(Math.max(time, rangeMin), rangeMax || rangeMin)}
-          disabled={!duration}
-          onChange={(e) => seek(Number(e.target.value))}
+          max={canSeek ? rangeMax : rangeMin + 1}
+          step={0.1}
+          value={scrubValue}
+          disabled={!canSeek}
+          style={{ ["--of-seek-progress" as string]: `${scrubProgress}%` }}
+          onPointerDown={() => {
+            seekingRef.current = true;
+          }}
+          onPointerUp={endScrub}
+          onPointerCancel={endScrub}
+          onChange={(e) => onScrub(Number(e.target.value))}
+          onInput={(e) => onScrub(Number((e.target as HTMLInputElement).value))}
         />
 
         <span className="of-audio-time">
