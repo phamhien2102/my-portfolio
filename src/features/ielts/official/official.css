@@ -973,17 +973,110 @@
 
 /* ---- Active Exam Surfaces (Listening, Reading, Writing, Speaking) ----------------- */
 
-/* Audio control bar inside Listening */
+/* Audio control bar inside Listening — stick under the exam bar so Script stays readable. */
+.mx-app .of-audio-stack {
+  position: sticky;
+  top: 4.35rem;
+  z-index: 18;
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.15rem 0 0.35rem;
+  background: var(--paper, #fdfcf7);
+}
+
+.mx-app:has(.mx-run) .of-audio-stack {
+  top: 4.35rem; /* clears sticky .mx-bar (top: 0.4rem) */
+}
+
 .mx-app .of-audio-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.8rem;
   padding: 0.65rem 0.95rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0;
   background: #fbfdff;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(27, 35, 51, 0.04);
+}
+
+.mx-app .of-audio-script-btn {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  padding: 0.28rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #eef2f8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.mx-app .of-audio-script-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.mx-app .of-audio-script-btn:hover:not(:disabled) {
+  background: #e0e7f1;
+}
+
+.mx-app .of-audio-script-btn[aria-pressed="true"]:hover {
+  background: #0f1520;
+}
+
+.mx-app .of-audio-script-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mx-app .of-audio-script {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem 0.8rem;
+  background: #fbfdff;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  max-height: min(52vh, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: var(--pop, 2.5px 3.5px 0 #1b2333);
+}
+
+.mx-app .of-audio-stack[data-script="open"] .of-audio-script {
+  max-height: min(58vh, 28rem);
+}
+
+.mx-app .of-audio-script-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mx-app .of-audio-script-body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mx-app .of-audio-script-line {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.mx-app .of-audio-script-speaker {
+  font-weight: 800;
 }
 
 .mx-app .of-audio-controls {
@@ -1002,6 +1095,25 @@
   font-size: 0.76rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+/* Native select arrow + text often sit off-center; paint our own chevron. */
+.mx-app .of-audio-rate {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  margin: 0;
+  padding: 0 1.55rem 0 0.55rem;
+  line-height: 1;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231b2333' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.65rem 0.45rem;
 }
 
 /* Full-width Listening question container */
@@ -1127,11 +1239,15 @@
   line-height: 1.8;
 }
 
-/* Pick TWO questions */
+/* Pick TWO questions — range badge must stay on one line ("11–12", not "11-" / "12"). */
 .mx-app .of-n-pair {
   width: auto;
-  min-width: 2.5rem;
-  padding: 0 0.35rem;
+  min-width: 3.35rem;
+  height: auto;
+  min-height: 1.8rem;
+  padding: 0.15rem 0.4rem;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .mx-app .of-pair-flags {

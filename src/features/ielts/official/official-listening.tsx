@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { Countdown, ExamTools, ReviewDialog, SIZES, Stat, useUi } from "../mock/exam-parts";
 import { MarkableScope, MarkableText } from "../mock/highlights";
@@ -19,7 +19,11 @@ import {
 import { ScopeIntro, SkillHistoryCard, type ScopeOption } from "./history-ui";
 import { markSections, type Answers } from "./marking";
 import { OfficialQuestionGroup } from "./question-groups";
-import { numbersOfGroup, type OfficialListening as ListeningData } from "./types";
+import {
+  numbersOfGroup,
+  type ListeningPart,
+  type OfficialListening as ListeningData,
+} from "./types";
 
 interface OfficialListeningRun extends RunState {
   scope?: PracticeScope;
@@ -53,21 +57,26 @@ function AudioPlayerBar({
   initialStartSec = 0,
   /** When set, playback and seeking stay inside [initialStartSec, endSec). */
   endSec = null,
+  scriptParts = [],
 }: {
   src: string;
   initialStartSec?: number;
   endSec?: number | null;
+  scriptParts?: readonly ListeningPart[];
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const cuedRef = useRef(false);
+  const scriptId = useId();
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(initialStartSec);
   const [duration, setDuration] = useState(0);
   const [rate, setRate] = useState(1);
+  const [scriptOn, setScriptOn] = useState(false);
 
   const clipEnd = endSec != null && endSec > initialStartSec ? endSec : null;
   const rangeMax = clipEnd ?? (duration > 0 ? duration : 0);
   const rangeMin = initialStartSec;
+  const hasScript = scriptParts.some((p) => p.transcript.length > 0);
 
   const seek = (to: number) => {
     const el = audioRef.current;
@@ -93,97 +102,134 @@ function AudioPlayerBar({
   };
 
   return (
-    <div className="of-audio-bar" role="region" aria-label="Listening audio player">
-      <audio
-        ref={audioRef}
-        src={src}
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => {
-          const el = e.currentTarget;
-          setDuration(el.duration);
-          if (!cuedRef.current && initialStartSec > 0) {
-            cuedRef.current = true;
-            el.currentTime = Math.min(initialStartSec, el.duration || initialStartSec);
-            setTime(el.currentTime);
+    <div className="of-audio-stack" data-script={scriptOn && hasScript ? "open" : undefined}>
+      <div className="of-audio-bar" role="region" aria-label="Listening audio player">
+        <audio
+          ref={audioRef}
+          src={src}
+          preload="metadata"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
+          onLoadedMetadata={(e) => {
+            const el = e.currentTarget;
+            setDuration(el.duration);
+            if (!cuedRef.current && initialStartSec > 0) {
+              cuedRef.current = true;
+              el.currentTime = Math.min(initialStartSec, el.duration || initialStartSec);
+              setTime(el.currentTime);
+            }
+          }}
+          onDurationChange={(e) => setDuration(e.currentTarget.duration)}
+        />
+        <div className="of-audio-controls">
+          <button
+            type="button"
+            className="mx-tool"
+            aria-label="Back 10 seconds"
+            onClick={() => seek(time - 10)}
+          >
+            −10s
+          </button>
+          <button
+            type="button"
+            className="mx-btn primary"
+            onClick={() => {
+              const el = audioRef.current;
+              if (!el) return;
+              if (playing) {
+                el.pause();
+                return;
+              }
+              // Reached the part clip end — restart from the part start.
+              if (clipEnd != null && el.currentTime >= clipEnd - 0.15) {
+                el.currentTime = rangeMin;
+                setTime(rangeMin);
+              }
+              void el.play();
+            }}
+          >
+            {playing ? "Pause ❚❚" : "Play audio ▶"}
+          </button>
+          <button
+            type="button"
+            className="mx-tool"
+            aria-label="Forward 10 seconds"
+            onClick={() => seek(time + 10)}
+          >
+            +10s
+          </button>
+        </div>
+
+        <input
+          type="range"
+          className="of-audio-seek"
+          aria-label="Audio progress"
+          min={rangeMin}
+          max={rangeMax}
+          step={0.5}
+          value={Math.min(Math.max(time, rangeMin), rangeMax || rangeMin)}
+          disabled={!duration}
+          onChange={(e) => seek(Number(e.target.value))}
+        />
+
+        <span className="of-audio-time">
+          {fmtSec(Math.max(0, time - rangeMin))} / {fmtSec(Math.max(0, rangeMax - rangeMin))}
+        </span>
+
+        <button
+          type="button"
+          className="of-audio-script-btn"
+          aria-label={
+            hasScript ? (scriptOn ? "Hide script" : "Show script") : "Script unavailable"
           }
-        }}
-        onDurationChange={(e) => setDuration(e.currentTarget.duration)}
-      />
-      <div className="of-audio-controls">
-        <button
-          type="button"
-          className="mx-tool"
-          aria-label="Back 10 seconds"
-          onClick={() => seek(time - 10)}
+          aria-pressed={hasScript ? scriptOn : undefined}
+          aria-controls={hasScript ? scriptId : undefined}
+          title={hasScript ? "Script" : "No script for this audio"}
+          disabled={!hasScript}
+          onClick={() => setScriptOn((v) => !v)}
         >
-          −10s
+          Script
         </button>
-        <button
-          type="button"
-          className="mx-btn primary"
-          onClick={() => {
-            const el = audioRef.current;
-            if (!el) return;
-            if (playing) {
-              el.pause();
-              return;
-            }
-            // Reached the part clip end — restart from the part start.
-            if (clipEnd != null && el.currentTime >= clipEnd - 0.15) {
-              el.currentTime = rangeMin;
-              setTime(rangeMin);
-            }
-            void el.play();
+
+        <select
+          className="mx-select of-audio-rate"
+          aria-label="Playback speed"
+          value={rate}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setRate(next);
+            if (audioRef.current) audioRef.current.playbackRate = next;
           }}
         >
-          {playing ? "Pause ❚❚" : "Play audio ▶"}
-        </button>
-        <button
-          type="button"
-          className="mx-tool"
-          aria-label="Forward 10 seconds"
-          onClick={() => seek(time + 10)}
-        >
-          +10s
-        </button>
+          {RATES.map((r) => (
+            <option key={r} value={r}>
+              {r}×
+            </option>
+          ))}
+        </select>
       </div>
 
-      <input
-        type="range"
-        className="of-audio-seek"
-        aria-label="Audio progress"
-        min={rangeMin}
-        max={rangeMax}
-        step={0.5}
-        value={Math.min(Math.max(time, rangeMin), rangeMax || rangeMin)}
-        disabled={!duration}
-        onChange={(e) => seek(Number(e.target.value))}
-      />
-
-      <span className="of-audio-time">
-        {fmtSec(Math.max(0, time - rangeMin))} / {fmtSec(Math.max(0, rangeMax - rangeMin))}
-      </span>
-
-      <select
-        className="mx-select"
-        aria-label="Playback speed"
-        value={rate}
-        onChange={(e) => {
-          const next = Number(e.target.value);
-          setRate(next);
-          if (audioRef.current) audioRef.current.playbackRate = next;
-        }}
-      >
-        {RATES.map((r) => (
-          <option key={r} value={r}>
-            {r}×
-          </option>
-        ))}
-      </select>
+      {scriptOn && hasScript ? (
+        <div id={scriptId} className="of-audio-script" role="region" aria-label="Audioscript">
+          {scriptParts.map((scriptPart) => (
+            <div key={scriptPart.part} className="of-audio-script-part">
+              <p className="of-audio-script-title">Part {scriptPart.part} audioscript</p>
+              <div className="of-audio-script-body">
+                {scriptPart.transcript.map((line, li) => (
+                  <p key={li} className="of-audio-script-line">
+                    {line.speaker ? (
+                      <strong className="of-audio-script-speaker">{line.speaker}: </strong>
+                    ) : null}
+                    {line.text}
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -410,6 +456,7 @@ export function OfficialListeningTest({
             src={test.audioSrc}
             initialStartSec={initialSec}
             endSec={endSec}
+            scriptParts={sections}
           />
 
           <div className="mx-table-wrap">
@@ -606,6 +653,7 @@ export function OfficialListeningTest({
           src={test.audioSrc}
           initialStartSec={runScope === "full" ? 0 : test.parts[runScope].audioStartSec}
           endSec={runScope === "full" ? null : partClipEnd(test, runScope)}
+          scriptParts={[part]}
         />
 
         <div className="of-listening-sheet" aria-label={`Part ${part.part} questions`}>
