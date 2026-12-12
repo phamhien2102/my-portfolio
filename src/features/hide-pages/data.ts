@@ -85,6 +85,15 @@ export const HIDDEN_PAGES: readonly HiddenPage[] = [
     noindex: false,
   },
   {
+    path: "/bookmarks",
+    title: "Link Manager",
+    blurb:
+      "Personal bookmark dashboard: quick-save with metadata, collections, tags, favorites, read later, notes, and JSON/HTML import-export. Lives in localStorage.",
+    group: "Personal",
+    access: "Direct URL only",
+    noindex: true,
+  },
+  {
     path: "/algorithms",
     title: "Algorithm patterns",
     blurb:
